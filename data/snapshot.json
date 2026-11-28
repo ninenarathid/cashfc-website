@@ -3882,7 +3882,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 86,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5752,7 +5752,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -5773,7 +5773,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-26"
+  "chg": "2026-11-28"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6052,7 +6052,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 99,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6073,7 +6073,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-08-29"
+  "chg": "2026-11-28"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6838,7 +6838,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 100,
+  "level": 63,
   "cc": [
    false,
    false,
@@ -6851,7 +6851,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-24"
+  "chg": "2026-11-28"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -6882,7 +6882,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 66,
+  "level": 68,
   "cc": [
    false,
    false,
@@ -8136,7 +8136,7 @@
   "mounts": 43,
   "minions": 114,
   "rare": null,
-  "level": 94,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8152,7 +8152,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-25"
+  "chg": "2026-11-28"
  },
  "37648492": {
   "name": "Sunshine Eveningfall",
@@ -8197,7 +8197,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 100,
+  "level": 69,
   "cc": [
    false,
    false,
@@ -8210,7 +8210,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-27"
+  "chg": "2026-11-28"
  },
  "25619696": {
   "name": "Taro Yeon",
@@ -8672,7 +8672,7 @@
   "mounts": 53,
   "minions": 81,
   "rare": 21,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8760,7 +8760,7 @@
   "mounts": 51,
   "minions": 208,
   "rare": 5,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -9045,7 +9045,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 89,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -9148,7 +9148,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 89,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -9204,6 +9204,30 @@
   "ex": [],
   "ults": [],
   "chg": "2026-11-22"
+ },
+ "60172376": {
+  "name": "Snowball Kun",
+  "parse": 50,
+  "ult": 0,
+  "mounts": null,
+  "minions": null,
+  "rare": null,
+  "level": 100,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [],
+  "tiers": {},
+  "jobs": {},
+  "ex": [
+   "Queen Eternal"
+  ],
+  "ults": [],
+  "chg": "2026-11-28"
  },
  "31685121": {
   "name": "Squid Girls",
@@ -12588,7 +12612,7 @@
   "mounts": 33,
   "minions": 65,
   "rare": null,
-  "level": 83,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -12603,7 +12627,7 @@
   },
   "ex": [],
   "ults": [],
-  "chg": "2026-09-25"
+  "chg": "2026-11-28"
  },
  "27875326": {
   "name": "Hez King",
@@ -14264,7 +14288,7 @@
   "mounts": 11,
   "minions": 43,
   "rare": null,
-  "level": 53,
+  "level": 54,
   "cc": [
    false,
    false,

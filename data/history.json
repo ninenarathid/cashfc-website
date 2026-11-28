@@ -2867,10 +2867,10 @@
   },
   {
    "date": "2026-11-28",
-   "total": 511,
+   "total": 512,
    "tags": {
     "veteran": 155,
-    "extreme": 152,
+    "extreme": 153,
     "ultimate": 124,
     "tier-clear": 43,
     "gatherer": 12,
@@ -2888,10 +2888,10 @@
    },
    "raider": 67,
    "ultimate": 124,
-   "extreme": 152,
+   "extreme": 153,
    "unknown": 0,
    "final_boss": 43,
-   "active": 179,
+   "active": 180,
    "vacation": 332,
    "guests": 31
   }

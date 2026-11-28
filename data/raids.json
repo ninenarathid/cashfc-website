@@ -64717,13 +64717,13 @@
       "kills": 2,
       "best": 89
      },
+     "Samurai": {
+      "kills": 4,
+      "best": 36
+     },
      "BlackMage": {
       "kills": 11,
       "best": 32
-     },
-     "Samurai": {
-      "kills": 2,
-      "best": 14
      }
     }
    },
@@ -64738,8 +64738,12 @@
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
+     "Viper": {
+      "kills": 4,
+      "best": 73
+     },
      "RedMage": {
-      "kills": 9,
+      "kills": 11,
       "best": 87
      },
      "Samurai": {
@@ -102077,5 +102081,36 @@
     "last_ts": 1795353180
    }
   ]
+ },
+ "60172376": {
+  "current": {
+   "zone": "AAC Heavyweight",
+   "zone_id": 73,
+   "expansion": "Dawntrail",
+   "encounters": [],
+   "clears": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "ultimates": [],
+  "extremes": [
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1078,
+    "name": "Queen Eternal",
+    "best": 50,
+    "kills": 10,
+    "job": "Pictomancer",
+    "cleared": true
+   }
+  ],
+  "legacy": [],
+  "_status": "ok"
  }
 }
