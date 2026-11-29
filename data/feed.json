@@ -2,6 +2,48 @@
  "events": [
   {
    "date": "2026-11-29",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned An Ode to Clothcraft — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 58202955,
+   "name": "Trevas Aka",
+   "text": "reached level 100 on Botanist!"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 30596644,
+   "name": "Noelle Eisner",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 1607774,
+   "name": "Shiomi Shirogane",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-11-29",
    "type": "grade_up",
    "id": 61014734,
    "name": "Hanna Doss",
@@ -1357,48 +1399,6 @@
    "id": 42019777,
    "name": "Peace Violet",
    "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "rare_up",
-   "id": 15308846,
-   "name": "Aqua Eleison",
-   "text": "earned Worqor and Peace V — only 0.4% of players have it, and 16 more"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "grade_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "is now a Master Gold Saucer collector ✨"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "rare_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "earned Masterstroke III — only 0.5% of players have it"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "rare_up",
-   "id": 43864764,
-   "name": "Shinonome Kamemaru",
-   "text": "earned Shadowbring Your A Game III — only 2.5% of players have it"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "rare_up",
-   "id": 29998658,
-   "name": "Shippei Astana",
-   "text": "earned Clare Obscurum: Bardiche Obscurum"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned On the Payroll VI"
   }
  ]
 }
