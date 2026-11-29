@@ -99795,20 +99795,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 18,
-    "last": "2026-11-18",
-    "last_ts": 1795012651
-   }
-  ]
+  "_status": "ok"
  },
  "36365452": {
   "current": {
@@ -101937,8 +101924,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1079,
     "name": "Futures Rewritten",
-    "best": 56,
-    "kills": 1,
+    "best": 57,
+    "kills": 3,
     "job": "Monk",
     "cleared": true
    },
@@ -102067,20 +102054,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1079,
-    "name": "Futures Rewritten",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 12,
-    "last": "2026-11-22",
-    "last_ts": 1795353180
-   }
-  ]
+  "_status": "ok"
  },
  "60172376": {
   "current": {
@@ -102107,6 +102081,59 @@
     "best": 50,
     "kills": 10,
     "job": "Pictomancer",
+    "cleared": true
+   }
+  ],
+  "legacy": [],
+  "_status": "ok"
+ },
+ "45724865": {
+  "current": {
+   "zone": "AAC Heavyweight",
+   "zone_id": 73,
+   "expansion": "Dawntrail",
+   "encounters": [],
+   "clears": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "ultimates": [],
+  "extremes": [
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1080,
+    "name": "Zelenia",
+    "best": 38,
+    "kills": 17,
+    "job": "Astrologian",
+    "cleared": true
+   },
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1078,
+    "name": "Queen Eternal",
+    "best": 54,
+    "kills": 19,
+    "job": "Paladin",
+    "cleared": true
+   },
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1071,
+    "name": "Valigarmanda",
+    "best": 52,
+    "kills": 95,
+    "job": "Viper",
     "cleared": true
    }
   ],
