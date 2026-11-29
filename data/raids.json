@@ -75191,12 +75191,12 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 47,
-    "kills": 11,
+    "kills": 14,
     "job": "Dancer",
     "cleared": true,
     "job_kills": {
      "Dancer": {
-      "kills": 11,
+      "kills": 14,
       "best": 47
      }
     }

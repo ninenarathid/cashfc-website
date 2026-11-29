@@ -1,6 +1,20 @@
 {
  "events": [
   {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 47218599,
+   "name": "Kawa Lynn",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-11-29",
+   "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Red Mage!"
+  },
+  {
    "date": "2026-11-28",
    "type": "rare_up",
    "id": 29152036,
@@ -1384,20 +1398,6 @@
    "type": "level_100",
    "id": 36130968,
    "name": "Chu Celestial",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 50821570,
-   "name": "Haruki Mizumoto",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 36183541,
-   "name": "Nagi Amano",
    "text": "reached level 100 on Samurai!"
   }
  ]

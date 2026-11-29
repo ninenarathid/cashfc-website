@@ -2894,6 +2894,36 @@
    "active": 180,
    "vacation": 332,
    "guests": 32
+  },
+  {
+   "date": "2026-11-29",
+   "total": 512,
+   "tags": {
+    "veteran": 155,
+    "extreme": 153,
+    "ultimate": 124,
+    "tier-clear": 43,
+    "gatherer": 12,
+    "crafter": 18,
+    "relic": 28,
+    "explorer": 20,
+    "treasure": 17,
+    "goldsaucer": 9,
+    "seasonal": 12,
+    "pvp": 19,
+    "private": 218,
+    "casual": 34,
+    "prog": 24,
+    "oldtimer": 1
+   },
+   "raider": 67,
+   "ultimate": 124,
+   "extreme": 153,
+   "unknown": 0,
+   "final_boss": 43,
+   "active": 180,
+   "vacation": 332,
+   "guests": 32
   }
  ]
 }

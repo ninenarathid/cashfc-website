@@ -6882,7 +6882,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 68,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6913,7 +6913,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -6996,7 +6996,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 77,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7017,7 +7017,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "33807451": {
   "name": "Lumus Losgard",
@@ -8582,7 +8582,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 81,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -8598,7 +8598,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -8760,7 +8760,7 @@
   "mounts": 51,
   "minions": 208,
   "rare": 5,
-  "level": 93,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -8779,7 +8779,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "60475540": {
   "name": "Joaline Auchefornei",
