@@ -97588,14 +97588,14 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 44,
-    "kills": 8,
+    "best": 58,
+    "kills": 9,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
      "Reaper": {
-      "kills": 8,
-      "best": 44
+      "kills": 9,
+      "best": 58
      }
     }
    },
@@ -97743,14 +97743,14 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 21,
-    "kills": 2,
+    "best": 33,
+    "kills": 3,
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
      "Samurai": {
-      "kills": 2,
-      "best": 21
+      "kills": 3,
+      "best": 33
      }
     }
    },
@@ -99176,7 +99176,7 @@
     "encounter_id": 1078,
     "name": "Queen Eternal",
     "best": 13,
-    "kills": 6,
+    "kills": 7,
     "job": "Viper",
     "cleared": true,
     "job_kills": {
@@ -99198,7 +99198,20 @@
     "cleared": true
    }
   ],
-  "legacy": []
+  "legacy": [],
+  "progress": [
+   {
+    "encounter_id": 1074,
+    "name": "The Weapon's Refrain",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 73.83,
+    "phase": 3,
+    "pulls": 6,
+    "last": "2026-11-27",
+    "last_ts": 1795807867
+   }
+  ]
  },
  "50581858": {
   "current": {
@@ -102081,7 +102094,17 @@
     "best": 50,
     "kills": 10,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 9,
+      "best": 50
+     },
+     "Summoner": {
+      "kills": 1,
+      "best": 23
+     }
+    }
    }
   ],
   "legacy": [],

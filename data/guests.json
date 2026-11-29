@@ -3360,8 +3360,15 @@
    "fflogs": "ok",
    "lode_achv_public": null,
    "stats_seen": "2026-11-29"
+  },
+  "31930524": {
+   "name": "Basa Jirei",
+   "world": "Tonberry",
+   "dc": "Elemental",
+   "fc": "Nomyen Factory",
+   "seen": "2026-11-29"
   }
  },
- "generated_at": "2026-11-29T01:32:13Z",
- "count": 32
+ "generated_at": "2026-11-29T13:43:19Z",
+ "count": 33
 }

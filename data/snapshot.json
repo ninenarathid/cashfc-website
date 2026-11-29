@@ -5752,7 +5752,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -5773,7 +5773,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6052,7 +6052,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 92,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -6073,7 +6073,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6519,7 +6519,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -6638,7 +6638,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6996,7 +6996,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -7437,7 +7437,7 @@
   "mounts": 178,
   "minions": 410,
   "rare": null,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -7450,7 +7450,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-21"
+  "chg": "2026-11-29"
  },
  "31831003": {
   "name": "North Nostafari",
@@ -8582,7 +8582,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 82,
+  "level": 83,
   "cc": [
    false,
    false,
@@ -8703,7 +8703,9 @@
    2885,
    2886
   ],
-  "tiers": {},
+  "tiers": {
+   "explorer": "expert"
+  },
   "jobs": {},
   "ex": [],
   "ults": [],
@@ -8760,7 +8762,7 @@
   "mounts": 51,
   "minions": 208,
   "rare": 5,
-  "level": 95,
+  "level": 86,
   "cc": [
    false,
    false,
@@ -9045,7 +9047,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 90,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -9058,7 +9060,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "44085912": {
   "name": "Mayu Ferguson",
@@ -9209,9 +9211,9 @@
   "name": "Snowball Kun",
   "parse": 50,
   "ult": 0,
-  "mounts": null,
-  "minions": null,
-  "rare": null,
+  "mounts": 131,
+  "minions": 322,
+  "rare": 109,
   "level": 100,
   "cc": [
    false,
@@ -9220,14 +9222,118 @@
    false,
    false
   ],
-  "rare_ids": [],
-  "tiers": {},
+  "rare_ids": [
+   557,
+   568,
+   569,
+   1581,
+   1703,
+   1716,
+   2765,
+   3002,
+   3010,
+   3318,
+   3412,
+   3467,
+   3641,
+   3645,
+   3647,
+   3649,
+   3650,
+   3652,
+   3654,
+   3693,
+   3694,
+   3695,
+   3700,
+   3705,
+   3735,
+   3741,
+   3755,
+   3759,
+   3761,
+   3763,
+   3764,
+   3766,
+   3768,
+   3778,
+   3792,
+   3793,
+   3794,
+   3795,
+   3796,
+   3797,
+   3798,
+   3799,
+   3832,
+   3845,
+   3849,
+   3851,
+   3853,
+   3854,
+   3856,
+   3858,
+   3877,
+   3878,
+   3879,
+   3880,
+   3881,
+   3882,
+   3883,
+   3884,
+   3898,
+   3914,
+   3915,
+   3916,
+   3917,
+   3918,
+   3919,
+   3920,
+   3921,
+   3925,
+   3935,
+   3941,
+   3943,
+   3945,
+   3952,
+   3956,
+   3958,
+   3960,
+   3961,
+   3963,
+   3965,
+   3988,
+   3989,
+   3990,
+   3998,
+   3999,
+   4002,
+   4003,
+   4024,
+   4025,
+   4026,
+   4028,
+   4029,
+   4030,
+   4031,
+   4033,
+   4034,
+   4070,
+   4071,
+   4072,
+   4073,
+   4074
+  ],
+  "tiers": {
+   "relic": "master",
+   "goldsaucer": "legendary"
+  },
   "jobs": {},
   "ex": [
    "Queen Eternal"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "31685121": {
   "name": "Squid Girls",
@@ -14288,7 +14394,7 @@
   "mounts": 11,
   "minions": 43,
   "rare": null,
-  "level": 54,
+  "level": 56,
   "cc": [
    false,
    false,
@@ -14301,7 +14407,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-11-29"
  },
  "37143017": {
   "name": "Milly Beee",
@@ -17697,7 +17803,7 @@
   "mounts": 100,
   "minions": 202,
   "rare": null,
-  "level": 54,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -17710,7 +17816,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-09"
+  "chg": "2026-11-29"
  },
  "47423083": {
   "name": "Yueying Hua",
