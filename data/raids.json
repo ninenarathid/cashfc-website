@@ -28357,7 +28357,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 87,
-    "kills": 14,
+    "kills": 16,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -28366,7 +28366,7 @@
       "best": 87
      },
      "Samurai": {
-      "kills": 4,
+      "kills": 6,
       "best": 85
      },
      "Viper": {
@@ -64705,7 +64705,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 89,
-    "kills": 17,
+    "kills": 19,
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
@@ -64733,8 +64733,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 87,
-    "kills": 17,
+    "best": 91,
+    "kills": 25,
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
@@ -64915,9 +64915,9 @@
     "state": "learning",
     "pct": 4.85,
     "phase": 4,
-    "pulls": 15,
-    "last": "2026-11-25",
-    "last_ts": 1795620839
+    "pulls": 24,
+    "last": "2026-11-28",
+    "last_ts": 1795885506
    }
   ]
  },
@@ -67229,14 +67229,14 @@
      "label": "M10S",
      "encounter_id": 102,
      "name": "Red Hot and Deep Blue",
-     "best": 100,
-     "median": 69,
-     "kills": 10,
+     "best": 95,
+     "median": 67,
+     "kills": 9,
      "job": "Samurai",
      "job_kills": {
       "Samurai": {
-       "kills": 10,
-       "best": 100
+       "kills": 9,
+       "best": 95
       }
      }
     },

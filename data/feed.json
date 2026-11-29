@@ -2,6 +2,62 @@
  "events": [
   {
    "date": "2026-11-28",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned R&D: Hypersaw"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "parse_up",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "set a new best parse: 91 on Enuo as Re\u0001 \u0002age"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "rare_up",
+   "id": 30864049,
+   "name": "Lay Stardust",
+   "text": "earned Vrandtastic: Lodestar Hatchet"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Witness to the Stars"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "level_100",
+   "id": 45194317,
+   "name": "Sweet Dango",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-11-28",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-11-28",
    "type": "level_100",
    "id": 42019777,
    "name": "Peace Violet",
@@ -1343,62 +1399,6 @@
    "id": 36183541,
    "name": "Nagi Amano",
    "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 60692052,
-   "name": "Jedos Darkflamemaster",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 42845691,
-   "name": "Yuukizuz Akino",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 42509107,
-   "name": "Alicia Bohm",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-17",
-   "type": "level_100",
-   "id": 28679815,
-   "name": "Kazumi Masa",
-   "text": "reached level 100!"
-  },
-  {
-   "date": "2026-11-16",
-   "type": "rare_up",
-   "id": 29152036,
-   "name": "Fluffy Tinytail",
-   "text": "earned R&D: Hypersaw"
   }
  ]
 }

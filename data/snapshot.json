@@ -675,7 +675,6 @@
    3765,
    3766,
    3767,
-   3768,
    3770,
    3771,
    3778,
@@ -704,6 +703,7 @@
    3862,
    3868,
    3869,
+   3877,
    3878,
    3879,
    3880,
@@ -1621,7 +1621,7 @@
  },
  "36130968": {
   "name": "Chu Celestial",
-  "parse": 90,
+  "parse": 91,
   "ult": 1,
   "mounts": 33,
   "minions": 99,
@@ -1652,7 +1652,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-27"
+  "chg": "2026-11-28"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2648,6 +2648,7 @@
    3367,
    3368,
    3369,
+   3371,
    3468,
    3470,
    3471,
@@ -2677,7 +2678,6 @@
    3938,
    3959,
    3966,
-   3979,
    3999,
    4000,
    4003,
@@ -3515,7 +3515,7 @@
  },
  "36183541": {
   "name": "Nagi Amano",
-  "parse": 100,
+  "parse": 97,
   "ult": 1,
   "mounts": 70,
   "minions": 133,
@@ -3618,7 +3618,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-27"
+  "chg": "2026-11-28"
  },
  "21620195": {
   "name": "Nefe'li Lucias",
@@ -4908,7 +4908,6 @@
    3778,
    3784,
    3817,
-   3832,
    3844,
    3845,
    3846,
@@ -4939,6 +4938,7 @@
    3922,
    3923,
    3924,
+   3935,
    3936,
    3937,
    3938,
@@ -5752,7 +5752,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 97,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6052,7 +6052,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 90,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -6519,7 +6519,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 90,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -6638,7 +6638,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-27"
+  "chg": "2026-11-28"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6838,7 +6838,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 63,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7987,7 +7987,7 @@
   "mounts": 149,
   "minions": 186,
   "rare": 61,
-  "level": 98,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -8197,7 +8197,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 69,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8760,7 +8760,7 @@
   "mounts": 51,
   "minions": 208,
   "rare": 5,
-  "level": 91,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -9148,7 +9148,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 78,
+  "level": 100,
   "cc": [
    false,
    false,
