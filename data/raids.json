@@ -92771,7 +92771,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 100,
-    "kills": 79,
+    "kills": 81,
     "job": "Viper",
     "cleared": true,
     "job_kills": {
@@ -100749,7 +100749,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 22,
-    "kills": 15,
+    "kills": 16,
     "job": "Reaper",
     "cleared": true
    },
@@ -102157,6 +102157,94 @@
     "best": 52,
     "kills": 95,
     "job": "Viper",
+    "cleared": true
+   }
+  ],
+  "legacy": [],
+  "_status": "ok"
+ },
+ "31930524": {
+  "current": {
+   "zone": "AAC Heavyweight",
+   "zone_id": 73,
+   "expansion": "Dawntrail",
+   "encounters": [
+    {
+     "label": "M9S",
+     "encounter_id": 101,
+     "name": "Vamp Fatale",
+     "best": 74,
+     "median": 45,
+     "kills": 12,
+     "job": "Viper"
+    },
+    {
+     "label": "M10S",
+     "encounter_id": 102,
+     "name": "Red Hot and Deep Blue",
+     "best": 37,
+     "median": 13,
+     "kills": 8,
+     "job": "Viper"
+    },
+    {
+     "label": "M11S",
+     "encounter_id": 103,
+     "name": "The Tyrant",
+     "best": 48,
+     "median": 23,
+     "kills": 10,
+     "job": "Viper"
+    },
+    {
+     "label": "M12S-1",
+     "encounter_id": 104,
+     "name": "Lindwurm",
+     "best": 21,
+     "median": 7,
+     "kills": 13,
+     "job": "Viper"
+    },
+    {
+     "label": "M12S-2",
+     "encounter_id": 105,
+     "name": "Lindwurm II",
+     "best": 21,
+     "median": 9,
+     "kills": 6,
+     "job": "Viper"
+    }
+   ],
+   "clears": [
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  "ultimates": [],
+  "extremes": [
+   {
+    "zone": "Trials III (Extreme)",
+    "zone_id": 72,
+    "expansion": "Dawntrail",
+    "encounter_id": 1083,
+    "name": "Doomtrain",
+    "best": 4,
+    "kills": 1,
+    "job": "Viper",
+    "cleared": true
+   },
+   {
+    "zone": "Trials III (Extreme)",
+    "zone_id": 72,
+    "expansion": "Dawntrail",
+    "encounter_id": 1084,
+    "name": "Enuo",
+    "best": 62,
+    "kills": 5,
+    "job": "Reaper",
     "cleared": true
    }
   ],
