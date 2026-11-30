@@ -1758,7 +1758,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Cat Aggro",
-   "seen": "2026-11-23",
+   "seen": "2026-11-30",
    "mounts": 164,
    "minions": 377,
    "rare_achv": null,
@@ -1871,7 +1871,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "REQUIEM OF ANGELS",
-   "seen": "2026-11-23",
+   "seen": "2026-11-30",
    "mounts": 4,
    "minions": 14,
    "rare_achv": null,
@@ -1912,7 +1912,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Exousia",
-   "seen": "2026-11-23",
+   "seen": "2026-11-30",
    "mounts": 76,
    "minions": 119,
    "rare_achv": null,
@@ -2034,7 +2034,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-11-23",
+   "seen": "2026-11-30",
    "mounts": 122,
    "minions": 301,
    "rare_achv": 66,
@@ -3369,6 +3369,6 @@
    "seen": "2026-11-29"
   }
  },
- "generated_at": "2026-11-29T23:11:51Z",
+ "generated_at": "2026-11-30T00:00:46Z",
  "count": 33
 }
