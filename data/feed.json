@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-11-30",
+   "type": "level_100",
+   "id": 60429500,
+   "name": "Janna Minerva",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
    "date": "2026-11-29",
    "type": "rare_up",
    "id": 38152072,
@@ -1392,13 +1399,6 @@
    "id": 62507897,
    "name": "De Viljho",
    "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "reached level 100 on Machinist!"
   }
  ]
 }
