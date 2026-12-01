@@ -179,13 +179,13 @@ function shortfall(p: Party): string {
  * a member changes by hand and then goes to Discord to look for).
  */
 function pictureVersion(p: Party): string {
-  const { here, seats } = headcount(p);
+  const { here, seats, spare } = headcount(p);
   const who = [
     ...Object.values(p.seats).map((m) => m.seatRowId ?? 0),
     ...(p.floating ?? []).map((m) => m.seatRowId ?? 0),
   ].sort((a, b) => a - b).join("-");
   const pic = p.cover?.match(/-([a-z0-9]+)\.[a-z]+$/)?.[1] ?? "d";
-  return `${BUILD}.${here}.${seats}.${stamp(p.updatedAt ?? p.createdAt)}.${who}.${pic}`;
+  return `${BUILD}.${here}.${seats}${spare ? `p${spare}` : ""}.${stamp(p.updatedAt ?? p.createdAt)}.${who}.${pic}`;
 }
 
 /** A short, stable digest of a long string, for an address. FNV-1a, 32 bits. */
@@ -261,7 +261,13 @@ function embedFor(
    * be a heading over the obvious on the parties that need the fewest words.
    */
   const roled = res.takeable.some((sl) => !sl.free);
-  const unsettled = (roled ? [...res.movers, ...res.loose] : []).map((f) => {
+  /*
+   * The reserves are named whatever the seats are like. Being past the last
+   * chair is a fact about the person and not about a position.
+   */
+  const spare = new Set(res.spare);
+  const unsettled = (roled ? [...res.movers, ...res.loose] : res.spare).map((f) => {
+    if (spare.has(f)) return `${f.name} (สำรอง)`;
     const could = res.takeable.filter((sl) => coversSeat(f.flex, sl));
     return could.length === 0 || could.length === res.takeable.length
       ? `${f.name} (ทุกตำแหน่ง)`
@@ -377,7 +383,7 @@ function joinRow(
       custom_id: "party:pick",
       placeholder: "เลือกปาร์ตี้ที่จะเข้าร่วม",
       options: parties.slice(0, 25).map((p) => {
-        const { here, seats } = headcount(p);
+        const { here, seats, spare } = headcount(p);
         const lead = names.get(p.ownerCharacterId)?.name;
         /*
          * The lead's name first, because that is what tells two of the same
@@ -393,7 +399,8 @@ function joinRow(
           STATUS_WORD[partyStatus(p, now)] ?? null,
           lead ? `โดย ${lead}` : null,
           whenShort(p.startsAt, now),
-          seats ? `${here}/${seats}` : `${here} คน`,
+          (seats ? `${here}/${seats}` : `${here} คน`)
+            + (spare ? ` · สำรอง ${spare}` : ""),
           `ขาด ${shortfall(p)}`,
         ].filter(Boolean).join(" · ");
         return {
@@ -462,12 +469,13 @@ export function staticsEmbed(all: readonly Party[]) {
   if (!open.length) return null;
   const listed = open.slice(0, STATICS_LISTED);
   const lines = listed.map((p) => {
-    const { here, seats } = headcount(p);
+    const { here, seats, spare } = headcount(p);
     const lead = names.get(p.ownerCharacterId)?.name;
     const state = full(p) ? "ครบแล้ว" : `กำลังหาคน · ขาด ${shortfall(p)}`;
     return [
       `**[${nameOf(p, defs)}](${SITE}/party/${p.id})**`,
-      [state, seats ? `${here}/${seats}` : `${here} คน`, lead ? `โดย ${lead}` : null]
+      [state, seats ? `${here}/${seats}` : `${here} คน`,
+        spare ? `สำรอง ${spare}` : null, lead ? `โดย ${lead}` : null]
         .filter(Boolean).join(" · "),
     ].join("\n");
   });

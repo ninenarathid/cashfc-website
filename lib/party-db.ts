@@ -1058,14 +1058,13 @@ export async function confirmSeat(
   return error ? { error: error.message } : {};
 }
 
-/** What happened when somebody said yes. See v47. */
 /**
  * What happened when somebody said yes. See v47, and v61 for "full".
  *
- * "full" is the one that is not about them: the party filled up while they
- * were deciding. An invitation was never a reservation, so this is a normal
- * outcome rather than an error — and it has to be said out loud, because the
- * button they pressed promised otherwise.
+ * Since v352 a party that filled up while they were deciding takes them in as
+ * a reserve, so "full" only comes from a database that has not run it yet. It
+ * still has to be said out loud there, because the button they pressed
+ * promised otherwise.
  */
 export type Accepted = "seat" | "flex" | "gone" | "full";
 
@@ -1223,6 +1222,27 @@ export async function dropSeat(
 ): Promise<{ error?: string }> {
   const { error } = await supabase.from("party_members").delete().eq("id", seatRowId);
   return error ? { error: error.message } : {};
+}
+
+/**
+ * The lead taking somebody out of their own party.
+ *
+ * The same delete as dropSeat, asked to say what it did. A delete the policies
+ * do not allow is not an error: it touches no rows and comes back clean, and a
+ * button that looked as if it had worked is the one thing this must not be.
+ * `gone` is no row deleted, which is also what a second press, or somebody who
+ * left a moment ago, looks like: either way the board is worth reading again.
+ *
+ * Whoever was taken out is told by a trigger on the row (v352), so they hear
+ * about it from whichever button did it.
+ */
+export async function kickMember(
+  supabase: SupabaseClient, seatRowId: number,
+): Promise<{ error: string } | { got: "out" | "gone" }> {
+  const { data, error } = await supabase.from("party_members")
+    .delete().eq("id", seatRowId).select("id");
+  if (error) return { error: error.message };
+  return { got: data?.length ? "out" : "gone" };
 }
 
 /**

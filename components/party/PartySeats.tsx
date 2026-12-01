@@ -198,6 +198,14 @@ export interface SeatPick {
   moveAsk?: (who: SlotTaken | Floater) => string | null;
   /** Do it. `to` is a seat id, or null for Flex. See MoveAsk. */
   move?: (who: SlotTaken | Floater, to: string | null) => void;
+  /**
+   * And taking them out of the party altogether, from the same press.
+   *
+   * Whether this one may be, since an admin can move a lead and not remove
+   * them from their own party. `kick` does it.
+   */
+  canKick?: (who: SlotTaken | Floater) => boolean;
+  kick?: (who: SlotTaken | Floater) => void;
   busy?: boolean;
 }
 
@@ -417,6 +425,12 @@ function Seat(
  * rather than after it. The seats are the lead's to arrange; what the people
  * in them are owed is to be told, which the database does whichever way a
  * chair changed (v95).
+ *
+ * Taking them out of the party is here too, beside their name where it is the
+ * first thing seen (2026-12-01): a lead swapping one player for another could
+ * move the old one anywhere except out, and had to ask them to leave. It asks
+ * once more before it happens, in this same card. A party with no seats has
+ * nowhere to move anybody, so there this is the only question.
  */
 function MoveAsk(
   { who, party, pick, ask, trigger }: {
@@ -428,6 +442,9 @@ function MoveAsk(
   const [open, setOpen] = useState(false);
   // Undefined is nothing picked yet; null is Flex.
   const [to, setTo] = useState<string | null | undefined>(undefined);
+  /** On the second question, "take them out?". */
+  const [out, setOut] = useState(false);
+  const canKick = !!pick.kick && !!pick.canKick?.(who);
   const from = heldSeat(party, who.seatRowId);
   const shut = new Set(party.closed ?? []);
   const slots = slotsOf(party.shape);
@@ -450,14 +467,57 @@ function MoveAsk(
   const told = who.characterId != null || holder?.characterId != null;
   const wings: (Wing | undefined)[] = party.shape === "alliance" ? ["A", "B", "C"] : [undefined];
   const first = (name: string) => name.split(/\s+/)[0];
+  // The last person in it: the database closes a party nobody is left in (v73).
+  const { here: inIt, spare } = headcount(party);
+  const last = inIt + spare <= 1;
+  // Both start again each time it opens, not as it closes: closing takes a
+  // moment, and the other question would show through it.
+  const toggle = (v: boolean) => {
+    setOpen(v);
+    if (v) { setTo(undefined); setOut(false); }
+  };
+
+  if (out) {
+    return (
+      <Popover open={open} onOpenChange={toggle} trigger={trigger}>
+        <div className="flex flex-col gap-2.5">
+          <p className="text-title text-ink">{t("party.kickAsk", { who: who.name })}</p>
+          {who.characterId != null && (
+            <span className="text-read text-muted">{t("party.kickTold")}</span>
+          )}
+          {last && (
+            <span className="text-read text-gold">{t("party.kickLast")}</span>
+          )}
+          <div className="flex items-center gap-2">
+            <button type="button" disabled={pick.busy} data-party-kick-go
+                    onClick={() => { setOpen(false); pick.kick?.(who); }}
+                    className="min-h-11 rounded-lg border border-chili/60 bg-chili/15 px-3 py-1.5 text-title text-chili hover:bg-chili/25 disabled:opacity-50 sm:min-h-9">
+              {t("party.kickGo")}
+            </button>
+            <button type="button" onClick={() => setOut(false)}
+                    className="min-h-11 rounded-lg px-3 py-1.5 text-lead text-muted hover:text-ink sm:min-h-9">
+              {t("pf.cancel")}
+            </button>
+          </div>
+        </div>
+      </Popover>
+    );
+  }
 
   return (
-    <Popover open={open}
-             onOpenChange={(v) => { setOpen(v); if (v) setTo(undefined); }}
-             trigger={trigger}>
+    <Popover open={open} onOpenChange={toggle} trigger={trigger}>
       <div className="flex flex-col gap-2.5">
-        <p className="text-title text-ink">{ask}</p>
+        <div className="flex items-start justify-between gap-2">
+          <p className="min-w-0 text-title text-ink">{slots.length ? ask : who.name}</p>
+          {canKick && (
+            <button type="button" data-party-kick onClick={() => setOut(true)}
+                    className="-my-1 min-h-11 shrink-0 rounded-lg border border-chili/50 px-2.5 text-lead text-chili transition-colors hover:bg-chili/10 sm:min-h-9">
+              {t("party.kick")}
+            </button>
+          )}
+        </div>
         <Whose id={who.characterId} />
+        {slots.length > 0 && (<>
         {wings.map((wing) => (
           <div key={wing ?? "one"} className="flex flex-col gap-1">
             {wing && (
@@ -547,6 +607,7 @@ function MoveAsk(
             {t("pf.cancel")}
           </button>
         </div>
+        </>)}
       </div>
     </Popover>
   );
@@ -733,7 +794,7 @@ export default function PartySeats(
                   {t("pf.groupN", { n: i + 1 })}
                 </span>
               )}
-              {lot.map((f) => (
+              {lot.map((f) => {
                 /* A bigger face here than anywhere else on the board, because
                    this list is the whole listing. A party with seats says who
                    is coming beside the seat they are in and the seat is what
@@ -742,21 +803,40 @@ export default function PartySeats(
                    pixels the seat grid uses they were too small to tell two
                    Miqo'te apart. The chip grows with it rather than padding
                    staying put around a larger picture. */
-                <ToMember key={f.characterId ?? f.name} id={f.characterId}
-                          className={`flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3 ${
-                            f.characterId != null ? "group/who transition-colors hover:border-accent/60" : ""}`}>
-                  <Face who={f} size={50} />
-                  <span className={`text-title transition-colors group-hover/who:text-accent ${
-                    f.confirmedAt ? "text-ink" : "text-ink/60"}`}>
-                    {f.name}
-                  </span>
-                  {!f.confirmedAt && (
-                    <span className="font-data text-ui uppercase tracking-[0.1em] text-gold">
-                      {t("pf.askedShort")}
+                const chip = "flex items-center gap-2 rounded-full border border-line bg-surface py-1 pl-1 pr-3";
+                const body = (
+                  <>
+                    <Face who={f} size={50} />
+                    <span className={`text-title transition-colors group-hover/who:text-accent ${
+                      f.confirmedAt ? "text-ink" : "text-ink/60"}`}>
+                      {f.name}
                     </span>
-                  )}
-                </ToMember>
-              ))}
+                    {!f.confirmedAt && (
+                      <span className="font-data text-ui uppercase tracking-[0.1em] text-gold">
+                        {t("pf.askedShort")}
+                      </span>
+                    )}
+                  </>
+                );
+                const key = f.seatRowId ?? f.characterId ?? f.name;
+                // The lead's press, the same as on a seat. There is no seat to
+                // move anybody to here, so what it offers is taking them out.
+                const q = pick?.canKick?.(f) ? pick.moveAsk?.(f) ?? null : null;
+                return q && pick ? (
+                  <MoveAsk key={key} who={f} party={party} pick={pick} ask={q}
+                           trigger={
+                             <button type="button"
+                                     className={`${chip} group/who transition-colors hover:border-accent/60`}>
+                               {body}
+                             </button>} />
+                ) : (
+                  <ToMember key={key} id={f.characterId}
+                            className={`${chip} ${
+                              f.characterId != null ? "group/who transition-colors hover:border-accent/60" : ""}`}>
+                    {body}
+                  </ToMember>
+                );
+              })}
               {/* The room left in this one, so somebody reading knows whether
                   pressing the button puts them in it or starts the next. */}
               {per > 0 && lot.length < per && (
@@ -784,6 +864,7 @@ export default function PartySeats(
                         {t("pf.imComing")}
                       </button>} />
         )}
+        <LeadHint party={party} pick={pick} />
       </div>
     );
   }
@@ -806,7 +887,27 @@ export default function PartySeats(
     <div className="flex flex-col gap-2">
       {grid}
       <Bench who={res.loose} pick={pick} res={res} party={party} />
+      <LeadHint party={party} pick={pick} />
     </div>
+  );
+}
+
+/**
+ * How a lead manages the people, said under them.
+ *
+ * Only to whoever can, and only while there is somebody to do it to. Pressing
+ * a person has moved them since v95 and nothing on the page ever said so: the
+ * lead of party 115 wanted one player out and another in, and did not find it.
+ */
+function LeadHint({ party, pick }: { party: Party; pick?: SeatPick }) {
+  const { t } = useLang();
+  const anybody = [...Object.values(party.seats), ...(party.floating ?? [])]
+    .some((w) => pick?.canKick?.(w) && pick.moveAsk?.(w));
+  if (!anybody) return null;
+  return (
+    <p className="text-lead text-muted">
+      {t(slotsOf(party.shape).length ? "party.leadHint" : "party.leadHintOpen")}
+    </p>
   );
 }
 
@@ -864,6 +965,12 @@ function Bench(
             <span className="text-lead text-ink/85 transition-colors group-hover/who:text-accent">
               {f.name}
             </span>
+            {res.spare.includes(f) && (
+              <span title={t("pf.spareWhy")}
+                    className="rounded-full border border-gold/45 px-1.5 text-read text-gold">
+                {t("pf.spare")}
+              </span>
+            )}
           </>
         );
         const q = moves[i];
@@ -880,7 +987,7 @@ function Bench(
           <MoveAsk key={f.seatRowId ?? f.name} who={f} party={party} pick={pick} ask={q}
                    trigger={
                      <button type="button"
-                             className="flex items-center gap-1.5 rounded-full border border-line/70 bg-surface/60 py-0.5 pl-0.5 pr-2.5 transition-colors hover:border-accent/60">
+                             className="flex min-h-11 items-center gap-1.5 rounded-full border border-line/70 bg-surface/60 py-0.5 pl-1.5 pr-2.5 transition-colors hover:border-accent/60 sm:min-h-0 sm:pl-0.5">
                        {body}
                      </button>} />
         );
@@ -899,7 +1006,7 @@ function Bench(
         <BenchAsk res={res} pick={pick} ask={ask}
                   trigger={
                     <button type="button"
-                            className="ml-auto rounded-md px-1.5 py-0.5 font-data text-ui uppercase tracking-[0.1em] text-accent transition-colors hover:bg-accent/10">
+                            className="ml-auto min-h-11 rounded-md px-1.5 py-0.5 font-data text-ui uppercase tracking-[0.1em] text-accent transition-colors hover:bg-accent/10 sm:min-h-0">
                       {t("party.standUp")}
                     </button>} />
       ) : (
@@ -1046,17 +1153,20 @@ export function NeedLine({ party }: { party: Party }) {
   }
 
   const res = resolveParty(party);
+  // Who is still being placed. The reserves are not, and the line beside this
+  // one counts them (headSay).
+  const flexing = res.loose.length - res.spare.length;
   if (!res.wanted) {
     return (
       <span className="flex flex-wrap items-center gap-1.5">
         {count}
         <span className="text-title text-muted">{t("pf.full")}</span>
-        {res.loose.length > 0 && (
+        {flexing > 0 && (
           // Full, but not settled: the seats are spoken for and who sits where
           // is still being worked out between the people already in.
           <span title={t("pf.stillSettling")}
                 className="rounded-full border border-jade/45 px-2 py-[2px] font-data text-read uppercase tracking-[0.1em] text-jade">
-            {t("pf.flexingN", { n: res.loose.length })}
+            {t("pf.flexingN", { n: flexing })}
           </span>
         )}
       </span>
@@ -1108,10 +1218,10 @@ export function NeedLine({ party }: { party: Party }) {
           {t("pf.wantMore", { n: res.wanted })}
         </span>
       )}
-      {res.loose.length > 0 && (
-        <span title={t("pf.flexingWhy", { n: res.loose.length })}
+      {flexing > 0 && (
+        <span title={t("pf.flexingWhy", { n: flexing })}
               className="rounded-full border border-jade/45 px-2 py-[2px] font-data text-read uppercase tracking-[0.1em] text-jade">
-          {t("pf.flexingN", { n: res.loose.length })}
+          {t("pf.flexingN", { n: flexing })}
         </span>
       )}
     </span>

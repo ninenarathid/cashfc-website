@@ -140,3 +140,32 @@ describe("the statics, as the board's last card (one message, 2026-11-12)", () =
     expect(m.embeds.at(-1)!.title).toBe("CASH Static Finder");
   });
 });
+
+describe("a party with more people on Flex than seats", () => {
+  const seat = (n: number) => ({
+    characterId: n, name: `p${n}`, avatar: null, confirmedAt: "2026-11-12T07:00:00Z", seatRowId: n,
+  });
+  const over = party({
+    seats: { Tank: seat(1), Heal: seat(2), D1: seat(3), D2: seat(4) },
+    floating: [{ ...seat(5), flex: { all: true } }],
+  });
+
+  test("names the reserve, and says 4/4 rather than 5/4", () => {
+    const msg = boardMessage([over], NOW);
+    const flex = msg.embeds[0].fields!.find((f) => f.name === "Flex");
+    expect(flex?.value).toBe("p5 (สำรอง)");
+    const text = JSON.stringify(msg);
+    expect(text).toContain("4/4 · สำรอง 1");
+    expect(text).not.toContain("5/4");
+  });
+
+  test("gets a new picture when the reserve arrives", () => {
+    const before = boardMessage([{ ...over, floating: [] }], NOW).embeds[0].image!.url;
+    expect(boardMessage([over], NOW).embeds[0].image!.url).not.toBe(before);
+  });
+
+  test("is a static with nobody left to look for", () => {
+    const text = JSON.stringify(staticsEmbed([{ ...over, isStatic: true }]));
+    expect(text).toContain("ครบแล้ว · 4/4 · สำรอง 1");
+  });
+});

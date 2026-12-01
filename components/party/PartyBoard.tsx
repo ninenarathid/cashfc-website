@@ -15,7 +15,7 @@ import {
   clashFor,
   heldSeat,
   isFight,
-  needsByRole, partyStatus, placeOf, isEmpty, progressText, resolveParty, slotsOf, spotText,
+  needsByRole, partyStatus, placeOf, isEmpty, isFull, progressText, resolveParty, slotsOf, spotText,
   worldText,
   timeIsEstimate,
 } from "@/lib/party";
@@ -27,6 +27,7 @@ import {
   leaveSeat, loadParties, takeSeat, setSeatJob,
   finishParty,
   inviteMembers,
+  kickMember,
   moveMember,
   setOwnSeat,
   updateParty,
@@ -227,9 +228,11 @@ function PartyDetail(
    * the grid names the other party, and a control that explains itself only
    * once you have pressed it is a control that wasted the press.
    */
+  // Asked of the board's clock: a party that begins while this one is open on
+  // the screen stops being in the way at that moment (see clashFor).
   const busyThen = useMemo(
-    () => (me ? clashFor(parties, me.id, party, party.id) : null),
-    [parties, me, party]);
+    () => (me ? clashFor(parties, me.id, party, party.id, now) : null),
+    [parties, me, party, now]);
   /** Whether the in-game party finder helper is open over the party. */
   const [pf, setPf] = useState(false);
   /*
@@ -723,6 +726,7 @@ function PartyDetail(
                           if (r.got === "taken") {
                             setErr(t("party.seatGone", { seat: slot.label }));
                           }
+                          if (r.got === "full") setErr(t("party.tooLateFull"));
                           await refresh();
                         })(),
                         /*
@@ -742,7 +746,9 @@ function PartyDetail(
                           // party's own flexers are already listed.
                           if (!mine) {
                             return busyThen ? null
-                              : t(iAmOwner ? "party.ownFlex" : "party.joinFlex");
+                              : t(iAmOwner ? "party.ownFlex"
+                                : isFull(party) ? "party.joinSpare"
+                                : "party.joinFlex");
                           }
                           if (mine.invited || mine.pending) return null;
                           return mine.seat
@@ -803,10 +809,28 @@ function PartyDetail(
                           if (r.got === "changed") setErr(t("party.moveChanged"));
                           await refresh();
                         })(),
+                        /*
+                         * And taking them out. Anybody the reader may move,
+                         * except the lead: an admin standing in for a lead
+                         * arranges the party, and does not put its own lead
+                         * out of it.
+                         */
+                        canKick: (who) => who.characterId == null
+                          || who.characterId !== party.ownerCharacterId,
+                        kick: (who) => void (async () => {
+                          if (who.seatRowId == null) return;
+                          setErr(null);
+                          setSeating(true);
+                          const r = await kickMember(supabase, who.seatRowId);
+                          setSeating(false);
+                          if ("error" in r) { setErr(r.error); return; }
+                          if (r.got === "gone") setErr(t("party.kickGone", { who: who.name }));
+                          await refresh();
+                        })(),
                       } : undefined} />
 
           <PartyJoin party={party} me={me} userId={userId} people={people}
-                     clash={me ? clashFor(parties, me.id, party, party.id) : null}
+                     clash={busyThen}
                      supabase={supabase} now={now}
                      onDone={refresh} onError={setErr} />
 
@@ -1430,11 +1454,11 @@ export default function PartyBoard(
     const out = new Map<string, Party>();
     if (!me) return out;
     for (const p of base) {
-      const other = clashFor(parties, me.id, p, p.id);
+      const other = clashFor(parties, me.id, p, p.id, now);
       if (other) out.set(p.id, other);
     }
     return out;
-  }, [base, parties, me]);
+  }, [base, parties, me, now]);
 
   const shown = useMemo(() => {
     // The most useful pair of filters on the page: somebody who wants a farm

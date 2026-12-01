@@ -5,7 +5,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PersonOption } from "@/lib/people";
 import { fmtDateTime } from "@/lib/dates";
 import type { Flex, Party } from "@/lib/party";
-import { askedAbout, flexLabel, openSeats, partyStatus } from "@/lib/party";
+import { askedAbout, flexLabel, isFull, openSeats, partyStatus } from "@/lib/party";
 import { acceptInvite, confirmSeat, dropSeat } from "@/lib/party-db";
 import { useLang } from "@/lib/i18n";
 import { useAvatarOverrides } from "@/lib/avatars";
@@ -128,6 +128,14 @@ export default function PartyJoin(
    * question left here is about an invitation this reader is holding.
    */
   const seatGone = !!asked && !openSeats(party).some((sl) => sl.id === asked);
+  /*
+   * Nobody left to look for, so the next one in is a reserve (v352).
+   *
+   * Said on both sides of the yes: to the lead before letting somebody in, and
+   * to the person invited before they say they are coming. Not to somebody
+   * invited to a chair that is still empty, who would be sitting in it.
+   */
+  const full = isFull(party);
 
   if (!me || !userId || !supabase) return null;
 
@@ -149,6 +157,7 @@ export default function PartyJoin(
           <p className="font-data text-read uppercase tracking-[0.14em] text-gold">
             {t("party.waitingOnYou", { n: waiting.length })}
           </p>
+          {full && <p className="text-lead text-muted">{t("party.fullLead")}</p>}
           {waiting.map((w) => {
             const src = (w.characterId != null && overrides[w.characterId]) || w.avatar;
             return (
@@ -285,7 +294,9 @@ export default function PartyJoin(
             * is still worth doing and is a different yes, so it says so here
             * rather than surprising them on the way in.
             */}
-          {asked && seatGone && (
+          {full && (!asked || seatGone) ? (
+            <span className="text-title text-gold">{t("party.fullYou")}</span>
+          ) : asked && seatGone && (
             <span className="text-title text-gold">
               {t("party.seatGone", { seat: asked })}
             </span>

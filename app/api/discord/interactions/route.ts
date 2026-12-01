@@ -111,7 +111,7 @@ const hasRoom = (p: Party) =>
  * late.
  */
 function partyCard(p: Party, me: Me, parties: readonly Party[], now: number) {
-  const { here, seats } = headcount(p);
+  const { here, seats, spare } = headcount(p);
   const mine = placeOf(p, me.characterId);
   const clash = mine ? null : clashFor(parties, me.characterId, p, p.id);
   const over = !!p.endedAt || new Date(endsAt(p)).getTime() <= now;
@@ -122,6 +122,7 @@ function partyCard(p: Party, me: Me, parties: readonly Party[], now: number) {
   lines.push(`**${nameOf(p)}**`);
   lines.push(whenShort(p.startsAt, now));
   lines.push(`ในปาร์ตี้ **${seats ? `${here}/${seats}` : here}**`
+    + (spare ? ` · สำรอง ${spare}` : "")
     + (p.shape === "open" ? "" : ` · ยังขาด ${shortfallWords(p)}`));
 
   const extras = [
@@ -168,10 +169,15 @@ function partyCard(p: Party, me: Me, parties: readonly Party[], now: number) {
     }
   } else if (clash) {
     why = `คุณมีนัดเล่นปาร์ตี้อื่นในเวลานั้นอยู่แล้ว — ${whenShort(clash.startsAt, now)}`;
-  } else if (full) why = "ปาร์ตี้นี้เต็มแล้ว";
-  else {
+  } else {
+    /*
+     * Full is not a closed door (2026-12-01): Flex may hold more people than
+     * the party has seats, and the site lets anybody ask. Said before the
+     * press, since what they are asking for is a reserve's place.
+     */
+    if (full) lines.push("คนครบแล้ว ขอเข้าเป็น Flex สำรองได้");
     buttons.unshift({
-      type: 2, style: 3, label: "เข้าร่วม",
+      type: 2, style: 3, label: full ? "ขอเข้าเป็น Flex สำรอง" : "เข้าร่วม",
       custom_id: `party:join:${p.id}`,
     });
   }
@@ -224,7 +230,6 @@ async function doJoin(
   // which is how one message came to be given for both.
   if (already?.pending) return "คุณส่งคำขอไปแล้วครับ รอผู้สร้าง Party กดรับ";
   if (already) return "คุณอยู่ในปาร์ตี้นี้อยู่แล้วครับ";
-  if (!hasRoom(p)) return "ปาร์ตี้นี้เต็มแล้วครับ";
   const clash = clashFor(parties, me.characterId, p, p.id);
   if (clash) {
     return "คุณมีนัดเล่นปาร์ตี้อื่นในเวลานั้นอยู่แล้วครับ — "

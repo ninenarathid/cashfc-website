@@ -1198,6 +1198,11 @@ const DICT = {
     en: "{who} moved you out of your seat to Flex — you are still in the party.",
     th: "{who} ย้ายคุณออกจากที่นั่งไปเป็น Flex (ยังอยู่ในปาร์ตี้)",
   },
+  // The lead took you out (v352).
+  "notif.partyKicked": {
+    en: "{who} removed you from the party.",
+    th: "{who} เอาคุณออกจากปาร์ตี้",
+  },
   "notif.partyIn": {
     en: "{who} joined your party.",
     th: "{who} เข้าร่วมปาร์ตี้ของคุณแล้ว",
@@ -3284,6 +3289,13 @@ const DICT = {
   "pf.askedShort": { en: "being invited", th: "กำลังจะชวนเข้า Party" },
   "pf.outsideFc": { en: "outside the FC", th: "คนนอก FC" },
   "pf.notOnSite": { en: "Not on this site", th: "ไม่ได้อยู่ในเว็บนี้" },
+  // Past the seats: in the party on Flex, with no chair left for them (v352).
+  "pf.spare": { en: "reserve", th: "สำรอง" },
+  "pf.spareN": { en: "{n} in reserve", th: "สำรอง {n}" },
+  "pf.spareWhy": {
+    en: "In the party on Flex, with more people in it than seats",
+    th: "อยู่ในปาร์ตี้แบบ Flex เพราะคนเกินจำนวนที่นั่ง",
+  },
   "pf.stillSettling": {
     en: "Seats still being settled between people already in",
     th: "ตำแหน่งยังสลับกันได้ในหมู่คนที่อยู่แล้ว",
@@ -3450,6 +3462,33 @@ const DICT = {
     th: "คนที่ถูกย้ายจะได้รับแจ้งเตือน โดยไม่ต้องกดยืนยัน",
   },
   "party.moveGo": { en: "Move", th: "ย้าย" },
+  // Taking somebody out, beside their name in the question that moves them.
+  "party.kick": { en: "Remove", th: "เอาออก" },
+  "party.kickAsk": {
+    en: "Remove {who} from the party?",
+    th: "เอา {who} ออกจากปาร์ตี้ไหม?",
+  },
+  "party.kickTold": {
+    en: "They get a notification, and can ask to join again.",
+    th: "เขาจะได้รับแจ้งเตือน และขอเข้าใหม่ได้",
+  },
+  "party.kickLast": {
+    en: "Nobody else is in it, so the party will close.",
+    th: "ในปาร์ตี้ไม่มีคนอื่นแล้ว ถ้าเอาออก ปาร์ตี้จะปิดทันที",
+  },
+  "party.kickGo": { en: "Remove them", th: "เอาออกเลย" },
+  "party.kickGone": {
+    en: "{who} could not be removed, or had already left. The party below is up to date.",
+    th: "เอา {who} ออกไม่ได้ หรือเขาออกไปก่อนแล้ว รายชื่อด้านล่างเป็นข้อมูลล่าสุด",
+  },
+  "party.leadHint": {
+    en: "Press a member to move them or remove them.",
+    th: "กดที่สมาชิกเพื่อย้ายที่หรือเอาออก",
+  },
+  "party.leadHintOpen": {
+    en: "Press a member to remove them.",
+    th: "กดที่สมาชิกเพื่อเอาออก",
+  },
   // In the question a pressed seat asks, where the seat itself is a button and
   // so cannot also be the link to whoever is in it.
   "party.seeProfile": { en: "See their profile →", th: "ดูโปรไฟล์ →" },
@@ -3478,6 +3517,19 @@ const DICT = {
   "party.takeOwnSeatAt": {
     en: "Take {seat} in your own party?",
     th: "ลงตำแหน่ง {seat} ในปาร์ตี้ตัวเองไหม?",
+  },
+  // The party has everybody it needs, so this is asking to be a reserve.
+  "party.joinSpare": {
+    en: "The party is full. Ask to join as a Flex reserve?",
+    th: "คนครบแล้ว ขอเข้าเป็น Flex สำรองไหม?",
+  },
+  "party.fullLead": {
+    en: "The party is full. Letting in one more makes a Flex reserve.",
+    th: "คนครบแล้ว ถ้ารับเพิ่มจะมีคนเป็น Flex สำรอง",
+  },
+  "party.fullYou": {
+    en: "The party is full. You can still accept and join on Flex.",
+    th: "คนครบแล้ว แต่ยังตอบตกลงแล้วเข้ามาเป็น Flex ได้",
   },
   "party.joinFlex": {
     en: "Ask to join, playing wherever you are needed?",

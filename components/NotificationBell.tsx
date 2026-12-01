@@ -294,6 +294,14 @@ const KIND: Record<string, { say: Key; icon: React.ReactNode; href: string }> = 
    */
   party_moved: { say: "notif.partyMoved", icon: "🔀", href: "/party" },
   /*
+   * The lead took you out (v352). The same door as somebody leaving, because
+   * it is the same event told to the other side of it.
+   *
+   * Not in any quiet group (lib/notifications.ts): somebody who does not hear
+   * it turns up for an evening they are no longer in.
+   */
+  party_kicked: { say: "notif.partyKicked", icon: "🚪", href: "/party" },
+  /*
    * The lead asked the party a question (v136), told to everybody in it.
    *
    * The body is the question and is printed under the line, the way a message

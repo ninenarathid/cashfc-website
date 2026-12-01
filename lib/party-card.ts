@@ -3,7 +3,7 @@ import type {
   Flex, Floater, LengthUnit, Loot, MapPlan, Party, Progress, SeatRule, Shape,
   SlotRole, SlotTaken, Spot,
 } from "@/lib/party";
-import { shortfallOf } from "@/lib/party";
+import { headcount, shortfallOf } from "@/lib/party";
 import { isCoverPath } from "@/lib/party-cover";
 
 /**
@@ -116,7 +116,7 @@ export async function partyCard(id: string): Promise<PartyCard | null> {
     const rows = await res.json() as Row[];
     const r = rows?.[0];
     if (!r) return null;
-    return {
+    const card: PartyCard = {
       contentKey: r.content_key,
       note: r.note,
       shape: r.shape as Shape,
@@ -151,10 +151,28 @@ export async function partyCard(id: string): Promise<PartyCard | null> {
       rules: r.rules ?? {},
       oneOfEachJob: !!r.one_of_each_job,
     };
+    /*
+     * How many of them are past the seats, counted the way the board counts.
+     *
+     * seats_taken is everybody who has said yes, and Flex may hold more people
+     * than the party has seats (v352). The card would print 9/8 under a board
+     * saying 8/8.
+     */
+    const spare = card.hasMembers ? headcount(asParty(card)).spare : 0;
+    return { ...card, seatsTaken: card.seatsTaken - spare };
   } catch {
     return null;
   }
 }
+
+/** The card's party, as much of one as the board's own arithmetic reads. */
+const asParty = (c: PartyCard): Party => ({
+  id: "card", contentKey: c.contentKey, shape: c.shape,
+  startsAt: c.startsAt, lengthMinutes: c.lengthMinutes, lengthUnit: c.lengthUnit,
+  ownerCharacterId: 0, createdAt: c.startsAt,
+  seats: c.seats, floating: c.floating,
+  closed: c.closed, rules: c.rules, oneOfEachJob: c.oneOfEachJob,
+});
 
 /** "4/8", or "3 coming" where there are no seats to be full of. */
 export const seatCount = (c: PartyCard): string =>
@@ -199,13 +217,7 @@ function split(rows: Member[]): { seats: Record<string, SlotTaken>; floating: Fl
  */
 export const cardNeeds = (c: PartyCard): [SlotRole[], number][] => {
   if (!c.hasMembers || !c.seatsTotal || c.seatsTotal > 8) return [];
-  const p: Party = {
-    id: "card", contentKey: c.contentKey, shape: c.shape,
-    startsAt: c.startsAt, lengthMinutes: c.lengthMinutes, lengthUnit: c.lengthUnit,
-    ownerCharacterId: 0, createdAt: c.startsAt,
-    seats: c.seats, floating: c.floating,
-    closed: c.closed, rules: c.rules, oneOfEachJob: c.oneOfEachJob,
-  };
+  const p = asParty(c);
   /*
    * A list of roles per badge, not one role per badge.
    *

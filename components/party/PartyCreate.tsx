@@ -943,9 +943,13 @@ function PartyForm(
    * size is open and every content is pickable — which is why this is measured
    * against the listing as it stands rather than against the draft: the draft's
    * seats are the ones being drawn, and they move as the shape does.
+   *
+   * The size it is now always fits, reserves and all: Flex may hold more
+   * people than the party has seats, and a lead with a reserve still has to
+   * be able to change the fight to another of the same size.
    */
-  const fits = (s: Shape) =>
-    !editing || shapeFits(s, editing.seats, editing.floating ?? []);
+  const fits = (s: Shape) => !editing || s === editing.shape
+    || shapeFits(s, editing.seats, editing.floating ?? []);
   const fitsContent = (c: ContentDef) => !c.fixedShape || fits(c.shape);
 
   /*

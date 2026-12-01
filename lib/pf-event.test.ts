@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { dayKey as dayKeyOf } from "@/lib/party";
 import {
-  DEFAULT_KINDS, DEFAULT_KIND_POINTS, drawWinners, pointsOf, fmtM, scoreEvent, steadyEach,
+  DEFAULT_KINDS, DEFAULT_KIND_POINTS, drawWinners, pointsOf, fmtM, scoreEvent, steadyEach, whoWent,
   type ContentInfo, type PfEvent, type PfParty, type Review,
 } from "@/lib/pf-event";
 
@@ -243,4 +243,28 @@ describe("the draw", () => {
 it("says gil the FC's way", () => {
   expect([10_000_000, 7_500_000, 1_000_000, 3_333_333, 450_000].map(fmtM))
     .toEqual(["10m", "7.5m", "1m", "3.33m", "450k"]);
+});
+
+describe("who a party went in with", () => {
+  const row = (name: string, seat: string | null, at: string) => ({ name, seat, confirmed_at: at });
+  const names = (rows: { name: string }[]) => rows.map((r) => r.name);
+
+  it("is everybody, up to its size", () => {
+    const rows = [row("a", null, "3"), row("b", "Tank", "1")];
+    expect(names(whoWent(rows, "light"))).toEqual(["a", "b"]);
+  });
+
+  it("leaves out the reserves: the seats first, then Flex by who said yes first", () => {
+    const rows = [
+      row("late", null, "2026-12-01T09:00:00Z"), row("early", null, "2026-12-01T08:00:00Z"),
+      row("t", "Tank", "2026-12-01T10:00:00Z"), row("h", "Heal", "2026-12-01T10:00:00Z"),
+      row("d", "D1", "2026-12-01T10:00:00Z"),
+    ];
+    expect(names(whoWent(rows, "light"))).toEqual(["t", "h", "d", "early"]);
+  });
+
+  it("is everybody who came to a party with no seats", () => {
+    const rows = Array.from({ length: 30 }, (_, i) => row(`p${i}`, null, "1"));
+    expect(whoWent(rows, "open")).toHaveLength(30);
+  });
 });

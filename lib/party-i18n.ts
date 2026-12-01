@@ -57,9 +57,10 @@ const SHAPE_KEY: Record<Exclude<Shape, "open">, Key> = {
 export const headSay = (
   p: Party, kind: ContentKind | undefined, t: T, queueIn?: number,
 ): string => {
-  const { here, seats } = headcount(p);
+  const { here, seats, spare } = headcount(p);
   if (!seats) return shapeSay(p.shape, kind, t, queueIn);
-  const n = t("pf.headcount", { n: String(here), of: String(seats) });
+  const n = t("pf.headcount", { n: String(here), of: String(seats) })
+    + (spare ? ` · ${t("pf.spareN", { n: spare })}` : "");
   // A headcount shape still has to say the seats mean nothing, which is the
   // whole difference between it and the party of the same size.
   return p.shape === "four" || p.shape === "eight"

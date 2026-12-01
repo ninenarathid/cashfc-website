@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_RUN_MINUTES, FOOD_MINUTES, RUN_MINUTES, SHAPE_SIZE, fmtFood,
-  fmtLength, fmtRuns, foodToMinutes, heldSeat, mapsToMinutes, minutesToFood,
-  minutesToRuns, resolveParty, runsToMinutes, shapeFits, slotsOf,
+  DEFAULT_RUN_MINUTES, FOOD_MINUTES, RUN_MINUTES, SHAPE_SIZE, clashFor, fmtFood,
+  fmtLength, fmtRuns, foodToMinutes, headcount, heldSeat, isFull, mapsToMinutes,
+  minutesToFood, minutesToRuns, resolveParty, runsToMinutes, shapeFits,
+  shortfallOf, slotsOf,
 } from "@/lib/party";
-import type { Party, Shape } from "@/lib/party";
+import type { Flex, Floater, Party, Shape, SlotTaken } from "@/lib/party";
 
 /**
  * The arithmetic and the seat maths behind a listing.
@@ -267,5 +268,207 @@ describe("where somebody is, for the lead moving them", () => {
    */
   it("keeps the row on a seat the resolver filled", () => {
     expect(resolveParty(party).seats.ST?.seatRowId).toBe(11);
+  });
+});
+
+describe("more people on Flex than there are seats", () => {
+  const at = (n: number) => `2026-12-01T0${n}:00:00Z`;
+  const sit = (n: number, flex?: Flex): SlotTaken => ({
+    characterId: n, name: `seat ${n}`, avatar: null, confirmedAt: at(0),
+    seatRowId: n, ...(flex ? { flex } : {}),
+  });
+  /** On Flex, in the order given: `n` is when they said yes. */
+  const flexing = (n: number, flex: Flex): Floater => ({
+    characterId: 100 + n, name: `flex ${n}`, avatar: null, confirmedAt: at(n),
+    seatRowId: 100 + n, flex,
+  });
+  const full = (gone: string[], floating: Floater[]): Party => ({
+    id: "115", contentKey: "ult:test", shape: "full", startsAt: at(9),
+    lengthMinutes: 180, lengthUnit: "hours", ownerCharacterId: 1, createdAt: at(0),
+    seats: Object.fromEntries(slotsOf("full").filter((s) => !gone.includes(s.id))
+      .map((s, i) => [s.id, sit(i + 1)])),
+    floating,
+  });
+  const names = (list: Floater[]) => list.map((f) => f.name);
+
+  /* Eight in their seats, and the next player let in before anybody leaves. */
+  it("counts the ninth person as a reserve, not as 9/8", () => {
+    const p = full([], [flexing(1, { seats: ["MT"] })]);
+    expect(headcount(p)).toEqual({ here: 8, seats: 8, spare: 1 });
+    expect(names(resolveParty(p).spare)).toEqual(["flex 1"]);
+    expect(isFull(p)).toBe(true);
+  });
+
+  /* Party 115: MT empty, one person on Flex anywhere, another asked to MT. */
+  it("seats the person on Flex until somebody sits in that chair", () => {
+    const roxas = flexing(1, { all: true });
+    const before = full(["MT"], [roxas]);
+    expect(resolveParty(before).seats.MT?.name).toBe("flex 1");
+    expect(headcount(before)).toEqual({ here: 8, seats: 8, spare: 0 });
+
+    const after = { ...before, seats: { ...before.seats, MT: sit(50) } };
+    expect(resolveParty(after).seats.MT?.name).toBe("seat 50");
+    expect(headcount(after)).toEqual({ here: 8, seats: 8, spare: 1 });
+  });
+
+  it("does not let a reserve who cannot heal hide an empty healer seat", () => {
+    const dps: Flex = { roles: ["dps"] };
+    const p = full(["H1", "H2"], [1, 2, 3].map((n) => flexing(n, dps)));
+    const cut = shortfallOf(p);
+    expect(cut.total).toBe(2);
+    expect(cut.need).toEqual({ tank: 0, healer: 2, dps: 0 });
+    expect(cut.most).toEqual({ tank: 0, healer: 2, dps: 0 });
+    expect(headcount(p)).toEqual({ here: 6, seats: 8, spare: 3 });
+    expect(isFull(p)).toBe(false);
+  });
+
+  /* A narrower offer is placed first, and must not put out an earlier yes. */
+  it("gives the seats to whoever said yes first", () => {
+    const p = full(["MT", "ST"], [
+      flexing(1, { all: true }), flexing(2, { all: true }), flexing(3, { seats: ["MT"] }),
+    ]);
+    const res = resolveParty(p);
+    expect([res.seats.MT?.name, res.seats.ST?.name].sort()).toEqual(["flex 1", "flex 2"]);
+    expect(names(res.spare)).toEqual(["flex 3"]);
+  });
+
+  it("does not draw a reserve as a maybe on somebody else's seat", () => {
+    const tank: Flex = { seats: ["MT", "ST"] };
+    const p = full(["MT", "ST", "H1"], [1, 2, 3, 4].map((n) => flexing(n, tank)));
+    const res = resolveParty(p);
+    expect(names(res.spare)).toEqual(["flex 3", "flex 4"]);
+    expect(names(res.maybe.MT)).toEqual(["flex 1", "flex 2"]);
+    expect(names(res.loose)).toEqual(["flex 1", "flex 2", "flex 3", "flex 4"]);
+    expect(res.wanted).toBe(1);
+  });
+
+  /* H2 offered to tank, so a healer on Flex has a chair: they are no reserve. */
+  it("counts a chair somebody has offered to leave", () => {
+    const p = full(["MT", "D4"], [
+      flexing(1, { seats: ["H2"] }), flexing(2, { seats: ["D4"] }), flexing(3, { seats: ["D4"] }),
+    ]);
+    p.seats.H2 = sit(60, { seats: ["MT"] });
+    expect(names(resolveParty(p).spare)).toEqual(["flex 3"]);
+    expect(headcount(p)).toEqual({ here: 8, seats: 8, spare: 1 });
+  });
+
+  /*
+   * The lead's swap: the old tank moved out to Flex, where they have named
+   * nothing, and the new one asked about MT. The seat is the new one's, though
+   * the old one said yes long before.
+   */
+  it("gives a seat to whoever it was cleared for", () => {
+    const p = full(["MT"], [flexing(1, {}), flexing(2, { seats: ["MT"] })]);
+    const res = resolveParty(p);
+    expect(res.seats.MT?.name).toBe("flex 2");
+    expect(names(res.spare)).toEqual(["flex 1"]);
+    expect(headcount(p)).toEqual({ here: 8, seats: 8, spare: 1 });
+  });
+
+  /* Party 222: asked about A-D3, which somebody else took. Seven of 24. */
+  it("calls nobody a reserve while there is a seat for everybody", () => {
+    const p: Party = {
+      ...full([], []), shape: "alliance",
+      seats: Object.fromEntries(["A-MT", "A-H1", "A-H2", "A-D1", "A-D3", "A-D4"]
+        .map((id, i) => [id, sit(i + 1)])),
+      floating: [flexing(1, { seats: ["A-D3"] })],
+    };
+    expect(headcount(p)).toEqual({ here: 7, seats: 24, spare: 0 });
+    expect(resolveParty(p).spare).toEqual([]);
+    expect(resolveParty(p).wanted).toBe(17);
+  });
+
+  it("has no reserves where there are no seats to be past", () => {
+    const p: Party = {
+      ...full([], []), shape: "open", seats: {},
+      floating: [1, 2, 3].map((n) => flexing(n, {})),
+    };
+    expect(headcount(p)).toEqual({ here: 3, seats: 0, spare: 0 });
+    expect(isFull(p)).toBe(false);
+  });
+
+  /*
+   * Whatever is in it: how full it is and what it is short of add up to its
+   * seats, and nobody is lost or counted twice.
+   */
+  it("always adds up", () => {
+    let seed = 115;
+    const rnd = (n: number) => {
+      seed = Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x6d2b79f5 | 0;
+      return Math.abs(seed) % n;
+    };
+    const ids = slotsOf("full").map((s) => s.id);
+    const offer = (): Flex => {
+      const kind = rnd(6);
+      if (kind === 0) return { all: true };
+      if (kind === 1) return { roles: [(["tank", "healer", "dps"] as const)[rnd(3)]] };
+      if (kind === 2) return {};
+      return { seats: ids.filter(() => rnd(3) === 0) };
+    };
+    for (let round = 0; round < 3000; round++) {
+      const gone = ids.filter(() => rnd(3) === 0);
+      const p = full(gone, Array.from({ length: rnd(8) }, (_, i) => flexing(i + 1, offer())));
+      for (const id of Object.keys(p.seats)) if (rnd(4) === 0) p.seats[id].flex = offer();
+      p.closed = gone.filter(() => rnd(4) === 0);
+
+      const res = resolveParty(p);
+      const { here, seats, spare } = headcount(p);
+      const inside = Object.keys(p.seats).length + p.floating!.length;
+      expect(here + spare).toBe(inside);
+      expect(here + res.wanted).toBe(seats);
+      expect(Object.keys(res.seats).length + res.loose.length).toBe(inside);
+
+      expect(res.spare.length > 0).toBe(inside > seats);
+
+      // What each role is short of, for the parties this is new to. Under the
+      // seats it is counted as it always was.
+      if (!res.spare.length) continue;
+      const cut = shortfallOf(p);
+      const said = cut.need.tank + cut.need.healer + cut.need.dps + cut.free + cut.spare;
+      expect(said).toBe(cut.total);
+      for (const r of ["tank", "healer", "dps"] as const) {
+        expect(cut.most[r]).toBeGreaterThanOrEqual(cut.need[r]);
+        expect(cut.most[r]).toBeLessThanOrEqual(cut.total);
+      }
+    }
+  });
+});
+
+describe("whether another party is in the way of joining this one", () => {
+  const now = Date.parse("2026-12-01T13:00:00Z");
+  const hour = (n: number) => new Date(now + n * 3_600_000).toISOString();
+  const mine = (over: Partial<Party>): Party => ({
+    id: "1", contentKey: "ex:test", shape: "light", startsAt: hour(1),
+    lengthMinutes: 120, lengthUnit: "hours", ownerCharacterId: 9, createdAt: hour(-9),
+    seats: {
+      Tank: { characterId: 7, name: "Reader", avatar: null, confirmedAt: hour(-8) },
+    },
+    ...over,
+  });
+  const wanted = { startsAt: hour(2), lengthMinutes: 60 };
+  const clash = (over: Partial<Party>, when = wanted) =>
+    clashFor([mine(over)], 7, when, "2", now)?.id ?? null;
+
+  it("is, when it is still to come at the same hours", () => {
+    expect(clash({})).toBe("1");
+  });
+
+  it("is not once it has begun, however long the listing says it runs", () => {
+    expect(clash({ startsAt: hour(-1), lengthMinutes: 600 })).toBeNull();
+    expect(clash({ startsAt: hour(0), lengthMinutes: 600 })).toBeNull();
+  });
+
+  it("is not once it has been closed, or called either way", () => {
+    expect(clash({ endedAt: hour(-0.1) })).toBeNull();
+    expect(clash({ outcome: "success" })).toBeNull();
+  });
+
+  it("still is, for joining a party already running across it", () => {
+    expect(clash({}, { startsAt: hour(-1), lengthMinutes: 180 })).toBe("1");
+  });
+
+  it("is not, back to back or for somebody not in it", () => {
+    expect(clash({}, { startsAt: hour(3), lengthMinutes: 60 })).toBeNull();
+    expect(clashFor([mine({})], 8, wanted, "2", now)).toBeNull();
   });
 });

@@ -1313,8 +1313,22 @@ export interface Resolved {
   seats: Record<string, SlotTaken>;
   /** Seat id -> floaters who could still take it, for the faces on the right. */
   maybe: Record<string, Floater[]>;
-  /** Floaters still not pinned to anything. */
+  /** Floaters still not pinned to anything, the reserves among them. */
   loose: Floater[];
+  /**
+   * The reserves, in a party with more people than seats (2026-12-01).
+   *
+   * Flex may hold more people than the party has seats, so a lead can let the
+   * next person in before taking the last one out. These are the floaters no
+   * chair could be found for: the last to say yes, or somebody whose own
+   * seats have all gone. They are in the party, and they fill nothing: the
+   * count, and what the party is short of, leave them out.
+   *
+   * Empty whenever there is a seat for everybody in it, whatever they named.
+   * Somebody asked about A-D3 who lost it to somebody else has yet to pick
+   * another, and in an alliance of seven that is not a reserve.
+   */
+  spare: Floater[];
   /**
    * People in a seat who offered to move, and so could still end up in
    * another one. Counted in the party already — a mover is not an arrival.
@@ -1345,6 +1359,10 @@ export interface Resolved {
    * seven with somebody who will take ST or D2 needs one more person, not two —
    * which is what the board was saying before this existed, and why it read
    * "Full" for a party that was one short.
+   *
+   * Past its seats, only the people who can be given one of those chairs: a
+   * reserve who plays DPS does not fill the healer seat, however many of them
+   * there are.
    */
   wanted: number;
 }
@@ -1388,7 +1406,123 @@ const breadth = (f: Floater, open: SlotDef[]): number =>
              : open.filter((s) => coversSeat(f.flex, s)).length;
 
 /**
+ * Find one more person a chair, moving the people already given one along
+ * where that is what it takes. True when it worked; `held` has the result.
+ *
+ * Nobody already holding a chair loses it, only which one it is, so calling
+ * this in order is first come, first served.
+ */
+function giveChair(
+  f: Floater, chairs: readonly SlotDef[], held: Map<string, Floater>,
+  seen: Set<string> = new Set(),
+): boolean {
+  for (const s of chairs) {
+    if (seen.has(s.id) || !coversSeat(f.flex, s)) continue;
+    seen.add(s.id);
+    const sitting = held.get(s.id);
+    if (!sitting || giveChair(sitting, chairs, held, seen)) {
+      held.set(s.id, f);
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Somebody sitting down who offered to move, and the free seats they could. */
+interface Mover { as: Floater; here: SlotDef; could: string[] }
+
+/**
+ * The people already in a chair who could move to a free one.
+ *
+ * Their own chair is written into the offer each is carried around with. Not
+ * a lie about what they typed — the site never shows this copy's flex, only
+ * the name and face — but the thing that makes the arithmetic come out right:
+ * one person ends the night in one of those seats, so they have to be able to
+ * claim any of them and exactly one of them, their own included.
+ */
+function moversIn(
+  seats: Record<string, SlotTaken>, free: readonly SlotDef[], all: readonly SlotDef[],
+): Mover[] {
+  const out: Mover[] = [];
+  for (const [at, v] of Object.entries(seats)) {
+    if (!canFlex(v.flex)) continue;
+    const could = free.filter((s) => coversSeat(v.flex, s)).map((s) => s.id);
+    if (!could.length) continue;
+    const here = all.find((s) => s.id === at);
+    if (!here) continue;
+    out.push({
+      here, could,
+      as: {
+        characterId: v.characterId, name: v.name, avatar: v.avatar,
+        job: v.job, confirmedAt: v.confirmedAt,
+        flex: { ...v.flex, seats: [...(v.flex!.seats ?? []), at] },
+      },
+    });
+  }
+  return out;
+}
+
+/** Every seat the party can still hand somebody, in the grid's own order. */
+const takeableWith = (
+  all: readonly SlotDef[], free: readonly SlotDef[], movers: readonly Mover[],
+): SlotDef[] => all.filter((s) =>
+  free.some((x) => x.id === s.id) || movers.some((m) => m.here.id === s.id));
+
+/** How many seats a party has that are not shut. */
+const seatsOf = (p: Party): number => {
+  const shut = new Set(p.closed ?? []);
+  return slotsOf(p.shape).filter((s) => !shut.has(s.id)).length;
+};
+
+/** Everybody who has said yes, in a chair or not. */
+const insideOf = (p: Party): number =>
+  Object.keys(p.seats).length + (p.floating?.length ?? 0);
+
+/** More people than seats, which only Flex can make happen. */
+const pastItsSeats = (p: Party): boolean => {
+  const seats = seatsOf(p);
+  return seats > 0 && insideOf(p) > seats;
+};
+
+/**
+ * The floaters there is a chair for, first to say yes first.
+ *
+ * Asked of a party past its seats, before anybody is worked into one. The
+ * passes below place people by how narrow their offer is, and left to choose
+ * among everybody they would put the newest arrival in a chair and leave the
+ * person who joined on Monday in reserve.
+ *
+ * Somebody who has named nothing gets no chair here. That is who the lead has
+ * just moved out of a seat to make room, and the seat is for whoever they made
+ * room for.
+ *
+ * The free seats first, and the seats somebody sitting has offered to leave
+ * only for whoever is left over, so nobody is moved along to make room that
+ * was there already.
+ */
+function withAChair(p: Party, free: readonly SlotDef[]): Set<Floater> {
+  const waiting = p.floating ?? [];
+  const held = new Map<string, Floater>();
+  const fits = new Set<Floater>();
+  for (const f of waiting) if (giveChair(f, free, held)) fits.add(f);
+  if (fits.size === waiting.length) return fits;
+
+  const all = slotsOf(p.shape);
+  const movers = moversIn(p.seats, free, all);
+  if (!movers.length) return fits;
+  for (const m of movers) held.set(m.here.id, m.as);
+  const chairs = takeableWith(all, free, movers);
+  for (const f of waiting) {
+    if (!fits.has(f) && giveChair(f, chairs, held)) fits.add(f);
+  }
+  return fits;
+}
+
+/**
  * Work the floaters into the seats.
+ *
+ * Where there are more people than seats, first who there is a chair for at
+ * all (withAChair). Anybody past that is a reserve and is not placed.
  *
  * Two passes, and the difference between them is what the FC actually asked
  * for.
@@ -1417,8 +1551,10 @@ export function resolveParty(p: Party): Resolved {
   const byId = new Map(openSlots.map((s) => [s.id, s]));
 
   const seats: Record<string, SlotTaken> = { ...p.seats };
-  let loose = [...(p.floating ?? [])];
-  let free = new Set(openSlots.map((s) => s.id));
+  const over = pastItsSeats(p);
+  const fits = over ? withAChair(p, openSlots) : new Set(p.floating);
+  let loose = (p.floating ?? []).filter((f) => fits.has(f));
+  const free = new Set(openSlots.map((s) => s.id));
 
   const pin = (f: Floater, seatId: string) => {
     seats[seatId] = {
@@ -1466,19 +1602,17 @@ export function resolveParty(p: Party): Resolved {
       return false;
     };
     for (const f of order) tryPlace(f, new Set());
-    for (const [id, f] of taken) pin(f, id);
-  }
-
-  // ── Whoever is still floating shows on every seat they could take ────────
-  const maybe: Record<string, Floater[]> = {};
-  for (const id of free) {
-    const slot = byId.get(id)!;
-    const who = loose.filter((f) => coversSeat(f.flex, slot));
-    if (who.length) maybe[id] = who;
+    // Past the seats, everybody or nobody. Somebody whose only chair is one a
+    // sitter has offered to leave is not placed by this, and seating the others
+    // around them could take the seat that sitter was going to move to, and
+    // turn them into a reserve.
+    if (!over || taken.size === loose.length) {
+      for (const [id, f] of taken) pin(f, id);
+    }
   }
 
   /*
-   * And so does anybody already in a chair who could move to another one.
+   * Anybody already in a chair who could move to another one shows on both.
    *
    * Somebody sat in H2 who can also play MT or ST, with MT since taken, is in
    * exactly one of two seats by the end of the night and nobody yet knows
@@ -1492,36 +1626,9 @@ export function resolveParty(p: Party): Resolved {
    * along is not an extra body, so the matching below still counts floaters
    * and only floaters.
    */
-  const movers: Floater[] = [];
-  const moverSeats: SlotDef[] = [];
-  for (const [at, v] of Object.entries(seats)) {
-    if (!canFlex(v.flex)) continue;
-    const could = [...free].filter((id) => coversSeat(v.flex, byId.get(id)!));
-    if (!could.length) continue;
-    const here = slotsOf(p.shape).find((s) => s.id === at);
-    if (!here) continue;
-    /*
-     * Her own chair is written into the offer she is carried around with.
-     *
-     * Not a lie about what she typed — the site never shows this copy's flex,
-     * only her name and face — but the thing that makes the arithmetic below
-     * come out right. She is one person and will end the night in one of
-     * three seats, so she has to be able to claim any of them and exactly one
-     * of them, her own included.
-     */
-    const as: Floater = {
-      characterId: v.characterId, name: v.name, avatar: v.avatar,
-      job: v.job, confirmedAt: v.confirmedAt,
-      flex: { ...v.flex, seats: [...(v.flex!.seats ?? []), at] },
-    };
-    movers.push(as);
-    moverSeats.push(here);
-    // Her own chair among the maybes. It is the seat of the three she is in
-    // right now, which makes it the likeliest and not the settled one — and a
-    // card that marked the other two as undecided while hers looked final
-    // would be answering the question the wrong way round.
-    for (const id of [...could, at]) (maybe[id] ??= []).push(as);
-  }
+  const open = openSlots.filter((s) => free.has(s.id));
+  const moving = moversIn(seats, open, slotsOf(p.shape));
+  const movers = moving.map((m) => m.as);
 
   /*
    * And what is still missing, which is not "seats nobody has offered for".
@@ -1537,9 +1644,7 @@ export function resolveParty(p: Party): Resolved {
    * seating: as many floaters as can be given distinct seats are, and whatever
    * is left over is the real shortage. Which particular DPS seat ends up the
    * spare one does not matter — the count by role is the same either way.
-   */
-  const open = openSlots.filter((s) => free.has(s.id));
-  /*
+   *
    * Every seat the party can still hand somebody, which is not the same as
    * every empty seat.
    *
@@ -1552,8 +1657,7 @@ export function resolveParty(p: Party): Resolved {
    * In the grid's order, not with the borrowed chairs bolted on the end: this
    * is read as a list of seats and a party list has an order everybody knows.
    */
-  const takeable = slotsOf(p.shape).filter(
-    (s) => free.has(s.id) || moverSeats.some((m) => m.id === s.id));
+  const takeable = takeableWith(slotsOf(p.shape), open, moving);
 
   /*
    * A mover starts the count in the chair she is in.
@@ -1571,26 +1675,38 @@ export function resolveParty(p: Party): Resolved {
    * having offered.
    */
   const held = new Map<string, Floater>();
-  movers.forEach((m, i) => held.set(moverSeats[i].id, m));
-  const claim = (f: Floater, seen: Set<string>): boolean => {
-    for (const s of takeable) {
-      if (seen.has(s.id) || !coversSeat(f.flex, s)) continue;
-      seen.add(s.id);
-      const sitting = held.get(s.id);
-      if (!sitting || claim(sitting, seen)) { held.set(s.id, f); return true; }
-    }
-    return false;
-  };
-  for (const f of loose) claim(f, new Set());
+  for (const m of moving) held.set(m.here.id, m.as);
+  // Everybody not in a chair: whoever there was room for, then the rest. Past
+  // the seats, whoever this cannot find a chair for is a reserve.
+  const unseated = [...loose, ...(p.floating ?? []).filter((f) => !fits.has(f))];
+  const without = unseated.filter((f) => !giveChair(f, takeable, held));
+  const spare = over ? without : [];
 
+  // ── Whoever is still floating shows on every seat they could take ────────
+  // But not a reserve: each of those seats is somebody else's first.
+  const maybe: Record<string, Floater[]> = {};
+  for (const slot of open) {
+    const who = unseated.filter((f) => !spare.includes(f) && coversSeat(f.flex, slot));
+    if (who.length) maybe[slot.id] = who;
+  }
+  // And so does each mover, their own chair among the maybes. It is the seat
+  // they are in right now, which makes it the likeliest and not the settled
+  // one — and a card that marked the others as undecided while theirs looked
+  // final would be answering the question the wrong way round.
+  for (const m of moving) {
+    for (const id of [...m.could, m.here.id]) (maybe[id] ??= []).push(m.as);
+  }
+
+  const uncovered = takeable.filter((s) => !held.has(s.id));
   return {
-    seats, maybe, loose, movers, open, takeable,
-    uncovered: takeable.filter((s) => !held.has(s.id)),
+    seats, maybe, loose: unseated, spare, movers, open, takeable, uncovered,
     // Everybody who can claim one of these chairs is a body the party already
     // has. A mover is one of them and is also already counted in the roster,
     // which is exactly why she cancels out one of the seats rather than
-    // filling one: she vacates one chair by sitting in another.
-    wanted: Math.max(0, takeable.length - loose.length - movers.length),
+    // filling one: she vacates one chair by sitting in another. A reserve
+    // claims no chair, so a reserve cancels out nothing.
+    wanted: Math.max(0,
+      takeable.length - (unseated.length - spare.length) - movers.length),
   };
 }
 
@@ -2411,6 +2527,15 @@ export const overlaps = (
  * so a farm run from last Friday told a member who had been in it with a
  * friend the same night that they were "busy then", on a row marked ended.
  *
+ * Nor is a party that has been called either way, or one that has begun
+ * (2026-12-01, the owner's word). Its end is a guess until the lead closes it,
+ * and most never do: of the first 182 parties, 15 were closed before their
+ * time and 151 not at all. So a farm that was done in twenty minutes kept
+ * everybody in it out of the next one until the listing's two hours were up.
+ * Once it has started, whoever is in it knows when they are free better than
+ * the listing does. What is left to warn of is the promise not yet kept: a
+ * party still to come, at the same hours.
+ *
  * Returns the first clash rather than all of them. One is enough to answer the
  * question, and naming one party is a sentence somebody can act on where a
  * list is something to work through.
@@ -2425,7 +2550,8 @@ export function clashFor(
     !!x.endedAt || new Date(endsAt(x)).getTime() <= now;
   if (over(when)) return null;
   for (const p of parties) {
-    if (p.id === exceptId || over(p)) continue;
+    if (p.id === exceptId || over(p) || p.outcome) continue;
+    if (new Date(p.startsAt).getTime() <= now) continue;
     if (!placeOf(p, characterId)) continue;
     if (overlaps(p, when)) return p;
   }
@@ -2433,22 +2559,32 @@ export function clashFor(
 }
 
 /**
- * How many are in it, and how many it holds.
+ * How many are in it, how many it holds, and how many are past that.
  *
  * Everybody counts once — seated or still deciding where to stand — because
  * the question this answers is how many people are coming, and somebody who
  * has said yes is coming whether or not they have picked a chair.
  *
+ * Except the reserves (Resolved.spare), who are counted on their own: `here`
+ * against `seats` is how full the party is, and nothing is 9/8 full. The two
+ * together are still everybody in it.
+ *
  * A party with no seats holds nobody in particular, so it has a count and no
- * total: "three coming" is the whole truth about a hunt train.
+ * total: "three coming" is the whole truth about a hunt train. Nobody can be
+ * past the end of one, either.
  */
-export function headcount(p: Party): { here: number; seats: number } {
-  const shut = new Set(p.closed ?? []);
-  return {
-    here: Object.keys(p.seats).length + (p.floating?.length ?? 0),
-    seats: slotsOf(p.shape).filter((s) => !shut.has(s.id)).length,
-  };
+export function headcount(p: Party): { here: number; seats: number; spare: number } {
+  const spare = pastItsSeats(p) ? resolveParty(p).spare.length : 0;
+  return { here: insideOf(p) - spare, seats: seatsOf(p), spare };
 }
+
+/**
+ * It has everybody it needs, so the next person in makes one too many.
+ *
+ * Never a party with no seats, which has no last place to take.
+ */
+export const isFull = (p: Party): boolean =>
+  slotsOf(p.shape).length > 0 && !resolveParty(p).wanted;
 
 /** Seats with nobody in them and not deliberately shut. What is missing. */
 export function openSeats(p: Party): SlotDef[] {
@@ -2516,17 +2652,8 @@ const ROLE_ORDER: SlotRole[] = ["tank", "healer", "dps"];
 function absorb(people: readonly Floater[], seats: readonly SlotDef[]): number {
   if (!seats.length) return 0;
   const held = new Map<string, Floater>();
-  const take = (f: Floater, seen: Set<string>): boolean => {
-    for (const s of seats) {
-      if (seen.has(s.id) || !coversSeat(f.flex, s)) continue;
-      seen.add(s.id);
-      const sitting = held.get(s.id);
-      if (!sitting || take(sitting, seen)) { held.set(s.id, f); return true; }
-    }
-    return false;
-  };
   let n = 0;
-  for (const f of people) if (take(f, new Set())) n += 1;
+  for (const f of people) if (giveChair(f, seats, held)) n += 1;
   return n;
 }
 
@@ -2557,6 +2684,8 @@ export function shortfallOf(p: Party): Shortfall {
    * means.
    */
   const movable = [...res.loose, ...res.movers];
+  // Everybody who takes up a chair somewhere. The reserves take up none.
+  const taking = movable.length - res.spare.length;
   const of = (r: SlotRole) =>
     res.takeable.filter((s) => !s.free && s.role === r);
 
@@ -2574,7 +2703,7 @@ export function shortfallOf(p: Party): Shortfall {
      * chairs are the room there is.
      */
     const elsewhere = res.takeable.filter((x) => x.free || x.role !== r);
-    const stuck = movable.length - absorb(movable, elsewhere);
+    const stuck = taking - absorb(movable, elsewhere);
     most[r] = Math.max(need[r],
       Math.min(res.wanted, seats.length - Math.max(0, stuck)));
   }

@@ -490,6 +490,26 @@ export async function peekPfEvent(supabase: SupabaseClient): Promise<PfEvent | n
   return row ? eventOf(row) : null;
 }
 
+/**
+ * The people a party of this size went in with.
+ *
+ * Flex may hold more people than the party has seats (v352), and the ones past
+ * the last seat did not play: counted here, a lead could put points on
+ * anybody by letting them in as a reserve. So whoever held a seat, then Flex
+ * in the order they said yes, until the party is full. A party with no seats
+ * is everybody who came.
+ */
+export function whoWent<T extends { seat: string | null; confirmed_at: string | null }>(
+  rows: readonly T[], shape: Shape,
+): T[] {
+  const size = SHAPE_SIZE[shape];
+  if (!size || rows.length <= size) return [...rows];
+  const sat = rows.filter((r) => r.seat);
+  const flex = rows.filter((r) => !r.seat)
+    .sort((a, b) => (a.confirmed_at ?? "").localeCompare(b.confirmed_at ?? ""));
+  return [...sat, ...flex].slice(0, size);
+}
+
 /** Every party the event's window holds, with its people and its pictures. */
 export async function loadPfParties(supabase: SupabaseClient, ev: PfEvent): Promise<PfParty[]> {
   const { data: posts, error } = await supabase.from("party_posts")
@@ -505,26 +525,26 @@ export async function loadPfParties(supabase: SupabaseClient, ev: PfEvent): Prom
     outcome: PfParty["outcome"]; is_static: boolean | null;
   }[];
   const ids = rows.map((p) => p.id);
-  const members = new Map<number, PfMember[]>();
+  type MemberRow = {
+    party_id: number; character_id: number | null; name: string; avatar: string | null;
+    seat: string | null; confirmed_at: string | null;
+  };
+  const members = new Map<number, MemberRow[]>();
   const photos = new Map<number, string[]>();
   const shots = new Map<number, string[]>();
   const push = <T,>(m: Map<number, T[]>, k: number, v: T) => { const a = m.get(k) ?? []; a.push(v); m.set(k, a); };
   for (let i = 0; i < ids.length; i += 150) {
     const chunk = ids.slice(i, i + 150);
     const [m, ph, cm] = await Promise.all([
-      supabase.from("party_members").select("party_id, character_id, name, avatar")
+      supabase.from("party_members")
+        .select("party_id, character_id, name, avatar, seat, confirmed_at")
         .in("party_id", chunk).not("confirmed_at", "is", null).order("id"),
       supabase.from("party_photos").select("party_id, url").in("party_id", chunk).order("created_at"),
       supabase.from("party_comments").select("party_id, images")
         .in("party_id", chunk).is("deleted_at", null).not("images", "is", null).order("created_at"),
     ]);
     for (const e of [m.error, ph.error, cm.error]) if (e) throw new Error(e.message);
-    for (const r of (m.data ?? []) as { party_id: number; character_id: number | null; name: string; avatar: string | null }[]) {
-      push(members, r.party_id, {
-        characterId: r.character_id == null ? null : Number(r.character_id),
-        name: r.name, avatar: r.avatar,
-      });
-    }
+    for (const r of (m.data ?? []) as MemberRow[]) push(members, r.party_id, r);
     for (const r of (ph.data ?? []) as { party_id: number; url: string }[]) push(photos, r.party_id, r.url);
     for (const r of (cm.data ?? []) as { party_id: number; images: string[] | null }[]) {
       for (const u of r.images ?? []) push(shots, r.party_id, u);
@@ -535,7 +555,10 @@ export async function loadPfParties(supabase: SupabaseClient, ev: PfEvent): Prom
     startsAt: p.starts_at, lengthMinutes: p.length_minutes, endedAt: p.ended_at,
     outcome: p.outcome, isStatic: !!p.is_static,
     ownerCharacterId: p.owner_character_id == null ? null : Number(p.owner_character_id),
-    members: members.get(p.id) ?? [],
+    members: whoWent(members.get(p.id) ?? [], p.shape).map((r): PfMember => ({
+      characterId: r.character_id == null ? null : Number(r.character_id),
+      name: r.name, avatar: r.avatar,
+    })),
     photos: photos.get(p.id) ?? [],
     shots: shots.get(p.id) ?? [],
   }));
