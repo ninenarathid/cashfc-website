@@ -2,6 +2,34 @@
  "events": [
   {
    "date": "2026-12-01",
+   "type": "level_100",
+   "id": 8286372,
+   "name": "Aloha Banana",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 47218599,
+   "name": "Kawa Lynn",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 45194317,
+   "name": "Sweet Dango",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-01",
    "type": "rare_up",
    "id": 44970350,
    "name": "Allen Crist",
@@ -1371,34 +1399,6 @@
    "id": 15308846,
    "name": "Aqua Eleison",
    "text": "earned Skyward Needle III — only 2.6% of players have it"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned Skyward Needle II — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "rare_up",
-   "id": 30864049,
-   "name": "Lay Stardust",
-   "text": "earned The Bloodsands Below, and 1 more"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "rare_up",
-   "id": 44133352,
-   "name": "Seville Beoulve",
-   "text": "earned I've Got It: Pyros Knives — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 8286372,
-   "name": "Aloha Banana",
-   "text": "reached level 100 on Summoner!"
   }
  ]
 }

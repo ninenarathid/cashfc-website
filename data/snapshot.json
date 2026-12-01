@@ -1626,7 +1626,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 100,
+  "level": 78,
   "cc": [
    true,
    true,
@@ -1652,7 +1652,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-12-01"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -1661,7 +1661,7 @@
   "mounts": 106,
   "minions": 136,
   "rare": 58,
-  "level": 100,
+  "level": 90,
   "cc": [
    true,
    true,
@@ -1756,7 +1756,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "47221226": {
   "name": "Destiny Marjory",
@@ -3517,7 +3517,7 @@
   "mounts": 70,
   "minions": 133,
   "rare": 70,
-  "level": 100,
+  "level": 83,
   "cc": [
    true,
    true,
@@ -3614,7 +3614,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "21620195": {
   "name": "Nefe'li Lucias",
@@ -3878,7 +3878,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -3895,7 +3895,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-12-01"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -5102,14 +5102,14 @@
   "mounts": 125,
   "minions": 274,
   "rare": null,
-  "level": 100,
+  "level": 42,
   "cc": null,
   "rare_ids": [],
   "tiers": {},
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-10-22"
+  "chg": "2026-12-01"
  },
  "38335568": {
   "name": "Vivienne Yhisa",
@@ -5391,7 +5391,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5415,7 +5415,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-22"
+  "chg": "2026-12-01"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -5747,7 +5747,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -5768,7 +5768,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 90,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -6878,7 +6878,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 56,
+  "level": 58,
   "cc": [
    false,
    false,
@@ -6922,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8219,7 +8219,7 @@
   "mounts": 43,
   "minions": 114,
   "rare": null,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -8235,7 +8235,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-12-01"
  },
  "37648492": {
   "name": "Sunshine Eveningfall",
@@ -8280,7 +8280,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 72,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8367,7 +8367,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 51,
+  "level": 36,
   "cc": [
    false,
    false,
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 75,
+  "level": 71,
   "cc": [
    false,
    false,
@@ -9129,7 +9129,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -9145,7 +9145,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-25"
+  "chg": "2026-12-01"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9183,7 +9183,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -9216,7 +9216,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-12-01"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -9247,7 +9247,7 @@
   "mounts": 131,
   "minions": 322,
   "rare": 108,
-  "level": 56,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -10069,7 +10069,7 @@
   "mounts": 135,
   "minions": 321,
   "rare": 11,
-  "level": 95,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -10096,7 +10096,7 @@
   "ults": [
    "Dragonsong's Reprise"
   ],
-  "chg": "2026-09-10"
+  "chg": "2026-12-01"
  },
  "50267765": {
   "name": "Alternative Zero",
