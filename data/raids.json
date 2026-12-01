@@ -64738,13 +64738,13 @@
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
+     "RedMage": {
+      "kills": 13,
+      "best": 91
+     },
      "Viper": {
       "kills": 4,
       "best": 73
-     },
-     "RedMage": {
-      "kills": 11,
-      "best": 87
      },
      "Samurai": {
       "kills": 6,
@@ -78344,6 +78344,14 @@
      "Dragoon": {
       "kills": 5,
       "best": 53
+     },
+     "Reaper": {
+      "kills": 1,
+      "best": 47
+     },
+     "Monk": {
+      "kills": 2,
+      "best": 36
      },
      "Dancer": {
       "kills": 2,
