@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
+import { useAdmin } from "@/lib/admin";
 import { KIND_LABEL } from "@/lib/party";
 import {
   pointsOf,
@@ -18,6 +19,10 @@ import { Board, Face, Prizes } from "@/components/aqua/PfEventParts";
  * Scored by the same function as Aqua's desk from the same rows, so the two
  * pages cannot disagree. A draft reaches only admins (the database decides),
  * and they see it here with a band across the top saying so.
+ *
+ * Admins also get the way to the desk. Nothing is judged on this page, and its
+ * rows go to the parties, so it was a dead end for Aqua, who came here to judge
+ * (2026-12-01).
  */
 
 interface Person { id: number; name: string; face: string | null; fc: boolean }
@@ -35,6 +40,7 @@ const MINE: Record<RunState, { label: string; tone: string }> = {
 export default function PfEventPublic(
   { content, people }: { content: Record<string, ContentInfo>; people: Person[] },
 ) {
+  const { isAdmin } = useAdmin();
   const [supabase] = useState(createClient);
   const [state, setState] = useState<"loading" | "none" | "error" | "ok">("loading");
   const [ev, setEv] = useState<PfEvent | null>(null);
@@ -122,10 +128,18 @@ export default function PfEventPublic(
         <p className="mt-3 max-w-prose text-read leading-relaxed text-ink/90">
           ตั้งหรือเข้าปาร์ตี้ใน หาปาร์ตี้ ลงให้จบ ส่งรูปยืนยัน แล้วสะสมแต้มชิงรางวัล
         </p>
-        <Link href="/party"
-              className="mt-4 inline-flex min-h-11 items-center rounded-lg border border-accent bg-accent/20 px-4 text-ui font-medium text-accent no-underline hover:bg-accent/30">
-          ไปหาปาร์ตี้ →
-        </Link>
+        <div className="mt-4 flex flex-wrap gap-2">
+          <Link href="/party"
+                className="inline-flex min-h-11 items-center rounded-lg border border-accent bg-accent/20 px-4 text-ui font-medium text-accent no-underline hover:bg-accent/30">
+            ไปหาปาร์ตี้ →
+          </Link>
+          {isAdmin && (
+            <Link href="/admin/aqua/party-event"
+                  className="inline-flex min-h-11 items-center rounded-lg border border-gold bg-gold/15 px-4 text-ui font-medium text-gold no-underline hover:bg-gold/25">
+              ไปหน้าตรวจ{s.counts.pending > 0 ? ` · รอ ${s.counts.pending} ห้อง` : ""} →
+            </Link>
+          )}
+        </div>
       </header>
 
       <Mine me={me} s={s} ev={ev} />
