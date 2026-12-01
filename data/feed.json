@@ -1,6 +1,76 @@
 {
  "events": [
   {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned I Collected That V — only 4.6% of players have it"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "earned The Strife Aquatic"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 6173187,
+   "name": "Motochita Muses",
+   "text": "earned A Wolf in Green Tights II"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned Clare Obscurum: Bardiche Obscurum"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 22425670,
+   "name": "Shizuna-pan Misurugi",
+   "text": "earned Splendid: Crystalline Saw"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned The Customer Is Always Right: Margrat VI"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 32857279,
+   "name": "Harp Abel",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
+   "date": "2026-12-01",
+   "type": "rare_up",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "earned Fueling the Storm III, and 1 more"
+  },
+  {
    "date": "2026-11-30",
    "type": "level_100",
    "id": 60429500,
@@ -1329,76 +1399,6 @@
    "id": 8286372,
    "name": "Aloha Banana",
    "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "rare_up",
-   "id": 29918255,
-   "name": "Lyndanisse Vymmaith",
-   "text": "earned Phantom of the Umbra: Star Globe Umbrae"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 42845691,
-   "name": "Yuukizuz Akino",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "new_member",
-   "id": 38405490,
-   "name": "Haruka Paru",
-   "text": "joined the FC — welcome!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "parse_up",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "set a new best parse: 4 on Enuo as Machinist"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "ex_clear",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "cleared Enuo (Extreme)"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "reached level 100 on Dark Knight!"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "parse_up",
-   "id": 37648492,
-   "name": "Sunshine Eveningfall",
-   "text": "set a new best parse: 98 on Athena as Paladin"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "job_up",
-   "id": 37648492,
-   "name": "Sunshine Eveningfall",
-   "text": "is now a Master Paladin"
-  },
-  {
-   "date": "2026-11-18",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
   }
  ]
 }

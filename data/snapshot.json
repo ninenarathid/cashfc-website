@@ -378,7 +378,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 88,
+  "level": 89,
   "cc": [
    false,
    false,
@@ -393,7 +393,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-24"
+  "chg": "2026-12-01"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -535,7 +535,7 @@
   "mounts": 180,
   "minions": 261,
   "rare": 56,
-  "level": 90,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -624,7 +624,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-12"
+  "chg": "2026-12-01"
  },
  "29152036": {
   "name": "Fluffy Tinytail",
@@ -1259,6 +1259,7 @@
   ],
   "rare_ids": [
    1328,
+   2292,
    2940,
    3256,
    3257,
@@ -1329,7 +1330,6 @@
    3911,
    3912,
    3913,
-   3916,
    3918,
    3922,
    3923,
@@ -2200,7 +2200,6 @@
    2388,
    2393,
    3509,
-   3640,
    3641,
    3642,
    3643,
@@ -2247,6 +2246,7 @@
    3859,
    3860,
    3862,
+   3895,
    3937,
    3938,
    3941,
@@ -2299,7 +2299,7 @@
   "tiers": {
    "relic": "master",
    "explorer": "master",
-   "goldsaucer": "master"
+   "goldsaucer": "expert"
   },
   "jobs": {
    "Paladin": "legendary",
@@ -2995,7 +2995,7 @@
   "tiers": {
    "relic": "master",
    "explorer": "expert",
-   "goldsaucer": "master",
+   "goldsaucer": "expert",
    "pvp": "legendary"
   },
   "jobs": {
@@ -3435,6 +3435,7 @@
    1311,
    1331,
    1429,
+   1458,
    1459,
    1585,
    1622,
@@ -3488,8 +3489,7 @@
    3921,
    3925,
    3945,
-   3979,
-   4030
+   3979
   ],
   "tiers": {
    "gatherer": "master",
@@ -4451,6 +4451,7 @@
    3823,
    3832,
    3842,
+   3843,
    3844,
    3845,
    3846,
@@ -4466,7 +4467,6 @@
    3880,
    3881,
    3882,
-   3883,
    3885,
    3886,
    3887,
@@ -4563,6 +4563,7 @@
    2886,
    2929,
    2930,
+   3193,
    3194,
    3258,
    3305,
@@ -4607,7 +4608,6 @@
    3673,
    3674,
    3677,
-   3693,
    3695,
    3699,
    3700,
@@ -4785,7 +4785,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 100,
+  "level": 97,
   "cc": [
    true,
    true,
@@ -4811,7 +4811,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "26298391": {
   "name": "Yozora Luna",
@@ -4886,6 +4886,7 @@
    2559,
    2991,
    2992,
+   3361,
    3529,
    3555,
    3600,
@@ -4900,7 +4901,6 @@
    3736,
    3757,
    3758,
-   3762,
    3778,
    3784,
    3817,
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 99,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6068,7 +6068,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-30"
+  "chg": "2026-12-01"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6157,7 +6157,7 @@
    3805
   ],
   "tiers": {
-   "goldsaucer": "master"
+   "goldsaucer": "expert"
   },
   "jobs": {
    "DarkKnight": "expert",
@@ -6513,7 +6513,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 92,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -6632,7 +6632,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6656,6 +6656,52 @@
   "ults": [],
   "chg": "2026-10-02"
  },
+ "61014734": {
+  "name": "Hanna Doss",
+  "parse": null,
+  "ult": 0,
+  "mounts": 53,
+  "minions": 81,
+  "rare": 21,
+  "level": 100,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [
+   2671,
+   2675,
+   2682,
+   2683,
+   2684,
+   2685,
+   2686,
+   2693,
+   2764,
+   2770,
+   2775,
+   2777,
+   2783,
+   2859,
+   2864,
+   2866,
+   2872,
+   2876,
+   2882,
+   2885,
+   2886
+  ],
+  "tiers": {
+   "explorer": "expert"
+  },
+  "jobs": {},
+  "ex": [],
+  "ults": [],
+  "chg": "2026-11-28"
+ },
  "32857279": {
   "name": "Harp Abel",
   "parse": null,
@@ -6663,7 +6709,7 @@
   "mounts": 32,
   "minions": 95,
   "rare": null,
-  "level": 94,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6676,7 +6722,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "43335087": {
   "name": "Haru Senbonzakura",
@@ -6832,7 +6878,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 56,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6845,7 +6891,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-30"
+  "chg": "2026-12-01"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -6876,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 80,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6907,7 +6953,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -6990,7 +7036,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 78,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7011,7 +7057,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-30"
+  "chg": "2026-12-01"
  },
  "33807451": {
   "name": "Lumus Losgard",
@@ -7254,6 +7300,28 @@
   ],
   "ults": [],
   "chg": "2026-11-29"
+ },
+ "51044792": {
+  "name": "Miijinz Inferne",
+  "parse": null,
+  "ult": 0,
+  "mounts": 11,
+  "minions": 43,
+  "rare": null,
+  "level": 57,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [],
+  "tiers": {},
+  "jobs": {},
+  "ex": [],
+  "ults": [],
+  "chg": "2026-12-01"
  },
  "34790386": {
   "name": "Mikote Menphina",
@@ -7717,6 +7785,28 @@
   "ex": [],
   "ults": [],
   "chg": "2026-10-04"
+ },
+ "60780260": {
+  "name": "Priscilla Deusvult",
+  "parse": null,
+  "ult": 0,
+  "mounts": 15,
+  "minions": 28,
+  "rare": null,
+  "level": 100,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [],
+  "tiers": {},
+  "jobs": {},
+  "ex": [],
+  "ults": [],
+  "chg": "2026-09-29"
  },
  "60854619": {
   "name": "Quasar Araxelanz",
@@ -8190,7 +8280,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 70,
+  "level": 72,
   "cc": [
    false,
    false,
@@ -8203,7 +8293,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "25619696": {
   "name": "Taro Yeon",
@@ -8277,7 +8367,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 50,
+  "level": 51,
   "cc": [
    false,
    false,
@@ -8290,7 +8380,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-27"
+  "chg": "2026-12-01"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8572,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 84,
+  "level": 75,
   "cc": [
    false,
    false,
@@ -8588,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-30"
+  "chg": "2026-12-01"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -8654,52 +8744,6 @@
   "ex": [],
   "ults": [],
   "chg": "2026-09-30"
- },
- "61014734": {
-  "name": "Hanna Doss",
-  "parse": null,
-  "ult": 0,
-  "mounts": 53,
-  "minions": 81,
-  "rare": 21,
-  "level": 100,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [
-   2671,
-   2675,
-   2682,
-   2683,
-   2684,
-   2685,
-   2686,
-   2693,
-   2764,
-   2770,
-   2775,
-   2777,
-   2783,
-   2859,
-   2864,
-   2866,
-   2872,
-   2876,
-   2882,
-   2885,
-   2886
-  ],
-  "tiers": {
-   "explorer": "expert"
-  },
-  "jobs": {},
-  "ex": [],
-  "ults": [],
-  "chg": "2026-11-28"
  },
  "38405490": {
   "name": "Haruka Paru",
@@ -9036,7 +9080,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 92,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -9049,7 +9093,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "44085912": {
   "name": "Mayu Ferguson",
@@ -9203,7 +9247,7 @@
   "mounts": 131,
   "minions": 322,
   "rare": 108,
-  "level": 100,
+  "level": 56,
   "cc": [
    false,
    false,
@@ -9212,10 +9256,12 @@
    false
   ],
   "rare_ids": [
+   556,
    557,
    568,
    569,
    1581,
+   1675,
    1703,
    1716,
    2765,
@@ -9237,7 +9283,6 @@
    3700,
    3705,
    3735,
-   3741,
    3755,
    3759,
    3761,
@@ -9301,7 +9346,6 @@
    4024,
    4025,
    4026,
-   4028,
    4029,
    4030,
    4031,
@@ -9315,14 +9359,14 @@
   ],
   "tiers": {
    "relic": "master",
-   "goldsaucer": "legendary"
+   "goldsaucer": "master"
   },
   "jobs": {},
   "ex": [
    "Queen Eternal"
   ],
   "ults": [],
-  "chg": "2026-11-29"
+  "chg": "2026-12-01"
  },
  "31685121": {
   "name": "Squid Girls",
@@ -14376,28 +14420,6 @@
   "ults": [],
   "chg": "2026-08-30"
  },
- "51044792": {
-  "name": "Miijinz Inferne",
-  "parse": null,
-  "ult": 0,
-  "mounts": 11,
-  "minions": 43,
-  "rare": null,
-  "level": 56,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [],
-  "tiers": {},
-  "jobs": {},
-  "ex": [],
-  "ults": [],
-  "chg": "2026-11-30"
- },
  "37143017": {
   "name": "Milly Beee",
   "parse": 97,
@@ -15925,28 +15947,6 @@
   "ex": [],
   "ults": [],
   "chg": "2026-09-06"
- },
- "60780260": {
-  "name": "Priscilla Deusvult",
-  "parse": null,
-  "ult": 0,
-  "mounts": 15,
-  "minions": 28,
-  "rare": null,
-  "level": 100,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [],
-  "tiers": {},
-  "jobs": {},
-  "ex": [],
-  "ults": [],
-  "chg": "2026-09-29"
  },
  "60933255": {
   "name": "Priya Heartfilia",
