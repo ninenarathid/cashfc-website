@@ -1661,7 +1661,7 @@
   "mounts": 106,
   "minions": 136,
   "rare": 58,
-  "level": 90,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -1756,7 +1756,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "47221226": {
   "name": "Destiny Marjory",
@@ -2128,7 +2128,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 80,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -2362,7 +2362,7 @@
   "mounts": 115,
   "minions": 255,
   "rare": 11,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5747,7 +5747,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 71,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6922,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6953,7 +6953,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -7580,7 +7580,7 @@
   "mounts": 94,
   "minions": 185,
   "rare": null,
-  "level": 90,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -7600,7 +7600,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-11-20"
+  "chg": "2026-12-02"
  },
  "2852829": {
   "name": "Papamaru Dj",
@@ -8640,7 +8640,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 85,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -10069,7 +10069,7 @@
   "mounts": 135,
   "minions": 321,
   "rare": 11,
-  "level": 90,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -10096,7 +10096,7 @@
   "ults": [
    "Dragonsong's Reprise"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "50267765": {
   "name": "Alternative Zero",
@@ -14361,7 +14361,7 @@
   "mounts": 42,
   "minions": 74,
   "rare": null,
-  "level": 100,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -14374,7 +14374,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-30"
+  "chg": "2026-12-02"
  },
  "28380674": {
   "name": "Mickey Valentine",

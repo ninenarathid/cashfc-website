@@ -3,6 +3,41 @@
   {
    "date": "2026-12-02",
    "type": "level_100",
+   "id": 28579232,
+   "name": "Dessiny Valkyrie",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "level_100",
+   "id": 50821570,
+   "name": "Haruki Mizumoto",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "level_100",
+   "id": 42948817,
+   "name": "Karuma Amamiya",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
+   "date": "2026-12-02",
+   "type": "level_100",
    "id": 36130968,
    "name": "Chu Celestial",
    "text": "reached level 100 on Reaper!"
@@ -1364,41 +1399,6 @@
    "id": 5644067,
    "name": "Ninenine Everdark",
    "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 30667251,
-   "name": "Roxas Akatsuki",
-   "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 42976317,
-   "name": "Zeadz Stellar",
-   "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "job_up",
-   "id": 37648492,
-   "name": "Sunshine Eveningfall",
-   "text": "is now a Master Sage"
-  },
-  {
-   "date": "2026-11-19",
-   "type": "rare_up",
-   "id": 15308846,
-   "name": "Aqua Eleison",
-   "text": "earned Skyward Rod III — only 2.6% of players have it, and 1 more"
-  },
-  {
-   "date": "2026-11-19",
-   "type": "level_100",
-   "id": 8836061,
-   "name": "Allusia Heartfilia",
-   "text": "reached level 100 on Red Mage!"
   }
  ]
 }

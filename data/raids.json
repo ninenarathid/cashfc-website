@@ -49331,7 +49331,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 78.29,
+    "phase": 3,
+    "pulls": 3,
+    "last": "2026-11-27",
+    "last_ts": 1795785729
+   }
+  ]
  },
  "31211526": {
   "current": {
@@ -75191,7 +75204,7 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 47,
-    "kills": 14,
+    "kills": 19,
     "job": "Dancer",
     "cleared": true,
     "job_kills": {
@@ -87839,9 +87852,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 11,
-    "kills": 23,
-    "job": "DarkKnight",
+    "best": 12,
+    "kills": 26,
+    "job": "Paladin",
     "cleared": true,
     "job_kills": {
      "DarkKnight": {
