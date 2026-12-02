@@ -1218,6 +1218,7 @@ const DICT = {
   "notif.bazaarSettle": { en: "An admin settled your deal.", th: "แอดมินตัดสินดีลของคุณแล้ว" },
   "notif.bazaarTalk": { en: "{who} wrote in a deal.", th: "{who} ส่งข้อความในดีล" },
   "notif.bazaarReport": { en: "A market listing was hidden by reports.", th: "ประกาศในตลาดนัดถูกซ่อนเพราะโดนแจ้ง" },
+  "notif.bazaarComment": { en: "{who} wrote under a listing in the market.", th: "{who} ส่งข้อความในประกาศตลาดนัด" },
   "notif.partyIn": {
     en: "{who} joined your party.",
     th: "{who} เข้าร่วมปาร์ตี้ของคุณแล้ว",

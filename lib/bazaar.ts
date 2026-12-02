@@ -309,12 +309,15 @@ const ERR: Record<string, { th: string; en: string }> = {
   not_now: { th: "ขั้นนี้ทำตอนนี้ไม่ได้ ลองโหลดหน้าใหม่", en: "That step isn't open now. Reload the page." },
   lapsed: { th: "หมดเวลาโอนแล้ว ดีลนี้หลุดไป", en: "The time to pay ran out." },
   slip: { th: "อัปโหลดสลิปไม่สำเร็จ", en: "The slip upload failed." },
-  message: { th: "ข้อความ 1–500 ตัวอักษร", en: "Messages are 1–500 characters." },
+  message: { th: "ข้อความว่างหรือยาวเกินไป", en: "That message is empty or too long." },
   slow_down: { th: "ส่งข้อความเร็วเกินไป รอสักครู่", en: "Too many messages. Wait a moment." },
   rating: { th: "เลือกถูกใจหรือไม่ถูกใจ", en: "Pick good or bad." },
   rated: { th: "ให้คะแนนดีลนี้ไปแล้ว", en: "You already rated this deal." },
   judges_only: { th: "เฉพาะแอดมินและ Staff", en: "Admins and Staff only." },
   bad_step: { th: "คำสั่งไม่ถูกต้อง", en: "Unknown step." },
+  not_found: { th: "ไม่พบข้อความหรือประกาศนี้ ลองโหลดหน้าใหม่", en: "Not found. Reload the page." },
+  talk_closed: { th: "ประกาศนี้ปิดแล้ว อ่านย้อนหลังได้อย่างเดียว", en: "This listing has closed; the conversation is read-only." },
+  pictures: { th: "แนบรูปได้ไม่เกิน 4 รูป", en: "Up to 4 pictures." },
 };
 
 /** A database error in words: "bazaar:<code>" becomes a sentence. */

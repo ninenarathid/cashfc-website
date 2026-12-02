@@ -17,6 +17,7 @@ import {
   DANGER, FcTag, IconEdit, IconFlag, IconLink, IconShield, INPUT, LABEL, NewTag, PRIMARY, SECONDARY, WARN,
   TraderStats, chip, copyText, useSay,
 } from "./parts";
+import BazaarTalk from "./BazaarTalk";
 
 /**
  * One listing, at its own address (the address a seller shares). The server
@@ -111,8 +112,11 @@ export default function BazaarListingView(
           {say("ประกาศนี้ถูกซ่อนรอแอดมินตรวจ คนอื่นมองไม่เห็น", "This listing is hidden for an admin to look at. Nobody else can see it.")}
         </div>
       )}
-      <div className="grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:gap-7">
-        <div className="min-w-0">
+      {/* Photos, then what it is, then the conversation: that order on a phone.
+          Side by side, the conversation fills the room under the photos and the
+          details run down the right (rows auto, then the rest). */}
+      <div className="grid gap-5 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] md:grid-rows-[auto_1fr] md:gap-7">
+        <div className="min-w-0 md:col-start-1 md:row-start-1">
           <button type="button" onClick={() => setZoom(at)} className="relative block aspect-[4/3] w-full overflow-hidden rounded-xl border border-line bg-surface">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={pics[at]} alt={l.title} className="size-full object-contain" />
@@ -131,7 +135,7 @@ export default function BazaarListingView(
           )}
         </div>
 
-        <div className="min-w-0">
+        <div className="min-w-0 md:col-start-2 md:row-span-2 md:row-start-1">
           <span className="inline-block rounded-md border border-line px-2 py-0.5 text-meta text-muted">{categoryLabel(l.category, lang)}</span>
           <h1 className="mt-2 font-display text-[24px] font-semibold leading-snug">{l.title}</h1>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
@@ -231,6 +235,10 @@ export default function BazaarListingView(
               <IconFlag className="size-4" /> {say("แจ้งประกาศนี้", "Report this listing")}
             </button>
           )}
+        </div>
+
+        <div className="min-w-0 md:col-start-1 md:row-start-2 md:self-start">
+          <BazaarTalk l={l} me={me} />
         </div>
       </div>
 

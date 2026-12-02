@@ -320,6 +320,7 @@ const KIND: Record<string, { say: Key; icon: React.ReactNode; href: string }> = 
   bazaar_settle: { say: "notif.bazaarSettle", icon: "฿", href: "/market/mine" },
   bazaar_talk: { say: "notif.bazaarTalk", icon: "฿", href: "/market/mine" },
   bazaar_report: { say: "notif.bazaarReport", icon: "฿", href: "/market/judge" },
+  bazaar_comment: { say: "notif.bazaarComment", icon: "฿", href: "/market" },
   /*
    * The lead asked the party a question (v136), told to everybody in it.
    *
@@ -463,6 +464,8 @@ const hrefOf = (
     ? PRIZE_INVENTORY
   // A market notice carries its deal (or, for a report, its listing).
   : n.kind === "bazaar_report" && n.body ? `/market/${n.body}`
+  // A word under a listing (v354) opens the listing at its conversation.
+  : n.kind === "bazaar_comment" && n.body ? `/market/${n.body}#talk`
   : n.kind.startsWith("bazaar_") && n.body ? `/market/deal/${n.body}`
   : n.kind === "popoto"
     ? (character != null ? `/member/${character}` : "/profile")

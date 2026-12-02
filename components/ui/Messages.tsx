@@ -96,8 +96,16 @@ const ctl = (extra: string) =>
 
 export default function Messages(
   { comments, people, me, userId, notice, onAdd, onReact, onEdit, onDrop,
-    upload, write, chat = false, closed }: {
+    upload, write, chat = false, closed, placeholder, limit = 2000 }: {
     comments: PartyComment[];
+    /**
+     * The words in the empty box. The party's own sentence unless a page says
+     * otherwise; the market gives none (the owner, 2026-12-02: no example
+     * words in its boxes).
+     */
+    placeholder?: string;
+    /** The longest message the page's database takes. */
+    limit?: number;
     /**
      * Readable but not writable by this reader, and why, in one sentence.
      *
@@ -974,8 +982,8 @@ export default function Messages(
             </span>
           )}
           <MentionInput boxRef={box} value={text} people={people} rows={2}
-                        onChange={(v) => setText(v.slice(0, 2000))}
-                        placeholder={t("pf.commentBox")}
+                        onChange={(v) => setText(v.slice(0, limit))}
+                        placeholder={placeholder ?? t("pf.commentBox")}
                         className="rounded-lg border border-line bg-surface px-3 py-2 text-head text-ink placeholder:text-muted" />
           {!!shots.length && (
             <div className="flex flex-wrap gap-2">
