@@ -7,11 +7,11 @@
  * MIGRATION_FILE lets mutate.mjs hand in a deliberately broken copy.
  */
 import { readFileSync } from "node:fs";
-import { supabaseLike, refused, U } from "./pglite-harness.mjs";
+import { migration, supabaseLike, refused, U } from "./pglite-harness.mjs";
 import { bareWrites } from "./bare-writes.mjs";
 
-const repo = process.env.FC_REPO ?? "E:/NinenineProject/fcnext-wt-bahtmarket";
-const FILE = readFileSync(process.env.MIGRATION_FILE ?? `${repo}/supabase/v353_a_flea_market_paid_in_baht.sql`, "utf8");
+// The file is gone from supabase/ since it ran (2026-12-02): migration(353) reads it back from git history.
+const FILE = process.env.MIGRATION_FILE ? readFileSync(process.env.MIGRATION_FILE, "utf8") : migration(353);
 
 // What v353 leans on, as it stands live (v279's staff, the bell, actor_name),
 // worst case: members may write any notification they like.
