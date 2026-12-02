@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CATEGORIES, categoryLabel, forSale, todo, type Category, type Listing, type Trader } from "@/lib/bazaar";
+import { categoryLabel, forSale, todo, type Listing, type Trader } from "@/lib/bazaar";
 import { loadMyDeals, whoAmI } from "@/lib/bazaar-db";
 import { isFcMember } from "@/lib/people";
 import { IconPlus, IconSearch, INPUT, ListingCard, PRIMARY, SECONDARY, chip, useSay } from "./parts";
@@ -13,9 +13,8 @@ import { IconPlus, IconSearch, INPUT, ListingCard, PRIMARY, SECONDARY, chip, use
  * looking and what they have to do comes from the browser.
  */
 export default function BazaarBoard({ listings, traders }: { listings: Listing[]; traders: Record<string, Trader> }) {
-  const { lang, say } = useSay();
+  const { say } = useSay();
   const [q, setQ] = useState("");
-  const [cat, setCat] = useState<Category | "all">("all");
   const [fcOnly, setFcOnly] = useState(false);
   const [waiting, setWaiting] = useState(0);
 
@@ -37,11 +36,13 @@ export default function BazaarBoard({ listings, traders }: { listings: Listing[]
 
   const shown = useMemo(() => {
     const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-    return listings.filter((l) =>
-      (cat === "all" || l.category === cat)
-      && (!fcOnly || isFcMember(l.seller_character))
-      && words.every((w) => `${l.title} ${l.details} ${l.seller_name}`.toLowerCase().includes(w)));
-  }, [listings, q, cat, fcOnly]);
+    return listings.filter((l) => {
+      if (fcOnly && !isFcMember(l.seller_character)) return false;
+      const text = `${l.title} ${l.details} ${l.seller_name} ${categoryLabel(l.category, "th")} ${categoryLabel(l.category, "en")}`
+        .toLowerCase();
+      return words.every((w) => text.includes(w));
+    });
+  }, [listings, q, fcOnly]);
   const onSale = shown.filter((l) => forSale(l));
   const rest = shown.filter((l) => !forSale(l));
 
@@ -65,27 +66,18 @@ export default function BazaarBoard({ listings, traders }: { listings: Listing[]
         </div>
       </div>
 
+      {/* No category buttons (the owner, 2026-12-02): people find things by typing,
+          in their own words. The category still matches a search, in either language. */}
       <div className="mt-5 flex flex-wrap items-center gap-2">
-        <label className="relative min-w-0 flex-[1_1_260px]">
+        <label className="relative min-w-0 flex-[1_1_160px]">
           <span className="sr-only">{say("ค้นหา", "Search")}</span>
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 size-[18px] -translate-y-1/2 text-muted" />
           <input value={q} onChange={(e) => setQ(e.target.value)} type="search"
-                 placeholder={say("ค้นหา เช่น บัตร, ฟิกเกอร์, รับวาด", "Search: tickets, figures, art…")}
-                 className={`${INPUT} pl-10`} />
+                 aria-label={say("ค้นหา", "Search")} className={`${INPUT} pl-10`} />
         </label>
-        <div className="flex flex-wrap gap-2">
-          <button type="button" className={chip(cat === "all")} aria-pressed={cat === "all"} onClick={() => setCat("all")}>
-            {say("ทั้งหมด", "All")}
-          </button>
-          {CATEGORIES.map((c) => (
-            <button key={c} type="button" className={chip(cat === c)} aria-pressed={cat === c} onClick={() => setCat(c)}>
-              {categoryLabel(c, lang)}
-            </button>
-          ))}
-          <button type="button" className={chip(fcOnly)} aria-pressed={fcOnly} onClick={() => setFcOnly(!fcOnly)}>
-            {say("เฉพาะคนใน FC", "FC members only")}
-          </button>
-        </div>
+        <button type="button" className={chip(fcOnly)} aria-pressed={fcOnly} onClick={() => setFcOnly(!fcOnly)}>
+          {say("เฉพาะคนใน FC", "FC members only")}
+        </button>
       </div>
 
       {onSale.length === 0 && rest.length === 0 ? (
