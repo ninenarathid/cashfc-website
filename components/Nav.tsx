@@ -49,9 +49,10 @@ const GALLERY_TAB: Tab = {
 // ไม่จำเป็นต้องเป็นสมาชิกเว็บ"). What keeps a half-written guide from readers is
 // now each guide's own draft switch (v344), not the tab.
 const GUIDES_TAB: Tab = { href: "/guides", label: "nav.guides" };
-// Admins only while it is being built, and saying so on the tab. On a phone it
-// lands in the sheet, past the four the bar holds.
-const MARKET_TAB: Tab = { href: "/market", label: "nav.marketWip", short: "nav.market" };
+// Open to everybody since the flea market (v353, the owner 2026-12-02): things
+// outside the game for baht. On a phone it lands in the sheet, past the four
+// the bar holds. The popoto-and-HQ preview is /market/popoto, admins only.
+const MARKET_TAB: Tab = { href: "/market", label: "nav.market" };
 // Open to everybody, and near the front. A board of parties is only worth
 // having if the person short of a healer at eight o'clock can find it, and a
 // tab an admin can see is a tab nobody is looking at.
@@ -148,7 +149,7 @@ export default function Nav() {
     PARTY_TAB,
     ...(showGallery ? [GALLERY_TAB] : []),
     GUIDES_TAB,
-    ...(isAdmin ? [MARKET_TAB] : []),
+    MARKET_TAB,
   ];
 
   const isActive = (tab: Tab) =>

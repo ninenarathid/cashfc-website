@@ -302,6 +302,25 @@ const KIND: Record<string, { say: Key; icon: React.ReactNode; href: string }> = 
    */
   party_kicked: { say: "notif.partyKicked", icon: "🚪", href: "/party" },
   /*
+   * The flea market (v353). Each is somebody doing the next step of a deal
+   * with you, so the row is their face with the baht sign on it (a letter,
+   * not a picture), and it leads to the deal: the body is the deal's id. A
+   * report hiding a listing goes to the judges and leads to the listing.
+   */
+  bazaar_ask: { say: "notif.bazaarAsk", icon: "฿", href: "/market/mine" },
+  bazaar_accept: { say: "notif.bazaarAccept", icon: "฿", href: "/market/mine" },
+  bazaar_decline: { say: "notif.bazaarDecline", icon: "฿", href: "/market/mine" },
+  bazaar_paid: { say: "notif.bazaarPaid", icon: "฿", href: "/market/mine" },
+  bazaar_confirm: { say: "notif.bazaarConfirm", icon: "฿", href: "/market/mine" },
+  bazaar_sent: { say: "notif.bazaarSent", icon: "฿", href: "/market/mine" },
+  bazaar_done: { say: "notif.bazaarDone", icon: "฿", href: "/market/mine" },
+  bazaar_cancel: { say: "notif.bazaarCancel", icon: "฿", href: "/market/mine" },
+  bazaar_lapse: { say: "notif.bazaarLapse", icon: "฿", href: "/market/mine" },
+  bazaar_dispute: { say: "notif.bazaarDispute", icon: "฿", href: "/market/judge" },
+  bazaar_settle: { say: "notif.bazaarSettle", icon: "฿", href: "/market/mine" },
+  bazaar_talk: { say: "notif.bazaarTalk", icon: "฿", href: "/market/mine" },
+  bazaar_report: { say: "notif.bazaarReport", icon: "฿", href: "/market/judge" },
+  /*
    * The lead asked the party a question (v136), told to everybody in it.
    *
    * The body is the question and is printed under the line, the way a message
@@ -426,7 +445,7 @@ const walletBody = (body: string | null): { card: PrizeFx | RareTier; n: number 
 const hrefOf = (
   n: {
     kind: string; post_id: number | null; party_id?: number | null;
-    announcement_id?: number | null;
+    announcement_id?: number | null; body?: string | null;
   },
   character: number | null,
   postPath: (id: number) => string,
@@ -442,6 +461,9 @@ const hrefOf = (
   // And a prize is claimed in one place, beside it.
   : n.kind.startsWith("prize_") && n.kind !== "prize_claim" && n.kind !== "prize_ask"
     ? PRIZE_INVENTORY
+  // A market notice carries its deal (or, for a report, its listing).
+  : n.kind === "bazaar_report" && n.body ? `/market/${n.body}`
+  : n.kind.startsWith("bazaar_") && n.body ? `/market/deal/${n.body}`
   : n.kind === "popoto"
     ? (character != null ? `/member/${character}` : "/profile")
     : n.party_id ? `/party?p=${n.party_id}`
@@ -1517,6 +1539,8 @@ export default function NotificationBell() {
         // party you are in. Who it was is the first thing you want, and a
         // column of identical speech bubbles was the one thing it said.
         : n.kind.startsWith("party_") ? (kind?.icon ?? "🔔")
+          // A trader taking the next step of a deal with you: their face.
+          : n.kind.startsWith("bazaar_") ? (kind?.icon ?? "฿")
           // The admin's half of a prize: who claimed it, who is asking. Two
           // rows about two members read as one column of speech bubbles
           // unless their faces are on them.
@@ -1606,7 +1630,7 @@ export default function NotificationBell() {
               </Link>
             </div>
           ) : PRIZE_KINDS.has(n.kind) || n.kind.startsWith("wallet_")
-              || movedSay(n) ? (
+              || n.kind.startsWith("bazaar_") || movedSay(n) ? (
             // The body is which win it was, which is a row id and not a thing
             // to read — or, for a wallet, the figure the line above has just
             // said, and for a move the seat it has just named. Either way
