@@ -1626,7 +1626,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 78,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -1652,7 +1652,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2128,7 +2128,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 100,
+  "level": 80,
   "cc": [
    true,
    true,
@@ -2177,7 +2177,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-28"
+  "chg": "2026-12-02"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -2362,7 +2362,7 @@
   "mounts": 115,
   "minions": 255,
   "rare": 11,
-  "level": 100,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -2389,7 +2389,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-11-25"
+  "chg": "2026-12-02"
  },
  "57375278": {
   "name": "Komi Kona",
@@ -3517,7 +3517,7 @@
   "mounts": 70,
   "minions": 133,
   "rare": 70,
-  "level": 83,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -3614,7 +3614,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "21620195": {
   "name": "Nefe'li Lucias",
@@ -3878,7 +3878,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -3895,7 +3895,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -4451,7 +4451,6 @@
    3823,
    3832,
    3842,
-   3843,
    3844,
    3845,
    3846,
@@ -4467,6 +4466,7 @@
    3880,
    3881,
    3882,
+   3883,
    3885,
    3886,
    3887,
@@ -4901,6 +4901,7 @@
    3736,
    3757,
    3758,
+   3762,
    3778,
    3784,
    3817,
@@ -4934,7 +4935,6 @@
    3922,
    3923,
    3924,
-   3935,
    3936,
    3937,
    3938,
@@ -5102,14 +5102,14 @@
   "mounts": 125,
   "minions": 274,
   "rare": null,
-  "level": 42,
+  "level": 100,
   "cc": null,
   "rare_ids": [],
   "tiers": {},
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "38335568": {
   "name": "Vivienne Yhisa",
@@ -5747,7 +5747,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 99,
+  "level": 71,
   "cc": [
    false,
    false,
@@ -5768,7 +5768,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 92,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6068,7 +6068,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6878,7 +6878,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 58,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6891,7 +6891,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -6900,7 +6900,7 @@
   "mounts": 48,
   "minions": 177,
   "rare": null,
-  "level": 10,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6913,7 +6913,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-05"
+  "chg": "2026-12-02"
  },
  "47218599": {
   "name": "Kawa Lynn",
@@ -7308,7 +7308,7 @@
   "mounts": 11,
   "minions": 43,
   "rare": null,
-  "level": 57,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -7321,7 +7321,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "34790386": {
   "name": "Mikote Menphina",
@@ -8367,7 +8367,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 36,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -8380,7 +8380,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8640,7 +8640,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -8653,7 +8653,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-23"
+  "chg": "2026-12-02"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 71,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -8678,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9129,7 +9129,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 79,
+  "level": 70,
   "cc": [
    false,
    false,
@@ -9145,7 +9145,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9183,7 +9183,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9216,7 +9216,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-02"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -12751,7 +12751,7 @@
   "mounts": 33,
   "minions": 65,
   "rare": null,
-  "level": 84,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -12766,7 +12766,7 @@
   },
   "ex": [],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-12-02"
  },
  "27875326": {
   "name": "Hez King",
@@ -13305,7 +13305,7 @@
   "mounts": 19,
   "minions": 40,
   "rare": 0,
-  "level": 100,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -13320,7 +13320,7 @@
    "Zelenia"
   ],
   "ults": [],
-  "chg": "2026-11-26"
+  "chg": "2026-12-02"
  },
  "12003402": {
   "name": "Kei Chan",

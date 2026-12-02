@@ -43304,7 +43304,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 41,
-    "kills": 15,
+    "kills": 16,
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
@@ -75196,7 +75196,7 @@
     "cleared": true,
     "job_kills": {
      "Dancer": {
-      "kills": 14,
+      "kills": 19,
       "best": 47
      }
     }
@@ -78337,7 +78337,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 92,
-    "kills": 52,
+    "kills": 55,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -87849,8 +87849,8 @@
       "best": 11
      },
      "Paladin": {
-      "kills": 3,
-      "best": 7
+      "kills": 6,
+      "best": 12
      },
      "Sage": {
       "kills": 1,
@@ -99143,7 +99143,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 39,
-    "kills": 9,
+    "kills": 12,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {

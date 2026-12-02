@@ -5,7 +5,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "ChronicleRecords",
-   "seen": "2026-11-25",
+   "seen": "2026-12-02",
    "mounts": 191,
    "minions": 370,
    "rare_achv": 308,
@@ -2088,7 +2088,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-11-25",
+   "seen": "2026-12-02",
    "tags": [
     "casual"
    ],
@@ -2129,7 +2129,7 @@
    "world": "Garuda",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-11-25",
+   "seen": "2026-12-02",
    "mounts": 40,
    "minions": 80,
    "rare_achv": 0,
@@ -3461,8 +3461,15 @@
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/aed559e5ebaea9424a9afcd3c1fcc42a_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796007250",
    "collect_seen": "2026-12-01"
+  },
+  "39641879": {
+   "name": "Pippa Pipapoppy",
+   "world": "Gungnir",
+   "dc": "Elemental",
+   "fc": "chii's pochette",
+   "seen": "2026-12-02"
   }
  },
- "generated_at": "2026-12-01T23:01:23Z",
- "count": 33
+ "generated_at": "2026-12-02T15:34:18Z",
+ "count": 34
 }
