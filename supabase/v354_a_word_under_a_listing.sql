@@ -198,8 +198,10 @@ declare
   who uuid;
 begin
   if cardinality(v_images) > 4 then raise exception 'bazaar:pictures'; end if;
+  -- A null element would pass the pattern test (NULL is not "not matching")
+  -- and break every reader's page, so it is refused as a bad picture.
   if exists (select 1 from unnest(v_images) p
-              where p !~ ('^' || me::text || '/c-[a-z0-9-]{8,80}\.(webp|jpg)$')) then
+              where p is null or p !~ ('^' || me::text || '/c-[a-z0-9-]{8,80}\.(webp|jpg)$')) then
     raise exception 'bazaar:pictures';
   end if;
   if char_length(v_body) > 1000 or (v_body = '' and cardinality(v_images) = 0) then
@@ -214,6 +216,9 @@ begin
     if v_reply is null then raise exception 'bazaar:not_found'; end if;
   end if;
 
+  -- One writer at a time per member, so two messages sent at once cannot
+  -- both count 29 and both go in.
+  perform pg_advisory_xact_lock(hashtext('bazaar_comment:' || me::text));
   if (select count(*) from public.bazaar_comments c
        where c.author = me and c.created_at > now() - interval '1 hour') >= 30 then
     raise exception 'bazaar:slow_down';
@@ -286,7 +291,11 @@ declare
 begin
   if me is null then raise exception 'bazaar:signin'; end if;
   select * into c from public.bazaar_comments where id = p_id;
-  if not found or not (c.author = me or public.bazaar_judge()) then raise exception 'bazaar:not_yours'; end if;
+  -- coalesce: a message whose writer's account is gone has no author, and
+  -- "null = me" must not let anybody at all take it back.
+  if not found or not (coalesce(c.author = me, false) or public.bazaar_judge()) then
+    raise exception 'bazaar:not_yours';
+  end if;
   update public.bazaar_comments
      set body = '', images = '{}', mentions = null, deleted_at = coalesce(deleted_at, now())
    where id = p_id;

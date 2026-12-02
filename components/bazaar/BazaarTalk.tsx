@@ -48,9 +48,11 @@ export default function BazaarTalk({ l, me }: { l: Listing; me: Me | null | unde
     if (!supabase) return;
     const { data, error } = await supabase.from("bazaar_comments")
       .select("id, author_character_id, author_name, author_avatar, body, images, mentions, reply_to, created_at, edited_at, deleted_at")
-      .eq("listing_id", l.id).order("id").limit(500);
+      // The newest 500, oldest first: a conversation past 500 still shows what
+      // was just said (the oldest fall off the top, not the newest off the end).
+      .eq("listing_id", l.id).order("id", { ascending: false }).limit(500);
     if (error) { setFailed(true); return; }
-    const rows = (data ?? []) as Row[];
+    const rows = ((data ?? []) as Row[]).reverse();
     const reacts = new Map<number, NonNullable<PartyComment["reactions"]>>();
     if (rows.length) {
       const r = await supabase.from("bazaar_comment_reactions")
@@ -68,7 +70,7 @@ export default function BazaarTalk({ l, me }: { l: Listing; me: Me | null | unde
       id: String(c.id),
       author: { characterId: c.author_character_id, name: c.author_name, avatar: c.author_avatar },
       text: c.body ?? "",
-      ...(c.images?.length ? { images: c.images.map(photoUrl) } : {}),
+      ...(c.images?.filter(Boolean).length ? { images: c.images.filter(Boolean).map(photoUrl) } : {}),
       ...(reacts.has(c.id) ? { reactions: reacts.get(c.id) } : {}),
       at: c.created_at,
       deletedAt: c.deleted_at,
