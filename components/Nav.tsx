@@ -7,7 +7,9 @@ import { motion, useReducedMotion } from "motion/react";
 import { Drawer } from "vaul";
 import AuthButton from "@/components/AuthButton";
 import LangToggle from "@/components/LangToggle";
-import { SiteThemeToggle } from "@/components/SiteTheme";
+import DisplaySettings from "@/components/DisplaySettings";
+import { SiteThemeToggle, useSiteThemeShown } from "@/components/SiteTheme";
+import { Tooltip } from "@/components/ui/Tooltip";
 import { useLang, type Key } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 import { GALLERY_PUBLIC_KEY } from "@/lib/gallery";
@@ -86,9 +88,32 @@ function LiveDot({ label }: { label: string }) {
  */
 const BOTTOM_SLOTS = 5;
 
+/**
+ * Whether the header has room for every tab's word (Tailwind's lg, 1024px).
+ *
+ * Below it, on a tablet or a narrow window, the tabs are marks with only the
+ * current one named: six words did not fit beside the logo there, and a row
+ * that scrolls sideways hides the last tabs from anybody who does not think to
+ * scroll it. The words come back as tooltips. Starts wide, so the first paint
+ * on a laptop is the full row.
+ */
+function useWide(): boolean {
+  const [wide, setWide] = useState(true);
+  useEffect(() => {
+    const m = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return wide;
+}
+
 export default function Nav() {
   const pathname = usePathname();
   const { t } = useLang();
+  const wide = useWide();
+  const themeShown = useSiteThemeShown();
 
   // Asked rather than assumed: while the gallery is admins only, everybody else
   // would be offered a tab that answers 404. An admin with their powers switched
@@ -235,7 +260,9 @@ export default function Nav() {
   const tabLink = (tab: Tab, sheet: boolean) => {
     const active = isActive(tab);
     const Icon = NAV_ICON[tab.href];
-    return (
+    // Below lg the header names only the tab you are on; the rest are marks.
+    const markOnly = !sheet && !active;
+    const link = (
       <Link
         key={tab.href}
         href={tab.href}
@@ -243,11 +270,11 @@ export default function Nav() {
         transitionTypes={directionTo(tab.href)}
         aria-current={active ? "page" : undefined}
         className={`pressable relative flex items-center gap-1.5 whitespace-nowrap rounded-lg no-underline transition-colors ${
-          sheet ? "px-3 py-3 text-title" : "px-2.5 py-1.5 text-read"
+          sheet ? "px-3 py-3 text-title" : "px-2.5 py-2 text-read hover:bg-card/70"
         } ${active ? "text-accent" : "text-muted hover:text-ink"}`}
       >
         {Icon && <Icon className="relative shrink-0" size={sheet ? 20 : 16} active={active} />}
-        <span className="relative">{t(tab.label)}</span>
+        <span className={`relative ${markOnly ? "max-lg:sr-only" : ""}`}>{t(tab.label)}</span>
         {dotOn(tab) && <LiveDot label={t("nav.contestLive")} />}
         {active && !sheet && (
           <motion.span
@@ -267,6 +294,9 @@ export default function Nav() {
         )}
       </Link>
     );
+    return markOnly && !wide
+      ? <Tooltip key={tab.href} content={t(tab.label)} side="bottom">{link}</Tooltip>
+      : link;
   };
 
   /** A tab on the bar along the bottom: mark above, short word under. */
@@ -337,14 +367,18 @@ export default function Nav() {
         <div className="flex flex-col gap-0.5 px-4 pb-4">
           {(inSheet.length ? inSheet : tabs).map((tab) => tabLink(tab, true))}
         </div>
+        {/* The same two pairs as the header's globe card, each under its name. */}
         <div className="space-y-3 border-t border-line px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
-          <SiteThemeToggle />
-          <div className="flex items-center justify-between">
-            <span className="font-data text-meta uppercase tracking-[0.14em] text-muted">
-              {t("nav.language")}
-            </span>
-            <LangToggle />
+          <div className="space-y-1.5">
+            <div className="text-meta text-muted">{t("nav.language")}</div>
+            <LangToggle wide />
           </div>
+          {themeShown && (
+            <div className="space-y-1.5">
+              <div className="text-meta text-muted">{t("nav.theme")}</div>
+              <SiteThemeToggle wide />
+            </div>
+          )}
         </div>
       </Drawer.Content>
     </Drawer.Portal>
@@ -376,20 +410,24 @@ export default function Nav() {
             own sticky row starts below, so a second line here would put a tab
             underneath the page rather than in the bar. An admin sees six of
             these and the widest case simply scrolls, which no-bar hides. */}
-        <div className="no-bar hidden min-w-0 flex-nowrap items-center gap-0.5 overflow-x-auto sm:flex">
+        {/* As tall as the whole header, its padding included (self-stretch and
+            -my-3 py-3), so the caret under the lit tab is inside this row's box:
+            a row that scrolls sideways also clips whatever hangs below it, and
+            the caret had been cut off that way. Beside the logo (mr-auto)
+            rather than floating midway to the buttons on the right. */}
+        <div className="no-bar -my-3 mr-auto hidden min-w-0 flex-nowrap items-center gap-0.5 self-stretch overflow-x-auto py-3 sm:flex lg:ml-3">
           {tabs.map((tab) => tabLink(tab, false))}
         </div>
 
         {/* Where you are going, and then things about you. The rule between them
             is the whole distinction: everything left of it is a destination,
             everything right of it is yours. */}
-        <div className="flex shrink-0 items-center gap-1.5">
-          <span aria-hidden className="mr-1 hidden h-5 w-px bg-line sm:block" />
+        <div className="flex shrink-0 items-center gap-1">
+          <span aria-hidden className="mr-2 hidden h-5 w-px bg-line sm:block" />
 
-          {/* A setting rather than a destination, so on a narrow screen it goes
-              in the sheet with the other things you change. */}
-          <div className="hidden sm:block"><LangToggle /></div>
-          <div className="hidden sm:block empty:hidden"><SiteThemeToggle /></div>
+          {/* Settings rather than destinations: one globe here, and on a narrow
+              screen the sheet with the other things you change. */}
+          <div className="hidden sm:block"><DisplaySettings /></div>
 
           {/* Beside the face rather than among the tabs: it is about you, not
               about where you are going, and it renders nothing at all when

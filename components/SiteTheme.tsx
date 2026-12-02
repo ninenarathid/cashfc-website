@@ -47,21 +47,32 @@ export function SiteThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteThemeToggle() {
+/** Whether the site's light/dark choice applies here: not in Cash Town, which keeps its own night. */
+export function useSiteThemeShown(): boolean {
+  const settings = useContext(ThemeContext);
+  return !!settings && !settings.inTown;
+}
+
+/**
+ * Light or dark. `wide` fills a panel the way LangToggle's does, so the two
+ * pairs in the header's card and the phone's sheet are the same shape.
+ */
+export function SiteThemeToggle({ wide = false }: { wide?: boolean }) {
   const settings = useContext(ThemeContext);
   const { t } = useLang();
   if (!settings || settings.inTown) return null;
 
   return (
-    <div className="inline-flex rounded-lg bg-card/70 p-0.5"
+    <div className={`${wide ? "flex w-full" : "inline-flex"} rounded-lg bg-card/70 p-0.5`}
          role="group" aria-label={t("nav.theme")}>
       {(["light", "dark"] as const).map((mode) => {
         const active = settings.theme === mode;
         const label = t(mode === "light" ? "nav.themeLight" : "nav.themeDark");
         return (
-          <button key={mode} type="button" aria-pressed={active} title={label}
+          <button key={mode} type="button" aria-pressed={active} title={wide ? undefined : label}
                   onClick={() => settings.setTheme(mode)}
-                  className={`inline-flex min-h-11 items-center gap-2 rounded-md px-3 text-read transition-colors sm:min-h-8 sm:px-2 ${
+                  className={`inline-flex min-h-11 items-center gap-2 rounded-md px-3 transition-colors ${
+                    wide ? "flex-1 justify-center text-ui sm:min-h-9" : "text-read sm:min-h-8 sm:px-2"} ${
                     active ? "bg-accent/15 text-accent" : "text-muted hover:bg-card hover:text-ink"
                   }`}>
             <svg aria-hidden viewBox="0 0 24 24" className="size-4 shrink-0" fill="none"
@@ -73,7 +84,7 @@ export function SiteThemeToggle() {
                 </>
               ) : <path d="M20 15.7A8.7 8.7 0 0 1 8.3 4 8.7 8.7 0 1 0 20 15.7Z" />}
             </svg>
-            <span className="sm:sr-only">{label}</span>
+            <span className={wide ? undefined : "sm:sr-only"}>{label}</span>
           </button>
         );
       })}

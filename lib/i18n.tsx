@@ -268,6 +268,7 @@ const DICT = {
   "nav.admin": { en: "Admin panel", th: "หน้าผู้ดูแล" },
   "nav.language": { en: "Language", th: "ภาษา" },
   "nav.theme": { en: "Appearance", th: "ธีมเว็บไซต์" },
+  "nav.display": { en: "Language and theme", th: "ภาษาและธีม" },
   "nav.themeLight": { en: "Light", th: "สว่าง" },
   "nav.themeDark": { en: "Dark", th: "มืด" },
   "nav.gallery": { en: "Gallery", th: "แกลเลอรี" },
