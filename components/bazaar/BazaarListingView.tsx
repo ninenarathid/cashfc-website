@@ -285,8 +285,7 @@ function BuySheet({ l, me, onClose }: { l: Listing; me: Me | null; onClose: () =
           </div>
           <label>
             <span className={LABEL}>{say("ข้อความถึงผู้ขาย (ไม่ใส่ก็ได้)", "A note to the seller (optional)")}</span>
-            <textarea className={INPUT} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)}
-                      placeholder={say("เช่น สะดวกนัดรับวันเสาร์", "e.g. I can meet on Saturday")} />
+            <textarea className={INPUT} rows={2} maxLength={300} value={note} onChange={(e) => setNote(e.target.value)} />
           </label>
           <p className="text-ui text-muted">{say("กดแล้วรอผู้ขายตอบรับก่อน ยังไม่ต้องโอนเงิน เมื่อผู้ขายรับดีล เว็บจะแสดง QR ให้โอนภายใน 6 ชั่วโมง",
             "Then wait for the seller. No money yet: once they accept, the site shows a QR to pay within 6 hours.")}</p>
@@ -322,8 +321,10 @@ function ReportSheet({ id, onClose }: { id: number; onClose: () => void }) {
         <div className="flex flex-wrap gap-2">
           {reasons.map((r) => <button key={r} type="button" className={chip(why === r)} onClick={() => setWhy(r)}>{r}</button>)}
         </div>
-        <textarea className={INPUT} rows={2} maxLength={200} value={more} onChange={(e) => setMore(e.target.value)}
-                  placeholder={say("เล่าเพิ่มได้ (ไม่ใส่ก็ได้)", "More detail (optional)")} />
+        <label>
+          <span className={LABEL}>{say("เล่าเพิ่ม (ไม่ใส่ก็ได้)", "More detail (optional)")}</span>
+          <textarea className={INPUT} rows={2} maxLength={200} value={more} onChange={(e) => setMore(e.target.value)} />
+        </label>
         <p className="text-meta text-muted">{say("แจ้งครบ 3 คน ประกาศจะถูกซ่อนรอแอดมินตรวจ", "Three reports hide a listing until an admin looks.")}</p>
         <button type="button" className={PRIMARY} disabled={busy} onClick={() => void send()}>{say("ส่ง", "Send")}</button>
       </div>

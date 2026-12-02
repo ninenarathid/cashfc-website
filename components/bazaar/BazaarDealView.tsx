@@ -449,7 +449,10 @@ function RateBox({ d, mine, reload }: { d: Deal; mine?: Rating; reload: () => Pr
         <button type="button" className={`${chip(good === true)} flex-1 justify-center`} onClick={() => setGood(true)}>{say("ถูกใจ", "Good")}</button>
         <button type="button" className={`${chip(good === false)} flex-1 justify-center`} onClick={() => setGood(false)}>{say("ไม่ถูกใจ", "Bad")}</button>
       </div>
-      <input className={`${INPUT} mt-2`} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} placeholder={say("เล่าสั้น ๆ (ไม่ใส่ก็ได้)", "A few words (optional)")} />
+      <label className="mt-3 block">
+        <span className={LABEL}>{say("เล่าสั้น ๆ (ไม่ใส่ก็ได้)", "A few words (optional)")}</span>
+        <input className={INPUT} maxLength={200} value={note} onChange={(e) => setNote(e.target.value)} />
+      </label>
       <button type="button" className={`${PRIMARY} mt-3 w-full`} disabled={busy || good == null} onClick={() => void send()}>{say("ส่งคะแนน", "Rate")}</button>
     </>
   );
@@ -484,8 +487,10 @@ function JudgeBox({ d, reload }: { d: Deal; reload: () => Promise<unknown> }) {
             <button type="button" className={chip(outcome === "refund")} onClick={() => setOutcome("refund")}>{say("ยกเลิก / คืนเงินแล้ว", "Undone / refunded")}</button>
             <button type="button" className={chip(outcome === "resume")} onClick={() => setOutcome("resume")}>{say("ทำดีลต่อ", "Carry on")}</button>
           </div>
-          <textarea className={`${INPUT} mt-2`} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)}
-                    placeholder={say("บอกทั้งสองฝั่งว่าตัดสินอย่างไร (ทั้งสองฝั่งเห็น)", "What you decided (both sides see it)")} />
+          <label className="mt-3 block">
+            <span className={LABEL}>{say("ตัดสินอย่างไร (ทั้งสองฝั่งเห็น)", "What you decided (both sides see it)")}</span>
+            <textarea className={INPUT} rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} />
+          </label>
           <button type="button" className={`${PRIMARY} mt-2 w-full`} disabled={busy || !note.trim()} onClick={() => void doSettle()}>{say("ตัดสิน", "Settle")}</button>
         </>
       )}
@@ -534,7 +539,8 @@ function Chat({ id, msgs, meUid, otherName, reload }: {
         {say("เว็บไม่เคยให้โอนไปเลขบัญชีในแชท ถ้ามีคนขอ อย่าโอน", "The site never asks you to pay an account typed in chat. If anyone does, don't.")}
       </div>
       <form className="flex gap-2 p-3" onSubmit={(e) => { e.preventDefault(); void send(); }}>
-        <input className={INPUT} value={text} maxLength={500} onChange={(e) => setText(e.target.value)} placeholder={say("พิมพ์ข้อความ", "Type a message")} />
+        <input className={INPUT} value={text} maxLength={500} onChange={(e) => setText(e.target.value)}
+               aria-label={say("พิมพ์ข้อความ", "Type a message")} />
         <button type="submit" className={PRIMARY} disabled={busy || !text.trim()}>{say("ส่ง", "Send")}</button>
       </form>
     </section>
@@ -550,8 +556,10 @@ function DisputeSheet({ onClose, onSend }: { onClose: () => void; onSend: (why: 
       <div className="flex flex-col gap-3">
         <p className="text-ui text-muted">{say("ดีลจะหยุดไว้ แอดมินหรือ Staff จะอ่านแชท ดูสลิป และตอบภายใน 2 วัน เว็บไม่ได้ถือเงิน แต่แบนคนโกงได้ และมีหลักฐานไว้แจ้งความ",
           "The deal stops here. An admin or Staff member reads the chat and the slip and answers within 2 days. The site holds no money, but it can ban a cheat and keeps the evidence for a police report.")}</p>
-        <textarea className={INPUT} rows={3} maxLength={500} value={why} onChange={(e) => setWhy(e.target.value)}
-                  placeholder={say("เกิดอะไรขึ้น เช่น โอนแล้วผู้ขายเงียบ / ชื่อบัญชีไม่ตรง / ได้ของไม่ตรงปก", "What happened? e.g. paid and the seller went quiet / wrong account name / not as described")} />
+        <label>
+          <span className={LABEL}>{say("เกิดอะไรขึ้น", "What happened")}</span>
+          <textarea className={INPUT} rows={3} maxLength={500} value={why} onChange={(e) => setWhy(e.target.value)} />
+        </label>
         <button type="button" className={DANGER} disabled={busy || why.trim().length < 5}
                 onClick={async () => { setBusy(true); await onSend(why.trim()); setBusy(false); }}>
           {say("ส่งให้แอดมิน", "Send to the admins")}

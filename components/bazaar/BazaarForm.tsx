@@ -244,8 +244,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
 
           <label>
             <span className={LABEL}>{say("ขายอะไร", "What is it")}</span>
-            <input className={INPUT} value={title} maxLength={90} onChange={(e) => setTitle(e.target.value)}
-                   placeholder={say("เช่น บัตรคอนเสิร์ต … โซน B2 ที่นั่งติดกัน", "e.g. Concert tickets, zone B2, seats together")} />
+            <input className={INPUT} value={title} maxLength={90} onChange={(e) => setTitle(e.target.value)} />
           </label>
 
           <div>
@@ -262,7 +261,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
           <div className="grid grid-cols-[minmax(0,1fr)_110px] gap-3">
             <label>
               <span className={LABEL}>{say("ราคา (บาท ต่อชิ้น)", "Price (baht, each)")}</span>
-              <input className={`${INPUT} font-data`} inputMode="numeric" value={price} onChange={(e) => setPrice(digits(e.target.value))} placeholder="2500" />
+              <input className={`${INPUT} font-data`} inputMode="numeric" value={price} onChange={(e) => setPrice(digits(e.target.value))} />
             </label>
             <label>
               <span className={LABEL}>{say("จำนวน", "How many")}</span>
@@ -278,7 +277,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
               </label>
               <label>
                 <span className={LABEL}>{say("ราคาหน้าบัตร (บาท)", "Face value (baht)")}</span>
-                <input className={`${INPUT} font-data`} inputMode="numeric" value={face} onChange={(e) => setFace(digits(e.target.value))} placeholder="2800" />
+                <input className={`${INPUT} font-data`} inputMode="numeric" value={face} onChange={(e) => setFace(digits(e.target.value))} />
               </label>
             </div>
           )}
@@ -300,8 +299,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
 
           <label>
             <span className={LABEL}>{say("รายละเอียด", "Details")}</span>
-            <textarea className={INPUT} rows={4} maxLength={2000} value={details} onChange={(e) => setDetails(e.target.value)}
-                      placeholder={say("สภาพ ขนาด ที่นั่ง จุดนัดรับ ค่าส่ง ฯลฯ", "Condition, size, seats, where to meet, postage…")} />
+            <textarea className={INPUT} rows={4} maxLength={2000} value={details} onChange={(e) => setDetails(e.target.value)} />
           </label>
 
           <section className="rounded-xl border border-line bg-card p-3.5">
@@ -322,11 +320,11 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
               <div className="mt-2 grid gap-3 sm:grid-cols-2">
                 <label>
                   <span className={LABEL}>{say("เบอร์ / เลขบัตร PromptPay", "PromptPay phone or ID")}</span>
-                  <input className={`${INPUT} font-data`} inputMode="numeric" value={pp} onChange={(e) => setPp(e.target.value)} placeholder="08x-xxx-xxxx" />
+                  <input className={`${INPUT} font-data`} inputMode="numeric" value={pp} onChange={(e) => setPp(e.target.value)} />
                 </label>
                 <label>
                   <span className={LABEL}>{say("ชื่อบัญชี (ตามที่แอปธนาคารขึ้น)", "Account name (as the bank app shows it)")}</span>
-                  <input className={INPUT} value={ppName} maxLength={80} onChange={(e) => setPpName(e.target.value)} placeholder={say("เช่น น.ส. มิรา ส.", "e.g. Mira S.")} />
+                  <input className={INPUT} value={ppName} maxLength={80} onChange={(e) => setPpName(e.target.value)} />
                 </label>
               </div>
             )}
