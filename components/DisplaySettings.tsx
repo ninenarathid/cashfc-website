@@ -37,7 +37,7 @@ export default function DisplaySettings() {
         </button>
       </Radix.Trigger>
       <Radix.Portal>
-        <Radix.Content align="end" sideOffset={8} collisionPadding={10}
+        <Radix.Content align="end" sideOffset={8} collisionPadding={10} aria-label={t("nav.display")}
                        className="pop-in z-50 w-64 space-y-3.5 rounded-xl border border-line bg-surface p-3.5 shadow-2xl shadow-black/50">
           <div className="space-y-1.5">
             <div className="text-meta text-muted">{t("nav.language")}</div>

@@ -71,7 +71,7 @@ export default function AuthButton() {
     return (
       <Link
         href="/profile"
-        className="inline-flex h-9 items-center rounded-lg border border-[#5865F2]/60 bg-[#5865F2]/15 px-3.5 text-read text-discord-ink no-underline transition-colors hover:bg-[#5865F2]/25"
+        className="inline-flex h-11 items-center rounded-lg sm:h-9 border border-[#5865F2]/60 bg-[#5865F2]/15 px-3.5 text-read text-discord-ink no-underline transition-colors hover:bg-[#5865F2]/25"
       >
         {t("nav.signIn")}
       </Link>
@@ -115,12 +115,12 @@ export default function AuthButton() {
               own read "Ninenine The'ph..."), so the whole name heads the menu
               instead, and the tooltip says it on hover. */}
           <Link href={home} aria-label={`${t("nav.myPage")} · ${name}`}
-                className="flex items-center rounded-full p-1 text-ink no-underline">
+                className="flex items-center rounded-full p-2 text-ink no-underline sm:p-1">
             {face("size-7")}
           </Link>
         </Tooltip>
         <Menu.Trigger aria-label={t("nav.profile")}
-                className="grid h-9 w-6 place-items-center rounded-r-full pr-1 text-muted transition-colors hover:text-ink data-[state=open]:text-accent">
+                className="grid h-11 w-9 place-items-center rounded-r-full pr-1 text-muted sm:h-9 sm:w-6 transition-colors hover:text-ink data-[state=open]:text-accent">
           <svg viewBox="0 0 24 24" aria-hidden width="13" height="13"
                fill="none" stroke="currentColor" strokeWidth="2.4"
                strokeLinecap="round" strokeLinejoin="round"

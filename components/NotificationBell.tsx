@@ -1708,7 +1708,7 @@ export default function NotificationBell() {
     // and the yes/no buttons on a tag request for control of the same keys.
     <Popover.Root open={open} onOpenChange={(v) => (v ? reveal() : setOpen(false))}>
       <Popover.Trigger aria-label={t("notif.title")}
-              className={`relative grid size-9 place-items-center rounded-lg transition-colors ${
+              className={`relative grid size-11 place-items-center rounded-lg transition-colors sm:size-9 ${
                 open ? "bg-card text-accent" : "text-muted hover:bg-card hover:text-ink"}`}>
         <svg viewBox="0 0 24 24" aria-hidden width="18" height="18"
              fill="none" stroke="currentColor" strokeWidth="1.8"
