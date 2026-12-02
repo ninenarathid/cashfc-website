@@ -31,8 +31,8 @@ export default ({ cut, swap }) => [
     swap("where seller = me and status = 'open' and ends_at > now()) >= 10 then", "where false) >= 10 then"),
     ["the eleventh open one is refused"]],
   ["anybody in the deal may accept",
-    swap("    if not is_seller or d.status <> 'asked' then raise exception 'bazaar:not_now'; end if;\n    if l.status = 'hidden'",
-         "    if d.status <> 'asked' then raise exception 'bazaar:not_now'; end if;\n    if l.status = 'hidden'"),
+    swap("    if not is_seller or d.status <> 'asked' then raise exception 'bazaar:not_now'; end if;\n    if l.status <> 'open'",
+         "    if d.status <> 'asked' then raise exception 'bazaar:not_now'; end if;\n    if l.status <> 'open'"),
     ["the buyer cannot accept"]],
   ["the PromptPay read live, not copied at accept",
     swap("set status = 'accepted', pay_to = pay.promptpay,", "set status = 'accepted', pay_to = null,"),
@@ -76,4 +76,24 @@ export default ({ cut, swap }) => [
   ["browsers may list the slips due",
     swap("revoke execute on function public.bazaar_slips_due(integer) from public, anon, authenticated;", ""),
     ["no browser asks which slips are due"]],
+  ["a ticket without its face value",
+    swap(`    if p_face_value is null then raise exception 'bazaar:face_value'; end if;
+`, ""),
+    ["and its face value"]],
+  ["a lapse that does not look again under its lock",
+    swap(`  if not found
+     or not ((d.status = 'accepted' and d.hold_until + interval '15 minutes' < now())
+             or (d.status = 'asked' and d.asked_at < now() - interval '3 days')) then`,
+         "  if not found or d.status not in ('asked', 'accepted') then"),
+    ["a request the sweep picked as stale is not lapsed once the seller has accepted it"]],
+  ["a replaced slip forgotten",
+    swap(`     set old_slips = case when slip_path is not null and slip_path <> p_path
+                          then old_slips || slip_path else old_slips end,
+`, "     set "),
+    ["a slip sent again keeps the first one for the ninety-day sweep"]],
+  ["a closed listing sold from",
+    swap(`    if l.status <> 'open' or l.ends_at <= now() then raise exception 'bazaar:not_open'; end if;
+    if d.qty > l.qty`, `    if l.status = 'hidden' then raise exception 'bazaar:not_open'; end if;
+    if d.qty > l.qty`),
+    ["a request that reached a closed listing cannot be accepted"]],
 ];

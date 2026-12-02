@@ -66,7 +66,7 @@ export async function sweepSlips(): Promise<void> {
     const due = data as { id: number; slip_path: string }[];
     const { error: rmError } = await db.storage.from("bazaar-slips").remove(due.map((d) => d.slip_path));
     if (rmError) { console.warn("bazaar: slips not removed —", rmError.message); return; }
-    await db.rpc("bazaar_slips_gone", { p_ids: due.map((d) => d.id) });
+    await db.rpc("bazaar_slips_gone", { p_ids: [...new Set(due.map((d) => d.id))] });
   } catch (e) {
     console.warn("bazaar: slip sweep failed —", e instanceof Error ? e.message : e);
   }

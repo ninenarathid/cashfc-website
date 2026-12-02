@@ -190,6 +190,9 @@ create table if not exists public.bazaar_deals (
   pay_name        text,
   hold_until      timestamptz,
   slip_path       text,
+  -- Slips sent before the one in slip_path (a wrong picture replaced): kept
+  -- as long as it is and deleted with it.
+  old_slips       text[] not null default '{}',
   slip_ref        text,
   slip_dup        boolean not null default false,
   slip_gone_at    timestamptz,
@@ -210,6 +213,7 @@ create table if not exists public.bazaar_deals (
   constraint bazaar_deals_two_people check (buyer <> seller)
 );
 -- One live deal per listing per buyer.
+alter table public.bazaar_deals add column if not exists old_slips text[] not null default '{}';
 create unique index if not exists bazaar_deals_one_live on public.bazaar_deals (listing_id, buyer)
   where status in ('asked', 'accepted', 'paid', 'confirmed', 'sent', 'disputed');
 create index if not exists bazaar_deals_listing on public.bazaar_deals (listing_id);
@@ -417,12 +421,15 @@ begin
     if p_event_at is null or p_event_at <= now() then raise exception 'bazaar:event_date'; end if;
     if p_event_at > now() + interval '400 days' then raise exception 'bazaar:event_date'; end if;
     if not coalesce(p_masked, false) then raise exception 'bazaar:mask'; end if;
+    if p_face_value is null then raise exception 'bazaar:face_value'; end if;
     ends := p_event_at;
   else
     ends := now() + interval '30 days';
   end if;
 
   if p_id is null then
+    -- Two tabs posting at once must not both find room under the caps.
+    perform pg_advisory_xact_lock(hashtext('bazaar:seller:' || me::text));
     if (select count(*) from public.bazaar_listings
          where seller = me and status = 'open' and ends_at > now()) >= 10 then
       raise exception 'bazaar:too_many_open';
@@ -522,7 +529,10 @@ declare
   new_id bigint;
 begin
   if char_length(coalesce(p_note, '')) > 300 then raise exception 'bazaar:note'; end if;
-  select * into l from public.bazaar_listings where id = p_listing;
+  -- One buyer's requests are counted one at a time (the cap of three), and
+  -- the listing is read under a share lock, so a close in between is seen.
+  perform pg_advisory_xact_lock(hashtext('bazaar:buyer:' || me::text));
+  select * into l from public.bazaar_listings where id = p_listing for share;
   if not found or l.status <> 'open' or l.ends_at <= now() then raise exception 'bazaar:not_open'; end if;
   if l.seller = me then raise exception 'bazaar:own_listing'; end if;
   if exists (select 1 from public.bazaar_bans b where b.user_id = l.seller) then raise exception 'bazaar:not_open'; end if;
@@ -558,7 +568,13 @@ declare
   d record;
 begin
   select * into d from public.bazaar_deals where id = p_deal for update;
-  if not found or d.status not in ('asked', 'accepted') then return; end if;
+  -- Checked again under the lock: the sweep picked this deal a moment ago,
+  -- and a seller who accepted since has given it a fresh six hours.
+  if not found
+     or not ((d.status = 'accepted' and d.hold_until + interval '15 minutes' < now())
+             or (d.status = 'asked' and d.asked_at < now() - interval '3 days')) then
+    return;
+  end if;
   if d.status = 'accepted' then
     update public.bazaar_listings set held = greatest(held - d.qty, 0), updated_at = now()
      where id = d.listing_id;
@@ -604,7 +620,7 @@ begin
 
   if p_step = 'accept' then
     if not is_seller or d.status <> 'asked' then raise exception 'bazaar:not_now'; end if;
-    if l.status = 'hidden' or l.ends_at <= now() then raise exception 'bazaar:not_open'; end if;
+    if l.status <> 'open' or l.ends_at <= now() then raise exception 'bazaar:not_open'; end if;
     if d.qty > l.qty - l.held - l.sold then raise exception 'bazaar:qty'; end if;
     select * into pay from public.bazaar_payouts where user_id = me;
     if not found then raise exception 'bazaar:payout_first'; end if;
@@ -710,10 +726,14 @@ begin
   end if;
   if ref is not null and ref !~ '^[A-Za-z0-9]{6,64}$' then ref := null; end if;
   if ref is not null then
+    -- Two deals sending the same reference at once: the second waits and sees the first.
+    perform pg_advisory_xact_lock(hashtext('bazaar:slip:' || ref));
     dup := exists (select 1 from public.bazaar_deals x where x.slip_ref = ref and x.id <> p_deal);
   end if;
   update public.bazaar_deals
-     set slip_path = p_path, slip_ref = ref, slip_dup = dup, status = 'paid',
+     set old_slips = case when slip_path is not null and slip_path <> p_path
+                          then old_slips || slip_path else old_slips end,
+         slip_path = p_path, slip_ref = ref, slip_dup = dup, status = 'paid',
          paid_at = coalesce(paid_at, now()), updated_at = now()
    where id = p_deal;
   perform public.bazaar_log(p_deal, case when d.status = 'paid' then 'slip_again' else 'slip' end,
@@ -934,17 +954,20 @@ begin
 end;
 $fn$;
 
--- The slips due to go: for the site's sweep, with the service key only.
+-- The slips due to go, the replaced ones with them: for the site's sweep,
+-- with the service key only. One row a file.
 create or replace function public.bazaar_slips_due(p_limit integer default 50)
 returns table (id bigint, slip_path text)
 language sql stable security definer set search_path = public
 as $fn$
-  select d.id, d.slip_path from public.bazaar_deals d
-   where d.slip_path is not null
-     and d.status in ('done', 'cancelled', 'lapsed', 'declined')
-     and d.closed_at < now() - interval '90 days'
-   order by d.closed_at
-   limit least(greatest(coalesce(p_limit, 50), 1), 200);
+  select due.id, f.path
+    from (select d.id, d.slip_path, d.old_slips from public.bazaar_deals d
+           where (d.slip_path is not null or cardinality(d.old_slips) > 0)
+             and d.status in ('done', 'cancelled', 'lapsed', 'declined')
+             and d.closed_at < now() - interval '90 days'
+           order by d.closed_at
+           limit least(greatest(coalesce(p_limit, 50), 1), 200)) due
+    cross join lateral unnest(array_remove(due.old_slips || due.slip_path, null)) as f(path);
 $fn$;
 
 create or replace function public.bazaar_slips_gone(p_ids bigint[])
@@ -955,9 +978,9 @@ declare
   n integer;
 begin
   update public.bazaar_deals
-     set slip_path = null, slip_gone_at = now()
+     set slip_path = null, old_slips = '{}', slip_gone_at = now()
    where id = any (p_ids)
-     and slip_path is not null
+     and (slip_path is not null or cardinality(old_slips) > 0)
      and status in ('done', 'cancelled', 'lapsed', 'declined')
      and closed_at < now() - interval '90 days';
   get diagnostics n = row_count;

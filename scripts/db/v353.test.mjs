@@ -101,6 +101,8 @@ r = await save(U.m1, { category: "ticket" });
 t.check("a ticket needs its event date", has(r, "bazaar:event_date"), r);
 r = await save(U.m1, { category: "ticket", event: later });
 t.check("and the QR covered", has(r, "bazaar:mask"), r);
+r = await save(U.m1, { category: "ticket", event: later, masked: true });
+t.check("and its face value", has(r, "bazaar:face_value"), r);
 r = await save(U.m1, { category: "ticket", event: later, masked: true, title: "Moonlight Fest zone B2", price: 2500, qty: 2, face: 2800 });
 t.check("a ticket listing goes up", !r.error && r.rows?.[0]?.id > 0, r);
 const ticket = r.rows?.[0]?.id;
@@ -206,6 +208,10 @@ const d2 = r.rows?.[0]?.id;
 await step(U.m1, d2, "accept");
 r = await t.as(U.guest, `select public.bazaar_slip($1, $2, 'ABC123XYZ') as dup`, [d2, `${U.guest}/slip-0002-bbbb.webp`]);
 t.check("a reference seen in another deal is flagged", r.rows?.[0]?.dup === "dup" && (await deal(d2)).slip_dup === true, r);
+r = await t.as(U.guest, `select public.bazaar_slip($1, $2, null) as dup`, [d2, `${U.guest}/slip-0004-dddd.webp`]);
+let D2 = await deal(d2);
+t.check("a slip sent again keeps the first one for the ninety-day sweep",
+  r.rows?.[0]?.dup === "ok" && D2.slip_path.endsWith("slip-0004-dddd.webp") && D2.old_slips.length === 1, { r, D2 });
 r = await t.as(U.admin, `select public.bazaar_ask($1, 1, '') as id`, [ticket]);
 const d3 = r.rows?.[0]?.id;
 await step(U.m1, d3, "accept");
@@ -218,6 +224,14 @@ r = await t.as(U.admin, `select public.bazaar_ask($1, 1, '') as id`, [plush]);
 const d4 = r.rows?.[0]?.id;
 await step(U.m1, d4, "accept");
 await t.sql(`update bazaar_deals set hold_until = now() - interval '1 hour' where id = $1`, [d4]);
+r = await t.as(U.guest, `select public.bazaar_ask($1, 1, '') as id`, [plush]);
+const d6 = r.rows?.[0]?.id;
+await t.sql(`update bazaar_deals set asked_at = now() - interval '4 days' where id = $1`, [d6]);
+await step(U.m1, d6, "accept");
+await t.sql(`select public.bazaar_lapse($1)`, [d6]);
+t.check("a request the sweep picked as stale is not lapsed once the seller has accepted it",
+  (await deal(d6)).status === "accepted", await deal(d6));
+await step(U.guest, d6, "cancel");
 r = await t.as(U.m1, `select public.bazaar_sweep()`);
 t.check("nobody calls the sweep from a browser", r.code === "42501", r);
 r = await t.sql(`select public.bazaar_sweep() as n`);
@@ -312,6 +326,13 @@ r = await t.as("service", `select public.bazaar_slips_gone($1) as n`, [[d1, d2]]
 t.check("and marks only that one gone", r.rows?.[0]?.n === 1 && (await deal(d1)).slip_path === null
   && (await deal(d2)).slip_path !== null, r);
 
+await t.sql(`update bazaar_deals set closed_at = now() - interval '91 days' where id = $1`, [d2]);
+r = await t.as("service", `select * from public.bazaar_slips_due(50) where id = $1`, [d2]);
+t.check("a deal's replaced slip is due with it", r.rows?.length === 2, r);
+r = await t.as("service", `select public.bazaar_slips_gone($1) as n`, [[d2]]);
+D2 = await deal(d2);
+t.check("and both are marked gone", r.rows?.[0]?.n === 1 && D2.slip_path === null && D2.old_slips.length === 0, D2);
+
 t.section("closing");
 r = await t.as(U.m2, `select public.bazaar_ask($1, 1, '') as id`, [ticket]);
 const d5 = r.rows?.[0]?.id;
@@ -320,5 +341,11 @@ t.check("nobody closes somebody else's listing", has(r, "bazaar:not_yours"), r);
 r = await t.as(U.m1, `select public.bazaar_listing_close($1)`, [ticket]);
 t.check("the seller closes it; an unanswered request goes with it",
   !r.error && (await listing(ticket)).status === "closed" && (await deal(d5)).status === "declined", r);
+
+await t.sql(`insert into bazaar_deals (listing_id, seller, buyer, buyer_character, buyer_name, qty, unit_price, total)
+             values ($1, $2, $3, 2001, 'x', 1, 2500, 2500)`, [ticket, U.m1, U.admin]);
+const late = (await t.sql(`select max(id)::int id from bazaar_deals where listing_id = $1 and buyer = $2`, [ticket, U.admin])).rows[0].id;
+r = await step(U.m1, late, "accept");
+t.check("a request that reached a closed listing cannot be accepted", has(r, "bazaar:not_open"), r);
 
 t.done();

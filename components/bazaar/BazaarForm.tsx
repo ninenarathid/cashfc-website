@@ -21,6 +21,8 @@ interface Pic {
   path?: string;
   img?: HTMLImageElement;
   masks: Mask[];
+  /** The picture as it will be uploaded, boxes painted in: what the form shows. */
+  shown?: string;
 }
 
 const toLocalInput = (iso: string) => {
@@ -99,6 +101,17 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
     setPics((p) => [...p, ...added]);
   };
 
+  // The boxes are painted into a copy the form shows, the same way the upload is made.
+  const applyMasks = async (key: string, masks: Mask[]) => {
+    const p = pics.find((x) => x.key === key);
+    if (!p?.img) return;
+    let shown: string | undefined;
+    if (masks.length) {
+      try { shown = URL.createObjectURL((await prepare(p.img, masks)).blob); } catch { /* the boxes still go on at upload */ }
+    }
+    setPics((all) => all.map((x) => (x.key === key ? { ...x, masks, shown } : x)));
+  };
+
   const ticket = category === "ticket";
   const priceN = Number(digits(price));
   const qtyN = Number(digits(qty)) || 0;
@@ -114,6 +127,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
     if (!delivery.length) return errorText({ message: "bazaar:delivery" }, lang);
     if (ticket && (!eventAt || Date.parse(fromLocalInput(eventAt) ?? "") <= Date.now())) return errorText({ message: "bazaar:event_date" }, lang);
     if (ticket && !masked) return errorText({ message: "bazaar:mask" }, lang);
+    if (ticket && !(faceN && faceN >= 1)) return errorText({ message: "bazaar:face_value" }, lang);
     if (editingPayout && !validPromptpay(pp)) return errorText({ message: "bazaar:promptpay" }, lang);
     if (editingPayout && ppName.trim().length < 2) return errorText({ message: "bazaar:account_name" }, lang);
     if (!honest) return say("ติ๊กยืนยันว่าเป็นของนอกเกมและเป็นของคุณจริง", "Tick to confirm it is outside the game and yours.");
@@ -197,11 +211,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
                         aria-label={say(`รูปที่ ${i + 1}: แตะเพื่อจัดการ`, `Photo ${i + 1}: tap for options`)}
                         className="relative aspect-square overflow-hidden rounded-lg border border-line bg-surface hover:border-line-lit">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={p.src} alt="" className="size-full object-cover" />
-                  {p.masks.map((m, j) => (
-                    <span key={j} className="absolute bg-[#0b0d10]"
-                          style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }} />
-                  ))}
+                  <img src={p.shown ?? p.src} alt="" className="size-full object-cover" />
                   {p.masks.length > 0 && <span className="absolute left-1 top-1 rounded-md bg-bg/85 px-1.5 text-label text-ink">{say(`ปิดแล้ว ${p.masks.length}`, `${p.masks.length} covered`)}</span>}
                   {i === 0 && <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-center font-display text-label text-bg">{say("ปก", "Cover")}</span>}
                 </button>
@@ -347,9 +357,9 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
                 {cover && (
                   <>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cover.src} alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-xl" />
+                    <img src={cover.shown ?? cover.src} alt="" className="absolute inset-0 size-full scale-110 object-cover opacity-50 blur-xl" />
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cover.src} alt="" className="absolute inset-0 size-full object-contain" />
+                    <img src={cover.shown ?? cover.src} alt="" className="absolute inset-0 size-full object-contain" />
                   </>
                 )}
                 {!cover && <div className="grid size-full place-items-center text-meta text-muted">{say("รูปปกจะอยู่ตรงนี้", "Your cover goes here")}</div>}
@@ -369,7 +379,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
           <Modal open onOpenChange={(v) => { if (!v) setActing(null); }} title={say("รูปนี้", "This photo")}>
             <div className="flex flex-col gap-2.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={p.src} alt="" className="max-h-56 w-full rounded-lg object-contain" />
+              <img src={p.shown ?? p.src} alt="" className="max-h-56 w-full rounded-lg object-contain" />
               {!first && <button type="button" className={SECONDARY} onClick={() => { setPics([p, ...pics.filter((x) => x !== p)]); setActing(null); }}>{say("ทำเป็นรูปปก", "Make it the cover")}</button>}
               {p.img
                 ? <button type="button" className={SECONDARY} onClick={() => { setActing(null); setMasking(p.key); }}>{say("ปิดบางส่วน (QR บาร์โค้ด ข้อมูลส่วนตัว)", "Cover part (QR, barcode, personal details)")}</button>
@@ -381,7 +391,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
       })()}
       {masking_ && masking_.img && (
         <MaskEditor src={masking_.src} masks={masking_.masks}
-                    onDone={(m) => { setPics(pics.map((p) => (p.key === masking_.key ? { ...p, masks: m } : p))); setMasking(null); if (m.length) setMasked(true); }}
+                    onDone={(m) => { void applyMasks(masking_.key, m); setMasking(null); if (m.length) setMasked(true); }}
                     onClose={() => setMasking(null)} />
       )}
     </main>
@@ -396,13 +406,16 @@ function MaskEditor({ src, masks, onDone, onClose }: {
   const [boxes, setBoxes] = useState<Mask[]>(masks);
   const [draft, setDraft] = useState<Mask | null>(null);
   const area = useRef<HTMLDivElement>(null);
+  const photo = useRef<HTMLImageElement>(null);
   const start = useRef<{ x: number; y: number } | null>(null);
 
   const at = (e: React.PointerEvent) => {
-    const r = area.current!.getBoundingClientRect();
+    // The photo's own box: a frame wider than the photo would put the boxes somewhere else on the upload.
+    const r = (photo.current ?? area.current!).getBoundingClientRect();
     return { x: Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), y: Math.min(1, Math.max(0, (e.clientY - r.top) / r.height)) };
   };
   const down = (e: React.PointerEvent) => {
+    e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
     start.current = at(e);
     setDraft({ ...start.current, w: 0, h: 0 });
@@ -420,16 +433,19 @@ function MaskEditor({ src, masks, onDone, onClose }: {
 
   return (
     <Modal open sticky onOpenChange={(v) => { if (!v) onClose(); }} title={say("ปิดบางส่วนของรูป", "Cover part of the photo")}
-           subtitle={say("ลากนิ้วหรือเมาส์เป็นกล่องทับ QR บาร์โค้ด หรือข้อมูลส่วนตัว", "Drag a box over a QR, barcode or personal details.")} wide>
+           subtitle={say("ลากกล่องทับ QR บาร์โค้ด หรือข้อมูลส่วนตัว", "Drag a box over a QR, barcode or personal details.")} wide>
       <div className="flex flex-col gap-3">
-        <div ref={area} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}
-             className="relative mx-auto w-full touch-none select-none overflow-hidden rounded-lg border border-line">
+        <div className="flex justify-center">
+        {/* data-vaul-no-drag: on a phone the window is a sheet, and a box drawn on the photo must not drag it shut. */}
+        <div ref={area} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} data-vaul-no-drag=""
+             className="relative inline-block touch-none select-none overflow-hidden rounded-lg border border-line">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt="" draggable={false} className="block max-h-[60vh] w-full object-contain" />
+          <img ref={photo} src={src} alt="" draggable={false} className="block h-auto max-h-[60vh] w-auto max-w-full" />
           {[...boxes, ...(draft ? [draft] : [])].map((m, i) => (
             <span key={i} className={`absolute ${i === boxes.length ? "border-2 border-gold bg-[#0b0d10]/80" : "bg-[#0b0d10]"}`}
                   style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }} />
           ))}
+        </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" className={SECONDARY} disabled={!boxes.length} onClick={() => setBoxes(boxes.slice(0, -1))}>{say("ย้อนกล่องล่าสุด", "Undo last box")}</button>
