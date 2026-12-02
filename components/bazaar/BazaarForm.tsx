@@ -11,7 +11,7 @@ import {
 import { loadListing, loadPayout, removePhotos, saveListing, savePayout, upload, whoAmI, type Me, type Payout } from "@/lib/bazaar-db";
 import { linkCard, prepare, readImage, type Mask } from "@/lib/bazaar-image";
 import {
-  FcTag, IconClose, IconPlus, INPUT, LABEL, PRIMARY, SECONDARY, chip, useSay,
+  DANGER, FcTag, IconPlus, INPUT, LABEL, PRIMARY, SECONDARY, WARN, chip, useSay,
 } from "./parts";
 
 /** A picture in the form: one already uploaded (a path), or a new file with its boxes. */
@@ -56,6 +56,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
   const [masked, setMasked] = useState(false);
   const [honest, setHonest] = useState(false);
   const [masking, setMasking] = useState<string | null>(null);
+  const [acting, setActing] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
@@ -192,26 +193,18 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
             <span className={LABEL}>{say("รูป (สูงสุด 6 รูป · รูปแรกเป็นปก และเป็นรูปตอนแชร์ลิงก์)", "Photos (up to 6 · the first is the cover and the shared-link picture)")}</span>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
               {pics.map((p, i) => (
-                <div key={p.key} className="relative aspect-square overflow-hidden rounded-lg border border-line bg-surface">
+                <button key={p.key} type="button" onClick={() => setActing(p.key)}
+                        aria-label={say(`รูปที่ ${i + 1}: แตะเพื่อจัดการ`, `Photo ${i + 1}: tap for options`)}
+                        className="relative aspect-square overflow-hidden rounded-lg border border-line bg-surface hover:border-line-lit">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={p.src} alt="" className="size-full object-cover" />
                   {p.masks.map((m, j) => (
                     <span key={j} className="absolute bg-[#0b0d10]"
                           style={{ left: `${m.x * 100}%`, top: `${m.y * 100}%`, width: `${m.w * 100}%`, height: `${m.h * 100}%` }} />
                   ))}
-                  <button type="button" onClick={() => setPics(pics.filter((x) => x !== p))} aria-label={say("เอารูปออก", "Remove")}
-                          className="absolute right-1 top-1 grid size-8 place-items-center rounded-full bg-bg/85 text-ink"><IconClose className="size-4" /></button>
-                  {i === 0
-                    ? <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-center font-display text-label text-bg">{say("ปก", "Cover")}</span>
-                    : <button type="button" onClick={() => setPics([p, ...pics.filter((x) => x !== p)])}
-                              className="absolute inset-x-0 bottom-0 min-h-8 bg-bg/80 text-label text-ink">{say("ทำเป็นปก", "Make cover")}</button>}
-                  {p.img && (
-                    <button type="button" onClick={() => setMasking(p.key)}
-                            className="absolute left-1 top-1 min-h-8 rounded-md bg-bg/85 px-2 text-label text-ink">
-                      {p.masks.length ? say(`ปิดแล้ว ${p.masks.length}`, `${p.masks.length} covered`) : say("ปิดบางส่วน", "Cover part")}
-                    </button>
-                  )}
-                </div>
+                  {p.masks.length > 0 && <span className="absolute left-1 top-1 rounded-md bg-bg/85 px-1.5 text-label text-ink">{say(`ปิดแล้ว ${p.masks.length}`, `${p.masks.length} covered`)}</span>}
+                  {i === 0 && <span className="absolute inset-x-0 bottom-0 bg-gold py-0.5 text-center font-display text-label text-bg">{say("ปก", "Cover")}</span>}
+                </button>
               ))}
               {pics.length < MAX_PHOTOS && (
                 <button type="button" onClick={() => fileRef.current?.click()}
@@ -222,6 +215,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
                 </button>
               )}
             </div>
+            {pics.length > 0 && <p className="mt-1.5 text-meta text-muted">{say("แตะรูปเพื่อทำเป็นปก ปิดบางส่วน หรือเอาออก", "Tap a photo to make it the cover, cover part of it, or remove it.")}</p>}
             <input ref={fileRef} type="file" accept="image/*" multiple hidden
                    onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }} />
             {ticket && (
@@ -336,7 +330,7 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
                  "It is outside the game (not gil, a game item or popoto), and it is mine to sell.")}
           </label>
 
-          {err && <p className="rounded-lg border border-chili/40 bg-chili/10 p-3 text-ui text-chili">{err}</p>}
+          {err && <p className={WARN}>{err}</p>}
           <button type="button" className={PRIMARY} disabled={busy} onClick={() => void submit()}>
             {busy ? say("กำลังลงประกาศ…", "Posting…") : orig ? say("บันทึก", "Save") : say("ลงประกาศ", "Post it")}
           </button>
@@ -367,6 +361,24 @@ export default function BazaarForm({ editId }: { editId: number | null }) {
         </aside>
       </div>
 
+      {acting && (() => {
+        const p = pics.find((x) => x.key === acting);
+        if (!p) return null;
+        const first = pics[0] === p;
+        return (
+          <Modal open onOpenChange={(v) => { if (!v) setActing(null); }} title={say("รูปนี้", "This photo")}>
+            <div className="flex flex-col gap-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={p.src} alt="" className="max-h-56 w-full rounded-lg object-contain" />
+              {!first && <button type="button" className={SECONDARY} onClick={() => { setPics([p, ...pics.filter((x) => x !== p)]); setActing(null); }}>{say("ทำเป็นรูปปก", "Make it the cover")}</button>}
+              {p.img
+                ? <button type="button" className={SECONDARY} onClick={() => { setActing(null); setMasking(p.key); }}>{say("ปิดบางส่วน (QR บาร์โค้ด ข้อมูลส่วนตัว)", "Cover part (QR, barcode, personal details)")}</button>
+                : <p className="text-meta text-muted">{say("รูปที่อัปโหลดแล้วแก้ไม่ได้ ถ้าต้องปิดเพิ่ม ให้เอาออกแล้วใส่รูปใหม่", "An uploaded photo can't be changed; remove it and add it again to cover more.")}</p>}
+              <button type="button" className={DANGER} onClick={() => { setPics(pics.filter((x) => x !== p)); setActing(null); }}>{say("เอารูปนี้ออก", "Remove this photo")}</button>
+            </div>
+          </Modal>
+        );
+      })()}
       {masking_ && masking_.img && (
         <MaskEditor src={masking_.src} masks={masking_.masks}
                     onDone={(m) => { setPics(pics.map((p) => (p.key === masking_.key ? { ...p, masks: m } : p))); setMasking(null); if (m.length) setMasked(true); }}

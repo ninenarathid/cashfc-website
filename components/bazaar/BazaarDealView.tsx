@@ -15,7 +15,7 @@ import {
 } from "@/lib/bazaar-db";
 import { prepareSlip } from "@/lib/bazaar-image";
 import {
-  DANGER, FcTag, IconChat, IconDownload, IconShield, IconUpload, INPUT, LABEL, PRIMARY, SECONDARY,
+  DANGER, FcTag, IconChat, IconDownload, IconShield, IconUpload, INPUT, LABEL, PRIMARY, SECONDARY, WARN,
   StepBar, TraderStats, chip, useSay,
 } from "./parts";
 
@@ -119,7 +119,18 @@ export default function BazaarDealView({ id }: { id: number }) {
         <div className="font-data text-[22px] font-bold text-gold">{fmtBaht(d.total)}</div>
       </Link>
 
-      <div className="mt-4"><StepBar at={stepOf(d.status, d.disputed_from)} stopped={d.status === "disputed" || ended} /></div>
+      <div className="mt-4">
+        <StepBar at={stepOf(d.status, d.disputed_from)} stopped={d.status === "disputed" || ended} checking={d.status === "paid"} />
+      </div>
+
+      {/* On a phone the chat is a button under the steps, so a question can be asked before paying. */}
+      <div className="mt-3 md:hidden">
+        <button type="button" className={`${SECONDARY} w-full`} onClick={() => setChatOpen(!chatOpen)} aria-expanded={chatOpen}>
+          <IconChat /> {say(`แชทกับ${role === "seller" ? "ผู้ซื้อ" : "ผู้ขาย"}`, `Chat with the ${role === "seller" ? "buyer" : "seller"}`)}
+          {msgs.length > 0 && <span className="rounded-full bg-line px-1.5 font-data text-label">{msgs.length}</span>}
+        </button>
+        {chatOpen && <div className="mt-3"><Chat id={id} msgs={msgs} meUid={me.uid} otherName={otherName} reload={load} /></div>}
+      </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
         <section className="min-w-0 rounded-xl border border-line bg-card p-4">
@@ -144,11 +155,7 @@ export default function BazaarDealView({ id }: { id: number }) {
         </section>
 
         <div className="min-w-0">
-          <button type="button" className={`${SECONDARY} mb-3 w-full md:hidden`} onClick={() => setChatOpen(!chatOpen)}>
-            <IconChat /> {say(`แชทกับ${role === "seller" ? "ผู้ซื้อ" : "ผู้ขาย"}`, `Chat with the ${role === "seller" ? "buyer" : "seller"}`)}
-            {msgs.length > 0 && <span className="rounded-full bg-line px-1.5 font-data text-label">{msgs.length}</span>}
-          </button>
-          <div className={`${chatOpen ? "" : "hidden"} md:block`}>
+          <div className="hidden md:block">
             <Chat id={id} msgs={msgs} meUid={me.uid} otherName={otherName} reload={load} />
           </div>
           <details className="mt-3 rounded-xl border border-line bg-card px-3 py-2">
@@ -189,7 +196,7 @@ function ActionBox({ d, l, role, now, busy, other, otherName, act, reload, myRat
   const { lang, say } = useSay();
   const H = ({ children }: { children: React.ReactNode }) => <h2 className="font-display text-[18px] font-medium">{children}</h2>;
   const P = ({ children, tone }: { children: React.ReactNode; tone?: "gold" | "chili" }) =>
-    <p className={`mt-1 text-ui leading-relaxed ${tone === "gold" ? "text-gold" : tone === "chili" ? "text-chili" : "text-muted"}`}>{children}</p>;
+    <p className={tone === "chili" ? `mt-2 ${WARN}` : `mt-1 text-ui leading-relaxed ${tone === "gold" ? "text-gold" : "text-muted"}`}>{children}</p>;
 
   if (d.status === "disputed") {
     return (
@@ -227,13 +234,11 @@ function ActionBox({ d, l, role, now, busy, other, otherName, act, reload, myRat
           <H>{say("ผู้ซื้อแนบสลิปแล้ว · เช็กเงินเข้า", "The buyer sent a slip · check your account")}</H>
           <P tone="gold">{say("เปิดแอปธนาคารดูว่ายอดเข้าจริงก่อน อย่าดูจากสลิปอย่างเดียว สลิปปลอมทำได้ง่าย", "Open your bank app and see the money arrive. Don't trust the slip alone; slips are easy to fake.")}</P>
           {d.slip_dup && <P tone="chili">{say("สลิปนี้มีเลขอ้างอิงซ้ำกับดีลอื่น ระวังเป็นพิเศษ", "This slip's reference was used in another deal. Be careful.")}</P>}
-          <SlipImage path={d.slip_path} />
-          <div className="mt-3 flex flex-col gap-2 sm:flex-row">
-            <button type="button" className={`${PRIMARY} flex-1`} disabled={busy} onClick={() => void act("confirm")}>
-              {say(`เงินเข้าแล้ว ${fmtBaht(d.total)}`, `${fmtBaht(d.total)} arrived`)}
-            </button>
-          </div>
+          <button type="button" className={`${PRIMARY} mt-3 w-full`} disabled={busy} onClick={() => void act("confirm")}>
+            {say(`เงินเข้าแล้ว ${fmtBaht(d.total)}`, `${fmtBaht(d.total)} arrived`)}
+          </button>
           <P>{say("ยังไม่เข้า? คุยในแชทก่อน ถ้าไม่ได้ข้อสรุปกด \"มีปัญหา\" ด้านล่าง", "Not there? Talk in the chat, and press \"Problem\" below if it doesn't clear up.")}</P>
+          <SlipImage path={d.slip_path} small />
         </>
       );
     case "send":
@@ -307,7 +312,15 @@ function PayBox({ d, meUid, reload }: { d: Deal; meUid: string; reload: () => Pr
                `Pay and send the slip by ${fmtClock(d.hold_until!)} (${hoursLeft} h left), or it goes to someone else.`)}
         </p>
       )}
-      <div className="mt-3 flex flex-wrap items-start gap-4">
+      <div className="mt-3 flex flex-col gap-4 sm:flex-row-reverse sm:items-start sm:justify-end">
+        <div className="min-w-[180px] flex-1">
+          <div className="text-ui text-muted">{say("ยอดที่ต้องโอน", "Amount")}</div>
+          <div className="font-data text-[30px] font-bold leading-tight text-gold">{fmtBaht(d.total, true)}</div>
+          <div className="mt-3 text-ui text-muted">{say("แอปธนาคารต้องขึ้นชื่อ", "Your bank app must show the name")}</div>
+          <div className="text-lead font-semibold">{d.pay_name}</div>
+          <div className="mt-1 font-data text-ui text-muted">PromptPay {d.pay_to ? fmtPromptpay(d.pay_to) : ""}</div>
+          <p className={`mt-2 ${WARN}`}>{say("ชื่อไม่ตรง อย่าโอน กด \"มีปัญหา\" แทน", "If the name doesn't match, don't pay: press \"Problem\".")}</p>
+        </div>
         <div className="w-[176px] shrink-0">
           {qr && (
             <svg viewBox={`0 0 ${qr.size} ${qr.size}`} className="w-full rounded-lg bg-white" shapeRendering="crispEdges" role="img"
@@ -317,14 +330,6 @@ function PayBox({ d, meUid, reload }: { d: Deal; meUid: string; reload: () => Pr
           )}
           <button type="button" className={`${SECONDARY} mt-2 w-full`} onClick={saveQr}><IconDownload /> {say("บันทึก QR", "Save QR")}</button>
           <p className="mt-1 text-meta text-muted">{say("โอนจากมือถือเครื่องนี้: บันทึกแล้วเปิดในแอปธนาคาร \"สแกนจากรูป\"", "Paying from this phone? Save it and use \"scan from photo\" in your bank app.")}</p>
-        </div>
-        <div className="min-w-[180px] flex-1">
-          <div className="text-ui text-muted">{say("ยอดที่ต้องโอน", "Amount")}</div>
-          <div className="font-data text-[30px] font-bold leading-tight text-gold">{fmtBaht(d.total, true)}</div>
-          <div className="mt-3 text-ui text-muted">{say("แอปธนาคารต้องขึ้นชื่อ", "Your bank app must show the name")}</div>
-          <div className="text-lead font-semibold">{d.pay_name}</div>
-          <div className="mt-1 font-data text-ui text-muted">PromptPay {d.pay_to ? fmtPromptpay(d.pay_to) : ""}</div>
-          <p className="mt-2 text-ui text-chili">{say("ชื่อไม่ตรง อย่าโอน กด \"มีปัญหา\" แทน", "If the name doesn't match, don't pay: press \"Problem\".")}</p>
         </div>
       </div>
       <SlipUpload d={d} meUid={meUid} reload={reload} />
@@ -383,7 +388,7 @@ function SlipUpload({ d, meUid, reload, again = false }: { d: Deal; meUid: strin
   );
 }
 
-function SlipImage({ path }: { path: string | null }) {
+function SlipImage({ path, small = false }: { path: string | null; small?: boolean }) {
   const { say } = useSay();
   const [url, setUrl] = useState<string | null>(null);
   useEffect(() => { if (path) void slipUrl(path).then(setUrl); }, [path]);
@@ -391,7 +396,8 @@ function SlipImage({ path }: { path: string | null }) {
   return url
     ? <a href={url} target="_blank" rel="noreferrer" className="mt-3 block">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={url} alt={say("สลิป", "Slip")} className="max-h-80 rounded-lg border border-line object-contain" />
+        <img src={url} alt={say("สลิป", "Slip")} className={`${small ? "max-h-48" : "max-h-80"} rounded-lg border border-line object-contain`} />
+        {small && <span className="mt-1 block text-meta text-muted">{say("แตะเพื่อดูสลิปเต็ม", "Tap to see the whole slip")}</span>}
       </a>
     : <p className="mt-3 text-meta text-muted">{say("กำลังโหลดสลิป…", "Loading the slip…")}</p>;
 }
@@ -424,7 +430,7 @@ function RateBox({ d, mine, reload }: { d: Deal; mine?: Rating; reload: () => Pr
     return (
       <>
         <h2 className="font-display text-[18px] font-medium">{say("จบดีลแล้ว ขอบคุณที่ซื้อขายกัน", "Done. Thanks for trading.")}</h2>
-        <p className="mt-1 text-ui text-muted">{say("คุณให้คะแนนแล้ว:", "Your rating:")} <b className={mine.good ? "text-jade" : "text-chili"}>{mine.good ? say("ถูกใจ", "Good") : say("ไม่ถูกใจ", "Bad")}</b></p>
+        <p className="mt-1 text-ui text-muted">{say("คุณให้คะแนนแล้ว:", "Your rating:")} <b className={mine.good ? "text-jade" : "text-ink"}>{mine.good ? say("ถูกใจ", "Good") : say("ไม่ถูกใจ", "Bad")}</b></p>
       </>
     );
   }

@@ -728,9 +728,9 @@ returns bigint
 language plpgsql security definer set search_path = public
 as $fn$
 declare
-  me uuid := public.bazaar_me();
-  d record;
   judge boolean := public.bazaar_judge();
+  me uuid := case when judge then auth.uid() else public.bazaar_me() end;
+  d record;
   v_body text := btrim(coalesce(p_body, ''));
   new_id bigint;
 begin
@@ -898,6 +898,8 @@ as $fn$
 declare
   n integer := 0;
   i bigint;
+  lid bigint;
+  q integer;
 begin
   -- Holds that ran out, and requests nobody answered in three days.
   for i in select id from public.bazaar_deals
@@ -914,13 +916,17 @@ begin
             where d.status = 'sent'
               and now() > greatest(d.sent_at + interval '7 days', l.event_at + interval '48 hours')
             order by d.id limit 200 loop
-    update public.bazaar_listings l
-       set held = greatest(l.held - d.qty, 0), sold = l.sold + d.qty, updated_at = now()
-      from public.bazaar_deals d where d.id = i and l.id = d.listing_id;
+    -- Still 'sent' when it is written: a dispute raised a moment ago wins.
     update public.bazaar_deals set status = 'done', done_at = now(), closed_at = now(), updated_at = now()
-     where id = i;
-    insert into public.bazaar_events (deal_id, actor, what) values (i, null, 'done_by_clock');
-    n := n + 1;
+     where id = i and status = 'sent'
+    returning listing_id, qty into lid, q;
+    if found then
+      update public.bazaar_listings
+         set held = greatest(held - q, 0), sold = sold + q, updated_at = now()
+       where id = lid;
+      insert into public.bazaar_events (deal_id, actor, what) values (i, null, 'done_by_clock');
+      n := n + 1;
+    end if;
   end loop;
   update public.bazaar_listings set status = 'closed', updated_at = now()
    where status = 'open' and ends_at <= now();

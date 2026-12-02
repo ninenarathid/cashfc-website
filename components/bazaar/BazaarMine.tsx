@@ -59,7 +59,7 @@ export default function BazaarMine() {
             {l && <img src={photoUrl(l.photos[0])} alt="" className="size-full object-cover" loading="lazy" />}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-read">{l?.title ?? `#${d.listing_id}`}</div>
+            <div className="line-clamp-2 text-read leading-snug">{l?.title ?? `#${d.listing_id}`}</div>
             <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-meta text-muted">
               <span>{role === "seller" ? say("ขายให้", "Selling to") : say("ซื้อจาก", "Buying from")}</span>
               <span className="text-ink">{role === "seller" ? d.buyer_name : l?.seller_name ?? ""}</span>

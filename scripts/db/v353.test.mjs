@@ -223,6 +223,16 @@ t.check("nobody calls the sweep from a browser", r.code === "42501", r);
 r = await t.sql(`select public.bazaar_sweep() as n`);
 t.check("the sweep lets a lapsed hold go", r.rows[0].n >= 1 && (await deal(d4)).status === "lapsed" && (await listing(plush)).held === 0, r);
 t.check("both sides are told", (await bells(U.admin, "bazaar_lapse")) >= 1 && (await bells(U.m1, "bazaar_lapse")) >= 1);
+await step(U.m1, d2, "confirm");
+await step(U.m1, d2, "sent");
+await t.sql(`update bazaar_deals set sent_at = now() - interval '8 days' where id = $1`, [d2]);
+await t.sql(`select public.bazaar_sweep()`);
+t.check("a sent ticket is not closed by the clock before two days after its event", (await deal(d2)).status === "sent");
+await t.sql(`update bazaar_listings set event_at = now() - interval '3 days' where id = $1`, [ticket]);
+const soldBefore = (await listing(ticket)).sold;
+await t.sql(`select public.bazaar_sweep()`);
+t.check("after that the clock closes it, held → sold",
+  (await deal(d2)).status === "done" && (await listing(ticket)).sold === soldBefore + 1);
 
 t.section("a dispute and its judges");
 r = await step(U.m2, d1, "dispute", "บัตรปลอม เข้างานไม่ได้");
@@ -231,18 +241,21 @@ t.check("the seller and the judges are told", (await bells(U.m1, "bazaar_dispute
 r = await t.as(U.m2, `select public.bazaar_settle($1, 'refund', 'x')`, [d1]);
 t.check("a member cannot settle", has(r, "bazaar:judges_only"), r);
 await t.sql(`update profiles set is_staff = true where id = $1`, [U.nochar]);
+const soldPre = (await listing(ticket)).sold;
 r = await t.as(U.nochar, `select count(*)::int n from bazaar_deals`);
 t.check("Staff read every deal", r.rows?.[0]?.n >= 4, r);
 r = await t.as(U.nochar, `select public.bazaar_settle($1, 'refund', 'ผู้ขายคืนเงินแล้ว')`, [d1]);
 L = await listing(ticket);
-t.check("Staff settle: undone, the two tickets back", !r.error && (await deal(d1)).status === "cancelled" && L.sold === 0, { r, L });
+t.check("Staff settle: undone, the two tickets back", !r.error && (await deal(d1)).status === "cancelled" && L.sold === soldPre - 2, { r, L });
+r = await t.as(U.nochar, `select public.bazaar_say($1, 'Staff here, looking at it')`, [d1]);
+t.check("Staff talk in a deal without a character of their own", !r.error, r);
 await t.sql(`update profiles set is_staff = false where id = $1`, [U.nochar]);
 
 t.section("the chat");
 r = await t.as(U.guest, `select public.bazaar_say($1, 'hello')`, [d2]);
 t.check("the buyer talks", !r.error, r);
 await t.as(U.guest, `select public.bazaar_say($1, 'again')`, [d2]);
-t.check("told once until read", (await bells(U.m1, "bazaar_talk")) === 1);
+t.check("told once until read", (await t.sql(`select count(*)::int n from notifications where recipient = $1 and kind = 'bazaar_talk' and body = $2`, [U.m1, String(d2)])).rows[0].n === 1);
 r = await t.as(U.m2, `select public.bazaar_say($1, 'butting in')`, [d2]);
 t.check("a stranger cannot talk in it", has(r, "bazaar:not_yours"), r);
 r = await t.as(U.m2, `select count(*)::int n from bazaar_messages where deal_id = $1`, [d2]);

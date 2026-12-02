@@ -14,7 +14,7 @@ import {
   ask, closeListing, loadDealsForListing, loadListing, loadTraders, report, step, whoAmI, type Me,
 } from "@/lib/bazaar-db";
 import {
-  DANGER, FcTag, IconEdit, IconFlag, IconLink, IconShield, INPUT, LABEL, NewTag, PRIMARY, SECONDARY,
+  DANGER, FcTag, IconEdit, IconFlag, IconLink, IconShield, INPUT, LABEL, NewTag, PRIMARY, SECONDARY, WARN,
   TraderStats, chip, copyText, useSay,
 } from "./parts";
 
@@ -107,7 +107,7 @@ export default function BazaarListingView(
         <Link href="/market" className="hover:text-ink">{say("ตลาดนัด", "Flea market")}</Link> › {categoryLabel(l.category, lang)}
       </nav>
       {l.status === "hidden" && (
-        <div className="mb-3 rounded-lg border border-chili/40 bg-chili/10 p-3 text-ui text-chili">
+        <div className={`mb-3 ${WARN}`}>
           {say("ประกาศนี้ถูกซ่อนรอแอดมินตรวจ คนอื่นมองไม่เห็น", "This listing is hidden for an admin to look at. Nobody else can see it.")}
         </div>
       )}
@@ -140,48 +140,15 @@ export default function BazaarListingView(
             {l.face_value != null && <span className="text-ui text-muted">{say("ราคาหน้าบัตร", "Face value")} {fmtBaht(l.face_value)}</span>}
           </div>
           <div className="mt-3 flex gap-2">
-            {buyButton() ?? (mineAsSeller && l.status === "open"
-              ? <Link href={`/market/new?edit=${l.id}`} className={`${PRIMARY} flex-1`}><IconEdit /> {say("แก้ไขประกาศ", "Edit listing")}</Link>
-              : null)}
-            <button type="button" className={SECONDARY} onClick={share}><IconLink /> {say("คัดลอกลิงก์", "Copy link")}</button>
+            {buyButton()}
+            <button type="button" className={`${SECONDARY} ${mineAsSeller ? "flex-1" : ""}`} onClick={share}><IconLink /> {say("คัดลอกลิงก์", "Copy link")}</button>
           </div>
           {!mineAsSeller && !myDeal && open && (
             <p className="mt-1.5 text-meta text-muted">{say("กดแล้วเลือกจำนวน จากนั้นรอผู้ขายตอบรับ ยังไม่ต้องโอนเงิน", "Pick how many, then wait for the seller to accept. No money yet.")}</p>
           )}
 
-          <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-read">
-            {l.event_at && <><dt className="text-muted">{say("วันงาน", "Event")}</dt><dd>{fmtDay(l.event_at, lang, true)} <span className="text-meta text-muted">{say("(ปิดประกาศเองตอนเริ่มงาน)", "(closes when it starts)")}</span></dd></>}
-            <dt className="text-muted">{say("มี", "Available")}</dt>
-            <dd>{remaining} / {l.qty} {l.qty > 1 && remaining > 1 && <span className="text-meta text-muted">{say("(ซื้อทีละกี่ชิ้นก็ได้)", "(buy any number)")}</span>}</dd>
-            <dt className="text-muted">{say("ส่งของ", "Delivery")}</dt><dd>{l.delivery.map((d) => deliveryLabel(d, lang)).join(" · ")}</dd>
-          </dl>
-
-          <div className="mt-4 flex gap-3 rounded-xl border border-line bg-card p-3">
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-1.5">
-                <Link href={`/member/${l.seller_character}`} className="font-display font-medium hover:underline">{l.seller_name}</Link>
-                <FcTag character={l.seller_character} />
-                {trader && trader.sold === 0 && <NewTag />}
-              </div>
-              <TraderStats t={trader ?? undefined} />
-            </div>
-          </div>
-
-          <div className="mt-3 rounded-xl border border-jade/40 bg-jade/5 p-3 text-ui leading-relaxed">
-            <div className="flex items-center gap-1.5 font-semibold text-jade"><IconShield /> {say("ซื้อให้ปลอดภัย", "Buy safely")}</div>
-            {say("โอนเฉพาะ QR ที่เว็บให้หลังผู้ขายรับดีล ชื่อบัญชีในแอปธนาคารต้องตรงกับที่เว็บบอก ใครให้โอนบัญชีอื่นในแชท อย่าโอน",
-                 "Pay only by the QR the site shows once the seller accepts; the name in your bank app must match the one shown. If anyone asks you to pay another account in chat, don't.")}
-          </div>
-
-          {l.details && (
-            <section className="mt-4">
-              <h2 className="font-display text-title">{say("รายละเอียด", "Details")}</h2>
-              <p className="mt-1.5 whitespace-pre-wrap break-words text-read leading-relaxed text-ink/90">{l.details}</p>
-            </section>
-          )}
-
           {mineAsSeller && (
-            <section className="mt-5 rounded-xl border border-gold/40 bg-gold/5 p-3">
+            <section className="mt-4 rounded-xl border border-gold/40 bg-gold/5 p-3">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="mr-auto font-display text-title">{say("ประกาศของคุณ", "Your listing")}</h2>
                 {l.status === "open" && <Link href={`/market/new?edit=${l.id}`} className={SECONDARY}><IconEdit /> {say("แก้ไข", "Edit")}</Link>}
@@ -220,6 +187,41 @@ export default function BazaarListingView(
                   </ul>
                 </>
               )}
+            </section>
+          )}
+
+          <dl className="mt-3 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-read">
+            {l.event_at && <><dt className="text-muted">{say("วันงาน", "Event")}</dt><dd>{fmtDay(l.event_at, lang, true)} <span className="text-meta text-muted">{say("(ปิดประกาศเองตอนเริ่มงาน)", "(closes when it starts)")}</span></dd></>}
+            <dt className="text-muted">{say("เหลือ", "Left")}</dt>
+            <dd>
+              {say(`ซื้อได้ ${remaining} จาก ${l.qty}`, `${remaining} of ${l.qty} to buy`)}
+              {l.held > 0 && <span className="text-meta text-muted"> · {say(`จองแล้ว ${l.held}`, `${l.held} reserved`)}</span>}
+              {l.sold > 0 && <span className="text-meta text-muted"> · {say(`ขายแล้ว ${l.sold}`, `${l.sold} sold`)}</span>}
+            </dd>
+            <dt className="text-muted">{say("ส่งของ", "Delivery")}</dt><dd>{l.delivery.map((d) => deliveryLabel(d, lang)).join(" · ")}</dd>
+          </dl>
+
+          <div className="mt-4 flex gap-3 rounded-xl border border-line bg-card p-3">
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <Link href={`/member/${l.seller_character}`} className="font-display font-medium hover:underline">{l.seller_name}</Link>
+                <FcTag character={l.seller_character} />
+                {trader && trader.sold === 0 && <NewTag />}
+              </div>
+              <TraderStats t={trader ?? undefined} />
+            </div>
+          </div>
+
+          {!mineAsSeller && <div className="mt-3 rounded-xl border border-jade/40 bg-jade/5 p-3 text-ui leading-relaxed">
+            <div className="flex items-center gap-1.5 font-semibold text-jade"><IconShield /> {say("ซื้อให้ปลอดภัย", "Buy safely")}</div>
+            {say("โอนเฉพาะ QR ที่เว็บให้หลังผู้ขายรับดีล ชื่อบัญชีในแอปธนาคารต้องตรงกับที่เว็บบอก ใครให้โอนบัญชีอื่นในแชท อย่าโอน",
+                 "Pay only by the QR the site shows once the seller accepts; the name in your bank app must match the one shown. If anyone asks you to pay another account in chat, don't.")}
+          </div>}
+
+          {l.details && (
+            <section className="mt-4">
+              <h2 className="font-display text-title">{say("รายละเอียด", "Details")}</h2>
+              <p className="mt-1.5 whitespace-pre-wrap break-words text-read leading-relaxed text-ink/90">{l.details}</p>
             </section>
           )}
 
@@ -288,7 +290,7 @@ function BuySheet({ l, me, onClose }: { l: Listing; me: Me | null; onClose: () =
           </label>
           <p className="text-ui text-muted">{say("กดแล้วรอผู้ขายตอบรับก่อน ยังไม่ต้องโอนเงิน เมื่อผู้ขายรับดีล เว็บจะแสดง QR ให้โอนภายใน 6 ชั่วโมง",
             "Then wait for the seller. No money yet: once they accept, the site shows a QR to pay within 6 hours.")}</p>
-          {err && <p className="text-ui text-chili">{err}</p>}
+          {err && <p className={WARN}>{err}</p>}
           <button type="button" className={PRIMARY} disabled={busy} onClick={() => void go()}>{busy ? "…" : say("ส่งคำขอซื้อ", "Send request")}</button>
         </div>
       )}
