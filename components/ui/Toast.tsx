@@ -9,6 +9,7 @@ import { RARE_INVENTORY, type RareTier } from "@/lib/popoto-rare";
 import PrizeToast from "@/components/ui/PrizeToast";
 import WalletToast, { aquaReady, type AquaArt } from "@/components/ui/WalletToast";
 import { useLang } from "@/lib/i18n";
+import { pressOnly, swipeLeft, TOAST_HANDS } from "@/components/ui/toastSwipe";
 
 /**
  * What just happened, while you are still standing here.
@@ -192,6 +193,7 @@ function ActiveToastHost() {
       ) : (
         <Radix.Root key={it.id} duration={LINGER}
                     onOpenChange={(open) => { if (!open) close(it.id); }}
+                    {...swipeLeft(() => close(it.id))}
                     /*
                      * Tinted and edged in the site's accent rather than dressed
                      * as another card. Everything on this site is a panel with
@@ -210,7 +212,7 @@ function ActiveToastHost() {
                         it.tone === "good" ? "var(--color-jade)" : "var(--color-accent)"
                       } 10%, var(--color-surface))`,
                     }}
-                    className={`toast-slide flex items-center gap-3.5 rounded-2xl border-2 border-l-[6px] p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ${
+                    className={`toast-slide ${TOAST_HANDS} flex items-center gap-3.5 rounded-2xl border-2 border-l-[6px] p-4 shadow-[0_16px_40px_-12px_rgba(0,0,0,0.7)] ring-1 ${
                       it.tone === "good"
                         ? "border-jade/70 border-l-jade ring-jade/25"
                         : "border-accent/70 border-l-accent ring-accent/25"
@@ -247,7 +249,7 @@ function ActiveToastHost() {
               // that appeared by itself is a guess, and this is the one thing
               // in it anybody is meant to press.
               <Radix.Action asChild altText={t("notif.open")}>
-                <Link href={it.href} onClick={() => close(it.id)}
+                <Link href={it.href} onClick={() => close(it.id)} {...pressOnly}
                       className={`mt-1 inline-block text-ui no-underline hover:underline ${
                         it.tone === "good" ? "text-jade" : "text-accent"}`}>
                   {t("notif.open")} &rarr;
@@ -256,8 +258,9 @@ function ActiveToastHost() {
             )}
           </div>
 
-          <Radix.Close aria-label="Close"
-                       className="shrink-0 self-start rounded-md px-1.5 text-lead text-muted hover:text-ink">
+          {/* 44px to press around a mark that stays its size (see PrizeToast). */}
+          <Radix.Close aria-label="Close" {...pressOnly}
+                       className="-mr-2.5 -mt-2.5 grid size-11 shrink-0 place-items-center self-start rounded-lg text-lead text-muted hover:text-ink">
             ✕
           </Radix.Close>
         </Radix.Root>
@@ -311,7 +314,8 @@ function RareToast({ it, onClose }: { it: Shown; onClose: () => void }) {
   return (
     <Radix.Root duration={LINGER_RARE}
                 onOpenChange={(open) => { if (!open) onClose(); }}
-                className="toast-rare relative rounded-2xl p-[2.5px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform">
+                {...swipeLeft(onClose)}
+                className={`toast-rare ${TOAST_HANDS} relative rounded-2xl p-[2.5px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform`}>
       {/* The foil edge: a layer under everything rather than a border, because
           a border cannot hold a gradient that moves. */}
       <span aria-hidden className="toast-foil absolute inset-0 rounded-2xl" />
@@ -377,7 +381,7 @@ function RareToast({ it, onClose }: { it: Shown; onClose: () => void }) {
                 a word you may take or leave; this is the whole point of the
                 card, and there is a parcel with your name on it at the end of
                 it. */}
-            <Link href={it.href || RARE_INVENTORY} onClick={onClose}
+            <Link href={it.href || RARE_INVENTORY} onClick={onClose} {...pressOnly}
                   className="rare-ultra-chip mt-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2 pr-3 text-ui font-semibold text-[#3d2c06] no-underline">
               <GiftIcon size={15} />
               {t("rare.openInInventory")} &rarr;
@@ -385,8 +389,8 @@ function RareToast({ it, onClose }: { it: Shown; onClose: () => void }) {
           </Radix.Action>
         </div>
 
-        <Radix.Close aria-label="Close"
-                     className="relative shrink-0 self-start rounded-md px-1.5 text-lead text-gold/70 hover:text-gold">
+        <Radix.Close aria-label="Close" {...pressOnly}
+                     className="relative -mr-2.5 -mt-2.5 grid size-11 shrink-0 place-items-center self-start rounded-lg text-lead text-gold/70 hover:text-gold">
           ✕
         </Radix.Close>
       </div>

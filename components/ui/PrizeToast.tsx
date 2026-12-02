@@ -7,6 +7,7 @@ import { useLang } from "@/lib/i18n";
 import { TIER_FX, TIER_LOOK, type RareTier } from "@/lib/popoto-rare";
 import { PRIZE_INVENTORY } from "@/lib/prizes";
 import type { ToastRequest } from "@/components/ui/Toast";
+import { pressOnly, swipeLeft, TOAST_HANDS } from "@/components/ui/toastSwipe";
 
 /** R, SR or UR, on the corner of the picture. The shelf's chip, standing alone. */
 function TierChip({ tier }: { tier: RareTier }) {
@@ -79,7 +80,8 @@ export default function PrizeToast(
   return (
     <Radix.Root duration={linger}
                 onOpenChange={(open) => { if (!open) onClose(); }}
-                className={`relative rounded-2xl p-[2.5px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform ${
+                {...swipeLeft(onClose)}
+                className={`${TOAST_HANDS} relative rounded-2xl p-[2.5px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform ${
                   ultra ? "toast-rare rare-shake-sm" : ""}`}
                 style={ultra ? undefined
                   : { background: `linear-gradient(135deg, ${hue}, ${hue}44, ${hue})` }}>
@@ -155,7 +157,7 @@ export default function PrizeToast(
             {/* A button rather than a word. The ordinary toast's link is one
                 you may take or leave; there is something with your name on it
                 at the end of this one. */}
-            <Link href={it.href || PRIZE_INVENTORY} onClick={onClose}
+            <Link href={it.href || PRIZE_INVENTORY} onClick={onClose} {...pressOnly}
                   className={`mt-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2.5 pr-3 text-ui font-semibold no-underline ${
                     ultra ? "rare-ultra-chip text-[#3d2c06]" : ""}`}
                   style={ultra ? undefined : {
@@ -167,8 +169,10 @@ export default function PrizeToast(
           </Radix.Action>
         </div>
 
-        <Radix.Close aria-label="Close"
-                     className="relative shrink-0 self-start rounded-md px-1.5 text-lead opacity-70 hover:opacity-100"
+        {/* A thumb's worth to press (44px) around a mark that stays the size
+            it was, pulled into the card's padding so the card does not grow. */}
+        <Radix.Close aria-label="Close" {...pressOnly}
+                     className="relative -mr-2.5 -mt-2.5 grid size-11 shrink-0 place-items-center self-start rounded-lg text-lead opacity-70 hover:opacity-100"
                      style={{ color: hue }}>
           ✕
         </Radix.Close>

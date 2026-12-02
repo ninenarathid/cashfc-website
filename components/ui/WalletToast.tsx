@@ -6,6 +6,7 @@ import * as Radix from "@radix-ui/react-toast";
 import { useLang } from "@/lib/i18n";
 import { WALLET, WALLET_COLOR } from "@/lib/wallet";
 import type { ToastRequest } from "@/components/ui/Toast";
+import { pressOnly, swipeLeft } from "@/components/ui/toastSwipe";
 
 /**
  * Aqua, arriving with the money. See v91.
@@ -162,7 +163,8 @@ export default function WalletToast(
      */
     <Radix.Root duration={linger}
                 onOpenChange={(open) => { if (!open) onClose(); }}
-                className="pointer-events-none relative flex min-h-[var(--aqua-h)] flex-col justify-end [--aqua-h:176px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform sm:[--aqua-h:228px]">
+                {...swipeLeft(onClose)}
+                className="pointer-events-none relative flex touch-pan-y select-none min-h-[var(--aqua-h)] flex-col justify-end [--aqua-h:176px] data-[swipe=end]:translate-x-[var(--radix-toast-swipe-end-x)] data-[state=closed]:opacity-0 data-[swipe=move]:translate-x-[var(--radix-toast-swipe-move-x)] data-[swipe=cancel]:translate-x-0 data-[swipe=cancel]:transition-transform sm:[--aqua-h:228px]">
 
       {/* The gold edge, which is the card's and not the root's now that the
           root is mostly empty air. */}
@@ -198,7 +200,7 @@ export default function WalletToast(
               {it.text}
             </Radix.Title>
             <Radix.Action asChild altText={cta}>
-              <Link href={it.href || WALLET} onClick={onClose}
+              <Link href={it.href || WALLET} onClick={onClose} {...pressOnly}
                     className="mt-2 inline-flex items-center gap-1.5 rounded-full py-1 pl-2.5 pr-3 text-ui font-semibold no-underline shadow-[0_2px_10px_rgba(0,0,0,.35)] transition-[filter] hover:brightness-110"
                     style={{ background: `linear-gradient(135deg, ${hue}, ${hue}b3)`,
                              color: "#1b1005" }}>
@@ -207,8 +209,9 @@ export default function WalletToast(
             </Radix.Action>
           </div>
 
-          <Radix.Close aria-label="Close"
-                       className="absolute right-2 top-2 rounded-md px-1.5 text-lead opacity-70 hover:opacity-100"
+          {/* 44px to press around a mark that stays where it was. */}
+          <Radix.Close aria-label="Close" {...pressOnly}
+                       className="absolute right-0 top-0 grid size-11 place-items-center rounded-lg text-lead opacity-70 hover:opacity-100"
                        style={{ color: hue }}>
             ✕
           </Radix.Close>
