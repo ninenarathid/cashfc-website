@@ -91613,7 +91613,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 4.91,
+    "phase": 2,
+    "pulls": 56,
+    "last": "2026-12-03",
+    "last_ts": 1796315804
+   }
+  ]
  },
  "48097900": {
   "current": {
@@ -92413,7 +92426,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 4.91,
+    "phase": 2,
+    "pulls": 56,
+    "last": "2026-12-03",
+    "last_ts": 1796315804
+   }
+  ]
  },
  "45513833": {
   "_status": "none",
@@ -93880,7 +93906,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1075,
+    "name": "The Epic of Alexander",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 50.86,
+    "phase": 4,
+    "pulls": 71,
+    "last": "2026-12-03",
+    "last_ts": 1796317916
+   }
+  ]
  },
  "43284378": {
   "current": {
@@ -95021,7 +95060,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 4.91,
+    "phase": 2,
+    "pulls": 56,
+    "last": "2026-12-03",
+    "last_ts": 1796315804
+   }
+  ]
  },
  "39752663": {
   "current": {
@@ -96567,6 +96619,58 @@
     ]
    },
    {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 99,
+      "median": 93,
+      "kills": 40,
+      "job": "Paladin"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 100,
+      "median": 90,
+      "kills": 37,
+      "job": "Paladin"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 95,
+      "median": 82,
+      "kills": 26,
+      "job": "Paladin"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 97,
+      "median": 78,
+      "kills": 34,
+      "job": "Paladin"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 93,
+      "median": 77,
+      "kills": 17,
+      "job": "Paladin"
+     }
+    ]
+   },
+   {
     "zone": "Eden's Promise",
     "zone_id": 38,
     "expansion": "Shadowbringers",
@@ -97276,6 +97380,58 @@
         "best": 2
        }
       }
+     }
+    ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 93,
+      "median": 76,
+      "kills": 6,
+      "job": "Dancer"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 91,
+      "median": 54,
+      "kills": 10,
+      "job": "Dancer"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 86,
+      "median": 41,
+      "kills": 8,
+      "job": "Dancer"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 60,
+      "median": 21,
+      "kills": 19,
+      "job": "Dancer"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 68,
+      "median": 21,
+      "kills": 11,
+      "job": "Dancer"
      }
     ]
    },
@@ -98862,6 +99018,58 @@
         "best": 84
        }
       }
+     }
+    ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 83,
+      "median": 80,
+      "kills": 16,
+      "job": "Reaper"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 94,
+      "median": 71,
+      "kills": 11,
+      "job": "Reaper"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 75,
+      "median": 39,
+      "kills": 8,
+      "job": "Reaper"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 85,
+      "median": 54,
+      "kills": 12,
+      "job": "Reaper"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 65,
+      "median": 35,
+      "kills": 6,
+      "job": "Reaper"
      }
     ]
    },
@@ -100944,7 +101152,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 22,
-    "kills": 16,
+    "kills": 18,
     "job": "Reaper",
     "cleared": true
    },
@@ -101208,6 +101416,58 @@
       "best": 95,
       "median": 62,
       "kills": 11,
+      "job": "Reaper"
+     }
+    ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 97,
+      "median": 78,
+      "kills": 23,
+      "job": "Reaper"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 90,
+      "median": 77,
+      "kills": 24,
+      "job": "Reaper"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 96,
+      "median": 51,
+      "kills": 23,
+      "job": "Reaper"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 95,
+      "median": 38,
+      "kills": 31,
+      "job": "Reaper"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 99,
+      "median": 57,
+      "kills": 22,
       "job": "Reaper"
      }
     ]
@@ -101548,6 +101808,31 @@
       "best": 67,
       "median": 48,
       "kills": 10,
+      "job": "Summoner"
+     }
+    ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 52,
+      "median": 52,
+      "kills": 3,
+      "job": "Summoner"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 37,
+      "median": 37,
+      "kills": 1,
       "job": "Summoner"
      }
     ]
@@ -101951,6 +102236,58 @@
     ]
    },
    {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 98,
+      "median": 74,
+      "kills": 22,
+      "job": "Dancer"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 94,
+      "median": 77,
+      "kills": 19,
+      "job": "Dancer"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 85,
+      "median": 40,
+      "kills": 12,
+      "job": "Dancer"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 81,
+      "median": 38,
+      "kills": 24,
+      "job": "Dancer"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 68,
+      "median": 40,
+      "kills": 13,
+      "job": "Dancer"
+     }
+    ]
+   },
+   {
     "zone": "Eden's Promise",
     "zone_id": 38,
     "expansion": "Shadowbringers",
@@ -102296,7 +102633,7 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 57,
-    "kills": 4,
+    "kills": 3,
     "job": "Monk",
     "cleared": true
    },
@@ -102639,7 +102976,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1074,
+    "name": "The Weapon's Refrain",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 36.34,
+    "phase": 3,
+    "pulls": 52,
+    "last": "2026-12-03",
+    "last_ts": 1796317357
+   }
+  ]
  },
  "31930524": {
   "current": {
