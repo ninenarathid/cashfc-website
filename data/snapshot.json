@@ -1762,8 +1762,8 @@
   "name": "Destiny Marjory",
   "parse": 99,
   "ult": 5,
-  "mounts": 83,
-  "minions": 104,
+  "mounts": 84,
+  "minions": 105,
   "rare": 62,
   "level": 100,
   "cc": [
@@ -1861,7 +1861,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-03"
  },
  "39199441": {
   "name": "Dodoco Chocodoco",
@@ -2200,6 +2200,7 @@
    2388,
    2393,
    3509,
+   3640,
    3641,
    3642,
    3643,
@@ -2287,7 +2288,6 @@
    4025,
    4026,
    4027,
-   4029,
    4033,
    4034,
    4035,
@@ -4902,10 +4902,10 @@
    3757,
    3758,
    3762,
+   3770,
    3778,
    3784,
    3817,
-   3844,
    3845,
    3846,
    3847,
@@ -5391,7 +5391,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -5415,7 +5415,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-03"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -6068,7 +6068,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6878,7 +6878,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 100,
+  "level": 60,
   "cc": [
    false,
    false,
@@ -6891,7 +6891,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -6922,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6953,7 +6953,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -7308,7 +7308,7 @@
   "mounts": 11,
   "minions": 43,
   "rare": null,
-  "level": 82,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -7321,7 +7321,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "34790386": {
   "name": "Mikote Menphina",
@@ -8219,7 +8219,7 @@
   "mounts": 43,
   "minions": 114,
   "rare": null,
-  "level": 95,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8235,7 +8235,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-03"
  },
  "37648492": {
   "name": "Sunshine Eveningfall",
@@ -8367,7 +8367,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 90,
+  "level": 48,
   "cc": [
    false,
    false,
@@ -8380,7 +8380,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 84,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -8678,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9129,7 +9129,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 70,
+  "level": 71,
   "cc": [
    false,
    false,
@@ -9145,7 +9145,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -14361,7 +14361,7 @@
   "mounts": 42,
   "minions": 74,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -14374,7 +14374,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-03"
  },
  "28380674": {
   "name": "Mickey Valentine",

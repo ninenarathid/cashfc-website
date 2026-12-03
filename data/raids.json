@@ -99269,11 +99269,11 @@
     "name": "The Weapon's Refrain",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 73.83,
-    "phase": 3,
-    "pulls": 6,
-    "last": "2026-11-27",
-    "last_ts": 1795807867
+    "pct": 13.44,
+    "phase": 5,
+    "pulls": 18,
+    "last": "2026-12-02",
+    "last_ts": 1796239840
    }
   ]
  },
@@ -99717,7 +99717,42 @@
     }
    }
   ],
-  "legacy": [],
+  "legacy": [
+   {
+    "zone": "Abyssos",
+    "zone_id": 49,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P5S",
+      "encounter_id": 83,
+      "name": "Proto-Carbuncle",
+      "best": 15,
+      "median": 8,
+      "kills": 2,
+      "job": "Scholar"
+     },
+     {
+      "label": "P6S",
+      "encounter_id": 84,
+      "name": "Hegemone",
+      "best": 12,
+      "median": 8,
+      "kills": 2,
+      "job": "Scholar"
+     },
+     {
+      "label": "P7S",
+      "encounter_id": 85,
+      "name": "Agdistis",
+      "best": 11,
+      "median": 11,
+      "kills": 1,
+      "job": "Scholar"
+     }
+    ]
+   }
+  ],
   "_status": "ok"
  },
  "19335436": {
@@ -100289,6 +100324,58 @@
         "best": 88
        }
       }
+     }
+    ]
+   },
+   {
+    "zone": "Abyssos",
+    "zone_id": 49,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P5S",
+      "encounter_id": 83,
+      "name": "Proto-Carbuncle",
+      "best": 100,
+      "median": 90,
+      "kills": 27,
+      "job": "Samurai"
+     },
+     {
+      "label": "P6S",
+      "encounter_id": 84,
+      "name": "Hegemone",
+      "best": 100,
+      "median": 81,
+      "kills": 22,
+      "job": "Samurai"
+     },
+     {
+      "label": "P7S",
+      "encounter_id": 85,
+      "name": "Agdistis",
+      "best": 98,
+      "median": 93,
+      "kills": 20,
+      "job": "Samurai"
+     },
+     {
+      "label": "P8S",
+      "encounter_id": 86,
+      "name": "Hephaistos",
+      "best": 98,
+      "median": 66,
+      "kills": 47,
+      "job": "Samurai"
+     },
+     {
+      "label": null,
+      "encounter_id": 87,
+      "name": "Hephaistos II",
+      "best": 96,
+      "median": 71,
+      "kills": 20,
+      "job": "Samurai"
      }
     ]
    }
@@ -102475,7 +102562,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1074,
+    "name": "The Weapon's Refrain",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 47.64,
+    "phase": 5,
+    "pulls": 15,
+    "last": "2026-12-02",
+    "last_ts": 1796239840
+   }
+  ]
  },
  "45724865": {
   "current": {

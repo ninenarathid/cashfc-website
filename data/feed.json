@@ -1,6 +1,41 @@
 {
  "events": [
   {
+   "date": "2026-12-03",
+   "type": "rare_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "earned The Might Phantastick: Guillotine Penumbrae"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Phantom of the Umbra: Codex Umbrae"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "level_100",
+   "id": 47218599,
+   "name": "Kawa Lynn",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "level_100",
+   "id": 49929911,
+   "name": "Sun Prism",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-12-03",
+   "type": "level_100",
+   "id": 32373387,
+   "name": "Mewwr Wewr",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
    "date": "2026-12-02",
    "type": "level_100",
    "id": 28579232,
@@ -1364,41 +1399,6 @@
    "id": 57387464,
    "name": "Kanao Rin",
    "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 50821570,
-   "name": "Haruki Mizumoto",
-   "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 36183378,
-   "name": "K' Potassium",
-   "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "level_100",
-   "id": 42948817,
-   "name": "Karuma Amamiya",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 36183541,
-   "name": "Nagi Amano",
-   "text": "cleared The Epic of Alexander 🏆"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "ult_clear",
-   "id": 5644067,
-   "name": "Ninenine Everdark",
-   "text": "cleared The Epic of Alexander 🏆"
   }
  ]
 }
