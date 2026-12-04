@@ -64730,6 +64730,10 @@
       "kills": 2,
       "best": 89
      },
+     "Viper": {
+      "kills": 2,
+      "best": 52
+     },
      "Samurai": {
       "kills": 4,
       "best": 36
@@ -78329,13 +78333,13 @@
       "kills": 15,
       "best": 95
      },
+     "Gunbreaker": {
+      "kills": 9,
+      "best": 90
+     },
      "Warrior": {
       "kills": 18,
       "best": 81
-     },
-     "Gunbreaker": {
-      "kills": 7,
-      "best": 45
      },
      "DarkKnight": {
       "kills": 2,

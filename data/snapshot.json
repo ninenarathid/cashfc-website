@@ -45,6 +45,7 @@
    true
   ],
   "rare_ids": [
+   1313,
    1315,
    1317,
    1321,
@@ -128,7 +129,6 @@
    3835,
    3944,
    3959,
-   4000,
    4018,
    4036,
    4037,
@@ -1626,7 +1626,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 81,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -3765,7 +3765,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 67,
-  "level": 100,
+  "level": 92,
   "cc": [
    true,
    true,
@@ -3869,7 +3869,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-20"
+  "chg": "2026-12-04"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -4043,7 +4043,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 99,
+  "level": 82,
   "cc": [
    true,
    true,
@@ -4152,7 +4152,6 @@
    552,
    553,
    607,
-   1342,
    1343,
    1344,
    1345,
@@ -4189,6 +4188,7 @@
    2494,
    2499,
    2502,
+   2505,
    2506,
    2509,
    2527,
@@ -4785,7 +4785,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 96,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -5142,7 +5142,7 @@
   "mounts": 24,
   "minions": 86,
   "rare": 27,
-  "level": 100,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -5185,7 +5185,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2026-11-27"
+  "chg": "2026-12-04"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6922,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 100,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -6953,7 +6953,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -8219,7 +8219,7 @@
   "mounts": 43,
   "minions": 114,
   "rare": null,
-  "level": 70,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 79,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -9080,7 +9080,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 94,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -9093,7 +9093,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-04"
  },
  "44085912": {
   "name": "Mayu Ferguson",
@@ -9129,7 +9129,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 71,
+  "level": 89,
   "cc": [
    false,
    false,
@@ -9145,7 +9145,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9183,7 +9183,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -9216,7 +9216,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-04"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -14361,7 +14361,7 @@
   "mounts": 42,
   "minions": 74,
   "rare": null,
-  "level": 63,
+  "level": 92,
   "cc": [
    false,
    false,
