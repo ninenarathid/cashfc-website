@@ -464,7 +464,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "mounts": 44,
    "minions": 81,
    "rare_achv": 12,
@@ -579,7 +579,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Cult of the Lalafell",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "mounts": 84,
    "minions": 325,
    "rare_achv": 110,
@@ -646,7 +646,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "HebitsuchuS",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "mounts": 72,
    "minions": 115,
    "rare_achv": 34,
@@ -764,7 +764,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "TRASTASA",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "mounts": 157,
    "minions": 272,
    "rare_achv": 202,
@@ -2961,7 +2961,7 @@
    "world": "Aegis",
    "dc": "Elemental",
    "fc": "New World Foundation",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "tags": [
     "tier-clear",
     "extreme"
@@ -3041,7 +3041,7 @@
    "world": "Typhon",
    "dc": "Elemental",
    "fc": "Lost Sheep",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3159,7 +3159,7 @@
    "world": "Aegis",
    "dc": "Elemental",
    "fc": "The Etheirys",
-   "seen": "2026-11-27",
+   "seen": "2026-12-04",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3684,6 +3684,6 @@
    "stats_seen": "2026-12-03"
   }
  },
- "generated_at": "2026-12-03T19:59:56Z",
+ "generated_at": "2026-12-04T01:24:31Z",
  "count": 34
 }

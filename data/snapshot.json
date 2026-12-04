@@ -1626,7 +1626,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 100,
+  "level": 81,
   "cc": [
    true,
    true,
@@ -1652,7 +1652,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-04"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -4785,7 +4785,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 97,
+  "level": 96,
   "cc": [
    true,
    true,
@@ -4811,7 +4811,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-04"
  },
  "26298391": {
   "name": "Yozora Luna",
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 77,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -8678,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -14361,7 +14361,7 @@
   "mounts": 42,
   "minions": 74,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -14374,7 +14374,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "28380674": {
   "name": "Mickey Valentine",
