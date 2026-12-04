@@ -1,6 +1,27 @@
 {
  "events": [
   {
+   "date": "2026-12-04",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-04",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-04",
+   "type": "level_100",
+   "id": 28679815,
+   "name": "Kazumi Masa",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
    "date": "2026-12-03",
    "type": "rare_up",
    "id": 42021700,
@@ -1378,27 +1399,6 @@
    "id": 33608576,
    "name": "Verles Eisner",
    "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Summoner!"
   }
  ]
 }

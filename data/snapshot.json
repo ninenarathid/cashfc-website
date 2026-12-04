@@ -4043,7 +4043,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 100,
+  "level": 99,
   "cc": [
    true,
    true,
@@ -4070,7 +4070,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-20"
+  "chg": "2026-12-04"
  },
  "29325838": {
   "name": "Ryuu Dawnblade",
@@ -5747,7 +5747,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 74,
   "cc": [
    false,
    false,
@@ -5768,7 +5768,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-04"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6068,7 +6068,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6878,7 +6878,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 60,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6891,7 +6891,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -7036,7 +7036,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 100,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -7057,7 +7057,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-04"
  },
  "33807451": {
   "name": "Lumus Losgard",
@@ -8219,7 +8219,7 @@
   "mounts": 43,
   "minions": 114,
   "rare": null,
-  "level": 100,
+  "level": 70,
   "cc": [
    false,
    false,
@@ -8235,7 +8235,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "37648492": {
   "name": "Sunshine Eveningfall",
@@ -8367,7 +8367,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 48,
+  "level": 54,
   "cc": [
    false,
    false,
@@ -8380,7 +8380,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-04"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8640,7 +8640,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -8653,7 +8653,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-04"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 85,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -13305,7 +13305,7 @@
   "mounts": 19,
   "minions": 40,
   "rare": 0,
-  "level": 79,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -13320,7 +13320,7 @@
    "Zelenia"
   ],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-04"
  },
  "12003402": {
   "name": "Kei Chan",
@@ -14361,7 +14361,7 @@
   "mounts": 42,
   "minions": 74,
   "rare": null,
-  "level": 90,
+  "level": 63,
   "cc": [
    false,
    false,
