@@ -1,6 +1,20 @@
 {
  "events": [
   {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 24186600,
+   "name": "Dumb Bunny",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Viper!"
+  },
+  {
    "date": "2026-12-04",
    "type": "rare_up",
    "id": 15308846,
@@ -1385,20 +1399,6 @@
    "id": 58199536,
    "name": "Areeya Lovekin",
    "text": "earned First Light — only 0.3% of players have it, and 64 more"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "level_100",
-   "id": 9444020,
-   "name": "Non Elemental",
-   "text": "reached level 100 on Astrologian!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "grade_up",
-   "id": 40389196,
-   "name": "Dontae Luciano",
-   "text": "is now a Master Gold Saucer collector ✨"
   }
  ]
 }
