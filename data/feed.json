@@ -3,6 +3,62 @@
   {
    "date": "2026-12-05",
    "type": "level_100",
+   "id": 57419573,
+   "name": "A'kane Dorothy",
+   "text": "reached level 100 on Blacksmith!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 8286372,
+   "name": "Aloha Banana",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on Alchemist!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "job_up",
+   "id": 36365452,
+   "name": "Unagi Nagi",
+   "text": "is now a Expert Reaper"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "job_up",
+   "id": 36365452,
+   "name": "Unagi Nagi",
+   "text": "is now a Expert Ninja"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
    "id": 24186600,
    "name": "Dumb Bunny",
    "text": "reached level 100 on Sage!"
@@ -1343,62 +1399,6 @@
    "id": 28679815,
    "name": "Kazumi Masa",
    "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 45194317,
-   "name": "Sweet Dango",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 38335568,
-   "name": "Vivienne Yhisa",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "rare_up",
-   "id": 15308846,
-   "name": "Aqua Eleison",
-   "text": "earned A Fork to Be Reckoned With I — only 2.6% of players have it"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "grade_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "is now a Master Gatherer ✨"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "grade_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "is now a Legendary Crafter ✨"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "mounts_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "passed 100 mounts 🐎"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "minions_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "passed 200 minions"
-  },
-  {
-   "date": "2026-11-20",
-   "type": "rare_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "earned First Light — only 0.3% of players have it, and 64 more"
   }
  ]
 }

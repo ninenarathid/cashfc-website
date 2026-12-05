@@ -9465,7 +9465,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1085,
+    "name": "Dancing Mad",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 45.42,
+    "phase": 4,
+    "pulls": 36,
+    "last": "2026-12-04",
+    "last_ts": 1796402966
+   }
+  ]
  },
  "10638899": {
   "current": {
@@ -10209,7 +10222,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 66,
-    "kills": 25,
+    "kills": 27,
     "job": "Sage",
     "cleared": true,
     "job_kills": {
@@ -29728,7 +29741,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 20.54,
+    "phase": 4,
+    "pulls": 24,
+    "last": "2026-12-04",
+    "last_ts": 1796400502
+   }
+  ]
  },
  "26433344": {
   "current": {
@@ -43304,7 +43330,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 41,
-    "kills": 16,
+    "kills": 19,
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
@@ -64718,7 +64744,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 89,
-    "kills": 19,
+    "kills": 21,
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
@@ -64930,11 +64956,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 4.85,
+    "pct": 15.33,
     "phase": 4,
-    "pulls": 24,
-    "last": "2026-11-28",
-    "last_ts": 1795885506
+    "pulls": 33,
+    "last": "2026-12-04",
+    "last_ts": 1796400502
    }
   ]
  },
@@ -74447,7 +74473,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
+   }
+  ]
  },
  "39458429": {
   "current": {
@@ -78325,7 +78364,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 95,
-    "kills": 42,
+    "kills": 44,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -80243,7 +80282,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
+   }
+  ]
  },
  "43037186": {
   "current": {
@@ -83590,7 +83642,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
+   }
+  ]
  },
  "47337818": {
   "current": {
@@ -84136,7 +84201,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 20.54,
+    "phase": 4,
+    "pulls": 24,
+    "last": "2026-12-04",
+    "last_ts": 1796400502
+   }
+  ]
  },
  "47548993": {
   "current": {
@@ -85510,7 +85588,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
+   }
+  ]
  },
  "51044792": {
   "current": {
@@ -99942,7 +100033,13 @@
       "best": 15,
       "median": 8,
       "kills": 2,
-      "job": "Scholar"
+      "job": "Scholar",
+      "job_kills": {
+       "Scholar": {
+        "kills": 2,
+        "best": 15
+       }
+      }
      },
      {
       "label": "P6S",
@@ -99951,7 +100048,13 @@
       "best": 12,
       "median": 8,
       "kills": 2,
-      "job": "Scholar"
+      "job": "Scholar",
+      "job_kills": {
+       "Scholar": {
+        "kills": 2,
+        "best": 12
+       }
+      }
      },
      {
       "label": "P7S",
@@ -100551,7 +100654,21 @@
       "best": 100,
       "median": 90,
       "kills": 27,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 24,
+        "best": 100
+       },
+       "Reaper": {
+        "kills": 2,
+        "best": 90
+       },
+       "Ninja": {
+        "kills": 1,
+        "best": 35
+       }
+      }
      },
      {
       "label": "P6S",
@@ -100560,7 +100677,17 @@
       "best": 100,
       "median": 81,
       "kills": 22,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 21,
+        "best": 100
+       },
+       "Ninja": {
+        "kills": 1,
+        "best": 51
+       }
+      }
      },
      {
       "label": "P7S",
@@ -100569,7 +100696,13 @@
       "best": 98,
       "median": 93,
       "kills": 20,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 20,
+        "best": 98
+       }
+      }
      },
      {
       "label": "P8S",
@@ -100578,7 +100711,13 @@
       "best": 98,
       "median": 66,
       "kills": 47,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 47,
+        "best": 98
+       }
+      }
      },
      {
       "label": null,
@@ -100587,7 +100726,13 @@
       "best": 96,
       "median": 71,
       "kills": 20,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 20,
+        "best": 96
+       }
+      }
      }
     ]
    }

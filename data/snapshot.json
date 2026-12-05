@@ -2362,7 +2362,7 @@
   "mounts": 115,
   "minions": 255,
   "rare": 11,
-  "level": 100,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -2389,7 +2389,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-05"
  },
  "57375278": {
   "name": "Komi Kona",
@@ -5142,7 +5142,7 @@
   "mounts": 24,
   "minions": 86,
   "rare": 27,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5185,7 +5185,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -5391,7 +5391,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5415,7 +5415,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-03"
+  "chg": "2026-12-05"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -5747,7 +5747,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 74,
+  "level": 75,
   "cc": [
    false,
    false,
@@ -5768,7 +5768,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6047,7 +6047,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6513,7 +6513,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 93,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6632,7 +6632,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-01"
+  "chg": "2026-12-05"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6922,7 +6922,7 @@
   "mounts": 69,
   "minions": 125,
   "rare": 10,
-  "level": 97,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -6953,7 +6953,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "31155521": {
   "name": "Ketchup Love",
@@ -7036,7 +7036,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 79,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7057,7 +7057,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "33807451": {
   "name": "Lumus Losgard",
@@ -8640,7 +8640,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 85,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8653,7 +8653,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -8662,7 +8662,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 80,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -8678,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-05"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9129,7 +9129,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 71,
+  "level": 72,
   "cc": [
    false,
    false,
@@ -9183,7 +9183,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 87,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9535,8 +9535,10 @@
   },
   "jobs": {
    "Samurai": "legendary",
+   "Reaper": "expert",
    "BlackMage": "expert",
-   "Viper": "master"
+   "Viper": "master",
+   "Ninja": "expert"
   },
   "ex": [
    "Doomtrain",
