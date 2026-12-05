@@ -91624,11 +91624,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 4.91,
-    "phase": 2,
-    "pulls": 56,
-    "last": "2026-12-03",
-    "last_ts": 1796315804
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
    }
   ]
  },
@@ -92437,11 +92437,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 4.91,
-    "phase": 2,
-    "pulls": 56,
-    "last": "2026-12-03",
-    "last_ts": 1796315804
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
    }
   ]
  },
@@ -95071,11 +95071,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 4.91,
-    "phase": 2,
-    "pulls": 56,
-    "last": "2026-12-03",
-    "last_ts": 1796315804
+    "pct": 92.66,
+    "phase": 3,
+    "pulls": 94,
+    "last": "2026-12-04",
+    "last_ts": 1796402535
    }
   ]
  },
@@ -101156,7 +101156,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 22,
-    "kills": 18,
+    "kills": 19,
     "job": "Reaper",
     "cleared": true
    },
@@ -102637,7 +102637,7 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 57,
-    "kills": 3,
+    "kills": 4,
     "job": "Monk",
     "cleared": true
    },
