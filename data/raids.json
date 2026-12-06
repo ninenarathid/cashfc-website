@@ -34285,7 +34285,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 102,
+    "name": "Red Hot and Deep Blue",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 23.77,
+    "phase": 0,
+    "pulls": 7,
+    "last": "2026-12-04",
+    "last_ts": 1796413605
+   }
+  ]
  },
  "28789661": {
   "current": {

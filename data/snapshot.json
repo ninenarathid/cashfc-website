@@ -402,7 +402,7 @@
   "mounts": 123,
   "minions": 273,
   "rare": 223,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -513,7 +513,7 @@
    4071
   ],
   "tiers": {
-   "gatherer": "master",
+   "gatherer": "expert",
    "crafter": "legendary",
    "relic": "legendary"
   },
@@ -983,7 +983,6 @@
    1077,
    1199,
    1200,
-   1201,
    1339,
    1381,
    1382,
@@ -1060,6 +1059,7 @@
    3833,
    3834,
    3835,
+   3952,
    3953,
    3954,
    3955,
@@ -4043,7 +4043,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 86,
+  "level": 82,
   "cc": [
    true,
    true,
@@ -4152,7 +4152,6 @@
    552,
    553,
    607,
-   1342,
    1343,
    1344,
    1345,
@@ -4189,6 +4188,7 @@
    2494,
    2499,
    2502,
+   2505,
    2506,
    2509,
    2527,
@@ -4785,7 +4785,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 100,
+  "level": 73,
   "cc": [
    true,
    true,
@@ -5199,7 +5199,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 69,
+  "level": 70,
   "cc": [
    false,
    false,
@@ -5212,7 +5212,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-14"
+  "chg": "2026-12-06"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -5396,7 +5396,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -5976,6 +5976,7 @@
    3476,
    3532,
    3534,
+   3649,
    3717,
    3720,
    3726,
@@ -5990,7 +5991,6 @@
    3796,
    3797,
    3798,
-   3799,
    3800,
    3801,
    3802,
@@ -6366,6 +6366,28 @@
    "Zelenia",
    "Zoraal Ja"
   ],
+  "ults": [],
+  "chg": "2026-08-30"
+ },
+ "44409962": {
+  "name": "Elynn Faenys",
+  "parse": null,
+  "ult": 0,
+  "mounts": 22,
+  "minions": 67,
+  "rare": 0,
+  "level": 100,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [],
+  "tiers": {},
+  "jobs": {},
+  "ex": [],
   "ults": [],
   "chg": "2026-08-30"
  },
@@ -6883,7 +6905,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 74,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -7791,6 +7813,28 @@
   "ults": [],
   "chg": "2026-10-04"
  },
+ "44475864": {
+  "name": "Porokon Savant",
+  "parse": null,
+  "ult": 0,
+  "mounts": null,
+  "minions": null,
+  "rare": null,
+  "level": 92,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [],
+  "tiers": {},
+  "jobs": {},
+  "ex": [],
+  "ults": [],
+  "chg": "2026-12-06"
+ },
  "60780260": {
   "name": "Priscilla Deusvult",
   "parse": null,
@@ -8667,7 +8711,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 82,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -8683,7 +8727,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9134,7 +9178,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -9188,7 +9232,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -11771,28 +11815,6 @@
   "ults": [],
   "chg": "2026-09-25"
  },
- "44409962": {
-  "name": "Elynn Faenys",
-  "parse": null,
-  "ult": 0,
-  "mounts": 22,
-  "minions": 67,
-  "rare": 0,
-  "level": 100,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [],
-  "tiers": {},
-  "jobs": {},
-  "ex": [],
-  "ults": [],
-  "chg": "2026-08-30"
- },
  "40910522": {
   "name": "Emi Kamazuki",
   "parse": null,
@@ -11891,9 +11913,9 @@
   "name": "Epicenter Eorzea",
   "parse": 99,
   "ult": 6,
-  "mounts": 122,
-  "minions": 276,
-  "rare": 60,
+  "mounts": 140,
+  "minions": 348,
+  "rare": 67,
   "level": 100,
   "cc": [
    false,
@@ -11916,6 +11938,7 @@
    1082,
    1192,
    1353,
+   1354,
    1380,
    1391,
    1392,
@@ -11926,6 +11949,7 @@
    1439,
    1444,
    1448,
+   1449,
    1468,
    1469,
    1490,
@@ -11944,6 +11968,7 @@
    1744,
    1746,
    1916,
+   1917,
    1993,
    2030,
    2084,
@@ -11962,9 +11987,14 @@
    3074,
    3162,
    3252,
-   3405
+   3405,
+   3529,
+   3617,
+   4070,
+   4071
   ],
   "tiers": {
+   "goldsaucer": "expert",
    "seasonal": "expert"
   },
   "jobs": {
@@ -11984,7 +12014,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-10-28"
+  "chg": "2026-12-06"
  },
  "15785511": {
   "name": "Eric Luminous",
@@ -15908,28 +15938,6 @@
   ],
   "ults": [],
   "chg": "2026-08-29"
- },
- "44475864": {
-  "name": "Porokon Savant",
-  "parse": null,
-  "ult": 0,
-  "mounts": null,
-  "minions": null,
-  "rare": null,
-  "level": 91,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [],
-  "tiers": {},
-  "jobs": {},
-  "ex": [],
-  "ults": [],
-  "chg": "2026-12-06"
  },
  "25541816": {
   "name": "Presca Burgstalgen",

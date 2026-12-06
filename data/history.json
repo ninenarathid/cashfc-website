@@ -3118,7 +3118,7 @@
     "relic": 29,
     "explorer": 21,
     "treasure": 17,
-    "goldsaucer": 10,
+    "goldsaucer": 11,
     "seasonal": 12,
     "pvp": 19,
     "private": 218,
@@ -3131,8 +3131,8 @@
    "extreme": 153,
    "unknown": 0,
    "final_boss": 43,
-   "active": 182,
-   "vacation": 330,
+   "active": 184,
+   "vacation": 328,
    "guests": 34
   }
  ]

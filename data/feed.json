@@ -2,6 +2,55 @@
  "events": [
   {
    "date": "2026-12-06",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned Cut Above the Rest: Gunblade Occultum — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "rare_up",
+   "id": 44133352,
+   "name": "Seville Beoulve",
+   "text": "earned Skyward Needle II — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "rare_up",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "earned The Might Phantastick: Arquebus Penumbrae"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "grade_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "is now a Expert Gold Saucer collector ✨"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "minions_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "passed 300 minions"
+  },
+  {
+   "date": "2026-12-06",
+   "type": "rare_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "earned Date with Destiny VI — only 1.1% of players have it, and 6 more"
+  },
+  {
+   "date": "2026-12-06",
    "type": "level_100",
    "id": 58199536,
    "name": "Areeya Lovekin",
@@ -1350,55 +1399,6 @@
    "id": 14476396,
    "name": "Arawn A'nnwn",
    "text": "is now a Expert Relic grinder ✨"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 57519259,
-   "name": "Kertia Cruz",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "mounts_up",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "passed 100 mounts 🐎"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "minions_up",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "passed 200 minions"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "rare_up",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "earned Masterstroke II — only 2.7% of players have it, and 15 more"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Scholar!"
   }
  ]
 }
