@@ -91746,6 +91746,10 @@
        "kills": 1,
        "best": 5
       },
+      "Gunbreaker": {
+       "kills": 1,
+       "best": 83
+      },
       "Scholar": {
        "kills": 1,
        "best": 43
@@ -92918,7 +92922,7 @@
     "cleared": true,
     "job_kills": {
      "Viper": {
-      "kills": 46,
+      "kills": 58,
       "best": 100
      },
      "Summoner": {
@@ -92928,6 +92932,10 @@
      "Machinist": {
       "kills": 31,
       "best": 99
+     },
+     "Gunbreaker": {
+      "kills": 2,
+      "best": 98
      }
     }
    },
@@ -96725,7 +96733,37 @@
       "best": 99,
       "median": 93,
       "kills": 40,
-      "job": "Paladin"
+      "job": "Paladin",
+      "job_kills": {
+       "Reaper": {
+        "kills": 2,
+        "best": 60
+       },
+       "Samurai": {
+        "kills": 1,
+        "best": 16
+       },
+       "DarkKnight": {
+        "kills": 13,
+        "best": 93
+       },
+       "Paladin": {
+        "kills": 16,
+        "best": 99
+       },
+       "Warrior": {
+        "kills": 6,
+        "best": 82
+       },
+       "WhiteMage": {
+        "kills": 1,
+        "best": 25
+       },
+       "Scholar": {
+        "kills": 1,
+        "best": 10
+       }
+      }
      },
      {
       "label": "P2S",
@@ -96734,7 +96772,33 @@
       "best": 100,
       "median": 90,
       "kills": 37,
-      "job": "Paladin"
+      "job": "Paladin",
+      "job_kills": {
+       "Dragoon": {
+        "kills": 3,
+        "best": 66
+       },
+       "Samurai": {
+        "kills": 2,
+        "best": 59
+       },
+       "Bard": {
+        "kills": 1,
+        "best": 63
+       },
+       "Paladin": {
+        "kills": 15,
+        "best": 100
+       },
+       "DarkKnight": {
+        "kills": 13,
+        "best": 90
+       },
+       "Warrior": {
+        "kills": 3,
+        "best": 61
+       }
+      }
      },
      {
       "label": "P3S",
@@ -96743,7 +96807,21 @@
       "best": 95,
       "median": 82,
       "kills": 26,
-      "job": "Paladin"
+      "job": "Paladin",
+      "job_kills": {
+       "DarkKnight": {
+        "kills": 4,
+        "best": 94
+       },
+       "Paladin": {
+        "kills": 21,
+        "best": 95
+       },
+       "Warrior": {
+        "kills": 1,
+        "best": 59
+       }
+      }
      },
      {
       "label": "P4S",
@@ -96752,7 +96830,17 @@
       "best": 97,
       "median": 78,
       "kills": 34,
-      "job": "Paladin"
+      "job": "Paladin",
+      "job_kills": {
+       "Paladin": {
+        "kills": 29,
+        "best": 97
+       },
+       "Warrior": {
+        "kills": 5,
+        "best": 59
+       }
+      }
      },
      {
       "label": null,
@@ -96761,7 +96849,17 @@
       "best": 93,
       "median": 77,
       "kills": 17,
-      "job": "Paladin"
+      "job": "Paladin",
+      "job_kills": {
+       "Paladin": {
+        "kills": 14,
+        "best": 93
+       },
+       "Warrior": {
+        "kills": 3,
+        "best": 54
+       }
+      }
      }
     ]
    },
@@ -97490,7 +97588,17 @@
       "best": 93,
       "median": 76,
       "kills": 6,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 4,
+        "best": 93
+       },
+       "Bard": {
+        "kills": 2,
+        "best": 76
+       }
+      }
      },
      {
       "label": "P2S",
@@ -97499,7 +97607,13 @@
       "best": 91,
       "median": 54,
       "kills": 10,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 10,
+        "best": 91
+       }
+      }
      },
      {
       "label": "P3S",
@@ -97508,7 +97622,13 @@
       "best": 86,
       "median": 41,
       "kills": 8,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 8,
+        "best": 86
+       }
+      }
      },
      {
       "label": "P4S",
@@ -97517,7 +97637,13 @@
       "best": 60,
       "median": 21,
       "kills": 19,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 19,
+        "best": 60
+       }
+      }
      },
      {
       "label": null,
@@ -97526,7 +97652,13 @@
       "best": 68,
       "median": 21,
       "kills": 11,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 11,
+        "best": 68
+       }
+      }
      }
     ]
    },
@@ -98678,7 +98810,17 @@
       "best": 97,
       "median": 75,
       "kills": 16,
-      "job": "Gunbreaker"
+      "job": "Gunbreaker",
+      "job_kills": {
+       "Gunbreaker": {
+        "kills": 9,
+        "best": 97
+       },
+       "DarkKnight": {
+        "kills": 7,
+        "best": 95
+       }
+      }
      },
      {
       "label": "M6S",
@@ -98687,7 +98829,17 @@
       "best": 100,
       "median": 95,
       "kills": 17,
-      "job": "DarkKnight"
+      "job": "DarkKnight",
+      "job_kills": {
+       "DarkKnight": {
+        "kills": 8,
+        "best": 100
+       },
+       "Gunbreaker": {
+        "kills": 9,
+        "best": 98
+       }
+      }
      },
      {
       "label": "M7S",
@@ -98696,7 +98848,17 @@
       "best": 96,
       "median": 68,
       "kills": 17,
-      "job": "DarkKnight"
+      "job": "DarkKnight",
+      "job_kills": {
+       "Gunbreaker": {
+        "kills": 10,
+        "best": 93
+       },
+       "DarkKnight": {
+        "kills": 7,
+        "best": 96
+       }
+      }
      },
      {
       "label": "M8S",
@@ -98705,7 +98867,17 @@
       "best": 98,
       "median": 74,
       "kills": 14,
-      "job": "DarkKnight"
+      "job": "DarkKnight",
+      "job_kills": {
+       "DarkKnight": {
+        "kills": 7,
+        "best": 98
+       },
+       "Gunbreaker": {
+        "kills": 7,
+        "best": 86
+       }
+      }
      }
     ]
    },
@@ -99128,7 +99300,17 @@
       "best": 83,
       "median": 80,
       "kills": 16,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 14,
+        "best": 83
+       },
+       "Gunbreaker": {
+        "kills": 2,
+        "best": 79
+       }
+      }
      },
      {
       "label": "P2S",
@@ -99137,7 +99319,13 @@
       "best": 94,
       "median": 71,
       "kills": 11,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 11,
+        "best": 94
+       }
+      }
      },
      {
       "label": "P3S",
@@ -99146,7 +99334,13 @@
       "best": 75,
       "median": 39,
       "kills": 8,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 8,
+        "best": 75
+       }
+      }
      },
      {
       "label": "P4S",
@@ -99155,7 +99349,13 @@
       "best": 85,
       "median": 54,
       "kills": 12,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 12,
+        "best": 85
+       }
+      }
      },
      {
       "label": null,
@@ -99164,7 +99364,13 @@
       "best": 65,
       "median": 35,
       "kills": 6,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 6,
+        "best": 65
+       }
+      }
      }
     ]
    },
@@ -100094,7 +100300,13 @@
      "best": 38,
      "median": 7,
      "kills": 17,
-     "job": "Samurai"
+     "job": "Samurai",
+     "job_kills": {
+      "Samurai": {
+       "kills": 17,
+       "best": 38
+      }
+     }
     },
     {
      "label": "M10S",
@@ -100103,7 +100315,13 @@
      "best": 13,
      "median": 9,
      "kills": 9,
-     "job": "Samurai"
+     "job": "Samurai",
+     "job_kills": {
+      "Samurai": {
+       "kills": 9,
+       "best": 13
+      }
+     }
     },
     {
      "label": "M11S",
@@ -100121,7 +100339,13 @@
      "best": 14,
      "median": 10,
      "kills": 9,
-     "job": "Samurai"
+     "job": "Samurai",
+     "job_kills": {
+      "Samurai": {
+       "kills": 9,
+       "best": 14
+      }
+     }
     },
     {
      "label": "M12S-2",
@@ -100130,7 +100354,13 @@
      "best": 6,
      "median": 5,
      "kills": 2,
-     "job": "Samurai"
+     "job": "Samurai",
+     "job_kills": {
+      "Samurai": {
+       "kills": 2,
+       "best": 6
+      }
+     }
     }
    ],
    "clears": [
@@ -100152,7 +100382,13 @@
     "best": 15,
     "kills": 18,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 18,
+      "best": 15
+     }
+    }
    },
    {
     "zone": "Trials III (Extreme)",
@@ -100163,7 +100399,21 @@
     "best": 36,
     "kills": 46,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 40,
+      "best": 36
+     },
+     "Warrior": {
+      "kills": 4,
+      "best": 8
+     },
+     "Paladin": {
+      "kills": 2,
+      "best": 1
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100174,7 +100424,13 @@
     "best": 9,
     "kills": 3,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 3,
+      "best": 9
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100185,7 +100441,13 @@
     "best": 18,
     "kills": 13,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 13,
+      "best": 18
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100196,7 +100458,13 @@
     "best": 20,
     "kills": 11,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 11,
+      "best": 20
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100207,7 +100475,13 @@
     "best": 17,
     "kills": 25,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 25,
+      "best": 17
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100218,7 +100492,13 @@
     "best": 55,
     "kills": 7,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 7,
+      "best": 55
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100229,7 +100509,13 @@
     "best": 20,
     "kills": 9,
     "job": "Samurai",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Samurai": {
+      "kills": 9,
+      "best": 20
+     }
+    }
    }
   ],
   "legacy": [],
@@ -100763,7 +101049,17 @@
      "best": 84,
      "median": 52,
      "kills": 6,
-     "job": "Scholar"
+     "job": "Scholar",
+     "job_kills": {
+      "Scholar": {
+       "kills": 5,
+       "best": 84
+      },
+      "Sage": {
+       "kills": 1,
+       "best": 42
+      }
+     }
     },
     {
      "label": "M10S",
@@ -100772,7 +101068,17 @@
      "best": 88,
      "median": 78,
      "kills": 6,
-     "job": "Scholar"
+     "job": "Scholar",
+     "job_kills": {
+      "Sage": {
+       "kills": 1,
+       "best": 61
+      },
+      "Scholar": {
+       "kills": 5,
+       "best": 88
+      }
+     }
     },
     {
      "label": "M11S",
@@ -100781,7 +101087,17 @@
      "best": 53,
      "median": 24,
      "kills": 7,
-     "job": "Scholar"
+     "job": "Scholar",
+     "job_kills": {
+      "Sage": {
+       "kills": 3,
+       "best": 50
+      },
+      "Scholar": {
+       "kills": 4,
+       "best": 53
+      }
+     }
     },
     {
      "label": "M12S-1",
@@ -100790,7 +101106,13 @@
      "best": 50,
      "median": 25,
      "kills": 16,
-     "job": "Scholar"
+     "job": "Scholar",
+     "job_kills": {
+      "Scholar": {
+       "kills": 16,
+       "best": 50
+      }
+     }
     },
     {
      "label": "M12S-2",
@@ -100799,7 +101121,13 @@
      "best": 49,
      "median": 21,
      "kills": 7,
-     "job": "Scholar"
+     "job": "Scholar",
+     "job_kills": {
+      "Scholar": {
+       "kills": 7,
+       "best": 49
+      }
+     }
     }
    ],
    "clears": [
@@ -100820,7 +101148,17 @@
     "best": 48,
     "kills": 7,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 5,
+      "best": 48
+     },
+     "RedMage": {
+      "kills": 2,
+      "best": 22
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -100831,7 +101169,13 @@
     "best": 50,
     "kills": 8,
     "job": "Astrologian",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Astrologian": {
+      "kills": 8,
+      "best": 50
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -100842,7 +101186,17 @@
     "best": 38,
     "kills": 2,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 1,
+      "best": 38
+     },
+     "RedMage": {
+      "kills": 1,
+      "best": 23
+     }
+    }
    }
   ],
   "extremes": [
@@ -100855,7 +101209,29 @@
     "best": 95,
     "kills": 48,
     "job": "Sage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "BlackMage": {
+      "kills": 7,
+      "best": 58
+     },
+     "Astrologian": {
+      "kills": 16,
+      "best": 94
+     },
+     "WhiteMage": {
+      "kills": 8,
+      "best": 93
+     },
+     "Sage": {
+      "kills": 16,
+      "best": 95
+     },
+     "Scholar": {
+      "kills": 1,
+      "best": 42
+     }
+    }
    },
    {
     "zone": "Trials III (Extreme)",
@@ -100866,7 +101242,21 @@
     "best": 81,
     "kills": 19,
     "job": "Sage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "BlackMage": {
+      "kills": 3,
+      "best": 49
+     },
+     "RedMage": {
+      "kills": 3,
+      "best": 46
+     },
+     "Sage": {
+      "kills": 13,
+      "best": 81
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100877,7 +101267,17 @@
     "best": 57,
     "kills": 8,
     "job": "Bard",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Bard": {
+      "kills": 7,
+      "best": 57
+     },
+     "RedMage": {
+      "kills": 1,
+      "best": 21
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100888,7 +101288,33 @@
     "best": 90,
     "kills": 24,
     "job": "Scholar",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "RedMage": {
+      "kills": 9,
+      "best": 82
+     },
+     "BlackMage": {
+      "kills": 3,
+      "best": 63
+     },
+     "Scholar": {
+      "kills": 6,
+      "best": 90
+     },
+     "WhiteMage": {
+      "kills": 1,
+      "best": 80
+     },
+     "Astrologian": {
+      "kills": 4,
+      "best": 80
+     },
+     "Sage": {
+      "kills": 1,
+      "best": 33
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -100899,7 +101325,45 @@
     "best": 95,
     "kills": 90,
     "job": "Sage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "BlackMage": {
+      "kills": 15,
+      "best": 81
+     },
+     "Pictomancer": {
+      "kills": 4,
+      "best": 86
+     },
+     "RedMage": {
+      "kills": 26,
+      "best": 93
+     },
+     "Dragoon": {
+      "kills": 4,
+      "best": 39
+     },
+     "Dancer": {
+      "kills": 5,
+      "best": 36
+     },
+     "Astrologian": {
+      "kills": 9,
+      "best": 84
+     },
+     "WhiteMage": {
+      "kills": 5,
+      "best": 86
+     },
+     "Sage": {
+      "kills": 16,
+      "best": 95
+     },
+     "Scholar": {
+      "kills": 6,
+      "best": 90
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100910,7 +101374,25 @@
     "best": 57,
     "kills": 17,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 12,
+      "best": 57
+     },
+     "Dancer": {
+      "kills": 3,
+      "best": 57
+     },
+     "RedMage": {
+      "kills": 1,
+      "best": 27
+     },
+     "BlackMage": {
+      "kills": 1,
+      "best": 10
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100921,7 +101403,17 @@
     "best": 15,
     "kills": 7,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 5,
+      "best": 15
+     },
+     "Astrologian": {
+      "kills": 2,
+      "best": 10
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -100932,7 +101424,25 @@
     "best": 49,
     "kills": 33,
     "job": "RedMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 27,
+      "best": 43
+     },
+     "RedMage": {
+      "kills": 3,
+      "best": 49
+     },
+     "WhiteMage": {
+      "kills": 2,
+      "best": 39
+     },
+     "Astrologian": {
+      "kills": 1,
+      "best": 13
+     }
+    }
    }
   ],
   "legacy": [
@@ -100948,7 +101458,21 @@
       "best": 79,
       "median": 40,
       "kills": 15,
-      "job": "Astrologian"
+      "job": "Astrologian",
+      "job_kills": {
+       "Dancer": {
+        "kills": 1,
+        "best": 23
+       },
+       "Bard": {
+        "kills": 1,
+        "best": 23
+       },
+       "Astrologian": {
+        "kills": 13,
+        "best": 79
+       }
+      }
      },
      {
       "label": "M6S",
@@ -100957,7 +101481,17 @@
       "best": 48,
       "median": 24,
       "kills": 12,
-      "job": "Astrologian"
+      "job": "Astrologian",
+      "job_kills": {
+       "Bard": {
+        "kills": 3,
+        "best": 33
+       },
+       "Astrologian": {
+        "kills": 9,
+        "best": 48
+       }
+      }
      },
      {
       "label": "M7S",
@@ -100966,7 +101500,13 @@
       "best": 52,
       "median": 27,
       "kills": 12,
-      "job": "Astrologian"
+      "job": "Astrologian",
+      "job_kills": {
+       "Astrologian": {
+        "kills": 12,
+        "best": 52
+       }
+      }
      },
      {
       "label": "M8S",
@@ -100975,7 +101515,13 @@
       "best": 50,
       "median": 28,
       "kills": 8,
-      "job": "Astrologian"
+      "job": "Astrologian",
+      "job_kills": {
+       "Astrologian": {
+        "kills": 8,
+        "best": 50
+       }
+      }
      }
     ]
    }
@@ -101137,7 +101683,17 @@
     "best": 51,
     "kills": 4,
     "job": "BlackMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "BlackMage": {
+      "kills": 1,
+      "best": 51
+     },
+     "Summoner": {
+      "kills": 3,
+      "best": 30
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -101148,7 +101704,13 @@
     "best": 67,
     "kills": 2,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 2,
+      "best": 67
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -101170,7 +101732,13 @@
     "best": 63,
     "kills": 7,
     "job": "Warrior",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Warrior": {
+      "kills": 7,
+      "best": 63
+     }
+    }
    }
   ],
   "extremes": [
@@ -101183,7 +101751,29 @@
     "best": 70,
     "kills": 11,
     "job": "Warrior",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Ninja": {
+      "kills": 3,
+      "best": 18
+     },
+     "Samurai": {
+      "kills": 2,
+      "best": 14
+     },
+     "Warrior": {
+      "kills": 1,
+      "best": 70
+     },
+     "Paladin": {
+      "kills": 2,
+      "best": 64
+     },
+     "Gunbreaker": {
+      "kills": 3,
+      "best": 30
+     }
+    }
    },
    {
     "zone": "Trials III (Extreme)",
@@ -101194,7 +101784,29 @@
     "best": 66,
     "kills": 16,
     "job": "Gunbreaker",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 3,
+      "best": 45
+     },
+     "Bard": {
+      "kills": 5,
+      "best": 9
+     },
+     "Gunbreaker": {
+      "kills": 1,
+      "best": 66
+     },
+     "DarkKnight": {
+      "kills": 6,
+      "best": 65
+     },
+     "Warrior": {
+      "kills": 1,
+      "best": 48
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -101205,7 +101817,21 @@
     "best": 79,
     "kills": 7,
     "job": "DarkKnight",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "DarkKnight": {
+      "kills": 4,
+      "best": 79
+     },
+     "Warrior": {
+      "kills": 2,
+      "best": 70
+     },
+     "Paladin": {
+      "kills": 1,
+      "best": 40
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101216,7 +101842,13 @@
     "best": 81,
     "kills": 3,
     "job": "Warrior",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Warrior": {
+      "kills": 3,
+      "best": 81
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101227,7 +101859,25 @@
     "best": 98,
     "kills": 43,
     "job": "Viper",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Warrior": {
+      "kills": 27,
+      "best": 87
+     },
+     "Viper": {
+      "kills": 9,
+      "best": 98
+     },
+     "Summoner": {
+      "kills": 3,
+      "best": 76
+     },
+     "Gunbreaker": {
+      "kills": 4,
+      "best": 71
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101238,7 +101888,45 @@
     "best": 91,
     "kills": 59,
     "job": "Warrior",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Monk": {
+      "kills": 4,
+      "best": 37
+     },
+     "Warrior": {
+      "kills": 17,
+      "best": 91
+     },
+     "DarkKnight": {
+      "kills": 6,
+      "best": 86
+     },
+     "Gunbreaker": {
+      "kills": 3,
+      "best": 77
+     },
+     "Paladin": {
+      "kills": 6,
+      "best": 83
+     },
+     "Viper": {
+      "kills": 7,
+      "best": 87
+     },
+     "Summoner": {
+      "kills": 6,
+      "best": 69
+     },
+     "Pictomancer": {
+      "kills": 1,
+      "best": 20
+     },
+     "Scholar": {
+      "kills": 9,
+      "best": 30
+     }
+    }
    }
   ],
   "legacy": [],
@@ -101700,7 +102388,13 @@
      "best": 98,
      "median": 86,
      "kills": 11,
-     "job": "WhiteMage"
+     "job": "WhiteMage",
+     "job_kills": {
+      "WhiteMage": {
+       "kills": 11,
+       "best": 98
+      }
+     }
     },
     {
      "label": "M10S",
@@ -101709,7 +102403,13 @@
      "best": 95,
      "median": 86,
      "kills": 7,
-     "job": "WhiteMage"
+     "job": "WhiteMage",
+     "job_kills": {
+      "WhiteMage": {
+       "kills": 7,
+       "best": 95
+      }
+     }
     },
     {
      "label": "M11S",
@@ -101718,7 +102418,13 @@
      "best": 88,
      "median": 68,
      "kills": 7,
-     "job": "WhiteMage"
+     "job": "WhiteMage",
+     "job_kills": {
+      "WhiteMage": {
+       "kills": 7,
+       "best": 88
+      }
+     }
     },
     {
      "label": "M12S-1",
@@ -101727,7 +102433,13 @@
      "best": 80,
      "median": 45,
      "kills": 9,
-     "job": "WhiteMage"
+     "job": "WhiteMage",
+     "job_kills": {
+      "WhiteMage": {
+       "kills": 9,
+       "best": 80
+      }
+     }
     },
     {
      "label": "M12S-2",
@@ -101736,7 +102448,13 @@
      "best": 86,
      "median": 60,
      "kills": 6,
-     "job": "WhiteMage"
+     "job": "WhiteMage",
+     "job_kills": {
+      "WhiteMage": {
+       "kills": 6,
+       "best": 86
+      }
+     }
     }
    ],
    "clears": [
@@ -101757,7 +102475,13 @@
     "best": 76,
     "kills": 2,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Pictomancer": {
+      "kills": 2,
+      "best": 76
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -101768,7 +102492,13 @@
     "best": 84,
     "kills": 7,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 7,
+      "best": 84
+     }
+    }
    },
    {
     "zone": "Dragonsong's Reprise",
@@ -101779,7 +102509,13 @@
     "best": 49,
     "kills": 3,
     "job": "DarkKnight",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "DarkKnight": {
+      "kills": 3,
+      "best": 49
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -101790,7 +102526,17 @@
     "best": 89,
     "kills": 7,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 6,
+      "best": 89
+     },
+     "Dancer": {
+      "kills": 1,
+      "best": 6
+     }
+    }
    },
    {
     "zone": "Ultimates (Legacy)",
@@ -101801,7 +102547,17 @@
     "best": 92,
     "kills": 11,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 10,
+      "best": 92
+     },
+     "Dancer": {
+      "kills": 1,
+      "best": 59
+     }
+    }
    }
   ],
   "extremes": [
@@ -101814,7 +102570,25 @@
     "best": 89,
     "kills": 14,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 6,
+      "best": 88
+     },
+     "Bard": {
+      "kills": 1,
+      "best": 51
+     },
+     "Summoner": {
+      "kills": 1,
+      "best": 39
+     },
+     "WhiteMage": {
+      "kills": 6,
+      "best": 89
+     }
+    }
    },
    {
     "zone": "Trials III (Extreme)",
@@ -101825,7 +102599,33 @@
     "best": 84,
     "kills": 29,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 7,
+      "best": 84
+     },
+     "Viper": {
+      "kills": 1,
+      "best": 49
+     },
+     "Summoner": {
+      "kills": 1,
+      "best": 45
+     },
+     "Dancer": {
+      "kills": 2,
+      "best": 31
+     },
+     "Bard": {
+      "kills": 1,
+      "best": 26
+     },
+     "Astrologian": {
+      "kills": 17,
+      "best": 67
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -101836,7 +102636,21 @@
     "best": 61,
     "kills": 10,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 5,
+      "best": 61
+     },
+     "Dancer": {
+      "kills": 4,
+      "best": 37
+     },
+     "BlackMage": {
+      "kills": 1,
+      "best": 16
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -101858,7 +102672,33 @@
     "best": 87,
     "kills": 17,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 3,
+      "best": 71
+     },
+     "Dancer": {
+      "kills": 2,
+      "best": 72
+     },
+     "BlackMage": {
+      "kills": 6,
+      "best": 61
+     },
+     "Summoner": {
+      "kills": 1,
+      "best": 87
+     },
+     "Gunbreaker": {
+      "kills": 3,
+      "best": 45
+     },
+     "Paladin": {
+      "kills": 2,
+      "best": 37
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101869,7 +102709,57 @@
     "best": 93,
     "kills": 52,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Viper": {
+      "kills": 11,
+      "best": 58
+     },
+     "Dancer": {
+      "kills": 3,
+      "best": 88
+     },
+     "Monk": {
+      "kills": 2,
+      "best": 40
+     },
+     "Machinist": {
+      "kills": 7,
+      "best": 78
+     },
+     "Dragoon": {
+      "kills": 1,
+      "best": 29
+     },
+     "Summoner": {
+      "kills": 2,
+      "best": 66
+     },
+     "Reaper": {
+      "kills": 1,
+      "best": 14
+     },
+     "Bard": {
+      "kills": 2,
+      "best": 34
+     },
+     "WhiteMage": {
+      "kills": 10,
+      "best": 93
+     },
+     "Sage": {
+      "kills": 11,
+      "best": 73
+     },
+     "Astrologian": {
+      "kills": 1,
+      "best": 28
+     },
+     "Scholar": {
+      "kills": 1,
+      "best": 33
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101880,7 +102770,45 @@
     "best": 99,
     "kills": 34,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 7,
+      "best": 99
+     },
+     "Dancer": {
+      "kills": 3,
+      "best": 93
+     },
+     "Bard": {
+      "kills": 1,
+      "best": 66
+     },
+     "WhiteMage": {
+      "kills": 10,
+      "best": 98
+     },
+     "Summoner": {
+      "kills": 8,
+      "best": 98
+     },
+     "Pictomancer": {
+      "kills": 1,
+      "best": 40
+     },
+     "BlackMage": {
+      "kills": 1,
+      "best": 52
+     },
+     "Scholar": {
+      "kills": 2,
+      "best": 78
+     },
+     "Sage": {
+      "kills": 1,
+      "best": 55
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -101891,7 +102819,41 @@
     "best": 98,
     "kills": 99,
     "job": "Pictomancer",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 11,
+      "best": 88
+     },
+     "Pictomancer": {
+      "kills": 30,
+      "best": 98
+     },
+     "Summoner": {
+      "kills": 18,
+      "best": 97
+     },
+     "BlackMage": {
+      "kills": 5,
+      "best": 83
+     },
+     "Dancer": {
+      "kills": 3,
+      "best": 81
+     },
+     "Astrologian": {
+      "kills": 5,
+      "best": 81
+     },
+     "WhiteMage": {
+      "kills": 21,
+      "best": 97
+     },
+     "Scholar": {
+      "kills": 6,
+      "best": 86
+     }
+    }
    }
   ],
   "legacy": [
@@ -101932,7 +102894,17 @@
       "best": 96,
       "median": 84,
       "kills": 14,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 13,
+        "best": 96
+       },
+       "WhiteMage": {
+        "kills": 1,
+        "best": 20
+       }
+      }
      },
      {
       "label": "P10S",
@@ -101941,7 +102913,13 @@
       "best": 100,
       "median": 79,
       "kills": 11,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 11,
+        "best": 100
+       }
+      }
      },
      {
       "label": "P11S",
@@ -101950,7 +102928,13 @@
       "best": 91,
       "median": 64,
       "kills": 14,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 14,
+        "best": 91
+       }
+      }
      },
      {
       "label": "P12S",
@@ -101959,7 +102943,17 @@
       "best": 89,
       "median": 50,
       "kills": 18,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 17,
+        "best": 89
+       },
+       "Warrior": {
+        "kills": 1,
+        "best": 1
+       }
+      }
      },
      {
       "label": null,
@@ -101968,7 +102962,13 @@
       "best": 67,
       "median": 48,
       "kills": 10,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 10,
+        "best": 67
+       }
+      }
      }
     ]
    },
@@ -101984,7 +102984,17 @@
       "best": 52,
       "median": 52,
       "kills": 3,
-      "job": "Summoner"
+      "job": "Summoner",
+      "job_kills": {
+       "Summoner": {
+        "kills": 1,
+        "best": 52
+       },
+       "Dancer": {
+        "kills": 2,
+        "best": 20
+       }
+      }
      },
      {
       "label": "P2S",
@@ -102009,7 +103019,13 @@
       "best": 83,
       "median": 73,
       "kills": 4,
-      "job": "WhiteMage"
+      "job": "WhiteMage",
+      "job_kills": {
+       "WhiteMage": {
+        "kills": 4,
+        "best": 83
+       }
+      }
      },
      {
       "label": "E10S",
@@ -102018,7 +103034,13 @@
       "best": 75,
       "median": 71,
       "kills": 3,
-      "job": "WhiteMage"
+      "job": "WhiteMage",
+      "job_kills": {
+       "WhiteMage": {
+        "kills": 3,
+        "best": 75
+       }
+      }
      }
     ]
    }
@@ -103175,7 +104197,17 @@
      "best": 74,
      "median": 45,
      "kills": 12,
-     "job": "Viper"
+     "job": "Viper",
+     "job_kills": {
+      "Viper": {
+       "kills": 11,
+       "best": 74
+      },
+      "Machinist": {
+       "kills": 1,
+       "best": 12
+      }
+     }
     },
     {
      "label": "M10S",
@@ -103184,7 +104216,13 @@
      "best": 37,
      "median": 13,
      "kills": 8,
-     "job": "Viper"
+     "job": "Viper",
+     "job_kills": {
+      "Viper": {
+       "kills": 8,
+       "best": 37
+      }
+     }
     },
     {
      "label": "M11S",
@@ -103193,7 +104231,17 @@
      "best": 48,
      "median": 23,
      "kills": 10,
-     "job": "Viper"
+     "job": "Viper",
+     "job_kills": {
+      "Viper": {
+       "kills": 9,
+       "best": 48
+      },
+      "Reaper": {
+       "kills": 1,
+       "best": 12
+      }
+     }
     },
     {
      "label": "M12S-1",
@@ -103202,7 +104250,13 @@
      "best": 21,
      "median": 7,
      "kills": 13,
-     "job": "Viper"
+     "job": "Viper",
+     "job_kills": {
+      "Viper": {
+       "kills": 13,
+       "best": 21
+      }
+     }
     },
     {
      "label": "M12S-2",
@@ -103211,7 +104265,13 @@
      "best": 21,
      "median": 9,
      "kills": 6,
-     "job": "Viper"
+     "job": "Viper",
+     "job_kills": {
+      "Viper": {
+       "kills": 6,
+       "best": 21
+      }
+     }
     }
    ],
    "clears": [
@@ -103244,7 +104304,17 @@
     "best": 62,
     "kills": 5,
     "job": "Reaper",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Reaper": {
+      "kills": 3,
+      "best": 62
+     },
+     "Viper": {
+      "kills": 2,
+      "best": 40
+     }
+    }
    }
   ],
   "legacy": [
@@ -103260,7 +104330,13 @@
       "best": 80,
       "median": 57,
       "kills": 7,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 7,
+        "best": 80
+       }
+      }
      },
      {
       "label": "P10S",
@@ -103269,7 +104345,13 @@
       "best": 39,
       "median": 12,
       "kills": 9,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 9,
+        "best": 39
+       }
+      }
      },
      {
       "label": "P11S",
@@ -103278,7 +104360,13 @@
       "best": 61,
       "median": 9,
       "kills": 7,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 7,
+        "best": 61
+       }
+      }
      },
      {
       "label": "P12S",
@@ -103287,7 +104375,13 @@
       "best": 12,
       "median": 7,
       "kills": 5,
-      "job": "Reaper"
+      "job": "Reaper",
+      "job_kills": {
+       "Reaper": {
+        "kills": 5,
+        "best": 12
+       }
+      }
      }
     ]
    }
