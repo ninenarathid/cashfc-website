@@ -82848,7 +82848,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 31.48,
+    "phase": 0,
+    "pulls": 4,
+    "last": "2026-11-29",
+    "last_ts": 1795952557
+   }
+  ]
  },
  "46739693": {
   "current": {

@@ -402,7 +402,7 @@
   "mounts": 123,
   "minions": 273,
   "rare": 223,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -526,7 +526,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "24186600": {
   "name": "Dumb Bunny",
@@ -2362,7 +2362,7 @@
   "mounts": 115,
   "minions": 255,
   "rare": 11,
-  "level": 97,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -2389,7 +2389,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "57375278": {
   "name": "Komi Kona",
@@ -4043,7 +4043,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 82,
+  "level": 86,
   "cc": [
    true,
    true,
@@ -4070,7 +4070,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-04"
+  "chg": "2026-12-06"
  },
  "29325838": {
   "name": "Ryuu Dawnblade",
@@ -4785,7 +4785,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 96,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -4811,7 +4811,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "26298391": {
   "name": "Yozora Luna",
@@ -5396,7 +5396,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5420,7 +5420,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -5752,7 +5752,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 75,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -5773,7 +5773,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6052,7 +6052,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 90,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -6073,7 +6073,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6518,7 +6518,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 100,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -6637,7 +6637,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6883,7 +6883,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 100,
+  "level": 74,
   "cc": [
    false,
    false,
@@ -6896,7 +6896,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-06"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -8285,7 +8285,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 51,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8298,7 +8298,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "25619696": {
   "name": "Taro Yeon",
@@ -8329,7 +8329,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 20,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -8363,7 +8363,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-26"
+  "chg": "2026-12-06"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8372,7 +8372,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 82,
+  "level": 56,
   "cc": [
    false,
    false,
@@ -8385,7 +8385,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -9134,7 +9134,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 72,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9150,7 +9150,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9188,7 +9188,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -15916,7 +15916,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 96,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -15929,7 +15929,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-29"
+  "chg": "2026-12-06"
  },
  "25541816": {
   "name": "Presca Burgstalgen",
