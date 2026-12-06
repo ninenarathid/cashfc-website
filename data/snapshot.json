@@ -9188,7 +9188,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 88,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9221,7 +9221,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-06"
  },
  "21388050": {
   "name": "Riizerk Ciel",

@@ -99577,6 +99577,17 @@
     "pulls": 18,
     "last": "2026-12-02",
     "last_ts": 1796239840
+   },
+   {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 30.53,
+    "phase": 0,
+    "pulls": 11,
+    "last": "2026-12-05",
+    "last_ts": 1796482943
    }
   ]
  },
@@ -103060,6 +103071,17 @@
     "pulls": 15,
     "last": "2026-12-02",
     "last_ts": 1796239840
+   },
+   {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 30.53,
+    "phase": 0,
+    "pulls": 11,
+    "last": "2026-12-05",
+    "last_ts": 1796482943
    }
   ]
  },

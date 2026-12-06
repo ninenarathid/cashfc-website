@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-12-06",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Goldsmith!"
+  },
+  {
    "date": "2026-12-05",
    "type": "rare_up",
    "id": 38152072,
@@ -1392,13 +1399,6 @@
    "id": 38488824,
    "name": "Daffodil Amary",
    "text": "earned R&D: Stellar Frypan"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 30596644,
-   "name": "Noelle Eisner",
-   "text": "reached level 100 on White Mage!"
   }
  ]
 }
