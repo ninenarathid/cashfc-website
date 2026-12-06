@@ -2,6 +2,55 @@
  "events": [
   {
    "date": "2026-12-05",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned No Longer Limp — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned Clare Obscurum: Longpole Obscurum — only 4.6% of players have it"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "rare_up",
+   "id": 30864049,
+   "name": "Lay Stardust",
+   "text": "earned Cruising at the Savage Apex I"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "rare_up",
+   "id": 44133352,
+   "name": "Seville Beoulve",
+   "text": "earned With Saw in Hand IV — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "rare_up",
+   "id": 42976317,
+   "name": "Zeadz Stellar",
+   "text": "earned On the Wing — only 1.5% of players have it, and 4 more"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 29090821,
+   "name": "Amber Levana",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
+   "date": "2026-12-05",
+   "type": "level_100",
+   "id": 47218599,
+   "name": "Kawa Lynn",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-05",
    "type": "level_100",
    "id": 57419573,
    "name": "A'kane Dorothy",
@@ -1350,55 +1399,6 @@
    "id": 30596644,
    "name": "Noelle Eisner",
    "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 33608576,
-   "name": "Verles Eisner",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 60429500,
-   "name": "Janna Minerva",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 42948817,
-   "name": "Karuma Amamiya",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 42845691,
-   "name": "Yuukizuz Akino",
-   "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-11-21",
-   "type": "level_100",
-   "id": 28679815,
-   "name": "Kazumi Masa",
-   "text": "reached level 100 on Paladin!"
   }
  ]
 }
