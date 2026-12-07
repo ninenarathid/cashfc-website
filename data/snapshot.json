@@ -1626,7 +1626,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 100,
+  "level": 89,
   "cc": [
    true,
    true,
@@ -1652,7 +1652,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-04"
+  "chg": "2026-12-07"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -4043,7 +4043,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 84,
+  "level": 93,
   "cc": [
    true,
    true,
@@ -4070,7 +4070,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "29325838": {
   "name": "Ryuu Dawnblade",
@@ -5199,7 +5199,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 70,
+  "level": 71,
   "cc": [
    false,
    false,
@@ -5212,7 +5212,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -6052,7 +6052,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 94,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -6073,7 +6073,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6376,7 +6376,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -6389,7 +6389,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-30"
+  "chg": "2026-12-07"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6905,7 +6905,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 78,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -6918,7 +6918,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -8373,7 +8373,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 20,
-  "level": 91,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -8407,7 +8407,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8711,7 +8711,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 85,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -8727,7 +8727,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9178,7 +9178,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9194,7 +9194,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -11916,7 +11916,7 @@
   "mounts": 140,
   "minions": 348,
   "rare": 67,
-  "level": 100,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -12014,7 +12014,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-06"
+  "chg": "2026-12-07"
  },
  "15785511": {
   "name": "Eric Luminous",
