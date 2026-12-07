@@ -91741,11 +91741,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 83.73,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 127,
+    "last": "2026-12-05",
+    "last_ts": 1796488578
    }
   ]
  },
@@ -92558,11 +92558,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 83.73,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 126,
+    "last": "2026-12-05",
+    "last_ts": 1796488578
    }
   ]
  },
@@ -92943,7 +92943,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 100,
-    "kills": 81,
+    "kills": 93,
     "job": "Viper",
     "cleared": true,
     "job_kills": {
@@ -93936,6 +93936,17 @@
     "zone": "Ultimates (Legacy)",
     "zone_id": 59,
     "expansion": "Dawntrail",
+    "encounter_id": 1075,
+    "name": "The Epic of Alexander",
+    "best": 25,
+    "kills": 1,
+    "job": "DarkKnight",
+    "cleared": true
+   },
+   {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "best": 35,
@@ -94041,12 +94052,12 @@
     "encounter_id": 1075,
     "name": "The Epic of Alexander",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 50.86,
-    "phase": 4,
-    "pulls": 71,
-    "last": "2026-12-03",
-    "last_ts": 1796317916
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 90,
+    "last": "2026-12-06",
+    "last_ts": 1796576077
    }
   ]
  },
@@ -95196,11 +95207,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 83.73,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 126,
+    "last": "2026-12-05",
+    "last_ts": 1796488578
    }
   ]
  },
@@ -101707,7 +101718,7 @@
     "encounter_id": 1075,
     "name": "The Epic of Alexander",
     "best": 51,
-    "kills": 4,
+    "kills": 5,
     "job": "BlackMage",
     "cleared": true,
     "job_kills": {
@@ -102026,7 +102037,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 22,
-    "kills": 19,
+    "kills": 21,
     "job": "Reaper",
     "cleared": true
    },
@@ -104195,20 +104206,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1074,
-    "name": "The Weapon's Refrain",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 36.34,
-    "phase": 3,
-    "pulls": 52,
-    "last": "2026-12-03",
-    "last_ts": 1796317357
-   }
-  ]
+  "_status": "ok"
  },
  "31930524": {
   "current": {
@@ -104545,6 +104543,49 @@
    }
   ],
   "legacy": [
+   {
+    "zone": "AAC Cruiserweight",
+    "zone_id": 68,
+    "expansion": "Dawntrail",
+    "encounters": [
+     {
+      "label": "M5S",
+      "encounter_id": 97,
+      "name": "Dancing Green",
+      "best": 84,
+      "median": 45,
+      "kills": 13,
+      "job": "Gunbreaker"
+     },
+     {
+      "label": "M6S",
+      "encounter_id": 98,
+      "name": "Sugar Riot",
+      "best": 67,
+      "median": 23,
+      "kills": 10,
+      "job": "Gunbreaker"
+     },
+     {
+      "label": "M7S",
+      "encounter_id": 99,
+      "name": "Brute Abombinator",
+      "best": 60,
+      "median": 33,
+      "kills": 10,
+      "job": "Gunbreaker"
+     },
+     {
+      "label": "M8S",
+      "encounter_id": 100,
+      "name": "Howling Blade",
+      "best": 92,
+      "median": 54,
+      "kills": 4,
+      "job": "Gunbreaker"
+     }
+    ]
+   },
    {
     "zone": "Anabaseios",
     "zone_id": 54,
