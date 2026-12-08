@@ -10917,7 +10917,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1075,
+    "name": "The Epic of Alexander",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 81.15,
+    "phase": 2,
+    "pulls": 14,
+    "last": "2026-12-06",
+    "last_ts": 1796564397
+   }
+  ]
  },
  "12003402": {
   "current": {
@@ -11125,7 +11138,23 @@
   "_status": "ok"
  },
  "12058921": {
-  "_status": "none"
+  "_status": "none",
+  "current": {
+   "zone": "AAC Heavyweight",
+   "zone_id": 73,
+   "expansion": "Dawntrail",
+   "encounters": [],
+   "clears": [
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "ultimates": [],
+  "extremes": [],
+  "legacy": []
  },
  "12235132": {
   "current": {
@@ -43343,7 +43372,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 41,
-    "kills": 19,
+    "kills": 21,
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
@@ -74493,11 +74522,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 181,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -80150,7 +80179,7 @@
     "encounter_id": 1075,
     "name": "The Epic of Alexander",
     "best": 70,
-    "kills": 2,
+    "kills": 3,
     "job": "WhiteMage",
     "cleared": true,
     "job_kills": {
@@ -80302,11 +80331,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 89,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -83675,11 +83704,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 181,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -85621,11 +85650,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 92.66,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 94,
-    "last": "2026-12-04",
-    "last_ts": 1796402535
+    "pulls": 156,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
