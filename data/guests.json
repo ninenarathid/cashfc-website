@@ -1021,7 +1021,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Fat Cat",
-   "seen": "2026-12-01",
+   "seen": "2026-12-08",
    "mounts": 175,
    "minions": 266,
    "rare_achv": 250,
@@ -1192,7 +1192,7 @@
    "world": "Aegis",
    "dc": "Elemental",
    "fc": "The Etheirys",
-   "seen": "2026-12-01",
+   "seen": "2026-12-08",
    "mounts": 83,
    "minions": 95,
    "rare_achv": 84,
@@ -1301,7 +1301,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "CatNip's Company",
-   "seen": "2026-12-01",
+   "seen": "2026-12-08",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -2330,7 +2330,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Hoshi no Tobira",
-   "seen": "2026-12-01",
+   "seen": "2026-12-08",
    "mounts": 140,
    "minions": 211,
    "rare_achv": null,
@@ -3887,6 +3887,6 @@
    "stats_seen": "2026-12-07"
   }
  },
- "generated_at": "2026-12-07T08:50:20Z",
+ "generated_at": "2026-12-08T02:50:41Z",
  "count": 34
 }

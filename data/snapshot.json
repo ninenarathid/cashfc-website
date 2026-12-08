@@ -983,6 +983,7 @@
    1077,
    1199,
    1200,
+   1201,
    1339,
    1381,
    1382,
@@ -1001,7 +1002,6 @@
    2491,
    2494,
    2497,
-   2499,
    2500,
    2502,
    2503,
@@ -1143,7 +1143,7 @@
   "ult": 7,
   "mounts": 75,
   "minions": 144,
-  "rare": 40,
+  "rare": 39,
   "level": 100,
   "cc": [
    true,
@@ -1175,7 +1175,6 @@
    3154,
    3155,
    3162,
-   3252,
    3338,
    3348,
    3349,
@@ -1218,7 +1217,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-04"
+  "chg": "2026-12-08"
  },
  "43037186": {
   "name": "Wind-up Whitefrost",
@@ -1454,7 +1453,7 @@
   "ult": 4,
   "mounts": 74,
   "minions": 121,
-  "rare": 14,
+  "rare": 13,
   "level": 100,
   "cc": [
    false,
@@ -1472,7 +1471,6 @@
    3113,
    3154,
    3215,
-   3252,
    3348,
    3349,
    3616,
@@ -1495,7 +1493,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-10-24"
+  "chg": "2026-12-08"
  },
  "26699926": {
   "name": "Boonies Princess",
@@ -1660,7 +1658,7 @@
   "ult": 6,
   "mounts": 106,
   "minions": 136,
-  "rare": 58,
+  "rare": 57,
   "level": 100,
   "cc": [
    true,
@@ -1701,7 +1699,6 @@
    3074,
    3113,
    3154,
-   3252,
    3253,
    3412,
    3577,
@@ -1756,7 +1753,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-08"
  },
  "47221226": {
   "name": "Destiny Marjory",
@@ -1764,7 +1761,7 @@
   "ult": 5,
   "mounts": 84,
   "minions": 105,
-  "rare": 62,
+  "rare": 61,
   "level": 100,
   "cc": [
    true,
@@ -1779,7 +1776,6 @@
    3074,
    3215,
    3243,
-   3252,
    3312,
    3369,
    3577,
@@ -1861,7 +1857,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-03"
+  "chg": "2026-12-08"
  },
  "39199441": {
   "name": "Dodoco Chocodoco",
@@ -2514,7 +2510,7 @@
   "ult": 6,
   "mounts": 113,
   "minions": 177,
-  "rare": 20,
+  "rare": 19,
   "level": 100,
   "cc": [
    true,
@@ -2542,8 +2538,7 @@
    3074,
    3113,
    3162,
-   3215,
-   3252
+   3215
   ],
   "tiers": {},
   "jobs": {
@@ -2572,7 +2567,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-10-08"
+  "chg": "2026-12-08"
  },
  "30864049": {
   "name": "Lay Stardust",
@@ -2580,7 +2575,7 @@
   "ult": 7,
   "mounts": 205,
   "minions": 254,
-  "rare": 216,
+  "rare": 215,
   "level": 100,
   "cc": [
    true,
@@ -2676,6 +2671,7 @@
    3938,
    3959,
    3966,
+   3979,
    3999,
    4000,
    4004,
@@ -2688,7 +2684,6 @@
    4027,
    4031,
    4032,
-   4033,
    4034
   ],
   "tiers": {
@@ -2725,7 +2720,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-08"
  },
  "34509521": {
   "name": "Liliya Quintilis",
@@ -2733,7 +2728,7 @@
   "ult": 6,
   "mounts": 197,
   "minions": 416,
-  "rare": 161,
+  "rare": 160,
   "level": 100,
   "cc": [
    true,
@@ -2873,7 +2868,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-17"
+  "chg": "2026-12-08"
  },
  "37056222": {
   "name": "Lucine Nokomis",
@@ -3159,7 +3154,7 @@
   "ult": 1,
   "mounts": 104,
   "minions": 250,
-  "rare": 35,
+  "rare": 34,
   "level": 100,
   "cc": [
    false,
@@ -3202,7 +3197,6 @@
    1938,
    2388,
    2765,
-   3252,
    3341
   ],
   "tiers": {
@@ -3216,7 +3210,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-10-07"
+  "chg": "2026-12-08"
  },
  "5435582": {
   "name": "Mog Hikarino",
@@ -3380,7 +3374,7 @@
   "ult": 1,
   "mounts": 189,
   "minions": 436,
-  "rare": 137,
+  "rare": 136,
   "level": 100,
   "cc": [
    true,
@@ -3508,7 +3502,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-08"
  },
  "36183541": {
   "name": "Nagi Amano",
@@ -3653,7 +3647,7 @@
   "ult": 5,
   "mounts": 76,
   "minions": 137,
-  "rare": 62,
+  "rare": 61,
   "level": 100,
   "cc": [
    true,
@@ -3710,7 +3704,6 @@
    2933,
    3074,
    3162,
-   3252,
    3253,
    3474,
    3548,
@@ -3756,7 +3749,7 @@
    "The Omega Protocol",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-11-20"
+  "chg": "2026-12-08"
  },
  "9444020": {
   "name": "Non Elemental",
@@ -3764,7 +3757,7 @@
   "ult": 6,
   "mounts": 70,
   "minions": 149,
-  "rare": 67,
+  "rare": 66,
   "level": 92,
   "cc": [
    true,
@@ -3790,7 +3783,6 @@
    3154,
    3162,
    3178,
-   3252,
    3253,
    3317,
    3318,
@@ -3869,7 +3861,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-04"
+  "chg": "2026-12-08"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -3951,7 +3943,7 @@
   "ult": 4,
   "mounts": 61,
   "minions": 143,
-  "rare": 52,
+  "rare": 51,
   "level": 100,
   "cc": [
    true,
@@ -3987,7 +3979,6 @@
    1851,
    1993,
    3074,
-   3252,
    3253,
    3348,
    3349,
@@ -4034,7 +4025,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-08"
+  "chg": "2026-12-08"
  },
  "30667251": {
   "name": "Roxas Akatsuki",
@@ -4186,7 +4177,6 @@
    2367,
    2491,
    2494,
-   2499,
    2502,
    2505,
    2506,
@@ -4211,6 +4201,7 @@
    2756,
    2800,
    2803,
+   2810,
    2811,
    2941,
    2942,
@@ -4389,7 +4380,7 @@
   "ult": 7,
   "mounts": 201,
   "minions": 382,
-  "rare": 259,
+  "rare": 258,
   "level": 100,
   "cc": [
    true,
@@ -4532,7 +4523,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-17"
+  "chg": "2026-12-08"
  },
  "22425670": {
   "name": "Shizuna-pan Misurugi",
@@ -6052,7 +6043,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 95,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -6073,7 +6064,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6081,7 +6072,7 @@
   "ult": 5,
   "mounts": 176,
   "minions": 325,
-  "rare": 69,
+  "rare": 68,
   "level": 100,
   "cc": [
    true,
@@ -6148,7 +6139,6 @@
    3074,
    3113,
    3162,
-   3252,
    3253,
    3317,
    3318,
@@ -6183,7 +6173,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-09-10"
+  "chg": "2026-12-08"
  },
  "40394823": {
   "name": "Dummii Amary",
@@ -6905,7 +6895,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 79,
+  "level": 81,
   "cc": [
    false,
    false,
@@ -6918,7 +6908,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -7464,7 +7454,7 @@
   "ult": 0,
   "mounts": 71,
   "minions": 228,
-  "rare": 13,
+  "rare": 12,
   "level": 100,
   "cc": [
    false,
@@ -7485,8 +7475,7 @@
    1934,
    2388,
    3215,
-   3243,
-   3252
+   3243
   ],
   "tiers": {},
   "jobs": {
@@ -7494,7 +7483,7 @@
   },
   "ex": [],
   "ults": [],
-  "chg": "2026-10-22"
+  "chg": "2026-12-08"
  },
  "24991794": {
   "name": "Noel Rosteilo",
@@ -8118,7 +8107,7 @@
   "ult": 5,
   "mounts": 149,
   "minions": 186,
-  "rare": 61,
+  "rare": 60,
   "level": 100,
   "cc": [
    false,
@@ -8187,8 +8176,7 @@
    2995,
    3074,
    3113,
-   3162,
-   3252
+   3162
   ],
   "tiers": {
    "seasonal": "expert"
@@ -8205,7 +8193,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-08"
  },
  "44926008": {
   "name": "Shiraishi Shu",
@@ -9178,7 +9166,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -9194,7 +9182,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9467,7 +9455,7 @@
   "ult": 4,
   "mounts": 165,
   "minions": 311,
-  "rare": 105,
+  "rare": 104,
   "level": 100,
   "cc": [
    true,
@@ -9605,7 +9593,7 @@
    "Futures Rewritten",
    "The Omega Protocol"
   ],
-  "chg": "2026-11-27"
+  "chg": "2026-12-08"
  },
  "12855286": {
   "name": "V'the Solitaire",
@@ -9819,7 +9807,7 @@
   "ult": 5,
   "mounts": 131,
   "minions": 337,
-  "rare": 123,
+  "rare": 122,
   "level": 100,
   "cc": [
    true,
@@ -9954,7 +9942,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-17"
+  "chg": "2026-12-08"
  },
  "35863297": {
   "name": "Aleks Ss",
@@ -10120,7 +10108,7 @@
   "mounts": 135,
   "minions": 321,
   "rare": 11,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -10147,7 +10135,7 @@
   "ults": [
    "Dragonsong's Reprise"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-08"
  },
  "50267765": {
   "name": "Alternative Zero",
@@ -10655,7 +10643,7 @@
   "ult": 0,
   "mounts": 65,
   "minions": 154,
-  "rare": 13,
+  "rare": 12,
   "level": 100,
   "cc": [
    false,
@@ -10675,7 +10663,6 @@
    3194,
    3215,
    3243,
-   3252,
    3253,
    3318
   ],
@@ -10685,7 +10672,7 @@
   },
   "ex": [],
   "ults": [],
-  "chg": "2026-10-29"
+  "chg": "2026-12-08"
  },
  "24211446": {
   "name": "Beammess Dose",
@@ -11915,8 +11902,8 @@
   "ult": 6,
   "mounts": 140,
   "minions": 348,
-  "rare": 67,
-  "level": 93,
+  "rare": 66,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -11986,7 +11973,6 @@
    2997,
    3074,
    3162,
-   3252,
    3405,
    3529,
    3617,
@@ -12014,7 +12000,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "15785511": {
   "name": "Eric Luminous",
@@ -14010,7 +13996,7 @@
   "ult": 5,
   "mounts": 103,
   "minions": 168,
-  "rare": 89,
+  "rare": 88,
   "level": 100,
   "cc": [
    false,
@@ -14103,7 +14089,6 @@
    3074,
    3113,
    3162,
-   3252,
    3348,
    3577,
    3616,
@@ -14134,7 +14119,7 @@
    "The Omega Protocol",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-09-10"
+  "chg": "2026-12-08"
  },
  "24690035": {
   "name": "Lynn De'lancelot",
@@ -15607,7 +15592,7 @@
   "ult": 5,
   "mounts": 125,
   "minions": 234,
-  "rare": 32,
+  "rare": 31,
   "level": 100,
   "cc": [
    true,
@@ -15640,7 +15625,6 @@
    3154,
    3155,
    3162,
-   3252,
    3338,
    3339,
    3616,
@@ -15676,7 +15660,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-10-08"
+  "chg": "2026-12-08"
  },
  "53019673": {
   "name": "Pallas Raindance",
@@ -17420,7 +17404,7 @@
   "ult": 2,
   "mounts": 114,
   "minions": 233,
-  "rare": 29,
+  "rare": 28,
   "level": 100,
   "cc": [
    false,
@@ -17457,8 +17441,7 @@
    2845,
    3047,
    3048,
-   3113,
-   3252
+   3113
   ],
   "tiers": {},
   "jobs": {
@@ -17472,7 +17455,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-17"
+  "chg": "2026-12-08"
  },
  "41073949": {
   "name": "Vanir Arkwright",
