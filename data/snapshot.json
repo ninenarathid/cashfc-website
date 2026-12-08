@@ -378,7 +378,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 89,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -393,7 +393,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-08"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -402,7 +402,7 @@
   "mounts": 123,
   "minions": 273,
   "rare": 223,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -526,7 +526,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "24186600": {
   "name": "Dumb Bunny",
@@ -1144,7 +1144,7 @@
   "mounts": 75,
   "minions": 144,
   "rare": 39,
-  "level": 100,
+  "level": 95,
   "cc": [
    true,
    true,
@@ -1624,7 +1624,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 89,
+  "level": 98,
   "cc": [
    true,
    true,
@@ -1650,7 +1650,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -3758,7 +3758,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 92,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -5749,7 +5749,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 77,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -5770,7 +5770,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -5918,7 +5918,7 @@
   "mounts": 175,
   "minions": 358,
   "rare": 154,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -6040,7 +6040,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-17"
+  "chg": "2026-12-08"
  },
  "34546216": {
   "name": "Dekkapi Kung",
@@ -6049,7 +6049,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 96,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -6372,7 +6372,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 95,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6385,7 +6385,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6536,7 +6536,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 94,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6655,7 +6655,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6901,7 +6901,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 81,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7815,7 +7815,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 92,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -7828,7 +7828,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8367,7 +8367,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 20,
-  "level": 93,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -8401,7 +8401,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-07"
+  "chg": "2026-12-08"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8410,7 +8410,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 56,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -8423,7 +8423,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -9123,7 +9123,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 95,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -9136,7 +9136,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-04"
+  "chg": "2026-12-08"
  },
  "44085912": {
   "name": "Mayu Ferguson",
@@ -9172,7 +9172,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9226,7 +9226,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -9259,7 +9259,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-08"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -9290,7 +9290,7 @@
   "mounts": 131,
   "minions": 322,
   "rare": 108,
-  "level": 100,
+  "level": 60,
   "cc": [
    false,
    false,
@@ -9409,7 +9409,7 @@
    "Queen Eternal"
   ],
   "ults": [],
-  "chg": "2026-12-01"
+  "chg": "2026-12-08"
  },
  "31685121": {
   "name": "Squid Girls",
@@ -11909,7 +11909,7 @@
   "mounts": 140,
   "minions": 348,
   "rare": 66,
-  "level": 95,
+  "level": 100,
   "cc": [
    false,
    false,

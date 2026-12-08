@@ -49399,20 +49399,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1079,
-    "name": "Futures Rewritten",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 78.29,
-    "phase": 3,
-    "pulls": 3,
-    "last": "2026-11-27",
-    "last_ts": 1795785729
-   }
-  ]
+  "_status": "ok"
  },
  "31211526": {
   "current": {

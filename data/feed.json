@@ -2,6 +2,55 @@
  "events": [
   {
    "date": "2026-12-08",
+   "type": "level_100",
+   "id": 58199536,
+   "name": "Areeya Lovekin",
+   "text": "reached level 100 on Miner!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 44409962,
+   "name": "Elynn Faenys",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-08",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
+   "date": "2026-12-08",
    "type": "rare_up",
    "id": 38152072,
    "name": "Parker Thonhart",
@@ -1350,55 +1399,6 @@
    "id": 36130968,
    "name": "Chu Celestial",
    "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "parse_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "set a new best parse: 97 on Queen Eternal as Gunbreaker"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 26268800,
-   "name": "Mono Sodium",
-   "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "parse_up",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "set a new best parse: 43 on Queen Eternal as Machinist"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "cleared Valigarmanda (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 11950156,
-   "name": "Rothe Happer",
-   "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 17473430,
-   "name": "Bigon Truesilver",
-   "text": "reached level 100 on Samurai!"
   }
  ]
 }
