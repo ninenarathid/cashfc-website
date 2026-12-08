@@ -91770,11 +91770,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 83.73,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 127,
-    "last": "2026-12-05",
-    "last_ts": 1796488578
+    "pulls": 183,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -92587,11 +92587,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 83.73,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 126,
-    "last": "2026-12-05",
-    "last_ts": 1796488578
+    "pulls": 125,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -95236,11 +95236,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 83.73,
+    "pct": 51.13,
     "phase": 3,
-    "pulls": 126,
-    "last": "2026-12-05",
-    "last_ts": 1796488578
+    "pulls": 182,
+    "last": "2026-12-07",
+    "last_ts": 1796661555
    }
   ]
  },
@@ -102335,6 +102335,58 @@
     ]
    },
    {
+    "zone": "Abyssos",
+    "zone_id": 49,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P5S",
+      "encounter_id": 83,
+      "name": "Proto-Carbuncle",
+      "best": 100,
+      "median": 78,
+      "kills": 17,
+      "job": "Reaper"
+     },
+     {
+      "label": "P6S",
+      "encounter_id": 84,
+      "name": "Hegemone",
+      "best": 99,
+      "median": 84,
+      "kills": 18,
+      "job": "Reaper"
+     },
+     {
+      "label": "P7S",
+      "encounter_id": 85,
+      "name": "Agdistis",
+      "best": 98,
+      "median": 78,
+      "kills": 16,
+      "job": "Reaper"
+     },
+     {
+      "label": "P8S",
+      "encounter_id": 86,
+      "name": "Hephaistos",
+      "best": 100,
+      "median": 41,
+      "kills": 40,
+      "job": "Reaper"
+     },
+     {
+      "label": null,
+      "encounter_id": 87,
+      "name": "Hephaistos II",
+      "best": 95,
+      "median": 67,
+      "kills": 20,
+      "job": "Reaper"
+     }
+    ]
+   },
+   {
     "zone": "Asphodelos",
     "zone_id": 44,
     "expansion": "Endwalker",
@@ -103039,6 +103091,58 @@
     ]
    },
    {
+    "zone": "Abyssos",
+    "zone_id": 49,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P5S",
+      "encounter_id": 83,
+      "name": "Proto-Carbuncle",
+      "best": 76,
+      "median": 59,
+      "kills": 16,
+      "job": "Dancer"
+     },
+     {
+      "label": "P6S",
+      "encounter_id": 84,
+      "name": "Hegemone",
+      "best": 81,
+      "median": 52,
+      "kills": 13,
+      "job": "Dancer"
+     },
+     {
+      "label": "P7S",
+      "encounter_id": 85,
+      "name": "Agdistis",
+      "best": 68,
+      "median": 52,
+      "kills": 12,
+      "job": "Machinist"
+     },
+     {
+      "label": "P8S",
+      "encounter_id": 86,
+      "name": "Hephaistos",
+      "best": 73,
+      "median": 46,
+      "kills": 16,
+      "job": "Machinist"
+     },
+     {
+      "label": null,
+      "encounter_id": 87,
+      "name": "Hephaistos II",
+      "best": 60,
+      "median": 45,
+      "kills": 2,
+      "job": "Machinist"
+     }
+    ]
+   },
+   {
     "zone": "Asphodelos",
     "zone_id": 44,
     "expansion": "Endwalker",
@@ -103484,6 +103588,58 @@
     ]
    },
    {
+    "zone": "Abyssos",
+    "zone_id": 49,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P5S",
+      "encounter_id": 83,
+      "name": "Proto-Carbuncle",
+      "best": 85,
+      "median": 67,
+      "kills": 11,
+      "job": "Dancer"
+     },
+     {
+      "label": "P6S",
+      "encounter_id": 84,
+      "name": "Hegemone",
+      "best": 94,
+      "median": 66,
+      "kills": 13,
+      "job": "Dancer"
+     },
+     {
+      "label": "P7S",
+      "encounter_id": 85,
+      "name": "Agdistis",
+      "best": 94,
+      "median": 69,
+      "kills": 11,
+      "job": "Dancer"
+     },
+     {
+      "label": "P8S",
+      "encounter_id": 86,
+      "name": "Hephaistos",
+      "best": 81,
+      "median": 38,
+      "kills": 17,
+      "job": "Dancer"
+     },
+     {
+      "label": null,
+      "encounter_id": 87,
+      "name": "Hephaistos II",
+      "best": 56,
+      "median": 32,
+      "kills": 6,
+      "job": "Dancer"
+     }
+    ]
+   },
+   {
     "zone": "Asphodelos",
     "zone_id": 44,
     "expansion": "Endwalker",
@@ -103881,7 +104037,7 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 57,
-    "kills": 4,
+    "kills": 5,
     "job": "Monk",
     "cleared": true
    },
@@ -104235,7 +104391,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1074,
+    "name": "The Weapon's Refrain",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 78.99,
+    "phase": 5,
+    "pulls": 15,
+    "last": "2026-12-07",
+    "last_ts": 1796663073
+   }
+  ]
  },
  "31930524": {
   "current": {
