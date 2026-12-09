@@ -100336,6 +100336,40 @@
       "job": "Scholar"
      }
     ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 8,
+      "median": 8,
+      "kills": 1,
+      "job": "Summoner"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 1,
+      "median": 1,
+      "kills": 1,
+      "job": "Summoner"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 1,
+      "median": 1,
+      "kills": 1,
+      "job": "Summoner"
+     }
+    ]
    }
   ],
   "_status": "ok"
@@ -101083,6 +101117,58 @@
         "best": 96
        }
       }
+     }
+    ]
+   },
+   {
+    "zone": "Asphodelos",
+    "zone_id": 44,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P1S",
+      "encounter_id": 78,
+      "name": "Erichthonios",
+      "best": 99,
+      "median": 83,
+      "kills": 34,
+      "job": "Samurai"
+     },
+     {
+      "label": "P2S",
+      "encounter_id": 79,
+      "name": "Hippokampos",
+      "best": 98,
+      "median": 80,
+      "kills": 30,
+      "job": "Samurai"
+     },
+     {
+      "label": "P3S",
+      "encounter_id": 80,
+      "name": "Phoinix",
+      "best": 100,
+      "median": 69,
+      "kills": 29,
+      "job": "Samurai"
+     },
+     {
+      "label": "P4S",
+      "encounter_id": 81,
+      "name": "Hesperos",
+      "best": 93,
+      "median": 63,
+      "kills": 50,
+      "job": "Samurai"
+     },
+     {
+      "label": null,
+      "encounter_id": 82,
+      "name": "Hesperos II",
+      "best": 96,
+      "median": 52,
+      "kills": 27,
+      "job": "Samurai"
      }
     ]
    }

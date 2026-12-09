@@ -1,6 +1,55 @@
 {
  "events": [
   {
+   "date": "2026-12-09",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned Phantom of the Umbra: War Scythe Umbrae"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 31236337,
+   "name": "Whitefrost Marionette",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned R&D: Raising Hammer of Stars — only 4.6% of players have it"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "reached level 100 on Ninja!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "rare_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "earned A Beast in the Hand II"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "rare_up",
+   "id": 28002758,
+   "name": "Kyon Okami",
+   "text": "earned An Eye for Detail: Culinarian IV"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
    "date": "2026-12-08",
    "type": "level_100",
    "id": 58199536,
@@ -1350,55 +1399,6 @@
    "id": 61489984,
    "name": "Poly Umami",
    "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "rare_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "earned The Might Phantastick: Guillotine Penumbrae"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "rare_up",
-   "id": 29998658,
-   "name": "Shippei Astana",
-   "text": "earned R&D: Hyperalembic"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Alchemist!"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "parse_up",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "set a new best parse: 90 on Queen Eternal as Re\u0001 \u0002age"
-  },
-  {
-   "date": "2026-11-22",
-   "type": "ex_clear",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "cleared Queen Eternal (Extreme)"
   }
  ]
 }
