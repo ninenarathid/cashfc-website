@@ -2,6 +2,55 @@
  "events": [
   {
    "date": "2026-12-09",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Astrologian!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on Culinarian!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-09",
+   "type": "level_100",
+   "id": 36624109,
+   "name": "Tamazon Kitsu",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-09",
    "type": "rare_up",
    "id": 29152036,
    "name": "Fluffy Tinytail",
@@ -1350,55 +1399,6 @@
    "id": 60429500,
    "name": "Janna Minerva",
    "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "new_member",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "joined the FC — welcome!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 12855286,
-   "name": "V'the Solitaire",
-   "text": "reached level 100 on Lancer!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "parse_up",
-   "id": 38405490,
-   "name": "Haruka Paru",
-   "text": "set a new best parse: 4 on Erichthonios as Dancer"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "parse_up",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "set a new best parse: 3 on Valigarmanda as Viper"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "ex_clear",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "cleared Valigarmanda (Extreme)"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on White Mage!"
   }
  ]
 }

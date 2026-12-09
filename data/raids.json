@@ -34321,11 +34321,11 @@
     "name": "Red Hot and Deep Blue",
     "kind": "savage",
     "state": "learning",
-    "pct": 23.77,
+    "pct": 1.89,
     "phase": 0,
-    "pulls": 7,
-    "last": "2026-12-04",
-    "last_ts": 1796413605
+    "pulls": 13,
+    "last": "2026-12-09",
+    "last_ts": 1796828957
    }
   ]
  },
@@ -37391,7 +37391,7 @@
     "cleared": true,
     "job_kills": {
      "Samurai": {
-      "kills": 8,
+      "kills": 9,
       "best": 66
      }
     }
