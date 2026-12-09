@@ -91744,11 +91744,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 183,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 210,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -92561,11 +92561,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 125,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 114,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -95210,11 +95210,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 182,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 209,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -102549,6 +102549,49 @@
       "job": "Dancer"
      }
     ]
+   },
+   {
+    "zone": "Eden's Verse",
+    "zone_id": 33,
+    "expansion": "Shadowbringers",
+    "encounters": [
+     {
+      "label": "E5S",
+      "encounter_id": 69,
+      "name": "Ramuh",
+      "best": 87,
+      "median": 60,
+      "kills": 26,
+      "job": "Dancer"
+     },
+     {
+      "label": "E6S",
+      "encounter_id": 70,
+      "name": "Ifrit and Garuda",
+      "best": 77,
+      "median": 40,
+      "kills": 26,
+      "job": "Dancer"
+     },
+     {
+      "label": "E7S",
+      "encounter_id": 71,
+      "name": "The Idol of Darkness",
+      "best": 81,
+      "median": 51,
+      "kills": 21,
+      "job": "Dancer"
+     },
+     {
+      "label": "E8S",
+      "encounter_id": 72,
+      "name": "Shiva",
+      "best": 53,
+      "median": 39,
+      "kills": 15,
+      "job": "Dancer"
+     }
+    ]
    }
   ],
   "_status": "ok"
@@ -103273,6 +103316,40 @@
       }
      }
     ]
+   },
+   {
+    "zone": "Eden's Verse",
+    "zone_id": 33,
+    "expansion": "Shadowbringers",
+    "encounters": [
+     {
+      "label": "E5S",
+      "encounter_id": 69,
+      "name": "Ramuh",
+      "best": 83,
+      "median": 50,
+      "kills": 17,
+      "job": "WhiteMage"
+     },
+     {
+      "label": "E6S",
+      "encounter_id": 70,
+      "name": "Ifrit and Garuda",
+      "best": 76,
+      "median": 54,
+      "kills": 22,
+      "job": "WhiteMage"
+     },
+     {
+      "label": "E8S",
+      "encounter_id": 72,
+      "name": "Shiva",
+      "best": 75,
+      "median": 70,
+      "kills": 2,
+      "job": "WhiteMage"
+     }
+    ]
    }
   ],
   "_status": "ok"
@@ -103791,6 +103868,40 @@
       "median": 12,
       "kills": 1,
       "job": "DarkKnight"
+     }
+    ]
+   },
+   {
+    "zone": "Eden's Verse",
+    "zone_id": 33,
+    "expansion": "Shadowbringers",
+    "encounters": [
+     {
+      "label": "E5S",
+      "encounter_id": 69,
+      "name": "Ramuh",
+      "best": 55,
+      "median": 21,
+      "kills": 11,
+      "job": "Dancer"
+     },
+     {
+      "label": "E6S",
+      "encounter_id": 70,
+      "name": "Ifrit and Garuda",
+      "best": 50,
+      "median": 30,
+      "kills": 3,
+      "job": "Dancer"
+     },
+     {
+      "label": "E7S",
+      "encounter_id": 71,
+      "name": "The Idol of Darkness",
+      "best": 19,
+      "median": 15,
+      "kills": 2,
+      "job": "Dancer"
      }
     ]
    }
