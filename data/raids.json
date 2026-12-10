@@ -93941,8 +93941,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1075,
     "name": "The Epic of Alexander",
-    "best": 25,
-    "kills": 1,
+    "best": 48,
+    "kills": 6,
     "job": "DarkKnight",
     "cleared": true
    },
@@ -94049,20 +94049,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1075,
-    "name": "The Epic of Alexander",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 90,
-    "last": "2026-12-06",
-    "last_ts": 1796576077
-   }
-  ]
+  "_status": "ok"
  },
  "43284378": {
   "current": {
@@ -101860,8 +101847,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1075,
     "name": "The Epic of Alexander",
-    "best": 51,
-    "kills": 5,
+    "best": 58,
+    "kills": 10,
     "job": "BlackMage",
     "cleared": true,
     "job_kills": {
@@ -104576,9 +104563,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1083,
     "name": "Doomtrain",
-    "best": 33,
-    "kills": 3,
-    "job": "WhiteMage",
+    "best": 56,
+    "kills": 4,
+    "job": "Paladin",
     "cleared": true
    },
    {
