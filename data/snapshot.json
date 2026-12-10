@@ -6,7 +6,7 @@
   "mounts": 61,
   "minions": 227,
   "rare": null,
-  "level": 80,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -27,7 +27,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-28"
+  "chg": "2026-12-10"
  },
  "15308846": {
   "name": "Aqua Eleison",
@@ -402,7 +402,7 @@
   "mounts": 123,
   "minions": 273,
   "rare": 223,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -526,7 +526,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-08"
+  "chg": "2026-12-10"
  },
  "24186600": {
   "name": "Dumb Bunny",
@@ -676,6 +676,7 @@
    3765,
    3766,
    3767,
+   3768,
    3770,
    3771,
    3778,
@@ -704,7 +705,6 @@
    3862,
    3868,
    3869,
-   3877,
    3878,
    3879,
    3880,
@@ -2195,6 +2195,7 @@
    2387,
    2388,
    2393,
+   2972,
    3509,
    3640,
    3641,
@@ -2283,7 +2284,6 @@
    4025,
    4026,
    4027,
-   4029,
    4033,
    4034,
    4035,
@@ -2671,9 +2671,9 @@
    3938,
    3959,
    3966,
-   3979,
    3999,
    4000,
+   4003,
    4004,
    4006,
    4007,
@@ -4877,7 +4877,6 @@
    2559,
    2991,
    2992,
-   3361,
    3529,
    3555,
    3600,
@@ -4897,6 +4896,7 @@
    3778,
    3784,
    3817,
+   3844,
    3845,
    3846,
    3847,
@@ -5196,7 +5196,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 72,
+  "level": 73,
   "cc": [
    false,
    false,
@@ -5209,7 +5209,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -5972,7 +5972,6 @@
    3476,
    3532,
    3534,
-   3649,
    3717,
    3720,
    3726,
@@ -5987,6 +5986,7 @@
    3796,
    3797,
    3798,
+   3799,
    3800,
    3801,
    3802,
@@ -6048,7 +6048,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -6069,7 +6069,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6370,7 +6370,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 91,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -6383,7 +6383,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6534,7 +6534,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 100,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -6653,7 +6653,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6730,7 +6730,7 @@
   "mounts": 32,
   "minions": 95,
   "rare": null,
-  "level": 95,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6743,7 +6743,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "43335087": {
   "name": "Haru Senbonzakura",
@@ -7057,7 +7057,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -7078,7 +7078,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-10"
  },
  "33807451": {
   "name": "Lumus Losgard",
@@ -7665,6 +7665,7 @@
   "rare_ids": [
    950,
    951,
+   963,
    1369,
    1562,
    2007,
@@ -7756,7 +7757,6 @@
    4025,
    4026,
    4027,
-   4029,
    4030,
    4031,
    4033,
@@ -8507,7 +8507,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 16,
-  "level": 100,
+  "level": 74,
   "cc": [
    true,
    true,
@@ -8545,7 +8545,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-11-29"
+  "chg": "2026-12-10"
  },
  "15932791": {
   "name": "Yuziris Andra'nov",
@@ -9223,7 +9223,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -9256,7 +9256,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -11903,10 +11903,10 @@
   "name": "Epicenter Eorzea",
   "parse": 99,
   "ult": 6,
-  "mounts": 140,
-  "minions": 349,
+  "mounts": 142,
+  "minions": 350,
   "rare": 66,
-  "level": 93,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -12003,7 +12003,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "15785511": {
   "name": "Eric Luminous",
@@ -16613,8 +16613,8 @@
   "name": "Seafood Salad",
   "parse": null,
   "ult": 0,
-  "mounts": 8,
-  "minions": 25,
+  "mounts": null,
+  "minions": null,
   "rare": null,
   "level": 83,
   "cc": [
@@ -17635,7 +17635,7 @@
   "mounts": 21,
   "minions": 81,
   "rare": null,
-  "level": 83,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -17648,7 +17648,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-29"
+  "chg": "2026-12-10"
  },
  "29853808": {
   "name": "Winner Hamm",

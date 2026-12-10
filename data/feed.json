@@ -1,6 +1,62 @@
 {
  "events": [
   {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned Phantom of the Umbra: Flat Brush Umbrae"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "earned Bound by Hope"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 30864049,
+   "name": "Lay Stardust",
+   "text": "earned Occult Enlightenment II"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Clare Obscurum: Guillotine Obscurum"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "earned R&D: Stellar Frypan"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "level_100",
+   "id": 32857279,
+   "name": "Harp Abel",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "rare_up",
+   "id": 37061370,
+   "name": "Peonies Dunieres",
+   "text": "earned A Node off My Back"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
    "date": "2026-12-09",
    "type": "level_100",
    "id": 9444020,
@@ -1343,62 +1399,6 @@
    "id": 33608576,
    "name": "Verles Eisner",
    "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "grade_up",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "is now a Expert Crafter ✨"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "grade_up",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "is now a Master Relic grinder ✨"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "rare_up",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "earned Rocket Forgery II — only 1.5% of players have it, and 99 more"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "job_up",
-   "id": 42976317,
-   "name": "Zeadz Stellar",
-   "text": "is now a Legendary White Mage"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "rare_up",
-   "id": 57419573,
-   "name": "A'kane Dorothy",
-   "text": "earned Phantom of the Umbra: Codex Umbrae, and 26 more"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-11-23",
-   "type": "level_100",
-   "id": 60429500,
-   "name": "Janna Minerva",
-   "text": "reached level 100 on Pictomancer!"
   }
  ]
 }

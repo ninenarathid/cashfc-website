@@ -229,7 +229,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Fat Cat",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 100,
    "minions": 170,
    "rare_achv": 137,
@@ -1726,7 +1726,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Eidolons",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 134,
    "minions": 170,
    "rare_achv": null,
@@ -2295,7 +2295,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "tags": [
     "private"
    ],
@@ -2406,7 +2406,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "RE:in carnation",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -2559,7 +2559,7 @@
    "world": "Kujata",
    "dc": "Elemental",
    "fc": "Sad Otamatone Noises",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 214,
    "minions": 436,
    "rare_achv": 182,
@@ -2640,7 +2640,7 @@
    "world": "Diabolos",
    "dc": "Crystal",
    "fc": "tea time c:",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "tags": [
     "private"
    ],
@@ -2675,7 +2675,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Endless Horizon",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 130,
    "minions": 220,
    "rare_achv": 261,
@@ -2857,7 +2857,7 @@
    "world": "Kujata",
    "dc": "Elemental",
    "fc": "Mortal Instants",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 217,
    "minions": 413,
    "rare_achv": 173,
@@ -2956,7 +2956,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Hot Tempura",
-   "seen": "2026-12-03",
+   "seen": "2026-12-10",
    "mounts": 147,
    "minions": 317,
    "rare_achv": 64,
@@ -3909,6 +3909,6 @@
    "stats_seen": "2026-12-09"
   }
  },
- "generated_at": "2026-12-09T18:19:06Z",
+ "generated_at": "2026-12-10T08:32:41Z",
  "count": 34
 }
