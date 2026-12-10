@@ -2,6 +2,20 @@
  "events": [
   {
    "date": "2026-12-10",
+   "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-10",
+   "type": "level_100",
+   "id": 45194317,
+   "name": "Sweet Dango",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-10",
    "type": "rare_up",
    "id": 29152036,
    "name": "Fluffy Tinytail",
@@ -1385,20 +1399,6 @@
    "id": 29918404,
    "name": "Zarass Gierlos",
    "text": "earned Phantom of the Umbra: Harp Bow Umbrae"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "rare_up",
-   "id": 29918255,
-   "name": "Lyndanisse Vymmaith",
-   "text": "earned R&D: Hyperpickaxe"
-  },
-  {
-   "date": "2026-11-24",
-   "type": "level_100",
-   "id": 33608576,
-   "name": "Verles Eisner",
-   "text": "reached level 100 on Machinist!"
   }
  ]
 }

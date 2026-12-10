@@ -101119,7 +101119,17 @@
       "best": 99,
       "median": 83,
       "kills": 34,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 33,
+        "best": 99
+       },
+       "Ninja": {
+        "kills": 1,
+        "best": 71
+       }
+      }
      },
      {
       "label": "P2S",
@@ -101128,7 +101138,17 @@
       "best": 98,
       "median": 80,
       "kills": 30,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 28,
+        "best": 98
+       },
+       "Ninja": {
+        "kills": 2,
+        "best": 72
+       }
+      }
      },
      {
       "label": "P3S",
@@ -101137,7 +101157,13 @@
       "best": 100,
       "median": 69,
       "kills": 29,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 29,
+        "best": 100
+       }
+      }
      },
      {
       "label": "P4S",
@@ -101146,7 +101172,21 @@
       "best": 93,
       "median": 63,
       "kills": 50,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 46,
+        "best": 93
+       },
+       "Ninja": {
+        "kills": 2,
+        "best": 76
+       },
+       "Reaper": {
+        "kills": 2,
+        "best": 80
+       }
+      }
      },
      {
       "label": null,
@@ -101155,7 +101195,21 @@
       "best": 96,
       "median": 52,
       "kills": 27,
-      "job": "Samurai"
+      "job": "Samurai",
+      "job_kills": {
+       "Samurai": {
+        "kills": 24,
+        "best": 96
+       },
+       "Reaper": {
+        "kills": 1,
+        "best": 41
+       },
+       "Ninja": {
+        "kills": 2,
+        "best": 26
+       }
+      }
      }
     ]
    }

@@ -1762,7 +1762,7 @@
   "mounts": 84,
   "minions": 105,
   "rare": 61,
-  "level": 100,
+  "level": 73,
   "cc": [
    true,
    true,
@@ -1857,7 +1857,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-08"
+  "chg": "2026-12-10"
  },
  "39199441": {
   "name": "Dodoco Chocodoco",
@@ -6048,7 +6048,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 99,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -7057,7 +7057,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8320,7 +8320,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 74,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8333,7 +8333,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-10"
  },
  "25619696": {
   "name": "Taro Yeon",
@@ -8407,7 +8407,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 90,
+  "level": 58,
   "cc": [
    false,
    false,
@@ -8420,7 +8420,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-08"
+  "chg": "2026-12-10"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -16613,8 +16613,8 @@
   "name": "Seafood Salad",
   "parse": null,
   "ult": 0,
-  "mounts": null,
-  "minions": null,
+  "mounts": 8,
+  "minions": 25,
   "rare": null,
   "level": 83,
   "cc": [
@@ -16629,7 +16629,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-29"
+  "chg": "2026-12-10"
  },
  "29501278": {
   "name": "Selene Raenia",
