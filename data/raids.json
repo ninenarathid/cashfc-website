@@ -9472,11 +9472,11 @@
     "name": "Dancing Mad",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 45.42,
+    "pct": 37.03,
     "phase": 4,
-    "pulls": 36,
-    "last": "2026-12-04",
-    "last_ts": 1796402966
+    "pulls": 59,
+    "last": "2026-12-08",
+    "last_ts": 1796748501
    }
   ]
  },
@@ -10926,7 +10926,7 @@
     "state": "learning",
     "pct": 81.15,
     "phase": 2,
-    "pulls": 14,
+    "pulls": 28,
     "last": "2026-12-06",
     "last_ts": 1796564397
    }
@@ -37386,7 +37386,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 66,
-    "kills": 8,
+    "kills": 9,
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
@@ -64985,9 +64985,9 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 15.33,
+    "pct": 20.54,
     "phase": 4,
-    "pulls": 33,
+    "pulls": 24,
     "last": "2026-12-04",
     "last_ts": 1796400502
    }
@@ -74509,11 +74509,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 181,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 208,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -78680,7 +78680,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 16,
+    "last": "2026-12-10",
+    "last_ts": 1796911774
+   }
+  ]
  },
  "42053180": {
   "current": {
@@ -80318,11 +80331,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 89,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 83,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -83678,11 +83691,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 181,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 208,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },
@@ -85620,15 +85633,26 @@
   "_status": "ok",
   "progress": [
    {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 8,
+    "last": "2026-12-09",
+    "last_ts": 1796809725
+   },
+   {
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 51.13,
+    "pct": 50.28,
     "phase": 3,
-    "pulls": 156,
-    "last": "2026-12-07",
-    "last_ts": 1796661555
+    "pulls": 127,
+    "last": "2026-12-08",
+    "last_ts": 1796747715
    }
   ]
  },

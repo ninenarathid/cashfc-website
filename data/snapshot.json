@@ -6043,7 +6043,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6064,7 +6064,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-10"
+  "chg": "2026-12-11"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6528,7 +6528,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 97,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -6724,7 +6724,7 @@
   "mounts": 32,
   "minions": 95,
   "rare": null,
-  "level": 97,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -8692,7 +8692,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 83,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -8708,7 +8708,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-11"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9159,7 +9159,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 81,
   "cc": [
    false,
    false,
@@ -9175,7 +9175,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-11"
  },
  "29389419": {
   "name": "Osilit Bloodhood",

@@ -3,6 +3,13 @@
   {
    "date": "2026-12-11",
    "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Ninja!"
+  },
+  {
+   "date": "2026-12-11",
+   "type": "level_100",
    "id": 58199536,
    "name": "Areeya Lovekin",
    "text": "reached level 100 on Reaper!"
@@ -1392,13 +1399,6 @@
    "id": 47218599,
    "name": "Kawa Lynn",
    "text": "reached level 100 on Alchemist!"
-  },
-  {
-   "date": "2026-11-25",
-   "type": "level_100",
-   "id": 45194317,
-   "name": "Sweet Dango",
-   "text": "reached level 100 on Paladin!"
   }
  ]
 }
