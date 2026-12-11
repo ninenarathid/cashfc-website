@@ -104588,7 +104588,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 56,
-    "kills": 4,
+    "kills": 5,
     "job": "Paladin",
     "cleared": true
    },
@@ -104634,11 +104634,11 @@
     "name": "The Weapon's Refrain",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 78.99,
+    "pct": 60.7,
     "phase": 5,
-    "pulls": 15,
-    "last": "2026-12-07",
-    "last_ts": 1796663073
+    "pulls": 12,
+    "last": "2026-12-10",
+    "last_ts": 1796924748
    }
   ]
  },
