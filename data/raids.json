@@ -91783,9 +91783,9 @@
     "state": "learning",
     "pct": 50.28,
     "phase": 3,
-    "pulls": 210,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pulls": 179,
+    "last": "2026-12-10",
+    "last_ts": 1796920107
    }
   ]
  },
@@ -92598,11 +92598,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 114,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 41.84,
+    "phase": 4,
+    "pulls": 130,
+    "last": "2026-12-11",
+    "last_ts": 1797007240
    }
   ]
  },
@@ -94025,7 +94025,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 46,
-    "kills": 43,
+    "kills": 44,
     "job": "DarkKnight",
     "cleared": true
    },
@@ -95234,11 +95234,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 209,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 41.84,
+    "phase": 4,
+    "pulls": 163,
+    "last": "2026-12-11",
+    "last_ts": 1797007240
    }
   ]
  },

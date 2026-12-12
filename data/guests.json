@@ -11,7 +11,7 @@
    "rare_achv": 307,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2b54b09a32d068d141760a4b19bdc9a1_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796308450",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -21,7 +21,6 @@
     "relic",
     "explorer",
     "treasure",
-    "goldsaucer",
     "pvp"
    ],
    "achv_tiers": {
@@ -221,7 +220,7 @@
     }
    },
    "fflogs": "ok",
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "lode_achv_public": true
   },
   "31441339": {
@@ -235,7 +234,7 @@
    "rare_achv": 136,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/5b3772ec015101e35a60cf888f38819c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790857539",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -456,7 +455,7 @@
     }
    },
    "fflogs": "ok",
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "lode_achv_public": true
   },
   "42349146": {
@@ -470,7 +469,7 @@
    "rare_achv": 12,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/577bf4ba4fa9e8ea4340f73d7795646c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788437435",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -572,7 +571,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "27788858": {
    "name": "Stole Your'cat",
@@ -585,7 +584,7 @@
    "rare_achv": 110,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7bb2fdba184854ee21a86278a36f8425_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788521581",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "prog",
     "extreme",
@@ -639,7 +638,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "49339655": {
    "name": "Kaozuai Xino",
@@ -652,7 +651,7 @@
    "rare_achv": 33,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/4203c340e98d92d7d1e82849bb2343dc_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788823240",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -703,9 +702,9 @@
     "state": "learning",
     "pct": 50.28,
     "phase": 3,
-    "pulls": 210,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pulls": 179,
+    "last": "2026-12-10",
+    "last_ts": 1796920107
    },
    "progress_all": [
     {
@@ -715,9 +714,9 @@
      "state": "learning",
      "pct": 50.28,
      "phase": 3,
-     "pulls": 210,
-     "last": "2026-12-08",
-     "last_ts": 1796747715
+     "pulls": 179,
+     "last": "2026-12-10",
+     "last_ts": 1796920107
     }
    ],
    "job_top": {
@@ -757,7 +756,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "48097900": {
    "name": "Neyrah's Yvaine",
@@ -770,7 +769,7 @@
    "rare_achv": 202,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2b65dc8ec0acac559a0d0c32f22e422e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796137241",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -778,14 +777,12 @@
     "crafter",
     "relic",
     "explorer",
-    "treasure",
-    "goldsaucer"
+    "treasure"
    ],
    "achv_tiers": {
     "crafter": "expert",
     "relic": "legendary",
-    "explorer": "master",
-    "goldsaucer": "expert"
+    "explorer": "master"
    },
    "parse": 99,
    "savage_kills": 5,
@@ -830,11 +827,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 114,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 41.84,
+    "phase": 4,
+    "pulls": 130,
+    "last": "2026-12-11",
+    "last_ts": 1797007240
    },
    "progress_all": [
     {
@@ -842,11 +839,11 @@
      "name": "The Unending Coil of Bahamut",
      "kind": "ultimate",
      "state": "learning",
-     "pct": 50.28,
-     "phase": 3,
-     "pulls": 114,
-     "last": "2026-12-08",
-     "last_ts": 1796747715
+     "pct": 41.84,
+     "phase": 4,
+     "pulls": 130,
+     "last": "2026-12-11",
+     "last_ts": 1797007240
     }
    ],
    "job_top": {
@@ -1014,7 +1011,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "31445625": {
    "name": "Empress Killer",
@@ -1027,7 +1024,7 @@
    "rare_achv": 249,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6b749ce568de49ca3c89294f4cca8fcc_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1791333362",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1185,7 +1182,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "58744659": {
    "name": "Laira Thalor",
@@ -1198,7 +1195,7 @@
    "rare_achv": 82,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/258b10ee99a778ff735c30a38c9cadaf_3ea38e723c590aabf186367e1eb7e6a1fl0.jpg?1792141370",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1232,7 +1229,7 @@
     "Zelenia",
     "Zoraal Ja"
    ],
-   "ex_kills": 159,
+   "ex_kills": 160,
    "current_clears": [
     true,
     true,
@@ -1246,7 +1243,7 @@
    "job_top": {
     "job": "DarkKnight",
     "fights": 14,
-    "kills": 187,
+    "kills": 188,
     "parse": 78.7,
     "score": 78.7,
     "tier": "master",
@@ -1255,7 +1252,7 @@
    "job_scores": {
     "DarkKnight": {
      "fights": 14,
-     "kills": 187,
+     "kills": 188,
      "parse": 78.7,
      "score": 78.7,
      "tier": "master",
@@ -1272,7 +1269,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "43284378": {
    "name": "Busy Party",
@@ -1285,8 +1282,7 @@
     "tier-clear",
     "extreme",
     "relic",
-    "explorer",
-    "goldsaucer"
+    "explorer"
    ],
    "achv_tiers": {
     "relic": "expert",
@@ -1421,13 +1417,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 114,
    "minions": 328,
    "rare_achv": 116,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ab848575d89650a2e7b9bbdbe03c3bd2_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788909336",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "36219974": {
    "name": "Hirano Neko",
@@ -1470,11 +1466,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 209,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 41.84,
+    "phase": 4,
+    "pulls": 163,
+    "last": "2026-12-11",
+    "last_ts": 1797007240
    },
    "progress_all": [
     {
@@ -1482,11 +1478,11 @@
      "name": "The Unending Coil of Bahamut",
      "kind": "ultimate",
      "state": "learning",
-     "pct": 50.28,
-     "phase": 3,
-     "pulls": 209,
-     "last": "2026-12-08",
-     "last_ts": 1796747715
+     "pct": 41.84,
+     "phase": 4,
+     "pulls": 163,
+     "last": "2026-12-11",
+     "last_ts": 1797007240
     }
    ],
    "job_top": {
@@ -1518,13 +1514,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 63,
    "minions": 125,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/c063713cb285b373e0c3528d7f4f77cf_32d8c9c7cd5f62d62da2d31b6750a680fl0.jpg?1789860988",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "39752663": {
    "name": "Lumina Z'attano",
@@ -1537,7 +1533,7 @@
    "rare_achv": 160,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/b1d1b92d1d4bd18d3ae30688c75ae2b4_32d8c9c7cd5f62d62da2d31b6750a680fl0.jpg?1789847726",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1607,7 +1603,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "35413272": {
    "name": "Poppy Lydian",
@@ -1620,7 +1616,7 @@
    "rare_achv": 92,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c75efbacfe909f9178cff11b30c45881_32d8c9c7cd5f62d62da2d31b6750a680fl0_640x873.jpg?1703812193",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1697,7 +1693,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "22590312": {
    "name": "Siegcross Avalontear",
@@ -1710,7 +1706,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/1ef3f82691dbf69c4e810e8b2760948a_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703816967",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1853,7 +1849,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "10769690": {
    "name": "Monkey Pub",
@@ -1866,7 +1862,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/4be2ced3bf1aaebff13db1ad29192cae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1737332168",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1966,7 +1962,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "61997211": {
    "name": "Punipi Puni",
@@ -1979,7 +1975,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/5d6b8ec993a1d8842956fd046802e468_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788505017",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "private"
    ],
@@ -2007,7 +2003,7 @@
    "job_scores": {},
    "fflogs": "none",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "25854820": {
    "name": "Lex Snow",
@@ -2020,7 +2016,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/a9667651d2b575123b1332b9f98bcbb9_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1701269797",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -2129,7 +2125,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "39850923": {
    "name": "Hiro Hikari",
@@ -2142,7 +2138,7 @@
    "rare_achv": 66,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c2679701c5ab42ceda12e9d8d2659cdd_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752135",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "extreme",
     "explorer"
@@ -2184,7 +2180,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "50581858": {
    "name": "Lazz Chayenz",
@@ -2219,13 +2215,13 @@
    "job_scores": {},
    "fflogs": "none",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 27,
    "minions": 30,
    "rare_achv": 0,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ca3de0aac064f0097abc4b5b501f8c7e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794449896",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "31617286": {
    "name": "Dahlia Neredras",
@@ -2238,7 +2234,7 @@
    "rare_achv": 0,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e511b96486aed321f8d6b03628c2479d_fcb1f5b0249d1069e5bdc66d0796f26afl0.jpg?1794450721",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "casual"
    ],
@@ -2266,7 +2262,7 @@
    "job_scores": {},
    "fflogs": "none",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "62837583": {
    "name": "Crist Allen",
@@ -2295,13 +2291,13 @@
    "job_scores": {},
    "fflogs": "none",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 0,
    "minions": 0,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/ca4283e7e8008dd4ffdcfd196fbfc447_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794533916",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "19335436": {
    "name": "Haruto Munogatari",
@@ -2314,7 +2310,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/3bf5ac305616ba3d45608e11364b4f9b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1786773677",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "tier-clear",
     "extreme"
@@ -2377,7 +2373,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "47138225": {
    "name": "Xenobius Caliburn",
@@ -2524,13 +2520,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 62,
    "minions": 82,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/8a3ab4d1335f4b70fa2400456b0a5cac_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795751356",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "40229090": {
    "name": "Ichika Mano",
@@ -2543,7 +2539,7 @@
    "rare_achv": 181,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e679ad376178e4d8f1f22a013ee299ab_72c48f093f2278ac3243962d3eb6a8d7fl0.jpg?1795702892",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "prog",
     "extreme",
@@ -2611,7 +2607,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "52105119": {
    "name": "Mizuiro Yoshikuni",
@@ -2640,13 +2636,13 @@
    "job_scores": {},
    "fflogs": "none",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 46,
    "minions": 148,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/02af4f959de77566a3f47036a3f40888_7b33d33ae3ecb996f778a5f67a6a0af6fl0.jpg?1795749564",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "51612880": {
    "name": "Lily Aurielle",
@@ -2658,8 +2654,8 @@
    "minions": 220,
    "rare_achv": 260,
    "ach_public": true,
-   "portrait": "https://img2.finalfantasyxiv.com/f/c16b8490ae3b74cd30cff26bcfb92926_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796792613",
-   "collect_seen": "2026-12-11",
+   "portrait": "https://img2.finalfantasyxiv.com/f/c16b8490ae3b74cd30cff26bcfb92926_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1797002238",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "prog",
@@ -2828,7 +2824,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "24755039": {
    "name": "Ayleen Gravecliff",
@@ -2841,7 +2837,7 @@
    "rare_achv": 172,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8461978f8e07473ecceacec768e30a20_72c48f093f2278ac3243962d3eb6a8d7fl0.jpg?1792737164",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -2927,7 +2923,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "30415195": {
    "name": "Tuffy Mouse",
@@ -2940,7 +2936,7 @@
    "rare_achv": 63,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/17a1ff4e63145f63fd41555962baeb7a_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795749395",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3149,7 +3145,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "55792066": {
    "name": "Bamby Crush",
@@ -3223,13 +3219,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 83,
    "minions": 173,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/3b3aea22ade8d91698541c02b87b8e3a_3ea38e723c590aabf186367e1eb7e6a1fl0.jpg?1795749910",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "31658244": {
    "name": "Rayfinix Consolar",
@@ -3341,13 +3337,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 222,
    "minions": 436,
    "rare_achv": 368,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/aaf7f684d9e445f7679af5488e5d977e_32d8c9c7cd5f62d62da2d31b6750a680fl0.jpg?1795750042",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "55194360": {
    "name": "Natsumeow Shironeko",
@@ -3447,13 +3443,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 86,
    "minions": 196,
    "rare_achv": 108,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8db860f4ab53e2954df3cccbe00cefc4_3ea38e723c590aabf186367e1eb7e6a1fl0.jpg?1795834892",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "37623524": {
    "name": "Yukino Tsunomaki",
@@ -3466,7 +3462,7 @@
    "rare_achv": 133,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/1eda71ece824859c93968625b574c86f_72c48f093f2278ac3243962d3eb6a8d7fl0.jpg?1795836595",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3599,7 +3595,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": true,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   },
   "45724865": {
    "name": "Helen Vaz",
@@ -3612,7 +3608,7 @@
    "rare_achv": 219,
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/59df73d14a2b803220bca4650c3893ca_72c48f093f2278ac3243962d3eb6a8d7fl0.jpg?1796955338",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "extreme",
     "gatherer",
@@ -3699,8 +3695,8 @@
     }
    },
    "fflogs": "ok",
-   "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "lode_achv_public": true,
+   "stats_seen": "2026-12-12"
   },
   "31930524": {
    "name": "Basa Jirei",
@@ -3772,13 +3768,13 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11",
+   "stats_seen": "2026-12-12",
    "mounts": 40,
    "minions": 81,
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/aed559e5ebaea9424a9afcd3c1fcc42a_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796007250",
-   "collect_seen": "2026-12-11"
+   "collect_seen": "2026-12-12"
   },
   "39641879": {
    "name": "Pippa Pipapoppy",
@@ -3791,7 +3787,7 @@
    "rare_achv": null,
    "ach_public": false,
    "portrait": "https://img2.finalfantasyxiv.com/f/e42a573966c6c0b57346b875b668282d_8f82f937943b6baf4c565020d5eba0ccfl0.jpg?1743436890",
-   "collect_seen": "2026-12-11",
+   "collect_seen": "2026-12-12",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3877,7 +3873,7 @@
    },
    "fflogs": "ok",
    "lode_achv_public": false,
-   "stats_seen": "2026-12-11"
+   "stats_seen": "2026-12-12"
   }
  },
  "generated_at": "2026-12-12T09:50:28Z",
