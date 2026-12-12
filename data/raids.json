@@ -98071,6 +98071,17 @@
     "zone": "Trials II (Extreme)",
     "zone_id": 67,
     "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 5,
+    "kills": 1,
+    "job": "Sage",
+    "cleared": true
+   },
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
     "encounter_id": 1080,
     "name": "Zelenia",
     "best": 26,
@@ -98221,6 +98232,17 @@
       "best": 33
      }
     }
+   },
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 54,
+    "kills": 1,
+    "job": "Samurai",
+    "cleared": true
    },
    {
     "zone": "Trials II (Extreme)",
@@ -99842,9 +99864,9 @@
     "name": "The Weapon's Refrain",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 13.44,
+    "pct": 47.64,
     "phase": 5,
-    "pulls": 18,
+    "pulls": 15,
     "last": "2026-12-02",
     "last_ts": 1796239840
    },

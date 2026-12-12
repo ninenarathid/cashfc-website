@@ -399,9 +399,9 @@
   "name": "Areeya Lovekin",
   "parse": 63,
   "ult": 0,
-  "mounts": 123,
-  "minions": 273,
-  "rare": 222,
+  "mounts": 135,
+  "minions": 302,
+  "rare": 246,
   "level": 100,
   "cc": [
    false,
@@ -412,15 +412,12 @@
   ],
   "rare_ids": [
    226,
-   758,
    1314,
    1315,
-   2292,
    2940,
    3469,
-   3471,
+   3479,
    3690,
-   3702,
    3703,
    3704,
    3705,
@@ -458,14 +455,9 @@
    3739,
    3742,
    3791,
-   3846,
    3847,
    3848,
-   3850,
    3852,
-   3853,
-   3855,
-   3856,
    3860,
    3861,
    3876,
@@ -482,9 +474,6 @@
    3911,
    3912,
    3913,
-   3916,
-   3917,
-   3918,
    3922,
    3923,
    3924,
@@ -509,13 +498,25 @@
    3967,
    3968,
    3969,
-   4032,
-   4071
+   4035,
+   4036,
+   4037,
+   4043,
+   4045,
+   4056,
+   4057,
+   4058,
+   4059,
+   4060,
+   4071,
+   4072,
+   4073
   ],
   "tiers": {
    "gatherer": "expert",
    "crafter": "legendary",
-   "relic": "legendary"
+   "relic": "legendary",
+   "goldsaucer": "master"
   },
   "jobs": {},
   "ex": [
@@ -526,7 +527,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "24186600": {
   "name": "Dumb Bunny",
@@ -675,7 +676,6 @@
    3765,
    3766,
    3767,
-   3768,
    3770,
    3771,
    3778,
@@ -721,6 +721,7 @@
    3922,
    3923,
    3924,
+   3925,
    3935,
    3937,
    3938,
@@ -2292,8 +2293,7 @@
   ],
   "tiers": {
    "relic": "master",
-   "explorer": "master",
-   "goldsaucer": "expert"
+   "explorer": "master"
   },
   "jobs": {
    "Paladin": "legendary",
@@ -2583,6 +2583,7 @@
    true
   ],
   "rare_ids": [
+   1319,
    1329,
    1330,
    1335,
@@ -2618,6 +2619,7 @@
    2865,
    2930,
    2932,
+   2933,
    2996,
    3074,
    3155,
@@ -2670,7 +2672,6 @@
    3966,
    3999,
    4000,
-   4003,
    4004,
    4006,
    4007,
@@ -2681,7 +2682,6 @@
    4027,
    4031,
    4032,
-   4033,
    4034
   ],
   "tiers": {
@@ -4229,6 +4229,7 @@
    4045
   ],
   "tiers": {
+   "gatherer": "expert",
    "crafter": "legendary",
    "relic": "legendary",
    "treasure": "expert",
@@ -4386,6 +4387,7 @@
    true
   ],
   "rare_ids": [
+   1468,
    1469,
    1582,
    1583,
@@ -4430,7 +4432,6 @@
    3760,
    3762,
    3763,
-   3765,
    3766,
    3770,
    3771,
@@ -4873,6 +4874,7 @@
    2559,
    2991,
    2992,
+   3361,
    3529,
    3555,
    3600,
@@ -4888,7 +4890,6 @@
    3757,
    3758,
    3762,
-   3770,
    3778,
    3784,
    3817,
@@ -5191,7 +5192,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 73,
+  "level": 74,
   "cc": [
    false,
    false,
@@ -5204,7 +5205,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-10"
+  "chg": "2026-12-12"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -5388,7 +5389,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6151,9 +6152,7 @@
    3412,
    3805
   ],
-  "tiers": {
-   "goldsaucer": "expert"
-  },
+  "tiers": {},
   "jobs": {
    "DarkKnight": "expert",
    "Samurai": "legendary",
@@ -6915,7 +6914,7 @@
   "mounts": 48,
   "minions": 177,
   "rare": null,
-  "level": 100,
+  "level": 11,
   "cc": [
    false,
    false,
@@ -6928,7 +6927,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-12"
  },
  "47218599": {
   "name": "Kawa Lynn",
@@ -7658,8 +7657,8 @@
   "rare_ids": [
    950,
    951,
-   963,
    1369,
+   1473,
    1562,
    2007,
    2094,
@@ -8612,7 +8611,7 @@
  },
  "34874723": {
   "name": "Allen Fliegen",
-  "parse": 41,
+  "parse": 54,
   "ult": 0,
   "mounts": 73,
   "minions": 149,
@@ -8631,13 +8630,14 @@
   "ex": [
    "Doomtrain",
    "Enuo",
+   "Necron",
    "Queen Eternal",
    "Valigarmanda",
    "Zelenia",
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-10-15"
+  "chg": "2026-12-12"
  },
  "47525984": {
   "name": "Dasei Mizumoto",
@@ -8692,7 +8692,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 83,
+  "level": 35,
   "cc": [
    false,
    false,
@@ -8911,6 +8911,7 @@
   "ex": [
    "Doomtrain",
    "Enuo",
+   "Necron",
    "Queen Eternal",
    "Valigarmanda",
    "Zelenia",
@@ -9159,7 +9160,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 81,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9175,7 +9176,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
