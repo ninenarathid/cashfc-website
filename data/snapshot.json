@@ -378,7 +378,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -393,7 +393,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-09"
+  "chg": "2026-12-12"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -3867,7 +3867,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 100,
+  "level": 23,
   "cc": [
    false,
    false,
@@ -3884,7 +3884,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-02"
+  "chg": "2026-12-12"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -5388,7 +5388,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -5412,7 +5412,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -5743,7 +5743,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 79,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5764,7 +5764,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6724,7 +6724,7 @@
   "mounts": 32,
   "minions": 95,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6737,7 +6737,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "43335087": {
   "name": "Haru Senbonzakura",
@@ -6893,7 +6893,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -6906,7 +6906,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-08"
+  "chg": "2026-12-12"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -7806,7 +7806,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 94,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -7819,7 +7819,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8400,7 +8400,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 54,
+  "level": 57,
   "cc": [
    false,
    false,
@@ -8413,7 +8413,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8500,7 +8500,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 15,
-  "level": 100,
+  "level": 78,
   "cc": [
    true,
    true,
@@ -8537,7 +8537,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "15932791": {
   "name": "Yuziris Andra'nov",
@@ -8670,7 +8670,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 86,
   "cc": [
    false,
    false,
@@ -8683,7 +8683,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-05"
+  "chg": "2026-12-12"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -8692,7 +8692,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 85,
+  "level": 83,
   "cc": [
    false,
    false,
@@ -8708,7 +8708,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -17625,7 +17625,7 @@
   "mounts": 21,
   "minions": 81,
   "rare": null,
-  "level": 87,
+  "level": 88,
   "cc": [
    false,
    false,
@@ -17638,7 +17638,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "29853808": {
   "name": "Winner Hamm",

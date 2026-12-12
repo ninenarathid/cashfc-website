@@ -49399,7 +49399,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 15.6,
+    "phase": 2,
+    "pulls": 72,
+    "last": "2026-12-10",
+    "last_ts": 1796918424
+   }
+  ]
  },
  "31211526": {
   "current": {
@@ -75276,7 +75289,7 @@
     "encounter_id": 1079,
     "name": "Futures Rewritten",
     "best": 47,
-    "kills": 19,
+    "kills": 20,
     "job": "Dancer",
     "cleared": true,
     "job_kills": {
@@ -75425,7 +75438,7 @@
     "encounter_id": 1081,
     "name": "Necron",
     "best": 16,
-    "kills": 6,
+    "kills": 7,
     "job": "Sage",
     "cleared": true,
     "job_kills": {

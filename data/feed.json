@@ -1,6 +1,20 @@
 {
  "events": [
   {
+   "date": "2026-12-12",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-12",
+   "type": "level_100",
+   "id": 32857279,
+   "name": "Harp Abel",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
    "date": "2026-12-11",
    "type": "level_100",
    "id": 34546216,
@@ -1385,20 +1399,6 @@
    "id": 42948817,
    "name": "Karuma Amamiya",
    "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-11-25",
-   "type": "rare_up",
-   "id": 43864764,
-   "name": "Shinonome Kamemaru",
-   "text": "earned Savage Queen of Swords II — only 2.5% of players have it"
-  },
-  {
-   "date": "2026-11-25",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Alchemist!"
   }
  ]
 }
