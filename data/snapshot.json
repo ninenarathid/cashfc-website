@@ -3755,7 +3755,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 100,
+  "level": 96,
   "cc": [
    true,
    true,
@@ -3858,7 +3858,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-09"
+  "chg": "2026-12-12"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -3867,7 +3867,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 23,
+  "level": 32,
   "cc": [
    false,
    false,
@@ -5192,7 +5192,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 74,
+  "level": 75,
   "cc": [
    false,
    false,
@@ -6044,7 +6044,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -6065,7 +6065,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6363,7 +6363,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -6376,7 +6376,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6914,7 +6914,7 @@
   "mounts": 48,
   "minions": 177,
   "rare": null,
-  "level": 11,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7805,7 +7805,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 98,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -8356,7 +8356,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 20,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8390,7 +8390,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8399,7 +8399,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 57,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -8692,7 +8692,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 35,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -9160,7 +9160,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 74,
   "cc": [
    false,
    false,
@@ -9214,7 +9214,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -9247,7 +9247,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-12"
  },
  "21388050": {
   "name": "Riizerk Ciel",

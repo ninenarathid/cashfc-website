@@ -2,6 +2,20 @@
  "events": [
   {
    "date": "2026-12-12",
+   "type": "level_100",
+   "id": 24114157,
+   "name": "Kapi Nampla",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-12",
+   "type": "level_100",
+   "id": 29991345,
+   "name": "Transparent Crystal",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-12",
    "type": "grade_up",
    "id": 58199536,
    "name": "Areeya Lovekin",
@@ -1385,20 +1399,6 @@
    "id": 61489984,
    "name": "Poly Umami",
    "text": "cleared Queen Eternal (Extreme)"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "level_100",
-   "id": 28679815,
-   "name": "Kazumi Masa",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "job_up",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "is now a Master Red Mage"
   }
  ]
 }
