@@ -4031,7 +4031,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 93,
+  "level": 96,
   "cc": [
    true,
    true,
@@ -4058,7 +4058,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-07"
+  "chg": "2026-12-13"
  },
  "29325838": {
   "name": "Ryuu Dawnblade",
@@ -6363,7 +6363,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 91,
+  "level": 62,
   "cc": [
    false,
    false,
@@ -6376,7 +6376,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-13"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6892,7 +6892,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 91,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6905,7 +6905,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-13"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -7805,7 +7805,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7818,7 +7818,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-13"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8692,7 +8692,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 79,
+  "level": 74,
   "cc": [
    false,
    false,
@@ -8708,7 +8708,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-13"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9214,7 +9214,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9247,7 +9247,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-13"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -9256,7 +9256,7 @@
   "mounts": 7,
   "minions": 24,
   "rare": 0,
-  "level": 93,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -9269,7 +9269,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-11-22"
+  "chg": "2026-12-13"
  },
  "60172376": {
   "name": "Snowball Kun",
@@ -11894,10 +11894,10 @@
   "name": "Epicenter Eorzea",
   "parse": 99,
   "ult": 6,
-  "mounts": 142,
-  "minions": 350,
-  "rare": 66,
-  "level": 100,
+  "mounts": 144,
+  "minions": 351,
+  "rare": 71,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -11969,7 +11969,12 @@
    3162,
    3405,
    3529,
+   3534,
    3617,
+   4024,
+   4025,
+   4029,
+   4033,
    4070,
    4071
   ],
@@ -11994,7 +11999,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-10"
+  "chg": "2026-12-13"
  },
  "15785511": {
   "name": "Eric Luminous",

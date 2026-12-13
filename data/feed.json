@@ -1,6 +1,34 @@
 {
  "events": [
   {
+   "date": "2026-12-13",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "level_100",
+   "id": 44475864,
+   "name": "Porokon Savant",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "rare_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "earned Dawn of a New S Game I, and 4 more"
+  },
+  {
    "date": "2026-12-12",
    "type": "level_100",
    "id": 24114157,
@@ -1371,34 +1399,6 @@
    "id": 32857279,
    "name": "Harp Abel",
    "text": "reached level 100 on Blacksmith!"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "rare_up",
-   "id": 29991345,
-   "name": "Transparent Crystal",
-   "text": "earned Cut Above the Rest: Spear Occultum — only 2.3% of players have it, and 19 more"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "rare_up",
-   "id": 61014734,
-   "name": "Hanna Doss",
-   "text": "earned Close Encounters — only 2.4% of players have it, and 20 more"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "parse_up",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "set a new best parse: 13 on Queen Eternal as Viper"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "ex_clear",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "cleared Queen Eternal (Extreme)"
   }
  ]
 }
