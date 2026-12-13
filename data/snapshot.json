@@ -4031,7 +4031,7 @@
   "mounts": 79,
   "minions": 70,
   "rare": null,
-  "level": 96,
+  "level": 98,
   "cc": [
    true,
    true,
@@ -6363,7 +6363,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 62,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7805,7 +7805,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,

@@ -3,6 +3,13 @@
   {
    "date": "2026-12-13",
    "type": "level_100",
+   "id": 44409962,
+   "name": "Elynn Faenys",
+   "text": "reached level 100 on Dragoon!"
+  },
+  {
+   "date": "2026-12-13",
+   "type": "level_100",
    "id": 57387464,
    "name": "Kanao Rin",
    "text": "reached level 100 on Scholar!"
@@ -1392,13 +1399,6 @@
    "id": 29339718,
    "name": "Gabriel Winford",
    "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on Blacksmith!"
   }
  ]
 }
