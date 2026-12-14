@@ -9,12 +9,14 @@
  * again, and what members said under the guide (guide_comments, v349, "on
  * delete cascade") goes with the row. This one only draws the step pictures
  * (and the cheatsheet) again, uploads them under new names, points the rows
- * already there at them. The old files stay in the bucket for now: a step
- * editor opened before the run still holds the old path and writes it back on
- * its next save, so a file taken out at once would leave that step with a
- * missing picture. Their names go in scripts/guides/.work/repaint-old/<slug>.json
- * (not in git), and --sweep, run once the open editors are gone, takes out the
- * ones no step and no cheatsheet points at.
+ * already there at them. A run takes nothing out of the bucket: a step
+ * editor open meanwhile holds a picture's path (old, or new if it loaded
+ * after the write) and writes it back on its next save, so a file taken out
+ * at once could leave that step with a missing picture. The names of the
+ * files the run left unused, old and new, go in
+ * scripts/guides/.work/repaint-old/<slug>.json (not in git), and --sweep, run
+ * once the open editors are gone, takes out the ones no step and no
+ * cheatsheet points at then.
  *
  * Made for the bosses on the maps (2026-12-14): by default only the pictures
  * with a boss on them are drawn again; --all draws every scene.
@@ -72,12 +74,14 @@ async function upload(path, buf) {
   if (!r.ok) throw new Error(`upload ${path}: ${r.status} ${await r.text()}`);
 }
 
+/** Takes files out of the bucket; false when the storage refused. */
 async function removeFiles(paths) {
-  if (!paths.length) return;
+  if (!paths.length) return true;
   const r = await fetch(`${URL_}/storage/v1/object/guides`, {
     method: "DELETE", headers: { ...H, "content-type": "application/json" }, body: JSON.stringify({ prefixes: paths }),
   });
-  if (!r.ok) console.warn(`could not remove old pictures: ${r.status}`);
+  if (!r.ok) console.warn(`could not remove the pictures: ${r.status} ${await r.text()}`);
+  return r.ok;
 }
 
 const rand = () => Math.random().toString(36).slice(2, 8).padEnd(4, "0");
@@ -118,12 +122,12 @@ async function main() {
     if (!guide) throw new Error(`no guide ${g.slug} in the database`);
     const used = await inUse(guide.id);
     if (!used) throw new Error("could not read the guide back; nothing taken out");
-    // A file a step points at again (an editor wrote it back) is in use: it
-    // stays, and leaves the list.
+    // A file a step points at (an editor wrote it back, or the run's write
+    // landed) is in use: it stays, and leaves the list.
     const loose = old.filter((p) => !used.has(p));
-    await removeFiles(loose);
+    if (!(await removeFiles(loose))) { console.error("nothing taken out; the list is kept for the next --sweep"); process.exit(1); }
     writeLedger(g.slug, []);
-    console.log(`${g.slug}: ${loose.length} old pictures taken out${old.length - loose.length ? `, ${old.length - loose.length} in use again and kept` : ""}`);
+    console.log(`${g.slug}: ${loose.length} unused pictures taken out${old.length - loose.length ? `, ${old.length - loose.length} in use and kept` : ""}`);
     return;
   }
 
@@ -220,24 +224,18 @@ async function main() {
     failed = e;
   }
 
-  // Tidy by what the database says now, not by what this run thinks it did (a
-  // write can land with its answer lost). A new file of this run no step and
-  // no cheatsheet points at goes now (nobody can hold its name). An old file
-  // no longer pointed at waits for --sweep (an open editor may write it back).
+  // List what is left unused by what the database says now, not by what this
+  // run thinks it did (a write can land with its answer lost); when it cannot
+  // be read, list every file of the run: --sweep reads again before it takes
+  // anything out.
   const used = await inUse(guide.id);
-  if (!used) {
-    console.error(`could not read the guide back, so nothing was taken out of the bucket; this run's files:\n  ${made.flatMap((s) => [s.old, s.path]).join("\n  ")}`);
-    process.exit(1);
-  }
-  const loose = [...new Set(made.map((s) => s.path))].filter((p) => !used.has(p));
-  await removeFiles(loose);
-  const old = [...new Set(made.map((s) => s.old).filter(Boolean))].filter((p) => !used.has(p));
-  writeLedger(g.slug, [...readLedger(g.slug), ...old]);
+  const unused = [...new Set(made.flatMap((s) => [s.old, s.path]).filter(Boolean))].filter((p) => !used?.has(p));
+  writeLedger(g.slug, [...readLedger(g.slug), ...unused]);
   if (failed) {
-    console.error(`stopped after ${moved} of ${n} (${stale} changed in the page since): ${failed.message ?? failed}; ${loose.length} new files no row uses were taken out; ${old.length} old ones wait for --sweep`);
+    console.error(`stopped after ${moved} of ${n} (${stale} changed in the page since): ${failed.message ?? failed}; ${unused.length} files wait for --sweep (${ledgerOf(g.slug)})`);
     process.exit(1);
   }
-  console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${old.length} old pictures wait for --sweep (${ledgerOf(g.slug)})`);
+  console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${unused.length} unused files wait for --sweep (${ledgerOf(g.slug)})`);
 }
 
 main().catch((e) => { console.error(e.message ?? e); process.exit(1); });
