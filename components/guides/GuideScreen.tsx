@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAdmin } from "@/lib/admin";
 import { useLang } from "@/lib/i18n";
@@ -18,12 +19,12 @@ import GuideNeeds from "@/components/guides/GuideNeeds";
 import RoleText from "@/components/guides/RoleText";
 import GuideTalk from "@/components/guides/GuideTalk";
 import { GuideCheatsheet, GuideMacro } from "@/components/guides/GuideExtras";
-import GuideTimeline, { goTo } from "@/components/guides/GuideTimeline";
+import GuideTimeline from "@/components/guides/GuideTimeline";
 import BossSprite from "@/components/guides/BossSprite";
 import { toast } from "@/components/ui/Toast";
 import type { PersonOption } from "@/lib/people";
 import { bossesOf } from "@/lib/guides/bosses";
-import { guideNav, idFromHash, type NavPhase } from "@/lib/guides/navigation";
+import { guideNav, idFromHash, partHref, partOf, placeOf, type NavPhase } from "@/lib/guides/navigation";
 import {
   GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, stepsUnder, videosOf,
   type Block, type DutyOption, type GuideRow, type RewardRow, type Seat, type StepRow,
@@ -92,15 +93,48 @@ export default function GuideScreen(
   // The fight's phases and mechanics, each with its address (#p3, #akh-morn).
   const nav = useMemo(() => (load.kind === "ok" ? guideNav(load.steps) : []), [load]);
 
-  // A link to one mechanic opens the guide there, once the guide has come
-  // (the browser's own jump found nothing: the page was a skeleton then).
+  // A page of the guide at a time (the owner, 2026-12-14: "ช่วยแยกหน้าเป็น
+  // หน้าย่อยๆของดันเจี้ยนนั้นให้หน่อย ไม่อยากให้คนเลื่อนลงไปเยอะเกินไป"): the
+  // overview at the guide's address, a phase at ?p=p3. Changed in place with
+  // the history API, so the guide is not fetched again and Back goes back.
+  const part = partOf(nav, useSearchParams().get("p"));
+  // Where to put the reader once the page asked for is on the screen.
+  const pending = useRef<string | null>(null);
+  const goPart = useCallback((i: number, anchor?: string) => {
+    const url = `${partHref(slug, nav, i)}${anchor ? `#${anchor}` : ""}`;
+    try { window.history.pushState(null, "", url); } catch { /* sandboxed frame */ }
+    pending.current = anchor ?? "guide-parts";
+  }, [slug, nav]);
+  useEffect(() => {
+    const id = pending.current;
+    if (!id || load.kind !== "ok") return;
+    pending.current = null;
+    requestAnimationFrame(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      // a new page starts at the row of pages, when the reader was below it
+      if (id === "guide-parts" && el.getBoundingClientRect().top >= 0) return;
+      el.scrollIntoView({ block: "start" });
+    });
+  }, [part, load.kind]);
+
+  // A link to one mechanic opens the guide there, on its phase's page, once
+  // the guide has come (the browser's own jump found nothing: the page was a
+  // skeleton then). A link from before the pages (#akh-morn alone) still lands.
   const landed = useRef(false);
   useEffect(() => {
     if (landed.current || load.kind !== "ok" || nav.length === 0) return;
     landed.current = true;
     const id = idFromHash(nav, window.location.hash);
-    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
-  }, [load.kind, nav]);
+    const at = id ? placeOf(nav, id) : null;
+    if (!id || !at) return;
+    if (at.phase === part) {
+      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+      return;
+    }
+    pending.current = id;
+    try { window.history.replaceState(null, "", `${partHref(slug, nav, at.phase)}#${id}`); } catch { /* sandboxed frame */ }
+  }, [load.kind, nav, part, slug]);
 
   if (load.kind === "loading") {
     return (
@@ -137,6 +171,7 @@ export default function GuideScreen(
   }
 
   const { guide, steps, rewards } = load;
+  const overview = part < 0;
   // A party of four is read by its own four seats; an H2 reads it as its healer.
   const seats = seatsFor(guide.content_key);
   const seat = seatAmong(mySeat, seats);
@@ -167,10 +202,12 @@ export default function GuideScreen(
         {/* Straight to what lies past the fight: the rewards and the talk.
             The cheatsheet and the macro are at the top already. */}
         {!editing && ([
-          [rewards.length > 0, "#rewards", "guide.rewardsJump"],
-          [true, "#talk", "guide.talkJump"],
-        ] as const).filter(([on]) => on).map(([, href, key]) => (
-          <a key={href} href={href}
+          [rewards.length > 0, "rewards", "guide.rewardsJump"],
+          [true, "talk", "guide.talkJump"],
+        ] as const).filter(([on]) => on).map(([, id, key]) => (
+          // on the overview's page: from a phase's page they go there first
+          <a key={id} href={`#${id}`}
+             onClick={(e) => { if (part < 0) return; e.preventDefault(); goPart(-1, id); }}
              className="inline-flex min-h-10 items-center rounded-lg border border-line px-3.5 text-read text-ink no-underline hover:border-accent hover:text-accent">
             {t(key)}
           </a>
@@ -192,17 +229,18 @@ export default function GuideScreen(
         </div>
       </div>
 
-      {/* The fight in one line, to jump to a phase or a mechanic; it docks to
-          the bottom of the screen once scrolled past (2026-12-14). */}
-      {!editing && <GuideTimeline nav={nav} slug={guide.slug} seat={seat} seats={seats} onSeat={setSeat} />}
+      {/* The guide's pages in one row, and on a phase's page its mechanics in
+          a line that docks to the bottom of the screen once scrolled past
+          (2026-12-14). */}
+      {!editing && <GuideTimeline nav={nav} part={part} onPart={goPart} slug={guide.slug} seat={seat} seats={seats} onSeat={setSeat} />}
 
       {!guide.published && (
         <p className="mt-3 rounded-xl border border-chili/50 bg-chili/10 px-3.5 py-2 text-read text-ink/90">
           {t("guide.draftTitle")}
         </p>
       )}
-      {!editing && <GuideNeeds guide={guide} />}
-      {(guide.note || guide.note_en) && !editing && (
+      {!editing && overview && <GuideNeeds guide={guide} />}
+      {(guide.note || guide.note_en) && !editing && overview && (
         <p className="mt-3 text-read leading-relaxed text-ink/90"><RoleText text={inLang(lang, guide.note, guide.note_en)} seat={seat} /></p>
       )}
 
@@ -217,18 +255,26 @@ export default function GuideScreen(
       {editing && isAdmin ? (
         <GuideEditor guide={guide} steps={steps} seat={seat} onSeat={setSeat} duties={duties}
                      onGuide={setGuide} onSteps={setSteps} />
-      ) : (
+      ) : overview ? (
         <>
           {/* The cheatsheet and the macro first (the owner, 2026-11-25: "ควรอยู่
               ด้านบน"): what somebody wants just before a pull. Under the role
               bar, so the cheatsheet is lit for the seat picked there. */}
           <GuideCheatsheet guide={guide} seat={seat} />
           <GuideMacro guide={guide} />
-          <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} slug={guide.slug} />
-          {/* Where the fight ends: the docked timeline goes away from here. */}
-          <div id="guide-steps-end" aria-hidden />
+          {nav.length > 0
+            ? <PartLink part={0} nav={nav} slug={guide.slug} onPart={goPart} lead={t("guide.part.start")} />
+            : <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} part={-1} slug={guide.slug} />}
           <GuideRewards rewards={rewards} />
           <GuideTalk guideId={guide.id} people={people} />
+        </>
+      ) : (
+        <>
+          <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} part={part} slug={guide.slug} />
+          {/* Where the phase ends: the docked line goes away from here, and
+              leaves the way to the next page uncovered. */}
+          <div id="guide-steps-end" aria-hidden />
+          <PartFoot part={part} nav={nav} slug={guide.slug} onPart={goPart} rewards={rewards.length > 0} />
         </>
       )}
     </main>
@@ -310,9 +356,10 @@ function usePlans(guideId: number): [Record<string, string>, (mech: string, plan
   return [chosen, choose];
 }
 
+/** The steps of one phase's page (`part`), or of every phase (-1); numbered as across the whole fight. */
 function Steps(
-  { steps, seat, guideId, nav, slug }:
-  { steps: StepRow[]; seat: Seat; guideId: number; nav: NavPhase[]; slug: string },
+  { steps, seat, guideId, nav, part, slug }:
+  { steps: StepRow[]; seat: Seat; guideId: number; nav: NavPhase[]; part: number; slug: string },
 ) {
   const { t } = useLang();
   const [view, setView] = useState<number | null>(null);
@@ -324,24 +371,27 @@ function Steps(
       </div>
     );
   }
-  // One number per thing on the page: a step on its own, or a big mechanic
-  // (whose parts are numbered inside it).
-  let n = 0;
+  // One number per thing in the fight: a step on its own, or a big mechanic
+  // (whose parts are numbered inside it). A page shows its phase's own, so
+  // that a number read out in the party is the same on every page.
   const groups = inPhases(steps);
+  const firstN: number[] = [];
+  groups.reduce((n, g) => { firstN.push(n); return n + g.blocks.length; }, 0);
+  const shownGroups = groups.map((g, gi) => ({ g, gi })).filter(({ gi }) => part < 0 || gi === part);
   // What each block shows: a mechanic played two ways shows the reader's way.
   const shown = (b: Block) => (b.mech ? stepsUnder(b.steps, chosen[b.mech] ?? null) : b.steps);
-  // Every picture in reading order, for the large viewer's ‹ ›.
-  const pictured = groups.flatMap((g) => g.blocks.flatMap(shown)).filter((s) => s.picture);
+  // Every picture on the page in reading order, for the large viewer's ‹ ›.
+  const pictured = shownGroups.flatMap(({ g }) => g.blocks.flatMap(shown)).filter((s) => s.picture);
   const open = (id: number) => setView(Math.max(0, pictured.findIndex((s) => s.id === id)));
   return (
     <div className="mt-4 flex flex-col gap-6">
       {view !== null && (
         <PictureViewer steps={pictured} at={view} seat={seat} onMove={setView} onClose={() => setView(null)} />
       )}
-      {groups.map((group, gi) => {
+      {shownGroups.map(({ g: group, gi }) => {
         // (guideNav cuts the steps the same way, so its phase gi is this one)
         const here = nav[gi];
-        const next = nav[gi + 1];
+        let n = firstN[gi];
         return (
           <section key={gi} id={group.phase ? undefined : here?.id} className="scroll-mt-[calc(var(--nav-h)+1rem)]">
             {group.phase && here && <PhaseHead phase={here} slug={slug} />}
@@ -353,13 +403,73 @@ function Steps(
                            plan={chosen[b.mech] ?? null} onPlan={(p) => choose(b.mech as string, p)} />
                 : <StepCard key={b.steps[0].id} step={b.steps[0]} seat={seat} label={String(++n)} onOpen={open} anchor={here?.mechs[bi]?.id} />))}
             </div>
-            {/* To the next phase from the end of this one, without scrolling
-                back to the timeline. */}
-            {next && <NextPhase phase={next} />}
           </section>
         );
       })}
     </div>
+  );
+}
+
+/**
+ * A way to another page of the guide, as a wide card: the next phase from
+ * the end of one, the first from the overview. `lead` is the small line above.
+ */
+function PartLink(
+  { part, nav, slug, onPart, lead, back = false }:
+  { part: number; nav: NavPhase[]; slug: string; onPart: (part: number, anchor?: string) => void; lead: string; back?: boolean },
+) {
+  const { t, lang } = useLang();
+  const p = nav[part];
+  const bosses = p ? bossesOf(slug, p.num) : [];
+  return (
+    <a href={partHref(slug, nav, part)}
+       onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onPart(part); }}
+       className={`flex min-h-[60px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2 no-underline transition-colors hover:border-accent ${back ? "border-line bg-bg/40" : "border-line-lit bg-surface"}`}>
+      {back && <span aria-hidden className="text-xl text-muted">‹</span>}
+      {bosses.length > 0 && (
+        <span aria-hidden className="boss-stage shrink-0">
+          {bosses.map((b) => <BossSprite key={b.id} boss={b} height={36} />)}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-col leading-snug">
+        <span className="text-meta text-muted">{lead}</span>
+        <span className="truncate text-read font-semibold text-ink">
+          {p?.tag && <span className="mr-1.5 font-data text-gold">{p.tag}</span>}
+          {p ? (inLang(lang, p.name, p.name_en) || t("guide.part.fight")) : t("guide.part.overview")}
+        </span>
+      </span>
+      {!back && <span aria-hidden className="text-xl text-muted">›</span>}
+    </a>
+  );
+}
+
+/**
+ * The foot of a phase's page: back a page and on to the next. After the last
+ * phase, on to the rewards and the talk on the overview.
+ */
+function PartFoot(
+  { part, nav, slug, onPart, rewards }:
+  { part: number; nav: NavPhase[]; slug: string; onPart: (part: number, anchor?: string) => void; rewards: boolean },
+) {
+  const { t } = useLang();
+  const last = part >= nav.length - 1;
+  return (
+    <nav aria-label={t("guide.part.pages")} className="mt-6 flex flex-col-reverse gap-2 sm:flex-row">
+      <PartLink part={part - 1} nav={nav} slug={slug} onPart={onPart} lead={t("guide.part.prev")} back />
+      {last ? (
+        <a href={`${partHref(slug, nav, -1)}#${rewards ? "rewards" : "talk"}`}
+           onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onPart(-1, rewards ? "rewards" : "talk"); }}
+           className="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 rounded-xl border border-line-lit bg-surface px-3.5 py-2 no-underline transition-colors hover:border-accent">
+          <span className="flex min-w-0 flex-1 flex-col leading-snug">
+            <span className="text-meta text-muted">{t("guide.part.done")}</span>
+            <span className="truncate text-read font-semibold text-ink">{t(rewards ? "guide.part.rewards" : "guide.part.talk")}</span>
+          </span>
+          <span aria-hidden className="text-xl text-muted">›</span>
+        </a>
+      ) : (
+        <PartLink part={part + 1} nav={nav} slug={slug} onPart={onPart} lead={t("guide.tl.next")} />
+      )}
+    </nav>
   );
 }
 
@@ -390,29 +500,11 @@ function PhaseHead({ phase, slug }: { phase: NavPhase; slug: string }) {
   );
 }
 
-/** The end of a phase: the next one, a press away. */
-function NextPhase({ phase }: { phase: NavPhase }) {
-  const { t, lang } = useLang();
-  return (
-    <a href={`#${phase.id}`} onClick={(e) => { e.preventDefault(); goTo(phase.id); }}
-       className="mt-3 flex min-h-[52px] items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3.5 py-1.5 no-underline transition-colors hover:border-accent">
-      <span className="flex min-w-0 flex-col leading-snug">
-        <span className="text-meta text-muted">{t("guide.tl.next")}</span>
-        <span className="truncate text-read font-semibold text-ink">
-          {phase.tag && <span className="mr-1.5 font-data text-gold">{phase.tag}</span>}
-          {inLang(lang, phase.name, phase.name_en)}
-        </span>
-      </span>
-      <span aria-hidden className="text-xl text-muted">›</span>
-    </a>
-  );
-}
-
 /** A link to this mechanic, for the party's chat ("read #akh-morn before tonight"). */
 function CopyLink({ id }: { id: string }) {
   const { t } = useLang();
   const copy = async () => {
-    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${id}`;
     try {
       await navigator.clipboard.writeText(url);
       toast({ text: t("guide.tl.copied") });

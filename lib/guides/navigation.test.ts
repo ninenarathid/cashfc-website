@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StepRow } from "./index";
-import { anchorOf, guideNav, idFromHash, phaseLabel, placeOf } from "./navigation";
+import { anchorOf, guideNav, idFromHash, partHref, partOf, phaseLabel, placeOf } from "./navigation";
 
 let id = 0;
 const s = (phase: string | null, mech: string | null, extra: Partial<StepRow> = {}): StepRow => ({
@@ -75,6 +75,16 @@ describe("the way through a fight (2026-12-14)", () => {
     expect(idFromHash(nav, "#%E0%A4%A")).toBeNull();
     expect(idFromHash(nav, "#")).toBeNull();
     expect(idFromHash(nav, `#${"x".repeat(80)}`)).toBeNull();
+  });
+
+  it("gives every phase a page of its own, the overview the guide's address", () => {
+    expect(partHref("ucob", nav, -1)).toBe("/guides/ucob");
+    expect(partHref("ucob", nav, 3)).toBe("/guides/ucob?p=p4");
+    expect(partHref("ucob", nav, 9)).toBe("/guides/ucob");
+    expect(partOf(nav, "p4-2")).toBe(4);
+    expect(partOf(nav, null)).toBe(-1);
+    expect(partOf(nav, "twister")).toBe(-1);
+    expect(partOf(nav, "rewards")).toBe(-1);
   });
 
   it("makes addresses of Latin letters and digits only", () => {

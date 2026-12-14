@@ -1411,6 +1411,29 @@ select.border-line {
 .gtl-lab:hover .gtl-tag { border-color: var(--color-line-strong); color: var(--color-ink); }
 .gtl-lab.on .gtl-tag { border-color: transparent; background: var(--color-gold); color: var(--color-bg); }
 .gtl-lab.done .gtl-tag { color: var(--color-gold); border-color: color-mix(in srgb, var(--color-gold) 45%, transparent); }
+.gtl-caret { margin-left: 4px; font-size: 10px; line-height: 1; opacity: 0.85; }
+/* the row of every phase at the top: a boss and its number, one press to it */
+.gtl-chip {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 10px 0 6px; border-radius: 12px;
+  border: 1px solid var(--color-line); background: var(--color-card); color: var(--color-muted);
+  transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+}
+.gtl-chip:hover { border-color: var(--color-line-strong); color: var(--color-ink); }
+.gtl-chip-boss {
+  display: flex; align-items: flex-end; height: 34px; margin: -2px 0 -2px;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--color-gold) 20%, transparent), transparent);
+}
+.gtl-chip-boss .boss-sprite + .boss-sprite { margin-left: -6px; }
+.gtl-chip-tag {
+  max-width: 128px; padding-left: 2px; font-family: var(--font-data); font-size: 13px; font-weight: 700;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.gtl-chip > .gtl-chip-tag:first-child { padding-left: 4px; }
+.gtl-chip.done { color: var(--color-gold); border-color: color-mix(in srgb, var(--color-gold) 40%, transparent); }
+.gtl-chip.on {
+  color: var(--color-ink); border-color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 16%, var(--color-card));
+}
 .gtl-node {
   position: relative; flex: none; width: 92px; min-height: 48px; padding-top: 6px;
   display: flex; flex-direction: column; align-items: center; gap: 7px;

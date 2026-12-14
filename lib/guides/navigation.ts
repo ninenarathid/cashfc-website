@@ -89,6 +89,20 @@ export function guideNav(steps: StepRow[]): NavPhase[] {
   });
 }
 
+/**
+ * The guide's pages (the owner, 2026-12-14: "ช่วยแยกหน้าเป็นหน้าย่อยๆ"): the
+ * overview, -1, at the guide's own address, and a page a phase at ?p=<its id>.
+ */
+export function partHref(slug: string, nav: NavPhase[], part: number): string {
+  const base = `/guides/${encodeURIComponent(slug)}`;
+  return part >= 0 && nav[part] ? `${base}?p=${encodeURIComponent(nav[part].id)}` : base;
+}
+
+/** Which page ?p= asks for: a phase's place, or -1 (the overview) for nothing or anything not this guide's. */
+export function partOf(nav: NavPhase[], p: string | null): number {
+  return p ? nav.findIndex((x) => x.id === p) : -1;
+}
+
 /** A phase's label on the timeline: its tag, or its name. */
 export function phaseLabel(p: NavPhase, lang: string): string {
   return p.tag ?? inLang(lang, p.name, p.name_en);
