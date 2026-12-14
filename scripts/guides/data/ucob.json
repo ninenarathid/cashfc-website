@@ -20230,10 +20230,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     50.0,
-     0.0
-    ],
+    "boss": [50, 0, "nael"],
     "roles": {
      "MT": [
       12.0,
@@ -24292,10 +24289,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     50.0,
-     3.0
-    ],
+    "boss": [50, 3, "nael"],
     "roles": {
      "MT": [
       42.4,
@@ -27652,10 +27646,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     51.0,
-     42.0
-    ],
+    "boss": [51, 42, "twintania"],
     "roles": {
      "D3": [
       23.6,
@@ -27997,10 +27988,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     50.0,
-     50.0
-    ],
+    "boss": [50, 50, "twintania"],
     "roles": {
      "H1": [
       32.4,
@@ -32909,10 +32897,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     80.0,
-     14.0
-    ],
+    "boss": [80, 14, "twintania"],
     "roles": {
      "ST": [
       49.0,
@@ -33056,10 +33041,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     84.0,
-     15.0
-    ],
+    "boss": [84, 15, "twintania"],
     "roles": {
      "D1": [
       62.4,
@@ -33504,10 +33486,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     84.0,
-     15.0
-    ],
+    "boss": [84, 15, "twintania"],
     "roles": {
      "D1": [
       62.4,
@@ -34605,10 +34584,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     84.0,
-     15.0
-    ],
+    "boss": [84, 15, "twintania"],
     "roles": {
      "D1": [
       62.0,
@@ -35088,10 +35064,7 @@
     "waymarks": null,
     "iconSize": 6.4,
     "bossSize": 11,
-    "boss": [
-     84.0,
-     15.0
-    ],
+    "boss": [84, 15, "twintania"],
     "roles": {
      "D1": [
       62.0,

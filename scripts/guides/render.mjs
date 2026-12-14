@@ -254,8 +254,90 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     }
   }
 
-  // What goes off, under everybody.
-  for (const s of scene.shapes ?? []) {
+  // Where each boss stands is settled before anything is drawn on the floor,
+  // so that a label naming the boss can be moved off its body.
+  //
+  // A sprite stands centred on its point, kept inside the picture (a boss on
+  // the edge lost its head or its feet). The party's badges, drawn over it,
+  // may hide most of it where everyone stacks on the boss: then it steps a
+  // little aside, to where the badges hide least, and only if that hides
+  // under half as much. Where it steps it keeps off the rims of the circles
+  // and donuts on the floor, which are what that picture is about.
+  const is = S(scene.iconSize ?? defaults.iconSize ?? 6.5);
+  const badges = SEATS.flatMap((seat) => pts(scene.roles?.[seat]).map((p) => [X(p[0]) - is / 2, Y(p[1]) - is / 2]));
+  const share = (x, y, sp, hit) => sp.mask.length ? sp.mask.filter(([fx, fy]) => hit(x + fx * sp.w, y + fy * sp.h)).length / sp.mask.length : 0;
+  const hidden = (x, y, sp) => share(x, y, sp, (px, py) => badges.some(([bx, by]) => px >= bx && px <= bx + is && py >= by && py <= by + is));
+  const rims = (scene.shapes ?? []).flatMap((sh) => sh.t === "circle" || sh.t === "ring" ? [[X(sh.at[0]), Y(sh.at[1]), S(sh.r)]]
+    : sh.t === "donut" ? [[X(sh.at[0]), Y(sh.at[1]), S(sh.r)], [X(sh.at[0]), Y(sh.at[1]), S(sh.r2 ?? sh.r / 2)]] : []);
+  const onRim = (x, y, sp) => rims.length ? share(x, y, sp, (px, py) => rims.some(([cx, cy, r]) => Math.abs(Math.hypot(px - cx, py - cy) - r) < S(1))) : 0;
+  const inside = (x, y, sp) => [
+    Math.round(sp.w + 4 > W ? (W - sp.w) / 2 : Math.min(Math.max(x, 2), W - sp.w - 2)),
+    Math.round(sp.h + 4 > H ? (H - sp.h) / 2 : Math.min(Math.max(y, 2), H - sp.h - 2)),
+  ];
+  const bodies = pts(scene.boss).map((b) => {
+    const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
+    const id = bossAt(b, at.slug, at.step);
+    const sp = id ? stills.get(`${id}@${bossSide(bs)}@${darkFloor(scene, defaults) ? 1 : 0}`) : null;
+    if (!sp) {
+      if (id) throw new Error(`boss ${id} not prepared: call prepareBosses(fight) first`);
+      return { b, bs };
+    }
+    let [x, y] = inside(X(b[0]) - sp.w / 2, Y(b[1]) - sp.h / 2, sp);
+    const was = hidden(x, y, sp);
+    if (was > BOSS_HIDDEN) {
+      const side = Math.max(sp.w, sp.h);
+      let best = null;
+      for (const m of [0.25, 0.4, 0.55, 0.7]) for (let k = 0; k < 8; k++) {
+        const [nx, ny] = inside(x + Math.cos((k * Math.PI) / 4) * m * side, y + Math.sin((k * Math.PI) / 4) * m * side, sp);
+        const h = hidden(nx, ny, sp);
+        if (h >= was / 2) continue;
+        const score = h + 0.3 * m + onRim(nx, ny, sp);
+        if (!best || score < best.score) best = { x: nx, y: ny, score };
+      }
+      if (best) ({ x, y } = best);
+    }
+    at.stats?.push({ id, was, now: hidden(x, y, sp), rim: onRim(x, y, sp) });
+    return { id, sp, x, y };
+  });
+
+  // What is on the floor goes under the bosses. What is written over the
+  // picture goes over them: the words, the small dots, and a plate a word
+  // sits on (a seat's letter, a tower's number), so a sprite, larger than the
+  // old badge, hides none of it.
+  const shapes = scene.shapes ?? [];
+  const words = shapes.filter((s) => s.t === "text");
+  const plate = (s) => ((s.t === "rect" && Math.max(s.w, s.h) <= 6) || ((s.t === "circle" || s.t === "ring") && s.r <= 3.5))
+    && words.some((w) => Math.abs(w.at[0] - s.at[0]) < 0.6 && Math.abs(w.at[1] - s.at[1]) < 0.6);
+  const over = shapes.filter((s) => s.t === "text" || (s.t === "dot" && (s.r ?? 1.6) <= 4.5) || plate(s));
+  const under = shapes.filter((s) => !over.includes(s));
+
+  // A word that names a boss ("Nael", "BJ + CC") and lies on its body moves
+  // just below its feet, or above it, or beside it: the first of those that is
+  // in the picture and clear of the party and of every boss. Where none is,
+  // it stays where it was, drawn over the boss, still read.
+  const names = (label, id) => {
+    const parts = id.split("-"), initials = parts.map((p) => p[0]).join("");
+    return String(label).toLowerCase().split(/[^a-z]+/).some((t) => t && ((parts.length > 1 && t === initials) || (t.length >= 3 && parts.some((p) => p.startsWith(t)))));
+  };
+  const labelAt = (s, tx, ty, size) => {
+    const half = size * 0.3 * [...String(s.s)].length, pad = size * 0.15;
+    const onBody = (cx, cy, b) => share(b.x, b.y, b.sp, (px, py) => Math.abs(px - cx) <= half + pad && Math.abs(py - cy) <= size / 2 + pad) > 0;
+    const clear = ([cx, cy]) => cx - half >= 0 && cx + half <= W && cy - size / 2 >= 0 && cy + size / 2 <= H
+      && !badges.some(([bx, by]) => cx + half > bx && cx - half < bx + is && cy + size / 2 > by && cy - size / 2 < by + is)
+      && !bodies.some((b) => b.sp && onBody(cx, cy, b));
+    for (const b of bodies) {
+      if (!b.sp || !names(s.s, b.id) || !onBody(tx, ty, b)) continue;
+      const { sp, x, y } = b;
+      const below = [tx, y + sp.h + size * 0.75], above = [tx, y - size * 0.6];
+      const right = [x + sp.w + half + pad, y + sp.h / 2], left = [x - half - pad, y + sp.h / 2];
+      const to = (ty >= y + sp.h / 2 ? [below, above, right, left] : [above, below, right, left]).find(clear);
+      if (to) { at.labels?.push({ s: s.s, from: [tx, ty], to }); [tx, ty] = to; }
+      else at.labels?.push({ s: s.s, from: [tx, ty], to: null });
+    }
+    return [tx, ty];
+  };
+
+  const draw = (s) => {
     const c = col(s.c);
     const o = s.o ?? 0.45;
     const stroke = `stroke="${c}" stroke-opacity="${Math.min(1, o + 0.4)}" stroke-width="${S(s.wd ?? 0.35)}"`;
@@ -287,13 +369,15 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       }
     } else if (s.t === "text") {
       const size = S(s.size ?? 3.2);
-      out.push(`<text x="${X(s.at[0])}" y="${Y(s.at[1])}" font-family="Arial, Leelawadee UI, sans-serif" font-weight="700" font-size="${size}" fill="${c === COLOR.orange ? "#fff" : c}" text-anchor="middle" dominant-baseline="middle" stroke="#000" stroke-opacity="0.6" stroke-width="${size * 0.12}" paint-order="stroke">${esc(s.s)}</text>`);
+      const [tx, ty] = labelAt(s, X(s.at[0]), Y(s.at[1]), size);
+      out.push(`<text x="${tx}" y="${ty}" font-family="Arial, Leelawadee UI, sans-serif" font-weight="700" font-size="${size}" fill="${c === COLOR.orange ? "#fff" : c}" text-anchor="middle" dominant-baseline="middle" stroke="#000" stroke-opacity="0.6" stroke-width="${size * 0.12}" paint-order="stroke">${esc(s.s)}</text>`);
     } else if (s.t === "dot") {
       out.push(`<circle cx="${X(s.at[0])}" cy="${Y(s.at[1])}" r="${S(s.r ?? 1.6)}" fill="${c}" fill-opacity="${s.o ?? 1}" stroke="#000" stroke-opacity="0.5" stroke-width="${S(0.25)}"/>`);
     } else {
       throw new Error(`unknown shape ${s.t}`);
     }
-  }
+  };
+  under.forEach(draw);
 
   // The waymarks, the game's own.
   const marks = scene.waymarks === null ? {} : { ...(defaults.waymarks ?? {}), ...(scene.waymarks ?? {}) };
@@ -303,50 +387,19 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     out.push(`<image href="${icon(k)}" x="${X(marks[k][0]) - ms / 2}" y="${Y(marks[k][1]) - ms / 2}" width="${ms}" height="${ms}" opacity="0.9"/>`);
   }
 
-  // The boss, and anything else that is a body rather than a shape.
-  // A sprite stands centred on its point, a soft shadow under its feet so it
-  // reads as standing on the floor; its box is drawn at whole pixels, so the
-  // still lands on the picture's own pixels without being drawn again.
-  //
-  // It is kept inside the picture (a boss on the edge lost its head or its
-  // feet), and the party's badges, drawn over it, may hide most of it where
-  // everyone stacks on the boss: then it steps a little aside, to where the
-  // badges hide least, and only if that hides under half as much.
-  const is = S(scene.iconSize ?? defaults.iconSize ?? 6.5);
-  const badges = SEATS.flatMap((seat) => pts(scene.roles?.[seat]).map((p) => [X(p[0]) - is / 2, Y(p[1]) - is / 2]));
-  const hidden = (x, y, s) => s.mask.length ? s.mask.filter(([fx, fy]) => {
-    const px = x + fx * s.w, py = y + fy * s.h;
-    return badges.some(([bx, by]) => px >= bx && px <= bx + is && py >= by && py <= by + is);
-  }).length / s.mask.length : 0;
-  const inside = (x, y, s) => [
-    Math.round(s.w + 4 > W ? (W - s.w) / 2 : Math.min(Math.max(x, 2), W - s.w - 2)),
-    Math.round(s.h + 4 > H ? (H - s.h) / 2 : Math.min(Math.max(y, 2), H - s.h - 2)),
-  ];
-  for (const b of pts(scene.boss)) {
-    const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
-    const id = bossAt(b, at.slug, at.step);
-    const s = id ? stills.get(`${id}@${bossSide(bs)}@${darkFloor(scene, defaults) ? 1 : 0}`) : null;
+  // The boss, and anything else that is a body rather than a shape: a soft
+  // shadow under its feet so it reads as standing on the floor; its box is
+  // at whole pixels, so the still lands on the picture's own pixels without
+  // being drawn again.
+  for (const { b, bs, sp: s, x, y } of bodies) {
     if (!s) {
-      if (id) throw new Error(`boss ${id} not prepared: call prepareBosses(fight) first`);
       out.push(`<image href="${icon("boss")}" x="${X(b[0]) - bs / 2}" y="${Y(b[1]) - bs / 2}" width="${bs}" height="${bs}"/>`);
       continue;
     }
-    let [x, y] = inside(X(b[0]) - s.w / 2, Y(b[1]) - s.h / 2, s);
-    const was = hidden(x, y, s);
-    if (was > BOSS_HIDDEN) {
-      const side = Math.max(s.w, s.h);
-      let best = { x, y, score: was };
-      for (const m of [0.25, 0.4, 0.55]) for (let k = 0; k < 8; k++) {
-        const [nx, ny] = inside(x + Math.cos((k * Math.PI) / 4) * m * side, y + Math.sin((k * Math.PI) / 4) * m * side, s);
-        const score = hidden(nx, ny, s) + 0.3 * m;
-        if (score < best.score) best = { x: nx, y: ny, score };
-      }
-      if (hidden(best.x, best.y, s) < was / 2) ({ x, y } = best);
-    }
-    at.stats?.push({ id, was, now: hidden(x, y, s) });
     out.push(`<ellipse cx="${x + s.w / 2}" cy="${y + s.h - s.h * 0.04}" rx="${s.w * 0.42}" ry="${Math.max(4, s.h * 0.07)}" fill="#000" fill-opacity="0.38"/>`);
     out.push(`<image href="${s.uri}" x="${x}" y="${y}" width="${s.w}" height="${s.h}" style="image-rendering:pixelated" image-rendering="pixelated"/>`);
   }
+  over.forEach(draw);
 
   // The party: the game's role badge, with the seat written on it, because
   // MT and ST wear the same badge in the game.
