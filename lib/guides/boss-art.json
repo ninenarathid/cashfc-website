@@ -1,0 +1,26 @@
+{
+  "twintania": {
+    "src": "/guides/bosses/twintania-ed289e6321.png",
+    "w": 64,
+    "h": 103,
+    "frames": 6
+  },
+  "nael": {
+    "src": "/guides/bosses/nael-5cfd91da85.png",
+    "w": 74,
+    "h": 64,
+    "frames": 6
+  },
+  "bahamut": {
+    "src": "/guides/bosses/bahamut-3e52840fbb.png",
+    "w": 69,
+    "h": 84,
+    "frames": 6
+  },
+  "golden": {
+    "src": "/guides/bosses/golden-b3c0abe2e3.png",
+    "w": 68,
+    "h": 84,
+    "frames": 6
+  }
+}

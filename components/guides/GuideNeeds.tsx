@@ -19,6 +19,9 @@ export default function GuideNeeds({ guide }: { guide: GuideRow }) {
   const { t, lang } = useLang();
   const [open, setOpen] = useState<number | null>(null);
   const [shown, toggle] = useFold("needs");
+  // How to unlock it, and the map, folded until asked for (2026-12-14): the
+  // chips are what a returning raider checks; the way there is read once.
+  const [howOpen, toggleHow] = useFold("unlock", false);
   const unlock = inLang(lang, guide.unlock, guide.unlock_en);
   const pics = guide.unlock_pics ?? [];
   const urls = pics.map((p) => pictureUrl(p.path)).filter((u): u is string => !!u);
@@ -47,11 +50,18 @@ export default function GuideNeeds({ guide }: { guide: GuideRow }) {
           ))}
         </div>
       )}
-      {unlock && (
-        <div className="mt-2.5">
-          <div className="text-meta font-semibold text-muted">{t("guide.req.unlock")}</div>
-          <p className="mt-0.5 whitespace-pre-line text-read leading-relaxed text-ink/90">{unlock}</p>
+      {(unlock || pics.length > 0) && (
+        <div className="mt-2">
+          <button type="button" onClick={toggleHow} aria-expanded={howOpen} aria-controls="unlock-body"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-line px-3.5 text-ui font-semibold text-ink transition-colors hover:border-accent hover:text-accent">
+            {t("guide.req.unlock")}
+            <span aria-hidden className={`text-muted transition-transform duration-200 ${howOpen ? "rotate-180" : ""}`}>▾</span>
+          </button>
         </div>
+      )}
+      <div id="unlock-body" hidden={!howOpen}>
+      {unlock && (
+        <p className="mt-2 whitespace-pre-line text-read leading-relaxed text-ink/90">{unlock}</p>
       )}
       {/* Where to go, on the game's own map (v348). */}
       {pics.length > 0 && (
@@ -69,6 +79,7 @@ export default function GuideNeeds({ guide }: { guide: GuideRow }) {
           ))}
         </div>
       )}
+      </div>
       {open !== null && urls.length > 0 && (
         <ImageLightbox images={urls} at={Math.min(open, urls.length - 1)} onMove={setOpen} onClose={() => setOpen(null)} />
       )}

@@ -1374,3 +1374,84 @@ select.border-line {
 @media (prefers-reduced-motion: reduce) {
   .guide-ring, .guide-dim { transition: none; }
 }
+
+/* ── Guides: the fight's timeline (components/guides/GuideTimeline) ──
+   The phases and their mechanics in a line, in the page under the title and
+   docked to the bottom of the screen once that has scrolled away. Its own
+   surface, so the sticky phase label can fade the nodes passing under it. */
+.gtl { --gtl-bg: var(--color-surface); color: var(--color-ink); }
+.gtl-dock { box-shadow: 0 -14px 34px rgb(0 0 0 / 0.45); animation: gtl-rise 220ms var(--ease-settle); }
+@keyframes gtl-rise { from { transform: translateY(24px); opacity: 0; } }
+.gtl-progress { position: absolute; inset: 0 0 auto; height: 3px; display: flex; gap: 2px; overflow: hidden; }
+.gtl-dock .gtl-progress { border-radius: inherit; }
+.gtl-progress b { display: block; position: relative; height: 100%; flex-basis: 0; background: var(--color-line); overflow: hidden; }
+.gtl-progress i { position: absolute; inset: 0 auto 0 0; background: var(--color-gold); transition: width 0.3s var(--ease-settle); }
+.gtl-scroll { scrollbar-width: none; mask-image: linear-gradient(90deg, #000 78%, transparent 97%); }
+.gtl-scroll::-webkit-scrollbar { display: none; }
+/* the phase's label stays at the left edge while its mechanics pass under it */
+.gtl-lab {
+  position: sticky; left: 0; z-index: 2; flex: none; min-width: 44px; min-height: 48px;
+  display: flex; flex-direction: row; align-items: flex-start; gap: 4px;
+  padding: 0 8px 0 0; background: var(--gtl-bg); text-align: left;
+}
+.gtl-lab::after {
+  content: ""; position: absolute; top: 0; bottom: 0; right: -20px; width: 20px; pointer-events: none;
+  background: linear-gradient(90deg, var(--gtl-bg) 30%, transparent);
+}
+/* a soft warm light behind the boss, so a black dragon does not sink into the panel */
+.gtl-boss, .boss-stage { display: flex; align-items: flex-end; background: radial-gradient(closest-side, color-mix(in srgb, var(--color-gold) 20%, transparent), transparent); }
+.gtl-boss { height: 42px; margin-top: -4px; }
+.gtl-boss .boss-sprite + .boss-sprite { margin-left: -6px; }
+.gtl-tag {
+  display: inline-flex; flex: none; align-items: center; height: 22px; margin-top: 1px; max-width: 92px; padding: 0 8px; border-radius: 7px;
+  font-family: var(--font-data); font-size: 12px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  border: 1px solid var(--color-line); color: var(--color-muted); background: var(--color-card);
+}
+@media (min-width: 640px) { .gtl-tag { max-width: 170px; } }
+.gtl-lab:hover .gtl-tag { border-color: var(--color-line-strong); color: var(--color-ink); }
+.gtl-lab.on .gtl-tag { border-color: transparent; background: var(--color-gold); color: var(--color-bg); }
+.gtl-lab.done .gtl-tag { color: var(--color-gold); border-color: color-mix(in srgb, var(--color-gold) 45%, transparent); }
+.gtl-node {
+  position: relative; flex: none; width: 92px; min-height: 48px; padding-top: 6px;
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+}
+@media (min-width: 640px) { .gtl-node { width: 132px; } }
+.gtl-node::before { content: ""; position: absolute; top: 12px; left: 0; right: 0; height: 2px; background: var(--color-line); }
+.gtl-node.past::before { background: var(--color-gold); }
+.gtl-node.cur::before { background: linear-gradient(90deg, var(--color-gold) 50%, var(--color-line) 50%); }
+.gtl-node i { position: relative; z-index: 1; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--color-line-strong); background: var(--gtl-bg); }
+.gtl-node.past i { background: var(--color-gold); border-color: var(--color-gold); }
+.gtl-node.cur i {
+  width: 18px; height: 18px; margin-top: -3px; border: 3px solid var(--color-gold); background: var(--color-bg);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 22%, transparent);
+}
+.gtl-node span {
+  max-width: 100%; padding: 0 4px; font-size: 13px; line-height: 1.25; text-align: center; overflow-wrap: anywhere;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  color: color-mix(in srgb, var(--color-ink) 82%, transparent);
+}
+.gtl-node.past span { color: color-mix(in srgb, var(--color-ink) 90%, transparent); }
+.gtl-node.cur span { color: var(--color-ink); font-weight: 700; }
+.gtl-node:hover span { color: var(--color-ink); }
+.gtl-node:hover i { border-color: var(--color-gold); }
+/* the fold: a 64x24 tab above the panel, pressed anywhere in the 64x44 above it */
+.gtl-handle {
+  position: absolute; left: 50%; top: -44px; width: 64px; height: 44px; transform: translateX(-50%);
+  display: flex; align-items: flex-end; justify-content: center; color: var(--color-muted); font-size: 14px;
+}
+.gtl-handle::before {
+  content: ""; position: absolute; inset: auto 0 0; height: 24px; border-radius: 12px 12px 0 0;
+  border: 1px solid var(--color-line-strong); border-bottom: 0; background: var(--color-card);
+}
+.gtl-handle > span { position: relative; height: 24px; line-height: 24px; }
+.gtl-handle:hover { color: var(--color-ink); }
+/* a phase's heading in the page, and the sprite of whom it is fought against */
+.boss-sprite {
+  display: inline-block; flex: none; background-repeat: no-repeat; background-position: 0 0;
+  animation: boss-idle 1.08s steps(var(--boss-steps, 6)) infinite;
+}
+@keyframes boss-idle { to { background-position: var(--boss-run) 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .boss-sprite, .gtl-dock { animation: none; }
+  .gtl-progress i { transition: none; }
+}

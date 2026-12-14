@@ -13,10 +13,14 @@ const KEY = (id: string) => `cashfc_guide_fold_${id}`;
  * A link to the part (#rewards) opens it, so a jump never lands on a closed
  * door.
  */
-export function useFold(id: string): [boolean, () => void] {
-  const [open, setOpen] = useState(true);
+export function useFold(id: string, first = true): [boolean, () => void] {
+  const [open, setOpen] = useState(first);
   useEffect(() => {
-    try { if (window.localStorage.getItem(KEY(id)) === "0") setOpen(false); } catch { /* private window */ }
+    try {
+      const saved = window.localStorage.getItem(KEY(id));
+      if (saved === "0") setOpen(false);
+      else if (saved === "1") setOpen(true);
+    } catch { /* private window */ }
     const onHash = () => { if (window.location.hash === `#${id}`) setOpen(true); };
     onHash();
     window.addEventListener("hashchange", onHash);

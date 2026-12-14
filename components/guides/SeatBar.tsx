@@ -28,37 +28,49 @@ export function useSeat(): [Seat, (s: Seat) => void] {
 }
 
 /**
- * The seats, pinned under the site's header while the fight scrolls past: eight,
- * or the four of a criterion dungeon's party.
+ * The seats, under the guide's opening lines: eight, or the four of a
+ * criterion dungeon's party.
  *
  * Eight across even on a phone (44px each on a 384px one, 41 on 360; 46
- * tall): the whole point is that changing seat is one tap from anywhere in
- * the guide, so it never folds into a menu.
+ * tall). It used to be pinned under the header to stay one tap away; the
+ * fight's timeline docked at the bottom of the screen carries the seat now
+ * (GuideTimeline, 2026-12-14), so this one stays where it is.
  */
 export default function SeatBar(
   { seat, seats = SEATS, onSeat }: { seat: Seat; seats?: readonly Seat[]; onSeat: (s: Seat) => void },
 ) {
-  const { t } = useLang();
   return (
-    <div className="sticky top-[var(--nav-h)] z-30 -mx-4 border-b border-line bg-bg/85 px-2 py-2 backdrop-blur sm:px-4">
-      <div role="radiogroup" aria-label={t("guide.seat")}
-           className={`mx-auto grid gap-0.5 sm:gap-1 ${seats.length === 4 ? "max-w-sm grid-cols-4" : "max-w-xl grid-cols-8"}`}>
-        {seats.map((s) => {
-          const on = s === seat;
-          const c = seatColor(s);
-          return (
-            <button key={s} type="button" role="radio" aria-checked={on}
-                    onClick={() => onSeat(s)}
-                    className={`flex min-h-[46px] flex-col items-center justify-center gap-0.5 rounded-lg border transition-colors ${on ? "text-ink" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"}`}
-                    style={on ? { borderColor: c, backgroundColor: `${c}33`, boxShadow: `inset 0 0 0 1px ${c}` } : undefined}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={seatIcon(s)} alt="" width={20} height={20} decoding="async"
-                   className={`size-5 rounded-[5px] ${on ? "" : "opacity-70 grayscale-[35%]"}`} />
-              <span className="font-data text-label font-semibold leading-none">{s}</span>
-            </button>
-          );
-        })}
-      </div>
+    <div className="-mx-4 border-y border-line bg-bg/60 px-2 py-2 sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+      <SeatGrid seat={seat} seats={seats} onSeat={onSeat}
+                className={seats.length === 4 ? "mx-auto max-w-sm" : "mx-auto max-w-xl"} />
+    </div>
+  );
+}
+
+/** The seats as one choice: the bar's, and the timeline's chooser (four to a row there). */
+export function SeatGrid(
+  { seat, seats = SEATS, onSeat, cols, className = "" }:
+  { seat: Seat; seats?: readonly Seat[]; onSeat: (s: Seat) => void; cols?: 4; className?: string },
+) {
+  const { t } = useLang();
+  const grid = cols === 4 ? "grid-cols-4 gap-1.5" : seats.length === 4 ? "grid-cols-4 gap-0.5 sm:gap-1" : "grid-cols-8 gap-0.5 sm:gap-1";
+  return (
+    <div role="radiogroup" aria-label={t("guide.seat")} className={`grid ${grid} ${className}`}>
+      {seats.map((s) => {
+        const on = s === seat;
+        const c = seatColor(s);
+        return (
+          <button key={s} type="button" role="radio" aria-checked={on}
+                  onClick={() => onSeat(s)}
+                  className={`flex flex-col items-center justify-center gap-0.5 rounded-lg border transition-colors ${cols === 4 ? "min-h-12" : "min-h-[46px]"} ${on ? "text-ink" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"}`}
+                  style={on ? { borderColor: c, backgroundColor: `${c}33`, boxShadow: `inset 0 0 0 1px ${c}` } : undefined}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={seatIcon(s)} alt="" width={20} height={20} decoding="async"
+                 className={`size-5 rounded-[5px] ${on ? "" : "opacity-70 grayscale-[35%]"}`} />
+            <span className="font-data text-label font-semibold leading-none">{s}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }

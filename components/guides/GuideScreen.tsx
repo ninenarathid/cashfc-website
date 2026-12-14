@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useAdmin } from "@/lib/admin";
 import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
@@ -18,7 +18,12 @@ import GuideNeeds from "@/components/guides/GuideNeeds";
 import RoleText from "@/components/guides/RoleText";
 import GuideTalk from "@/components/guides/GuideTalk";
 import { GuideCheatsheet, GuideMacro } from "@/components/guides/GuideExtras";
+import GuideTimeline, { goTo } from "@/components/guides/GuideTimeline";
+import BossSprite from "@/components/guides/BossSprite";
+import { toast } from "@/components/ui/Toast";
 import type { PersonOption } from "@/lib/people";
+import { bossesOf } from "@/lib/guides/bosses";
+import { guideNav, idFromHash, type NavPhase } from "@/lib/guides/navigation";
 import {
   GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, stepsUnder, videosOf,
   type Block, type DutyOption, type GuideRow, type RewardRow, type Seat, type StepRow,
@@ -83,6 +88,19 @@ export default function GuideScreen(
   useEffect(() => {
     if (isAdmin && new URLSearchParams(window.location.search).get("edit") === "1") setEditing(true);
   }, [isAdmin]);
+
+  // The fight's phases and mechanics, each with its address (#p3, #akh-morn).
+  const nav = useMemo(() => (load.kind === "ok" ? guideNav(load.steps) : []), [load]);
+
+  // A link to one mechanic opens the guide there, once the guide has come
+  // (the browser's own jump found nothing: the page was a skeleton then).
+  const landed = useRef(false);
+  useEffect(() => {
+    if (landed.current || load.kind !== "ok" || nav.length === 0) return;
+    landed.current = true;
+    const id = idFromHash(nav, window.location.hash);
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+  }, [load.kind, nav]);
 
   if (load.kind === "loading") {
     return (
@@ -174,6 +192,10 @@ export default function GuideScreen(
         </div>
       </div>
 
+      {/* The fight in one line, to jump to a phase or a mechanic; it docks to
+          the bottom of the screen once scrolled past (2026-12-14). */}
+      {!editing && <GuideTimeline nav={nav} slug={guide.slug} seat={seat} seats={seats} onSeat={setSeat} />}
+
       {!guide.published && (
         <p className="mt-3 rounded-xl border border-chili/50 bg-chili/10 px-3.5 py-2 text-read text-ink/90">
           {t("guide.draftTitle")}
@@ -202,7 +224,9 @@ export default function GuideScreen(
               bar, so the cheatsheet is lit for the seat picked there. */}
           <GuideCheatsheet guide={guide} seat={seat} />
           <GuideMacro guide={guide} />
-          <Steps steps={steps} seat={seat} guideId={guide.id} />
+          <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} slug={guide.slug} />
+          {/* Where the fight ends: the docked timeline goes away from here. */}
+          <div id="guide-steps-end" aria-hidden />
           <GuideRewards rewards={rewards} />
           <GuideTalk guideId={guide.id} people={people} />
         </>
@@ -286,8 +310,11 @@ function usePlans(guideId: number): [Record<string, string>, (mech: string, plan
   return [chosen, choose];
 }
 
-function Steps({ steps, seat, guideId }: { steps: StepRow[]; seat: Seat; guideId: number }) {
-  const { t, lang } = useLang();
+function Steps(
+  { steps, seat, guideId, nav, slug }:
+  { steps: StepRow[]; seat: Seat; guideId: number; nav: NavPhase[]; slug: string },
+) {
+  const { t } = useLang();
   const [view, setView] = useState<number | null>(null);
   const [chosen, choose] = usePlans(guideId);
   if (steps.length === 0) {
@@ -311,24 +338,97 @@ function Steps({ steps, seat, guideId }: { steps: StepRow[]; seat: Seat; guideId
       {view !== null && (
         <PictureViewer steps={pictured} at={view} seat={seat} onMove={setView} onClose={() => setView(null)} />
       )}
-      {groups.map((group, gi) => (
-        <section key={gi}>
-          {group.phase && (
-            <h2 className="mb-2.5 font-display text-lg font-semibold">
-              {inLang(lang, group.phase, group.blocks[0]?.steps[0]?.phase_en)}
-            </h2>
-          )}
-          {/* minmax(0, 1fr) on a phone too: a lone column of auto width grew to
-              the pictures' drawn width (1200px) and took the page with it. */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {group.blocks.map((b) => (b.mech
-              ? <MechBox key={`m${b.steps[0].id}`} block={b} seat={seat} n={++n} onOpen={open}
-                         plan={chosen[b.mech] ?? null} onPlan={(p) => choose(b.mech as string, p)} />
-              : <StepCard key={b.steps[0].id} step={b.steps[0]} seat={seat} label={String(++n)} onOpen={open} />))}
-          </div>
-        </section>
-      ))}
+      {groups.map((group, gi) => {
+        // (guideNav cuts the steps the same way, so its phase gi is this one)
+        const here = nav[gi];
+        const next = nav[gi + 1];
+        return (
+          <section key={gi} id={group.phase ? undefined : here?.id} className="scroll-mt-[calc(var(--nav-h)+1rem)]">
+            {group.phase && here && <PhaseHead phase={here} slug={slug} />}
+            {/* minmax(0, 1fr) on a phone too: a lone column of auto width grew to
+                the pictures' drawn width (1200px) and took the page with it. */}
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              {group.blocks.map((b, bi) => (b.mech
+                ? <MechBox key={`m${b.steps[0].id}`} block={b} seat={seat} n={++n} onOpen={open} anchor={here?.mechs[bi]?.id}
+                           plan={chosen[b.mech] ?? null} onPlan={(p) => choose(b.mech as string, p)} />
+                : <StepCard key={b.steps[0].id} step={b.steps[0]} seat={seat} label={String(++n)} onOpen={open} anchor={here?.mechs[bi]?.id} />))}
+            </div>
+            {/* To the next phase from the end of this one, without scrolling
+                back to the timeline. */}
+            {next && <NextPhase phase={next} />}
+          </section>
+        );
+      })}
     </div>
+  );
+}
+
+/**
+ * A phase's heading: its P number on gold, its name, how many mechanics it
+ * holds, and whom it is fought against idling beside it where the guide has
+ * them drawn (lib/guides/bosses). The address a timeline jump lands on.
+ */
+function PhaseHead({ phase, slug }: { phase: NavPhase; slug: string }) {
+  const { t, lang } = useLang();
+  const bosses = bossesOf(slug, phase.num);
+  return (
+    <h2 id={phase.id} className="mb-3 flex scroll-mt-[calc(var(--nav-h)+1rem)] items-end gap-3 border-b border-line pb-2.5">
+      {bosses.length > 0 && (
+        <span className="boss-stage shrink-0 px-1">
+          {/* two at once (P4) a little smaller and overlapping, or the name has no room on a phone */}
+          {bosses.map((b, i) => <BossSprite key={b.id} boss={b} height={bosses.length > 1 ? 64 : undefined} className={i > 0 ? "-ml-4" : ""} />)}
+        </span>
+      )}
+      <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5 gap-y-1">
+        {phase.tag && (
+          <span className="rounded-md bg-gold px-2 py-0.5 font-data text-meta font-bold text-bg">{phase.tag}</span>
+        )}
+        <span className="font-display text-xl font-semibold leading-snug">{inLang(lang, phase.name, phase.name_en)}</span>
+      </span>
+      <span className="shrink-0 pb-0.5 font-data text-meta text-muted">{t("guide.tl.count", { n: phase.mechs.length })}</span>
+    </h2>
+  );
+}
+
+/** The end of a phase: the next one, a press away. */
+function NextPhase({ phase }: { phase: NavPhase }) {
+  const { t, lang } = useLang();
+  return (
+    <a href={`#${phase.id}`} onClick={(e) => { e.preventDefault(); goTo(phase.id); }}
+       className="mt-3 flex min-h-[52px] items-center justify-between gap-3 rounded-xl border border-line bg-surface px-3.5 py-1.5 no-underline transition-colors hover:border-accent">
+      <span className="flex min-w-0 flex-col leading-snug">
+        <span className="text-meta text-muted">{t("guide.tl.next")}</span>
+        <span className="truncate text-read font-semibold text-ink">
+          {phase.tag && <span className="mr-1.5 font-data text-gold">{phase.tag}</span>}
+          {inLang(lang, phase.name, phase.name_en)}
+        </span>
+      </span>
+      <span aria-hidden className="text-xl text-muted">›</span>
+    </a>
+  );
+}
+
+/** A link to this mechanic, for the party's chat ("read #akh-morn before tonight"). */
+function CopyLink({ id }: { id: string }) {
+  const { t } = useLang();
+  const copy = async () => {
+    const url = `${window.location.origin}${window.location.pathname}#${id}`;
+    try {
+      await navigator.clipboard.writeText(url);
+      toast({ text: t("guide.tl.copied") });
+    } catch {
+      toast({ text: t("guide.tl.copyFail") });
+    }
+    try { window.history.replaceState(null, "", `#${id}`); } catch { /* sandboxed frame */ }
+  };
+  return (
+    <button type="button" onClick={copy} aria-label={t("guide.tl.copy")} title={t("guide.tl.copy")}
+            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent hover:text-accent">
+      <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
+        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
+      </svg>
+    </button>
   );
 }
 
@@ -341,8 +441,8 @@ function Steps({ steps, seat, guideId }: { steps: StepRow[]; seat: Seat; guideId
  * showing at the edge so it is plain there is more.
  */
 function MechBox(
-  { block, seat, n, onOpen, plan, onPlan }:
-  { block: Block; seat: Seat; n: number; onOpen: (id: number) => void; plan: string | null; onPlan: (plan: string) => void },
+  { block, seat, n, onOpen, plan, onPlan, anchor }:
+  { block: Block; seat: Seat; n: number; onOpen: (id: number) => void; plan: string | null; onPlan: (plan: string) => void; anchor?: string },
 ) {
   const { t, lang } = useLang();
   // Played two ways (the owner, 2026-11-25: "ทำเป็น tab เลือกวิธีเล่นได้สองแผน
@@ -360,12 +460,15 @@ function MechBox(
     </ol>
   );
   return (
-    <section className="min-w-0 rounded-xl border border-accent/35 bg-surface/60 p-2.5 sm:col-span-2 sm:p-3">
-      <h3 className="flex flex-wrap items-baseline gap-x-2 px-0.5">
-        <span className="font-data text-meta text-muted">{n}</span>
-        <span className="text-head font-semibold text-ink">{inLang(lang, block.mech, block.steps[0]?.mech_en)}</span>
-        <span className="text-ui text-muted">{k === 1 ? t("guide.partOne") : t("guide.parts", { n: k })}</span>
-      </h3>
+    <section id={anchor} className="min-w-0 scroll-mt-[calc(var(--nav-h)+1rem)] rounded-xl border border-accent/35 bg-surface/60 p-2.5 sm:col-span-2 sm:p-3">
+      <div className="flex items-start gap-2">
+        <h3 className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 px-0.5 pt-1.5">
+          <span className="font-data text-meta text-muted">{n}</span>
+          <span className="text-head font-semibold text-ink">{inLang(lang, block.mech, block.steps[0]?.mech_en)}</span>
+          <span className="text-ui text-muted">{k === 1 ? t("guide.partOne") : t("guide.parts", { n: k })}</span>
+        </h3>
+        {anchor && <CopyLink id={anchor} />}
+      </div>
       {plans.length > 0 ? (
         <>
           <p className="mt-1 px-0.5 text-meta text-muted">{t("guide.plans")}</p>
@@ -395,8 +498,8 @@ function MechBox(
 }
 
 function StepCard(
-  { step, seat, label, flat = false, onOpen }:
-  { step: StepRow; seat: Seat; label: string; flat?: boolean; onOpen: (id: number) => void },
+  { step, seat, label, flat = false, onOpen, anchor }:
+  { step: StepRow; seat: Seat; label: string; flat?: boolean; onOpen: (id: number) => void; anchor?: string },
 ) {
   const { t, lang } = useLang();
   // The ring can be switched off to see the picture as it is (the owner,
@@ -412,7 +515,7 @@ function StepCard(
   const refUrls = step.refs.map((r) => pictureUrl(r.path)).filter((u): u is string => !!u);
 
   return (
-    <article className={`min-w-0 ${flat ? "h-full rounded-lg border border-line bg-bg/40 p-2" : "rounded-xl border border-line bg-surface p-2.5 sm:p-3"}`}>
+    <article id={anchor} className={`min-w-0 scroll-mt-[calc(var(--nav-h)+1rem)] ${flat ? "h-full rounded-lg border border-line bg-bg/40 p-2" : "rounded-xl border border-line bg-surface p-2.5 sm:p-3"}`}>
       <h3 className="mb-2 flex items-baseline gap-2 px-0.5">
         {label && <span className="font-data text-meta text-muted">{label}</span>}
         <span className="text-title font-semibold text-ink">{name}</span>
