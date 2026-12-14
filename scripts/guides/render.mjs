@@ -254,29 +254,77 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     }
   }
 
-  // Where each boss stands is settled before anything is drawn on the floor,
-  // so that a label naming the boss can be moved off its body.
+  // What is written over the picture: the words, the small dots, and the
+  // plate a word sits on (a seat's letter, a tower's number, a name on a white
+  // card), a word and its plates making one mark.
+  const shapes = scene.shapes ?? [];
+  const words = shapes.filter((s) => s.t === "text");
+  const sizeOf = (w) => S(w.size ?? 3.2);
+  const halfOf = (w) => sizeOf(w) * 0.3 * [...String(w.s)].length;
+  const plateOf = (s) => (s.t === "rect" || s.t === "circle" || s.t === "ring") ? words.find((w) =>
+    Math.abs(w.at[0] - s.at[0]) < 0.6 && Math.abs(w.at[1] - s.at[1]) < 0.6
+    && (s.t === "rect" ? S(s.h) <= sizeOf(w) * 2.2 && S(s.w) <= halfOf(w) * 3.2 + sizeOf(w) * 2 : S(s.r) <= sizeOf(w) * 1.6)) : undefined;
+  const marks = words.map((w) => ({ text: w, members: [w] }));
+  const markOf = new Map(marks.map((m) => [m.text, m]));
+  for (const s of shapes) {
+    if (s.t === "text") continue;
+    const w = plateOf(s);
+    if (w) { markOf.get(w).members.push(s); markOf.set(s, markOf.get(w)); }
+    else if (s.t === "dot" && (s.r ?? 1.6) <= 4.5) { const m = { members: [s] }; marks.push(m); markOf.set(s, m); }
+  }
+  // Boxes, in the picture's pixels, a mark's moved by [dx, dy].
+  const boxOf = (s, [dx, dy] = [0, 0]) => {
+    if (s.t === "text") { const h = halfOf(s), z = sizeOf(s) / 2; return [X(s.at[0]) + dx - h, Y(s.at[1]) + dy - z, X(s.at[0]) + dx + h, Y(s.at[1]) + dy + z]; }
+    if (s.t === "rect") {
+      const r = (s.rot ?? 0) % 90 ? Math.hypot(S(s.w), S(s.h)) / 2 : null, hw = r ?? S(s.w) / 2, hh = r ?? S(s.h) / 2;
+      return [X(s.at[0]) + dx - hw, Y(s.at[1]) + dy - hh, X(s.at[0]) + dx + hw, Y(s.at[1]) + dy + hh];
+    }
+    if (s.t === "dot" || s.t === "circle" || s.t === "ring") { const r = S(s.r ?? 1.6); return [X(s.at[0]) + dx - r, Y(s.at[1]) + dy - r, X(s.at[0]) + dx + r, Y(s.at[1]) + dy + r]; }
+    if (s.t === "line" || s.t === "arrow") {
+      const w = S(s.wd ?? 0.7) * 3;
+      return [Math.min(X(s.from[0]), X(s.to[0])) - w, Math.min(Y(s.from[1]), Y(s.to[1])) - w, Math.max(X(s.from[0]), X(s.to[0])) + w, Math.max(Y(s.from[1]), Y(s.to[1])) + w];
+    }
+    return null;
+  };
+  const markBox = (m, d) => m.members.map((s) => boxOf(s, d)).reduce((a, b) => [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])]);
+  const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+
+  // A word naming a boss on this picture ("Nael", "BJ + CC").
+  const names = (label, id) => {
+    const parts = id.split("-"), initials = parts.map((p) => p[0]).join("");
+    return String(label).toLowerCase().split(/[^a-z]+/).some((t) => t && ((parts.length > 1 && t === initials) || (t.length >= 3 && parts.some((p) => p.startsWith(t)))));
+  };
+  const ids = pts(scene.boss).map((b) => bossAt(b, at.slug, at.step));
+  const naming = (m) => m.text && ids.some((id) => id && names(m.text.s, id));
+
+  // Where each boss stands is settled before anything is drawn.
   //
   // A sprite stands centred on its point, kept inside the picture (a boss on
-  // the edge lost its head or its feet). The party's badges, drawn over it,
-  // may hide most of it where everyone stacks on the boss: then it steps a
-  // little aside, to where the badges hide least, and only if that hides
-  // under half as much. Where it steps it keeps off the rims of the circles
-  // and donuts on the floor, which are what that picture is about.
+  // the edge lost its head or its feet). The party's badges and the marks
+  // other than its name, drawn over it, may hide most of it where everyone
+  // stacks on the boss (a hollow ring hides nothing): then it steps a little
+  // aside, to where they hide least, and only if that hides under half as
+  // much, being seen weighing twice what the distance and the rims do: where
+  // it steps it keeps off the rims of the circles and donuts on the floor,
+  // which are what that picture is about.
   const is = S(scene.iconSize ?? defaults.iconSize ?? 6.5);
-  const badges = SEATS.flatMap((seat) => pts(scene.roles?.[seat]).map((p) => [X(p[0]) - is / 2, Y(p[1]) - is / 2]));
+  const badges = SEATS.flatMap((seat) => pts(scene.roles?.[seat]).map((p) => [X(p[0]) - is / 2, Y(p[1]) - is / 2, X(p[0]) + is / 2, Y(p[1]) + is / 2]));
+  // A mark centred on a boss's own point marks where it stands (a tower's
+  // number under it): it is drawn over the boss and does not move it.
+  const ownMark = (m) => { const [x0, y0, x1, y1] = markBox(m); return pts(scene.boss).some((b) => Math.hypot((x0 + x1) / 2 - X(b[0]), (y0 + y1) / 2 - Y(b[1])) < S(3)); };
+  const covers = [...badges, ...marks.filter((m) => !naming(m) && !ownMark(m)).flatMap((m) => m.members.filter((s) => s.t !== "ring").map((s) => boxOf(s)))];
   const share = (x, y, sp, hit) => sp.mask.length ? sp.mask.filter(([fx, fy]) => hit(x + fx * sp.w, y + fy * sp.h)).length / sp.mask.length : 0;
-  const hidden = (x, y, sp) => share(x, y, sp, (px, py) => badges.some(([bx, by]) => px >= bx && px <= bx + is && py >= by && py <= by + is));
-  const rims = (scene.shapes ?? []).flatMap((sh) => sh.t === "circle" || sh.t === "ring" ? [[X(sh.at[0]), Y(sh.at[1]), S(sh.r)]]
+  const hidden = (x, y, sp) => share(x, y, sp, (px, py) => covers.some((c) => px >= c[0] && px <= c[2] && py >= c[1] && py <= c[3]));
+  const rims = shapes.flatMap((sh) => sh.t === "circle" || sh.t === "ring" ? [[X(sh.at[0]), Y(sh.at[1]), S(sh.r)]]
     : sh.t === "donut" ? [[X(sh.at[0]), Y(sh.at[1]), S(sh.r)], [X(sh.at[0]), Y(sh.at[1]), S(sh.r2 ?? sh.r / 2)]] : []);
   const onRim = (x, y, sp) => rims.length ? share(x, y, sp, (px, py) => rims.some(([cx, cy, r]) => Math.abs(Math.hypot(px - cx, py - cy) - r) < S(1))) : 0;
   const inside = (x, y, sp) => [
     Math.round(sp.w + 4 > W ? (W - sp.w) / 2 : Math.min(Math.max(x, 2), W - sp.w - 2)),
     Math.round(sp.h + 4 > H ? (H - sp.h) / 2 : Math.min(Math.max(y, 2), H - sp.h - 2)),
   ];
-  const bodies = pts(scene.boss).map((b) => {
+  const bodies = pts(scene.boss).map((b, n) => {
     const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
-    const id = bossAt(b, at.slug, at.step);
+    const id = ids[n];
     const sp = id ? stills.get(`${id}@${bossSide(bs)}@${darkFloor(scene, defaults) ? 1 : 0}`) : null;
     if (!sp) {
       if (id) throw new Error(`boss ${id} not prepared: call prepareBosses(fight) first`);
@@ -291,7 +339,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
         const [nx, ny] = inside(x + Math.cos((k * Math.PI) / 4) * m * side, y + Math.sin((k * Math.PI) / 4) * m * side, sp);
         const h = hidden(nx, ny, sp);
         if (h >= was / 2) continue;
-        const score = h + 0.3 * m + onRim(nx, ny, sp);
+        const score = 2 * h + 0.3 * m + onRim(nx, ny, sp);
         if (!best || score < best.score) best = { x: nx, y: ny, score };
       }
       if (best) ({ x, y } = best);
@@ -300,44 +348,54 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     return { id, sp, x, y };
   });
 
-  // What is on the floor goes under the bosses. What is written over the
-  // picture goes over them: the words, the small dots, and a plate a word
-  // sits on (a seat's letter, a tower's number), so a sprite, larger than the
-  // old badge, hides none of it.
-  const shapes = scene.shapes ?? [];
-  const words = shapes.filter((s) => s.t === "text");
-  const plate = (s) => ((s.t === "rect" && Math.max(s.w, s.h) <= 6) || ((s.t === "circle" || s.t === "ring") && s.r <= 3.5))
-    && words.some((w) => Math.abs(w.at[0] - s.at[0]) < 0.6 && Math.abs(w.at[1] - s.at[1]) < 0.6);
-  const over = shapes.filter((s) => s.t === "text" || (s.t === "dot" && (s.r ?? 1.6) <= 4.5) || plate(s));
-  const under = shapes.filter((s) => !over.includes(s));
-
-  // A word that names a boss ("Nael", "BJ + CC") and lies on its body moves
-  // just below its feet, or above it, or beside it: the first of those that is
-  // in the picture and clear of the party and of every boss. Where none is,
-  // it stays where it was, drawn over the boss, still read.
-  const names = (label, id) => {
-    const parts = id.split("-"), initials = parts.map((p) => p[0]).join("");
-    return String(label).toLowerCase().split(/[^a-z]+/).some((t) => t && ((parts.length > 1 && t === initials) || (t.length >= 3 && parts.some((p) => p.startsWith(t)))));
-  };
-  const labelAt = (s, tx, ty, size) => {
-    const half = size * 0.3 * [...String(s.s)].length, pad = size * 0.15;
-    const onBody = (cx, cy, b) => share(b.x, b.y, b.sp, (px, py) => Math.abs(px - cx) <= half + pad && Math.abs(py - cy) <= size / 2 + pad) > 0;
-    const clear = ([cx, cy]) => cx - half >= 0 && cx + half <= W && cy - size / 2 >= 0 && cy + size / 2 <= H
-      && !badges.some(([bx, by]) => cx + half > bx && cx - half < bx + is && cy + size / 2 > by && cy - size / 2 < by + is)
-      && !bodies.some((b) => b.sp && onBody(cx, cy, b));
+  // A name lying on its own boss's body moves, with its plate, just below
+  // its feet, or above it, or beside it, or by a corner: the first of those
+  // that is in the picture and clear of the party, of the other marks and of
+  // every boss.
+  // Where none is, it stays, drawn over the boss (below), still read.
+  const shift = new Map(); // shape -> [dx, dy] in pixels
+  const onBody = (box, b) => share(b.x, b.y, b.sp, (px, py) => px >= box[0] && px <= box[2] && py >= box[1] && py <= box[3]) > 0;
+  for (const m of marks) {
+    if (!naming(m)) continue;
+    const others = marks.filter((o) => o !== m).map((o) => markBox(o, shift.get(o.members[0])));
+    const clear = (d) => {
+      const bx = markBox(m, d);
+      return bx[0] >= 0 && bx[2] <= W && bx[1] >= 0 && bx[3] <= H && !badges.some((c) => meet(c, bx))
+        && !others.some((c) => meet(c, bx)) && !bodies.some((b) => b.sp && onBody(bx, b));
+    };
+    let d = [0, 0];
     for (const b of bodies) {
-      if (!b.sp || !names(s.s, b.id) || !onBody(tx, ty, b)) continue;
-      const { sp, x, y } = b;
-      const below = [tx, y + sp.h + size * 0.75], above = [tx, y - size * 0.6];
-      const right = [x + sp.w + half + pad, y + sp.h / 2], left = [x - half - pad, y + sp.h / 2];
-      const to = (ty >= y + sp.h / 2 ? [below, above, right, left] : [above, below, right, left]).find(clear);
-      if (to) { at.labels?.push({ s: s.s, from: [tx, ty], to }); [tx, ty] = to; }
-      else at.labels?.push({ s: s.s, from: [tx, ty], to: null });
+      if (!b.sp || !names(m.text.s, b.id) || !onBody(markBox(m, d), b)) continue;
+      const bx = markBox(m, d), hw = (bx[2] - bx[0]) / 2, hh = (bx[3] - bx[1]) / 2, cx = (bx[0] + bx[2]) / 2, cy = (bx[1] + bx[3]) / 2;
+      const gap = sizeOf(m.text) * 0.25, to = ([nx, ny]) => [d[0] + nx - cx, d[1] + ny - cy];
+      const below = to([cx, b.y + b.sp.h + hh + gap]), above = to([cx, b.y - hh - gap]);
+      const right = to([b.x + b.sp.w + hw + gap, b.y + b.sp.h / 2]), left = to([b.x - hw - gap, b.y + b.sp.h / 2]);
+      const corners = [[b.x + b.sp.w + hw, b.y - hh], [b.x - hw, b.y - hh], [b.x + b.sp.w + hw, b.y + b.sp.h + hh], [b.x - hw, b.y + b.sp.h + hh]].map(to);
+      const pick = [...(cy >= b.y + b.sp.h / 2 ? [below, above] : [above, below]), right, left, ...corners].find(clear);
+      at.labels?.push({ s: m.text.s, from: [cx, cy], to: pick ? [cx + pick[0] - d[0], cy + pick[1] - d[1]] : null });
+      if (pick) d = pick;
     }
-    return [tx, ty];
-  };
+    if (d[0] || d[1]) for (const s of m.members) shift.set(s, d);
+  }
 
-  const draw = (s) => {
+  // A mark a sprite touches is drawn over the bosses; so is a thin line or
+  // mark after it that crosses it, which was drawn over it before. Everything
+  // else keeps its place under the bosses, so a picture without a sprite is
+  // drawn as it always was.
+  const boxes = bodies.filter((b) => b.sp).map((b) => [b.x, b.y, b.x + b.sp.w, b.y + b.sp.h]);
+  const lifted = new Set();
+  for (const m of marks) if (boxes.some((bb) => meet(bb, markBox(m, shift.get(m.members[0]))))) m.members.forEach((s) => lifted.add(s));
+  if (lifted.size) shapes.forEach((s, i) => {
+    if (lifted.has(s) || !(markOf.has(s) || s.t === "line" || s.t === "arrow")) return;
+    const bx = boxOf(s, shift.get(s));
+    if (shapes.slice(0, i).some((p) => lifted.has(p) && meet(boxOf(p, shift.get(p)), bx))) (markOf.get(s)?.members ?? [s]).forEach((q) => lifted.add(q));
+  });
+  const under = shapes.filter((s) => !lifted.has(s));
+  const over = shapes.filter((s) => lifted.has(s));
+
+  const draw = (s0) => {
+    const d = shift.get(s0);
+    const s = d ? { ...s0, at: [s0.at[0] + (d[0] * 100) / W, s0.at[1] + (d[1] * 100) / H] } : s0;
     const c = col(s.c);
     const o = s.o ?? 0.45;
     const stroke = `stroke="${c}" stroke-opacity="${Math.min(1, o + 0.4)}" stroke-width="${S(s.wd ?? 0.35)}"`;
@@ -369,7 +427,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       }
     } else if (s.t === "text") {
       const size = S(s.size ?? 3.2);
-      const [tx, ty] = labelAt(s, X(s.at[0]), Y(s.at[1]), size);
+      const tx = X(s.at[0]), ty = Y(s.at[1]);
       out.push(`<text x="${tx}" y="${ty}" font-family="Arial, Leelawadee UI, sans-serif" font-weight="700" font-size="${size}" fill="${c === COLOR.orange ? "#fff" : c}" text-anchor="middle" dominant-baseline="middle" stroke="#000" stroke-opacity="0.6" stroke-width="${size * 0.12}" paint-order="stroke">${esc(s.s)}</text>`);
     } else if (s.t === "dot") {
       out.push(`<circle cx="${X(s.at[0])}" cy="${Y(s.at[1])}" r="${S(s.r ?? 1.6)}" fill="${c}" fill-opacity="${s.o ?? 1}" stroke="#000" stroke-opacity="0.5" stroke-width="${S(0.25)}"/>`);
@@ -380,11 +438,11 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
   under.forEach(draw);
 
   // The waymarks, the game's own.
-  const marks = scene.waymarks === null ? {} : { ...(defaults.waymarks ?? {}), ...(scene.waymarks ?? {}) };
+  const ways = scene.waymarks === null ? {} : { ...(defaults.waymarks ?? {}), ...(scene.waymarks ?? {}) };
   const ms = S(scene.markSize ?? defaults.markSize ?? 5.5);
   for (const k of WAYMARKS) {
-    if (!marks[k]) continue;
-    out.push(`<image href="${icon(k)}" x="${X(marks[k][0]) - ms / 2}" y="${Y(marks[k][1]) - ms / 2}" width="${ms}" height="${ms}" opacity="0.9"/>`);
+    if (!ways[k]) continue;
+    out.push(`<image href="${icon(k)}" x="${X(ways[k][0]) - ms / 2}" y="${Y(ways[k][1]) - ms / 2}" width="${ms}" height="${ms}" opacity="0.9"/>`);
   }
 
   // The boss, and anything else that is a body rather than a shape: a soft

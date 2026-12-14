@@ -87,6 +87,15 @@ async function main() {
 
   const [guide] = await rest(`guides?select=id,cheat_panels,cheat_pics,cheat_pics_en&slug=eq.${encodeURIComponent(g.slug)}`);
   if (!guide) throw new Error(`no guide ${g.slug} in the database: import it first`);
+  // The cheatsheet changes only if its three fields are still what was read
+  // here: the check rides on the write itself (jsonb equality), so nothing
+  // saved in between is overwritten. A large cheatsheet's panels make a query
+  // the gateway refuses (9,400 characters passed, 13,201 failed, 2026-12-14):
+  // then the write carries the two picture lists, and the panels are read
+  // again just before it. No page writes these fields; only these scripts do.
+  const asRead = (k) => `${k}=eq.${encodeURIComponent(JSON.stringify(guide[k] ?? []))}`;
+  const full = `id=eq.${guide.id}&${asRead("cheat_panels")}&${asRead("cheat_pics")}&${asRead("cheat_pics_en")}`;
+  const sheetAsRead = full.length <= 9000 ? full : `id=eq.${guide.id}&${asRead("cheat_pics")}&${asRead("cheat_pics_en")}`;
   const rows = await rest(`guide_steps?select=id,sort,phase,name,picture&guide_id=eq.${guide.id}&order=sort`);
   const bySort = new Map(rows.map((r) => [r.sort, r]));
 
@@ -142,7 +151,7 @@ async function main() {
     for (const s of swaps) writeFileSync(join(outDir, `${String(s.i).padStart(3, "0")}.webp`), s.buf);
     for (const f of cheat?.files ?? []) writeFileSync(join(outDir, `${f.name}.webp`), f.buf);
   }
-  if (dry || !n) { if (dry) console.log("dry run: nothing written"); return; }
+  if (dry || !n) { if (dry) console.log(`dry run: nothing written (the cheatsheet's write is guarded by ${sheetAsRead === full ? "all three fields" : "its picture lists, the panels re-read"}, ${sheetAsRead.length} characters)`); return; }
 
   // New files first; a row moves to its new picture only once the file is
   // there, and only if it is still the row that was read: the same picture,
@@ -158,12 +167,10 @@ async function main() {
       if (got?.length === 1) moved++; else stale++;
     }
     if (cheat) {
-      const [now] = await rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guide.id}`);
-      const same = ["cheat_panels", "cheat_pics", "cheat_pics_en"].every((k) => JSON.stringify(now?.[k] ?? null) === JSON.stringify(guide[k] ?? null));
-      if (same) {
-        await rest(`guides?id=eq.${guide.id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify(cheat.patch) });
-        moved += cheat.files.length;
-      } else stale += cheat.files.length;
+      const panels = sheetAsRead === full ? null : (await rest(`guides?select=cheat_panels&id=eq.${guide.id}`))[0]?.cheat_panels;
+      const got = panels === null || JSON.stringify(panels) === JSON.stringify(guide.cheat_panels)
+        ? await rest(`guides?${sheetAsRead}`, { method: "PATCH", body: JSON.stringify(cheat.patch) }) : [];
+      if (got?.length === 1) moved += cheat.files.length; else stale += cheat.files.length;
     }
   } catch (e) {
     failed = e;
