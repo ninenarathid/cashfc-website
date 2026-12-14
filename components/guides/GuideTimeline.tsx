@@ -240,7 +240,7 @@ function Parts({ nav, part, slug, onPart }: { nav: NavPhase[]; part: number; slu
     <div className="flex flex-wrap gap-1.5 px-2.5 pb-2.5 pt-3.5">
       {chip(-1, <span className="gtl-chip-tag">{t("guide.part.overview")}</span>)}
       {nav.map((p, pi) => {
-        const bosses = bossesOf(slug, p.num);
+        const bosses = bossesOf(slug, p);
         return chip(pi, (
           <>
             {bosses.length > 0 && (
@@ -281,7 +281,7 @@ function PartMenu(
         ))}
         {nav.map((p, pi) => {
           const on = pi === part;
-          const bosses = bossesOf(slug, p.num);
+          const bosses = bossesOf(slug, p);
           return row(pi, on, (
             <>
               <span aria-hidden className={`flex h-8 w-11 shrink-0 items-end justify-center ${bosses.length ? "boss-stage" : ""}`}>
@@ -326,7 +326,7 @@ function Track(
     sc.scrollTo({ left, behavior: still() ? "auto" : "smooth" });
   }, [mech, phase, live]);
 
-  const bosses = slug ? bossesOf(slug, phase.num) : [];
+  const bosses = slug ? bossesOf(slug, phase) : [];
   const text = phaseLabel(phase, lang) || t("guide.part.fight");
   const lab = (
     <button type="button" onClick={label ? undefined : () => onJump(phase.id)} className={`gtl-lab ${mech !== null ? "on" : ""}`}
@@ -362,7 +362,7 @@ function Track(
 function Here({ phase, mech, slug }: { phase: NavPhase; mech: number | null; slug: string }) {
   const { t, lang } = useLang();
   const m = mech !== null && mech >= 0 ? phase.mechs[mech] : null;
-  const boss = bossesOf(slug, phase.num)[0];
+  const boss = bossesOf(slug, phase)[0];
   return (
     <>
       {boss && <span className="boss-stage shrink-0"><BossSprite boss={boss} height={34} /></span>}

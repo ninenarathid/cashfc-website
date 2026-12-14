@@ -426,7 +426,7 @@ function PartLink(
 ) {
   const { t, lang } = useLang();
   const p = nav[part];
-  const bosses = p ? bossesOf(slug, p.num) : [];
+  const bosses = p ? bossesOf(slug, p) : [];
   return (
     <a href={partHref(slug, nav, part)}
        onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onPart(part); }}
@@ -486,7 +486,7 @@ function PartFoot(
  */
 function PhaseHead({ phase, slug }: { phase: NavPhase; slug: string }) {
   const { t, lang } = useLang();
-  const bosses = bossesOf(slug, phase.num);
+  const bosses = bossesOf(slug, phase);
   return (
     <h2 id={phase.id} className="mb-3 flex scroll-mt-[calc(var(--nav-h)+1rem)] items-end gap-3 border-b border-line pb-2.5">
       {bosses.length > 0 && (

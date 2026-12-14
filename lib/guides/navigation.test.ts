@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { StepRow } from "./index";
 import { anchorOf, guideNav, idFromHash, partHref, partOf, phaseLabel, placeOf } from "./navigation";
+import { bossesOf } from "./bosses";
 
 let id = 0;
 const s = (phase: string | null, mech: string | null, extra: Partial<StepRow> = {}): StepRow => ({
@@ -91,5 +92,18 @@ describe("the way through a fight (2026-12-14)", () => {
     expect(anchorOf("Akh Morn / Exaflare")).toBe("akh-morn-exaflare");
     expect(anchorOf("Pätch 7.0")).toBe("patch-7-0");
     expect(anchorOf("ท่าที่มาตลอดไฟต์")).toBe("");
+  });
+});
+
+describe("who each phase is fought against (2026-12-14)", () => {
+  const p = (tag: string | null, name_en: string, id = "x") => ({ id, tag, name: name_en, name_en });
+  it("reads a phase by its tag and name, then its tag alone", () => {
+    expect(bossesOf("ucob", p("P4", "Twintania and Nael")).map((b) => b.id)).toEqual(["twintania", "nael"]);
+    expect(bossesOf("ucob", p("P1", "Renamed by an admin")).map((b) => b.id)).toEqual(["twintania"]);
+  });
+  it("shows nobody before the pull, on a guide without bosses, or with no phase", () => {
+    expect(bossesOf("ucob", p(null, "Setup", "prep"))).toEqual([]);
+    expect(bossesOf("no-such-guide", p("P1", "Twintania"))).toEqual([]);
+    expect(bossesOf("ucob", null)).toEqual([]);
   });
 });

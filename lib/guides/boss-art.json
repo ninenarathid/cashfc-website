@@ -22,5 +22,365 @@
     "w": 68,
     "h": 84,
     "frames": 6
+  },
+  "darya": {
+    "src": "/guides/bosses/darya-53c4f430bd.png",
+    "w": 55,
+    "h": 72,
+    "frames": 6
+  },
+  "eyes-of-nidhogg": {
+    "src": "/guides/bosses/eyes-of-nidhogg-cb3c9ec362.png",
+    "w": 55,
+    "h": 34,
+    "frames": 6
+  },
+  "fatebreaker": {
+    "src": "/guides/bosses/fatebreaker-2f7c2dadac.png",
+    "w": 54,
+    "h": 80,
+    "frames": 6
+  },
+  "garuda": {
+    "src": "/guides/bosses/garuda-4b53b1ac9b.png",
+    "w": 70,
+    "h": 89,
+    "frames": 6
+  },
+  "god-kefka": {
+    "src": "/guides/bosses/god-kefka-1760940436.png",
+    "w": 55,
+    "h": 88,
+    "frames": 6
+  },
+  "hraesvelgr": {
+    "src": "/guides/bosses/hraesvelgr-feb4b896f8.png",
+    "w": 58,
+    "h": 69,
+    "frames": 6
+  },
+  "kefka": {
+    "src": "/guides/bosses/kefka-5358a0736d.png",
+    "w": 65,
+    "h": 110,
+    "frames": 6
+  },
+  "ketuduke": {
+    "src": "/guides/bosses/ketuduke-3a23554407.png",
+    "w": 72,
+    "h": 68,
+    "frames": 6
+  },
+  "lahabrea": {
+    "src": "/guides/bosses/lahabrea-7eb6af239a.png",
+    "w": 56,
+    "h": 97,
+    "frames": 6
+  },
+  "neo-exdeath": {
+    "src": "/guides/bosses/neo-exdeath-df59b1dcf0.png",
+    "w": 49,
+    "h": 77,
+    "frames": 6
+  },
+  "oracle-of-darkness": {
+    "src": "/guides/bosses/oracle-of-darkness-47ce02660d.png",
+    "w": 57,
+    "h": 78,
+    "frames": 6
+  },
+  "pari-of-plenty": {
+    "src": "/guides/bosses/pari-of-plenty-f5cc772748.png",
+    "w": 72,
+    "h": 96,
+    "frames": 6
+  },
+  "perfect-alexander": {
+    "src": "/guides/bosses/perfect-alexander-a09aacfc48.png",
+    "w": 59,
+    "h": 85,
+    "frames": 6
+  },
+  "queen-eternal": {
+    "src": "/guides/bosses/queen-eternal-74247a7fa6.png",
+    "w": 58,
+    "h": 71,
+    "frames": 6
+  },
+  "statice": {
+    "src": "/guides/bosses/statice-77c172f7a1.png",
+    "w": 64,
+    "h": 85,
+    "frames": 6
+  },
+  "ultima-weapon": {
+    "src": "/guides/bosses/ultima-weapon-1d9bb41174.png",
+    "w": 64,
+    "h": 75,
+    "frames": 6
+  },
+  "usurper-of-frost": {
+    "src": "/guides/bosses/usurper-of-frost-9b795c823d.png",
+    "w": 64,
+    "h": 108,
+    "frames": 6
+  },
+  "valigarmanda": {
+    "src": "/guides/bosses/valigarmanda-213db3416a.png",
+    "w": 66,
+    "h": 84,
+    "frames": 6
+  },
+  "vamp-fatale": {
+    "src": "/guides/bosses/vamp-fatale-602792e2eb.png",
+    "w": 53,
+    "h": 88,
+    "frames": 6
+  },
+  "alexander-prime": {
+    "src": "/guides/bosses/alexander-prime-aba859c4a7.png",
+    "w": 66,
+    "h": 75,
+    "frames": 6
+  },
+  "alpha-omega": {
+    "src": "/guides/bosses/alpha-omega-cd2253011c.png",
+    "w": 59,
+    "h": 94,
+    "frames": 6
+  },
+  "beetle-omega": {
+    "src": "/guides/bosses/beetle-omega-7ee5784b86.png",
+    "w": 60,
+    "h": 70,
+    "frames": 6
+  },
+  "brute-justice": {
+    "src": "/guides/bosses/brute-justice-1b489754e6.png",
+    "w": 51,
+    "h": 65,
+    "frames": 6
+  },
+  "chaos": {
+    "src": "/guides/bosses/chaos-c4192546d3.png",
+    "w": 69,
+    "h": 79,
+    "frames": 6
+  },
+  "cruise-chaser": {
+    "src": "/guides/bosses/cruise-chaser-2342810e68.png",
+    "w": 60,
+    "h": 98,
+    "frames": 6
+  },
+  "deep-blue": {
+    "src": "/guides/bosses/deep-blue-77a7eb23f6.png",
+    "w": 58,
+    "h": 132,
+    "frames": 6
+  },
+  "doomtrain": {
+    "src": "/guides/bosses/doomtrain-27f494fdc7.png",
+    "w": 53,
+    "h": 113,
+    "frames": 6
+  },
+  "dragon-king-thordan": {
+    "src": "/guides/bosses/dragon-king-thordan-210a9f5f9e.png",
+    "w": 57,
+    "h": 96,
+    "frames": 6
+  },
+  "enuo": {
+    "src": "/guides/bosses/enuo-08770f6fa2.png",
+    "w": 54,
+    "h": 87,
+    "frames": 6
+  },
+  "exdeath": {
+    "src": "/guides/bosses/exdeath-2b5f2fa1eb.png",
+    "w": 54,
+    "h": 87,
+    "frames": 6
+  },
+  "gladiator-of-sildih": {
+    "src": "/guides/bosses/gladiator-of-sildih-cd6582dfcc.png",
+    "w": 55,
+    "h": 72,
+    "frames": 6
+  },
+  "gorai": {
+    "src": "/guides/bosses/gorai-d7d04cb98a.png",
+    "w": 52,
+    "h": 75,
+    "frames": 6
+  },
+  "guardian-arkveld": {
+    "src": "/guides/bosses/guardian-arkveld-80300c63a2.png",
+    "w": 50,
+    "h": 54,
+    "frames": 6
+  },
+  "haurchefant": {
+    "src": "/guides/bosses/haurchefant-731b25215e.png",
+    "w": 49,
+    "h": 95,
+    "frames": 6
+  },
+  "ifrit": {
+    "src": "/guides/bosses/ifrit-081f7018bd.png",
+    "w": 48,
+    "h": 61,
+    "frames": 6
+  },
+  "king-thordan": {
+    "src": "/guides/bosses/king-thordan-c0479cc27e.png",
+    "w": 56,
+    "h": 95,
+    "frames": 6
+  },
+  "lala": {
+    "src": "/guides/bosses/lala-5b7a03bf22.png",
+    "w": 59,
+    "h": 68,
+    "frames": 6
+  },
+  "lindwurm-ii": {
+    "src": "/guides/bosses/lindwurm-ii-9053cb2a9d.png",
+    "w": 63,
+    "h": 116,
+    "frames": 6
+  },
+  "lindwurm": {
+    "src": "/guides/bosses/lindwurm-bc18b6c8d0.png",
+    "w": 59,
+    "h": 85,
+    "frames": 6
+  },
+  "living-liquid": {
+    "src": "/guides/bosses/living-liquid-4d4bcf2565.png",
+    "w": 59,
+    "h": 92,
+    "frames": 6
+  },
+  "lone-swordmaster": {
+    "src": "/guides/bosses/lone-swordmaster-ad8344a15d.png",
+    "w": 69,
+    "h": 101,
+    "frames": 6
+  },
+  "moko": {
+    "src": "/guides/bosses/moko-60283449c9.png",
+    "w": 61,
+    "h": 70,
+    "frames": 6
+  },
+  "necron": {
+    "src": "/guides/bosses/necron-08657884a6.png",
+    "w": 49,
+    "h": 70,
+    "frames": 6
+  },
+  "nidhogg": {
+    "src": "/guides/bosses/nidhogg-a89a153b54.png",
+    "w": 69,
+    "h": 91,
+    "frames": 6
+  },
+  "omega-f": {
+    "src": "/guides/bosses/omega-f-ec1205f71e.png",
+    "w": 58,
+    "h": 121,
+    "frames": 6
+  },
+  "omega-m": {
+    "src": "/guides/bosses/omega-m-5ff2e08a24.png",
+    "w": 62,
+    "h": 116,
+    "frames": 6
+  },
+  "omega-reconfigured": {
+    "src": "/guides/bosses/omega-reconfigured-9ffaa3c053.png",
+    "w": 53,
+    "h": 76,
+    "frames": 6
+  },
+  "pandora": {
+    "src": "/guides/bosses/pandora-2a77772b1b.png",
+    "w": 61,
+    "h": 84,
+    "frames": 6
+  },
+  "red-hot": {
+    "src": "/guides/bosses/red-hot-48bad80ccd.png",
+    "w": 59,
+    "h": 84,
+    "frames": 6
+  },
+  "ser-adelphel": {
+    "src": "/guides/bosses/ser-adelphel-e34394247b.png",
+    "w": 65,
+    "h": 90,
+    "frames": 6
+  },
+  "ser-charibert": {
+    "src": "/guides/bosses/ser-charibert-a28fff46e2.png",
+    "w": 54,
+    "h": 124,
+    "frames": 6
+  },
+  "ser-grinnaux": {
+    "src": "/guides/bosses/ser-grinnaux-3dd9766576.png",
+    "w": 60,
+    "h": 83,
+    "frames": 6
+  },
+  "shadowcaster-zeless-gah": {
+    "src": "/guides/bosses/shadowcaster-zeless-gah-765df130b9.png",
+    "w": 54,
+    "h": 54,
+    "frames": 6
+  },
+  "shishio": {
+    "src": "/guides/bosses/shishio-506914c83d.png",
+    "w": 58,
+    "h": 69,
+    "frames": 6
+  },
+  "silkie": {
+    "src": "/guides/bosses/silkie-9f18e85efb.png",
+    "w": 57,
+    "h": 75,
+    "frames": 6
+  },
+  "the-tyrant": {
+    "src": "/guides/bosses/the-tyrant-d92a58071a.png",
+    "w": 66,
+    "h": 86,
+    "frames": 6
+  },
+  "titan": {
+    "src": "/guides/bosses/titan-cf6ddb2d10.png",
+    "w": 62,
+    "h": 77,
+    "frames": 6
+  },
+  "ultimate-kefka": {
+    "src": "/guides/bosses/ultimate-kefka-3b7ce17fe4.png",
+    "w": 59,
+    "h": 74,
+    "frames": 6
+  },
+  "zelenia": {
+    "src": "/guides/bosses/zelenia-25bd2fbd79.png",
+    "w": 63,
+    "h": 116,
+    "frames": 6
+  },
+  "zoraal-ja": {
+    "src": "/guides/bosses/zoraal-ja-f0946f179d.png",
+    "w": 68,
+    "h": 95,
+    "frames": 6
   }
 }

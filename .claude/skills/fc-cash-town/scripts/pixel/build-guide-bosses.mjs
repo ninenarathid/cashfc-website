@@ -31,6 +31,24 @@ const SHEETS = [
   ["guide-boss-golden", "golden", [3.9, 4.1], "guide-boss-bahamut"],
 ];
 const FRAMES = 6;
+// Every other guide-boss sheet in work/out (the rest of the guides, 2026-12-14) is cut on its own finest grid in this
+// range unless named above; GRID=<id>:<lo>-<hi>,… sets one by hand where the look shows it cut wrong. Darya, Vamp
+// Fatale and Neo Exdeath come out at the range's edge: widened, their comb scores a little higher at 5.1–5.3, but by
+// no more than x and y disagree with each other, and both cuts looked alike at 6x (2026-12-14), so they keep 4.8.
+const DEFAULT_RANGE = [3.5, 4.8];
+// A gamma on the colours of a boss too dark to read on the guide's dark panel, the cells kept as they are: Codex's UI
+// read (2026-12-14) found Nidhogg's head, body and wing sinking into the background in DSR's chips and P6 heading;
+// Lindwurm II is darker still by measure (mean lightness 26 of 255). 0.7 and 0.8 chosen from 1, 0.8, 0.7, 0.6 side by side.
+const LIFT = { nidhogg: 0.7, "lindwurm-ii": 0.8 };
+const named = new Set(SHEETS.map((s) => s[0]));
+const byHand = Object.fromEntries(String(process.env.GRID ?? "").split(",").filter(Boolean).map((p) => { const [id, r] = p.split(":"); return [id, r.split("-").map(Number)]; }));
+for (const file of fs.readdirSync(OUT).filter((n) => /^guide-boss-[a-z0-9-]+\.png$/.test(n)).sort()) {
+  const sheet = file.slice(0, -4), id = sheet.slice("guide-boss-".length);
+  if (!named.has(sheet)) SHEETS.push([sheet, id, byHand[id] ?? DEFAULT_RANGE]);
+}
+// --only id,id: cut those alone; the others in boss-art.json are kept as they are.
+const ONLY = arg("--only") ? new Set(arg("--only").split(",")) : null;
+const failed = [];
 
 /** An empty patch the figure closes in on, of `most` cells or fewer, takes the colour most of its rim has
  *  (the owner's rule, "ข้างในถมสีให้เต็ม"; build-scenery's closeSmallHoles). */
@@ -58,6 +76,34 @@ function closeSmallHoles(g, set, most = 4) {
   }
 }
 
+/** Bits of a frame not joined to its body, of fewer than `most` cells, are taken away (with a `gap` of 0 or more,
+ *  only those further than that from it): by the owner's rule, "outside the outline nothing". The 64 bosses of
+ *  2026-12-14 had two: a rose two cells off Zelenia's skirt in three frames, and Living Liquid's loose droplets. */
+function dropSpecks(g, set, what, most = 60, gap = -1) {
+  const seen = new Set(), parts = [];
+  for (const start of set) {
+    if (seen.has(start)) continue;
+    const part = [start]; seen.add(start);
+    for (let n = 0; n < part.length; n++) {
+      const i = part[n], px = i % g.GW, py = (i / g.GW) | 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+        const j = (py + dy) * g.GW + (px + dx);
+        if (set.has(j) && !seen.has(j)) { seen.add(j); part.push(j); }
+      }
+    }
+    parts.push(part);
+  }
+  parts.sort((p, q) => q.length - p.length);
+  const body = new Set(parts[0]);
+  const near = (p) => p.some((i) => { const x = i % g.GW, y = (i / g.GW) | 0;
+    for (let dy = -gap; dy <= gap; dy++) for (let dx = -gap; dx <= gap; dx++) if (body.has((y + dy) * g.GW + x + dx)) return true;
+    return false; });
+  for (const p of parts.slice(1)) if (p.length < most && (gap < 0 || !near(p))) {
+    for (const i of p) set.delete(i);
+    console.log(`  ${what}: a speck of ${p.length} away`);
+  }
+}
+
 /** Where frame `b` lies on frame `a` (b's 0,0 at a's ox,oy): the move at which the most opaque cells agree in colour. */
 function lay(a, b, guess) {
   let best = { n: -1, ox: guess.ox, oy: guess.oy };
@@ -81,8 +127,10 @@ const art = fs.existsSync(artFile) ? JSON.parse(fs.readFileSync(artFile, "utf8")
 const grids = new Map(), looks = [];
 
 for (const [sheet, id, range, like] of SHEETS) {
+  if (ONLY && !ONLY.has(id)) continue;
   const file = path.join(OUT, `${sheet}.png`);
   if (!fs.existsSync(file)) { console.log(`no ${sheet}`); continue; }
+  try {
   const raw = await L.loadRaw(file);
   const grid = like && grids.has(like) ? L.detectGrid(raw, grids.get(like).p, range) : L.detectGrid(raw, null, range);
   grids.set(sheet, grid);
@@ -91,13 +139,20 @@ for (const [sheet, id, range, like] of SHEETS) {
   const spans = L.spansOf(g, FRAMES);
   if (spans.length !== FRAMES) throw new Error(`${sheet}: ${spans.length} figures, not ${FRAMES} (spans ${JSON.stringify(spans)})`);
   const figs = L.figures(g, spans);
-  const frames = figs.map((set) => { closeSmallHoles(g, set); return L.crop(g, set); });
+  const frames = figs.map((set, k) => { dropSpecks(g, set, `${id} frame ${k + 1}`); closeSmallHoles(g, set); return L.crop(g, set); });
   // every frame laid on the first: the guess is the same bottom row and the same middle, then the best agreement
   const placed = frames.map((f, k) => {
     if (!k) return { ox: 0, oy: 0, n: f.w * f.h };
     const a = frames[0];
     return lay(a, f, { ox: Math.round((a.w - f.w) / 2), oy: (f.y0 - a.y0) });
   });
+  // A frame drawn in another pose (its still parts agree with the first's in under a third of what the best frame
+  // does) would make the loop jump: the frame before it is held in its place (Kefka's and Shiva's fourth, 2026-12-14).
+  const best = Math.max(...placed.slice(1).map((p) => p.n));
+  for (let k = 1; k < FRAMES; k++) if (placed[k].n < best * 0.35) {
+    console.log(`  ${id}: frame ${k + 1} agrees ${placed[k].n} of ${best}: frame ${k} held in its place`);
+    frames[k] = frames[k - 1]; placed[k] = placed[k - 1];
+  }
   const x0 = Math.min(...placed.map((p) => p.ox)), y0 = Math.min(...placed.map((p) => p.oy));
   const x1 = Math.max(...placed.map((p, k) => p.ox + frames[k].w)), y1 = Math.max(...placed.map((p, k) => p.oy + frames[k].h));
   const W = x1 - x0, H = y1 - y0;
@@ -109,15 +164,18 @@ for (const [sheet, id, range, like] of SHEETS) {
       if (f.buf[j + 3]) f.buf.copy(strip, ((y + dy) * W * FRAMES + (x + dx)) * 4, j, j + 4);
     }
   });
+  if (LIFT[id]) for (let i = 0; i < strip.length; i += 4) if (strip[i + 3]) for (let c = 0; c < 3; c++) strip[i + c] = Math.round(255 * Math.pow(strip[i + c] / 255, LIFT[id]));
   const png = await L.sharp(strip, { raw: { width: W * FRAMES, height: H, channels: 4 } }).png({ palette: false, compressionLevel: 9 }).toBuffer();
   const hash = crypto.createHash("sha256").update(png).digest("hex").slice(0, 10);
-  for (const old of fs.readdirSync(pub)) if (old.startsWith(`${id}-`) && old.endsWith(".png")) fs.rmSync(path.join(pub, old));
+  for (const old of fs.readdirSync(pub)) if (new RegExp(`^${id}-[0-9a-f]{10}\\.png$`).test(old)) fs.rmSync(path.join(pub, old));
   fs.writeFileSync(path.join(pub, `${id}-${hash}.png`), png);
   art[id] = { src: `/guides/bosses/${id}-${hash}.png`, w: W, h: H, frames: FRAMES };
   console.log(`${id.padEnd(10)} grid ${grid.p.toFixed(2)}  frames ${frames.map((f) => `${f.w}x${f.h}`).join(" ")}  -> ${W}x${H} a frame`
     + `  (laid on the first: ${placed.slice(1).map((p) => `${p.ox},${p.oy} ${p.n}`).join("  ")})  ${(png.length / 1024).toFixed(1)} KB`);
   looks.push({ id, strip, W, H });
+  } catch (err) { failed.push(id); console.log(`FAILED ${id}: ${err.message}`); }
 }
+if (failed.length) console.log(`not cut: ${failed.join(", ")}`);
 fs.writeFileSync(artFile, JSON.stringify(art, null, 2) + "\n");
 console.log(`wrote ${artFile}`);
 
