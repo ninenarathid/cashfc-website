@@ -32,7 +32,7 @@ const sharp = require(join(resolve(here, "../.."), "node_modules/sharp"));
 const FONT = "Leelawadee UI, Tahoma, sans-serif";
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 
-export async function cheatsheetPicture(sheet, defaults = {}, lang = "th") {
+export async function cheatsheetPicture(sheet, defaults = {}, lang = "th", at = {}) {
   const en = lang === "en";
   const pick = (th, eng) => (en && eng ? eng : th);
   const cols = sheet.columns ?? 3;
@@ -66,7 +66,7 @@ export async function cheatsheetPicture(sheet, defaults = {}, lang = "th") {
     svg += `<rect x="${x}" y="${y}" width="${w}" height="${CH}" rx="16" fill="#161c25" stroke="#2b3444" stroke-width="2"/>`;
     svg += `<text x="${x + w / 2}" y="${y + 44}" font-family="${FONT}" font-size="30" font-weight="700" fill="#ffd27a" text-anchor="middle">${esc(pick(p.title, p.title_en))}</text>`;
     if (p.scene) {
-      const { svg: s } = sceneSvg({ frame: [1, 1], ...p.scene }, defaults);
+      const { svg: s } = sceneSvg({ frame: [1, 1], ...p.scene }, defaults, at);
       const pic = await sharp(Buffer.from(s)).resize(PIC, PIC).png().toBuffer();
       comps.push({ input: pic, left: Math.round(x + (w - PIC) / 2), top: y + HEAD });
     }

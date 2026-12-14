@@ -1,4 +1,5 @@
 import art from "./boss-art.json";
+import phases from "./boss-phases.json";
 import type { NavPhase } from "./navigation";
 
 /**
@@ -96,95 +97,11 @@ const NAMES: Record<string, string> = {
  * by the tag alone ("p4"). `*` is every other phase of the fight: a fight
  * against one boss names only that. The setup before the pull, an overview
  * and the trash between bosses show nobody unless named.
+ *
+ * The table is boss-phases.json, so that the guides' picture renderer
+ * (scripts/guides/render.mjs) draws the same bosses on the maps.
  */
-const GUIDES: Record<string, Record<string, string[]>> = {
-  ucob: { p1: ["twintania"], p2: ["nael"], p3: ["bahamut"], p4: ["twintania", "nael"], p5: ["golden"] },
-  "ex1-valigarmanda": { "*": ["valigarmanda"] },
-  "ex2-zoraal-ja": { "*": ["zoraal-ja"] },
-  "ex3-queen-eternal": { "*": ["queen-eternal"] },
-  "ex4-zelenia": { "*": ["zelenia"] },
-  "ex5-necron": { "*": ["necron"] },
-  "ex6-doomtrain": { "*": ["doomtrain"] },
-  "ex7-enuo": { "*": ["enuo"] },
-  "arkveld": { "*": ["guardian-arkveld"] },
-  "m9s": { "*": ["vamp-fatale"] },
-  "m10s": {
-    "red hot": ["red-hot"],
-    "deep blue": ["deep-blue"],
-    "both bosses": ["red-hot","deep-blue"],
-    "watery grave": ["red-hot","deep-blue"],
-    "split arena": ["red-hot","deep-blue"],
-    "final part": ["red-hot","deep-blue"],
-  },
-  "m11s": { "*": ["the-tyrant"] },
-  "m12s-1": { "*": ["lindwurm"] },
-  "m12s-2": { "*": ["lindwurm-ii"] },
-  "sildihn-savage": {
-    "boss 1: silkie": ["silkie"],
-    "boss 2: gladiator of sil'dih": ["gladiator-of-sildih"],
-    "boss 3: shadowcaster zeless gah": ["shadowcaster-zeless-gah"],
-  },
-  "rokkon-savage": {
-    "boss 1: shishio": ["shishio"],
-    "boss 2: gorai the uncaged": ["gorai"],
-    "boss 3: moko the restless": ["moko"],
-  },
-  "aloalo-savage": {
-    "boss 1: ketuduke": ["ketuduke"],
-    "boss 2: lala": ["lala"],
-    "boss 3: statice": ["statice"],
-  },
-  "merchants-tale": {
-    "boss 1: darya the sea-maid": ["darya"],
-    "boss 2: lone swordmaster": ["lone-swordmaster"],
-    "boss 3: pari of plenty": ["pari-of-plenty"],
-  },
-  "uwu": {
-    "p1": ["garuda"],
-    "p2": ["ifrit"],
-    "p3": ["titan"],
-    "p4": ["lahabrea"],
-    "p5": ["ultima-weapon"],
-  },
-  "top": {
-    "p1": ["beetle-omega"],
-    "p2": ["omega-m","omega-f"],
-    "p3": ["omega-reconfigured"],
-    "p4": ["omega-reconfigured"],
-    "p5": ["omega-m","omega-f"],
-    "p6": ["alpha-omega"],
-  },
-  "tea": {
-    "p1": ["living-liquid"],
-    "p2": ["brute-justice","cruise-chaser"],
-    "p3": ["alexander-prime"],
-    "p4": ["perfect-alexander"],
-  },
-  "fru": {
-    "p1": ["fatebreaker"],
-    "p2": ["usurper-of-frost"],
-    "p3": ["oracle-of-darkness"],
-    "p4": ["usurper-of-frost","oracle-of-darkness"],
-    "p5": ["pandora"],
-  },
-  "dmu": {
-    "p1": ["kefka"],
-    "p2": ["god-kefka"],
-    "p3": ["exdeath","chaos"],
-    "p4": ["kefka","neo-exdeath"],
-    "p5": ["ultimate-kefka"],
-  },
-  "dsr": {
-    "p1": ["ser-adelphel","ser-grinnaux"],
-    "p2": ["king-thordan"],
-    "p3": ["nidhogg"],
-    "p4 eyes": ["eyes-of-nidhogg"],
-    "p4 saving haurchefant": ["haurchefant","ser-charibert"],
-    "p5": ["king-thordan"],
-    "p6": ["nidhogg","hraesvelgr"],
-    "p7": ["dragon-king-thordan"],
-  },
-};
+const GUIDES = phases as Record<string, Record<string, string[]>>;
 
 const ART = art as Record<string, { src: string; w: number; h: number; frames: number }>;
 const NOBODY = /overview|trash|^setup$|เตรียมตัว/i;

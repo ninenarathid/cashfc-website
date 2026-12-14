@@ -97298,10 +97298,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -98270,10 +98267,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -99243,10 +99237,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -100215,10 +100206,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -101196,10 +101184,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -102095,10 +102080,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "shapes": [
      {
       "t": "line",
@@ -103055,10 +103037,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "roles": {
      "MT": [
       50,
@@ -104096,10 +104075,7 @@
     "markSize": 5.2,
     "iconSize": 6,
     "bossSize": 9,
-    "boss": [
-     50,
-     50
-    ],
+    "boss": [50, 50, "omega-reconfigured"],
     "roles": {
      "MT": [
       93,

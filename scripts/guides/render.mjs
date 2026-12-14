@@ -55,7 +55,156 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 /** Points of a list: one [x,y] or several. */
 const pts = (v) => (v == null ? [] : Array.isArray(v[0]) ? v : [v]);
 
-export function sceneSvg(scene, defaults = {}) {
+/*
+ * The bosses on the maps (the owner, 2026-12-14: "เอา icon ... ไปช่วยอธิบายในแต่ละแผน
+ * แทนที่รูปม่วงๆนี้ ถ้าท่าไหนต้องดูบอสหลายตัว ใช้รูปแยกได้จะดีมาก"): the pixel sprite
+ * the page shows beside the phase, standing still (its first frame), where the
+ * purple badge stood.
+ *
+ * Who stands at a point: the point's own third value (`[x, y, "nael"]`), or
+ * else the one boss of the step's phase, read from the table the page reads
+ * (lib/guides/boss-phases.json, as bossesOf in lib/guides/bosses.ts). A
+ * point that is neither, or says "add" (an enemy with no sprite of its own),
+ * keeps the badge: a wrong boss on a map is worse than the plain mark. "?" says
+ * the same where the guide does not say which boss stands there.
+ */
+const BOSS_PHASES = JSON.parse(readFileSync(join(repo, "lib/guides/boss-phases.json"), "utf8"));
+const BOSS_ART = JSON.parse(readFileSync(join(repo, "lib/guides/boss-art.json"), "utf8"));
+const PHASE = /^\s*P(\d{1,2})\b[\s:.\-–—]*/i;
+const PREP = /เตรียมตัว|^\s*prep/i;
+const NOBODY = /overview|trash|^setup$|เตรียมตัว/i;
+
+/** The bosses of a step's phase, as the page finds them for its heading. */
+export function phaseBosses(slug, step) {
+  const map = BOSS_PHASES[slug];
+  if (!map || !step) return [];
+  const th = step.phase ?? "", en = step.en?.phase ?? null;
+  const m = PHASE.exec(th) ?? (en ? PHASE.exec(en) : null);
+  const strip = (s) => (m ? s.replace(PHASE, "").trim() || s.trim() : s.trim());
+  const name = strip(en ?? th).toLowerCase();
+  const tag = m ? `p${m[1]}` : "";
+  const prep = !m && (PREP.test(th) || (en != null && PREP.test(en)));
+  const ids = map[[tag, name].filter(Boolean).join(" ")] ?? (tag ? map[tag] : undefined)
+    ?? (prep || NOBODY.test(name) || NOBODY.test(th) ? undefined : map["*"]);
+  return (ids ?? []).filter((id) => BOSS_ART[id]);
+}
+
+/** Who stands at one boss point of a step, or null for the plain badge. */
+export function bossAt(point, slug, step) {
+  const own = point[2];
+  if (typeof own === "string") return BOSS_ART[own] ? own : null;
+  const ids = phaseBosses(slug, step);
+  return ids.length === 1 ? ids[0] : null;
+}
+
+/*
+ * A sprite's first frame, cut to its drawn pixels and drawn so its longer side
+ * is a little more than the badge it replaces, whatever its own size: made
+ * bigger by a whole number first (nearest neighbour, each pixel a square
+ * block), then brought down smoothly to that size. Whole numbers alone made
+ * one boss twice the next (a sprite 77 pixels tall stayed 77, one 61 tall
+ * went to 122), and these pictures are always shown smaller than they are
+ * drawn, so the page smooths them anyway; the same rule as BossSprite below
+ * its own size.
+ *
+ * On a dark floor a sprite gets a thin light rim, or a dark boss (Omega,
+ * Twintania, Nidhogg) is lost in it; on a light floor its own dark outline is
+ * enough.
+ *
+ * Made before drawing (sharp is async; the SVG is written synchronously), for
+ * the sizes and floors a fight asks for.
+ */
+const stills = new Map(); // `${id}@${size}@${rim}` → { uri, w, h }
+const trims = new Map(); // id → { data, w, h, box }
+
+async function trimmed(id) {
+  if (trims.has(id)) return trims.get(id);
+  const a = BOSS_ART[id];
+  const file = join(repo, "public", a.src.replace(/^\//, ""));
+  const { data, info } = await sharp(file).extract({ left: 0, top: 0, width: a.w, height: a.h })
+    .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let x0 = a.w, y0 = a.h, x1 = -1, y1 = -1;
+  for (let y = 0; y < a.h; y++) for (let x = 0; x < a.w; x++) {
+    if (data[(y * a.w + x) * 4 + 3] === 0) continue;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+  }
+  const t = { data, w: info.width, h: info.height, box: { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 } };
+  trims.set(id, t);
+  return t;
+}
+
+/** How long a sprite's longer side is drawn, for a badge of `px`. */
+const bossSide = (px) => Math.round(px * 1.3);
+
+/** Whether a scene's floor is dark enough that a sprite wants a light rim. */
+function darkFloor(scene, defaults) {
+  const arena = scene.arena === null ? null : { ...(defaults.arena ?? {}), ...(scene.arena ?? {}) };
+  const c = String((arena?.shape ? arena.fill ?? "#8a8c91" : null) ?? scene.bg ?? defaults.bg ?? "#3b3d42");
+  const m = /^#([0-9a-f]{6})$/i.exec(c);
+  if (!m) return false;
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16) / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.35;
+}
+
+async function still(id, px, rim) {
+  const side = bossSide(px);
+  const key = `${id}@${side}@${rim ? 1 : 0}`;
+  if (stills.has(key)) return;
+  const t = await trimmed(id);
+  const long = Math.max(t.box.w, t.box.h);
+  const k = Math.max(1, Math.ceil(side / long));
+  const w = Math.max(1, Math.round((t.box.w * side) / long)), h = Math.max(1, Math.round((t.box.h * side) / long));
+  const up = await sharp(t.data, { raw: { width: t.w, height: t.h, channels: 4 } })
+    .extract({ left: t.box.x, top: t.box.y, width: t.box.w, height: t.box.h })
+    .resize(t.box.w * k, t.box.h * k, { kernel: "nearest" }).png().toBuffer();
+  const sized = t.box.w * k === w && t.box.h * k === h ? up
+    : await sharp(up).resize(w, h, { kernel: "lanczos3" }).png().toBuffer();
+  if (!rim) {
+    stills.set(key, { uri: `data:image/png;base64,${sized.toString("base64")}`, w, h });
+    return;
+  }
+  // The rim: the sprite's shape grown by a few pixels, light and half seen, under it.
+  const r = Math.max(2, Math.round(side / 55));
+  const { data } = await sharp(sized).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const W2 = w + 2 * r, H2 = h + 2 * r;
+  const ring = Buffer.alloc(W2 * H2 * 4);
+  for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+    let best = 0;
+    for (let dy = -r; dy <= r && best < 255; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (dx * dx + dy * dy > r * r) continue;
+      const sx = x - r + dx, sy = y - r + dy;
+      if (sx < 0 || sy < 0 || sx >= w || sy >= h) continue;
+      const al = data[(sy * w + sx) * 4 + 3];
+      if (al > best) best = al;
+    }
+    const o = (y * W2 + x) * 4;
+    ring[o] = 236; ring[o + 1] = 240; ring[o + 2] = 248; ring[o + 3] = Math.round(best * 0.55);
+  }
+  const buf = await sharp(ring, { raw: { width: W2, height: H2, channels: 4 } })
+    .composite([{ input: sized, left: r, top: r }]).png().toBuffer();
+  stills.set(key, { uri: `data:image/png;base64,${buf.toString("base64")}`, w: W2, h: H2 });
+}
+
+/** Makes ready every boss still a fight's pictures will draw. Call before sceneSvg. */
+export async function prepareBosses(fight) {
+  const slug = fight.guide?.slug;
+  const defaults = fight.defaults ?? {};
+  // A cheatsheet's panel belongs to no step: it takes the fight's `*` boss.
+  const panels = (fight.cheatsheet?.panels ?? []).map((p) => ({ scene: p.scene, panel: true }));
+  for (const item of [...(fight.steps ?? []), ...panels]) {
+    const scene = item.scene;
+    if (!scene) continue;
+    const step = item.panel ? {} : item;
+    const px = (Number(scene.bossSize ?? defaults.bossSize ?? 9) / 100) * W;
+    const rim = darkFloor(scene, defaults);
+    for (const b of pts(scene.boss)) {
+      const id = bossAt(b, slug, step);
+      if (id) await still(id, px, rim);
+    }
+  }
+}
+
+export function sceneSvg(scene, defaults = {}, at = {}) {
   const frame = scene.frame ?? defaults.frame ?? [4, 3];
   const H = Math.round((W * frame[1]) / frame[0]);
   const X = (p) => (p / 100) * W;
@@ -140,9 +289,21 @@ export function sceneSvg(scene, defaults = {}) {
   }
 
   // The boss, and anything else that is a body rather than a shape.
+  // A sprite stands centred on its point, a soft shadow under its feet so it
+  // reads as standing on the floor; its box is drawn at whole pixels, so the
+  // still lands on the picture's own pixels without being drawn again.
   for (const b of pts(scene.boss)) {
     const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
-    out.push(`<image href="${icon("boss")}" x="${X(b[0]) - bs / 2}" y="${Y(b[1]) - bs / 2}" width="${bs}" height="${bs}"/>`);
+    const id = bossAt(b, at.slug, at.step);
+    const s = id ? stills.get(`${id}@${bossSide(bs)}@${darkFloor(scene, defaults) ? 1 : 0}`) : null;
+    if (!s) {
+      if (id) throw new Error(`boss ${id} not prepared: call prepareBosses(fight) first`);
+      out.push(`<image href="${icon("boss")}" x="${X(b[0]) - bs / 2}" y="${Y(b[1]) - bs / 2}" width="${bs}" height="${bs}"/>`);
+      continue;
+    }
+    const x = Math.round(X(b[0]) - s.w / 2), y = Math.round(Y(b[1]) - s.h / 2);
+    out.push(`<ellipse cx="${x + s.w / 2}" cy="${y + s.h - s.h * 0.04}" rx="${s.w * 0.42}" ry="${Math.max(4, s.h * 0.07)}" fill="#000" fill-opacity="0.38"/>`);
+    out.push(`<image href="${s.uri}" x="${x}" y="${y}" width="${s.w}" height="${s.h}" style="image-rendering:pixelated" image-rendering="pixelated"/>`);
   }
 
   // The party: the game's role badge, with the seat written on it, because
@@ -194,13 +355,14 @@ async function main() {
   const out = args.includes("--out") ? args[args.indexOf("--out") + 1] : join(dirname(file), fight.guide.slug);
   mkdirSync(out, { recursive: true });
   const defaults = fight.defaults ?? {};
+  await prepareBosses(fight);
   let n = 0;
   for (const [i, step] of fight.steps.entries()) {
     if (only != null && i !== only) continue;
     if (!step.scene) continue;
-    const { svg } = sceneSvg(step.scene, defaults);
+    const { svg } = sceneSvg(step.scene, defaults, { slug: fight.guide?.slug, step });
     const name = `${String(i).padStart(2, "0")}.webp`;
-    await sharp(Buffer.from(svg)).webp({ quality: 90 }).toFile(join(out, name));
+    await sharp(Buffer.from(svg)).webp({ quality: 90, smartSubsample: true }).toFile(join(out, name));
     n++;
   }
   console.log(`${n} pictures → ${out}`);

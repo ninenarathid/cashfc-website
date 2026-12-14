@@ -1496,7 +1496,7 @@
       ],
       "scene": {
         "arena": null,
-        "boss": [49.6, 48.6],
+        "boss": [49.6, 48.6, "add"],
         "shapes": [
           { "t": "cone", "at": [49.6, 48.6], "dir": 332.3, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },
           { "t": "cone", "at": [49.6, 48.6], "dir": 69.44, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },
@@ -1588,7 +1588,7 @@
       ],
       "scene": {
         "arena": null,
-        "boss": [49.6, 48.6],
+        "boss": [49.6, 48.6, "add"],
         "shapes": [
           { "t": "cone", "at": [49.6, 48.6], "dir": 339.41, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },
           { "t": "cone", "at": [49.6, 48.6], "dir": 68.87, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },
@@ -1675,7 +1675,7 @@
           "fill": "#29292c",
           "lines": false
         },
-        "boss": [49, 50],
+        "boss": [49, 50, "add"],
         "iconSize": 6.6,
         "shapes": [
           { "t": "line", "from": [49.4, 0], "to": [49.4, 100], "c": "#ff6a1f", "wd": 1.1 },
@@ -1790,7 +1790,7 @@
       ],
       "scene": {
         "arena": null,
-        "boss": [49.6, 48.6],
+        "boss": [49.6, 48.6, "add"],
         "shapes": [
           { "t": "cone", "at": [49.6, 48.6], "dir": 26.8, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },
           { "t": "cone", "at": [49.6, 48.6], "dir": 249.79, "spread": 48, "len": 64, "c": "orange", "o": 0.45 },

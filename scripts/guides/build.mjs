@@ -18,7 +18,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { sceneSvg, sceneSpots } from "./render.mjs";
+import { sceneSvg, sceneSpots, prepareBosses } from "./render.mjs";
 import { mapPicture } from "./map.mjs";
 import { cheatsheetPicture } from "./cheatsheet.mjs";
 
@@ -42,6 +42,7 @@ export async function buildFight(file, { compareDir } = {}) {
   const pub = join(repo, "public/guides/preview", slug);
   mkdirSync(pub, { recursive: true });
   const defaults = fight.defaults ?? {};
+  await prepareBosses(fight);
   const rows = [];
   const pics = {};
   const pairs = [];
@@ -50,9 +51,9 @@ export async function buildFight(file, { compareDir } = {}) {
   for (const [i, step] of fight.steps.entries()) {
     let picture = null, pic_w = null, pic_h = null;
     if (step.scene) {
-      const { svg, w, h } = sceneSvg(step.scene, defaults);
+      const { svg, w, h } = sceneSvg(step.scene, defaults, { slug, step });
       const out = join(pub, `${pad(i)}.webp`);
-      await sharp(Buffer.from(svg)).webp({ quality: 90 }).toFile(out);
+      await sharp(Buffer.from(svg)).webp({ quality: 90, smartSubsample: true }).toFile(out);
       picture = `${FAKE_UID}/g-${1764000000000 + id + i}-${slug.replace(/[^a-z0-9]/g, "").slice(0, 8).padEnd(4, "x")}.webp`;
       pics[picture] = `/guides/preview/${slug}/${pad(i)}.webp`;
       pic_w = w; pic_h = h;
@@ -132,7 +133,7 @@ export async function buildFight(file, { compareDir } = {}) {
     for (const [k, panel] of (fight.cheatsheet.panels ?? []).entries()) {
       let pic = {};
       if (panel.scene) {
-        const { svg, w, h } = sceneSvg({ frame: [1, 1], ...panel.scene }, defaults);
+        const { svg, w, h } = sceneSvg({ frame: [1, 1], ...panel.scene }, defaults, { slug, step: {} });
         const file = `cheat-${pad(k)}.webp`;
         await sharp(Buffer.from(svg)).webp({ quality: 88 }).toFile(join(pub, file));
         const path = `${FAKE_UID}/g-${1764000000000 + id + 700 + k}-ch${String(k).padStart(2, "0")}x.webp`;
@@ -147,7 +148,7 @@ export async function buildFight(file, { compareDir } = {}) {
       });
     }
     for (const [lang, list] of [["th", cheatPics], ["en", cheatPicsEn]]) {
-      const { buf, w, h } = await cheatsheetPicture(fight.cheatsheet, defaults, lang);
+      const { buf, w, h } = await cheatsheetPicture(fight.cheatsheet, defaults, lang, { slug, step: {} });
       const file = `cheatsheet-${lang}.webp`;
       await sharp(buf).toFile(join(pub, file));
       const path = `${FAKE_UID}/g-${1764000000000 + id + 760 + (lang === "en" ? 1 : 0)}-sheet${lang}.webp`;

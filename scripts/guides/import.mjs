@@ -17,7 +17,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
-import { sceneSvg, sceneSpots } from "./render.mjs";
+import { sceneSvg, sceneSpots, prepareBosses } from "./render.mjs";
 import { mapPicture } from "./map.mjs";
 import { cheatsheetPicture } from "./cheatsheet.mjs";
 
@@ -78,14 +78,15 @@ async function main() {
   const owner = admins?.[0]?.id;
   if (!owner) throw new Error("no admin profile to file the pictures under");
 
+  await prepareBosses(fight);
   const steps = [];
   const uploads = [];
   let t = Date.now();
   for (const [i, step] of fight.steps.entries()) {
     let picture = null, pic_w = null, pic_h = null;
     if (step.scene) {
-      const { svg, w, h } = sceneSvg(step.scene, defaults);
-      const buf = await sharp(Buffer.from(svg)).webp({ quality: 90 }).toBuffer();
+      const { svg, w, h } = sceneSvg(step.scene, defaults, { slug: g.slug, step });
+      const buf = await sharp(Buffer.from(svg)).webp({ quality: 90, smartSubsample: true }).toBuffer();
       picture = `${owner}/g-${t++}-${rand()}.webp`;
       pic_w = w; pic_h = h;
       uploads.push([picture, buf]);
@@ -173,7 +174,7 @@ async function main() {
     for (const panel of (fight.cheatsheet.panels ?? []).slice(0, 16)) {
       let pic = {};
       if (panel.scene) {
-        const { svg, w, h } = sceneSvg({ frame: [1, 1], ...panel.scene }, defaults);
+        const { svg, w, h } = sceneSvg({ frame: [1, 1], ...panel.scene }, defaults, { slug: g.slug, step: {} });
         const path = `${owner}/g-${t++}-${rand()}.webp`;
         uploads.push([path, await sharp(Buffer.from(svg)).webp({ quality: 88 }).toBuffer()]);
         pic = { path, w, h };
@@ -187,7 +188,7 @@ async function main() {
       });
     }
     for (const [lang, list] of [["th", cheatPics], ["en", cheatPicsEn]]) {
-      const { buf, w, h } = await cheatsheetPicture(fight.cheatsheet, defaults, lang);
+      const { buf, w, h } = await cheatsheetPicture(fight.cheatsheet, defaults, lang, { slug: g.slug, step: {} });
       const path = `${owner}/g-${t++}-${rand()}.webp`;
       uploads.push([path, buf]);
       list.push({ path, w, h });
