@@ -169,7 +169,7 @@ export default function GuideTimeline(
         <Parts nav={nav} part={part} slug={slug} onPart={onPart} />
         {phase && phase.mechs.length > 0 && (
           <div className="flex items-center gap-2 border-t border-line px-2.5 pb-2 pt-3">
-            <Track phase={phase} mech={mech} onJump={jump} live={!showDock} />
+            <Track phase={phase} mech={mech} onJump={jump} live={!showDock} bare />
           </div>
         )}
       </nav>
@@ -227,7 +227,7 @@ function Progress({ nav, part, mech }: { nav: NavPhase[]; part: number; mech: nu
 function Parts({ nav, part, slug, onPart }: { nav: NavPhase[]; part: number; slug: string; onPart: (part: number) => void }) {
   const { t, lang } = useLang();
   const chip = (i: number, body: ReactNode, title?: string) => {
-    const state = i === part ? "on" : part >= 0 && i < part ? "done" : "";
+    const state = i === part ? "on" : "";
     return (
       <a key={i} href={partHref(slug, nav, i)} title={title} aria-current={i === part ? "page" : undefined}
          onClick={(e) => { if (!inPlace(e)) return; e.preventDefault(); onPart(i); }}
@@ -302,13 +302,15 @@ function PartMenu(
 
 /** A phase's mechanics, to scroll sideways; where the reader is kept in view. */
 function Track(
-  { phase, mech, onJump, live, slug, label }:
+  { phase, mech, onJump, live, slug, label, bare = false }:
   {
     phase: NavPhase; mech: number | null; onJump: (id: string) => void; live: boolean;
     /** Given where the phase row is not above it (docked): the boss beside the label. */
     slug?: string;
     /** Wraps the phase label: docked, it opens the list of pages. */
     label?: (lab: ReactElement) => ReactNode;
+    /** No label at all: in the page, right under the row whose chip already names the phase. */
+    bare?: boolean;
   },
 ) {
   const { t, lang } = useLang();
@@ -340,7 +342,7 @@ function Track(
   );
   return (
     <div ref={ref} className="gtl-scroll flex min-w-0 flex-1 overflow-x-auto">
-      {label ? label(lab) : lab}
+      {bare ? null : label ? label(lab) : lab}
       {phase.mechs.map((m, mi) => {
         const k = mech === null ? "" : mi < mech ? "past" : mi === mech ? "cur" : "";
         return (

@@ -1429,7 +1429,6 @@ select.border-line {
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .gtl-chip > .gtl-chip-tag:first-child { padding-left: 4px; }
-.gtl-chip.done { color: var(--color-gold); border-color: color-mix(in srgb, var(--color-gold) 40%, transparent); }
 .gtl-chip.on {
   color: var(--color-ink); border-color: var(--color-gold);
   background: color-mix(in srgb, var(--color-gold) 16%, var(--color-card));
