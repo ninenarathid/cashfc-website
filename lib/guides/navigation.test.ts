@@ -50,6 +50,8 @@ describe("the way through a fight (2026-12-14)", () => {
     const n2 = guideNav([s("ช่วงแรก", "Rewards", { mech_en: "Rewards" }), s(null, "Talk", { mech_en: "talk" })]);
     expect(n2[0].id).toBe("phase-1");
     expect(n2[0].mechs.map((m) => m.id)).toEqual(["rewards-2", "talk-2"]);
+    const n4 = guideNav([s(null, "Unlock Body", { mech_en: "Unlock Body" }), s(null, "Guide steps end", { mech_en: "Guide steps end" })]);
+    expect(n4[0].mechs.map((m) => m.id)).toEqual(["unlock-body-2", "guide-steps-end-2"]);
   });
 
   it("labels a phase by its tag, or its name in the reader's language", () => {

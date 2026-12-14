@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { useLang } from "@/lib/i18n";
 import { Popover } from "@/components/ui/Popover";
@@ -11,8 +11,26 @@ import { phaseLabel, placeOf, type NavPhase } from "@/lib/guides/navigation";
 import { inLang, seatColor, seatIcon, type Seat } from "@/lib/guides";
 
 const FOLD_KEY = "cashfc_guide_timeline_folded";
-/** Where on the screen "here" is: a mechanic is current while it crosses this line. */
-const READING_LINE = "-30% 0px -69% 0px";
+/** Where on the screen "here" is, of its height: the last part whose top has passed it is the current one. */
+const READING_LINE = 0.3;
+/** How long a press holds what was pressed as current while the page scrolls there. */
+const PIN_MS = 1000;
+
+/**
+ * The last of the ids (in page order, so their tops rise down the list) whose
+ * top is above `line`: a binary search, a handful of reads however long the
+ * fight. Null above the first.
+ */
+function lastAbove(ids: string[], line: number): string | null {
+  let lo = 0, hi = ids.length - 1, found: string | null = null;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    const el = document.getElementById(ids[mid]);
+    if (!el) { hi = mid - 1; continue; }
+    if (el.getBoundingClientRect().top <= line) { found = ids[mid]; lo = mid + 1; } else hi = mid - 1;
+  }
+  return found;
+}
 
 const still = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -46,7 +64,7 @@ export default function GuideTimeline(
   const [ended, setEnded] = useState(false);
   const [folded, setFolded] = useState(false);
   const [tabH, setTabH] = useState(0);
-  const pinned = useRef(0);
+  const pin = useRef({ until: 0, moved: false });
 
   useEffect(() => {
     try { setFolded(window.localStorage.getItem(FOLD_KEY) === "1"); } catch { /* private window */ }
@@ -60,7 +78,8 @@ export default function GuideTimeline(
   useEffect(() => {
     const el = inlineRef.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top < 0), { rootMargin: "-64px 0px 0px 0px" });
+    const head = parseInt(getComputedStyle(document.documentElement).getPropertyValue("--nav-h"), 10) || 64;
+    const io = new IntersectionObserver(([e]) => setDocked(!e.isIntersecting && e.boundingClientRect.top < head), { rootMargin: `-${head}px 0px 0px 0px` });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -74,17 +93,31 @@ export default function GuideTimeline(
     return () => io.disconnect();
   }, [nav]);
 
-  // Which mechanic is under the reading line. One observer for them all.
+  // Which part the reader is at: read from where the parts stand, once a
+  // frame while the page scrolls. A press holds what was pressed (pin, below)
+  // until the reader moves the page themselves.
+  const ids = useMemo(() => nav.flatMap((p) => [p.id, ...p.mechs.map((m) => m.id)]), [nav]);
+  const read = useRef<() => void>(() => {});
   useEffect(() => {
-    const ids = nav.flatMap((p) => [p.id, ...p.mechs.map((m) => m.id)]);
-    const io = new IntersectionObserver((entries) => {
-      if (Date.now() < pinned.current) return;
-      const hit = entries.filter((e) => e.isIntersecting).at(-1);
-      if (hit) setHere(hit.target.id);
-    }, { rootMargin: READING_LINE });
-    for (const id of ids) { const el = document.getElementById(id); if (el) io.observe(el); }
-    return () => io.disconnect();
-  }, [nav]);
+    let frame = 0;
+    read.current = () => {
+      if (Date.now() < pin.current.until) return;
+      setHere(lastAbove(ids, window.innerHeight * READING_LINE));
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0; read.current(); }); };
+    // the reader's own hand: after a press, the page is theirs again
+    const onHand = () => { pin.current.moved = true; if (Date.now() >= pin.current.until) return; pin.current.until = 0; };
+    read.current();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    for (const ev of ["wheel", "touchstart", "keydown"] as const) window.addEventListener(ev, onHand, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      for (const ev of ["wheel", "touchstart", "keydown"] as const) window.removeEventListener(ev, onHand);
+    };
+  }, [ids]);
 
   // The phone's tab bar is fixed at the bottom: the dock sits on it.
   useEffect(() => {
@@ -100,10 +133,13 @@ export default function GuideTimeline(
 
   const jump = useCallback((id: string) => {
     // What was pressed is where the reader is, even where the page cannot
-    // scroll it up to the line (a short last part).
-    pinned.current = Date.now() + 1000;
+    // scroll it up to the line (a short last part). Held while the page
+    // scrolls there; a wheel, a touch or a key in the meantime ends the hold
+    // at once, and the place is read again from where things stand.
+    pin.current = { until: Date.now() + PIN_MS, moved: false };
     setHere(id);
     goTo(id);
+    window.setTimeout(() => { if (pin.current.moved) read.current(); }, PIN_MS + 50);
   }, []);
 
   if (nav.length === 0 || nav.every((p) => p.mechs.length === 0)) return null;

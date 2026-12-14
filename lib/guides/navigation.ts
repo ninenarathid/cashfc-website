@@ -30,8 +30,15 @@ export interface NavPhase {
   mechs: NavMech[];
 }
 
-/** Ids the page already uses, which a mechanic must not take. */
-const TAKEN = ["rewards", "talk", "needs-body", "cheatsheet", "macro", "cheatsheet-body", "macro-body", "rewards-body"];
+/**
+ * Ids the page already uses, which a mechanic must not take: the folds and
+ * their bodies (a # of a fold's name opens it), the end of the fight the
+ * timeline watches for, and the site's own.
+ */
+const TAKEN = [
+  "rewards", "rewards-body", "talk", "cheatsheet", "cheatsheet-body", "macro", "macro-body",
+  "needs", "needs-body", "unlock", "unlock-body", "guide-steps-end", "site-theme",
+];
 
 const PHASE = /^\s*P(\d{1,2})\b[\s:.\-–—]*/i;
 const PREP = /เตรียมตัว|^\s*prep/i;
