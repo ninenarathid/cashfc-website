@@ -92598,11 +92598,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 41.84,
+    "pct": 20.98,
     "phase": 4,
-    "pulls": 130,
-    "last": "2026-12-11",
-    "last_ts": 1797007240
+    "pulls": 151,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },
@@ -95234,11 +95234,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 41.84,
+    "pct": 20.98,
     "phase": 4,
-    "pulls": 163,
-    "last": "2026-12-11",
-    "last_ts": 1797007240
+    "pulls": 153,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },
