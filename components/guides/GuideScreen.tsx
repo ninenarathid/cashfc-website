@@ -127,6 +127,12 @@ export default function GuideScreen(
     landed.current = true;
     const id = idFromHash(nav, window.location.hash);
     const at = id ? placeOf(nav, id) : null;
+    // the overview's own sections, opened in a new tab from a phase's page
+    const own = window.location.hash.slice(1);
+    if (!at && part < 0 && (own === "rewards" || own === "talk")) {
+      requestAnimationFrame(() => document.getElementById(own)?.scrollIntoView({ block: "start" }));
+      return;
+    }
     if (!id || !at) return;
     if (at.phase === part) {
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
@@ -206,8 +212,8 @@ export default function GuideScreen(
           [true, "talk", "guide.talkJump"],
         ] as const).filter(([on]) => on).map(([, id, key]) => (
           // on the overview's page: from a phase's page they go there first
-          <a key={id} href={`#${id}`}
-             onClick={(e) => { if (part < 0) return; e.preventDefault(); goPart(-1, id); }}
+          <a key={id} href={`${partHref(guide.slug, nav, -1)}#${id}`}
+             onClick={(e) => { if (part < 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); goPart(-1, id); }}
              className="inline-flex min-h-10 items-center rounded-lg border border-line px-3.5 text-read text-ink no-underline hover:border-accent hover:text-accent">
             {t(key)}
           </a>
@@ -263,7 +269,7 @@ export default function GuideScreen(
           <GuideCheatsheet guide={guide} seat={seat} />
           <GuideMacro guide={guide} />
           {nav.length > 0
-            ? <PartLink part={0} nav={nav} slug={guide.slug} onPart={goPart} lead={t("guide.part.start")} />
+            ? <div className="mt-4 flex"><PartLink part={0} nav={nav} slug={guide.slug} onPart={goPart} lead={t("guide.part.start")} /></div>
             : <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} part={-1} slug={guide.slug} />}
           <GuideRewards rewards={rewards} />
           <GuideTalk guideId={guide.id} people={people} />
