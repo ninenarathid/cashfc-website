@@ -2,6 +2,20 @@
  "events": [
   {
    "date": "2026-12-14",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-14",
    "type": "rare_up",
    "id": 38152072,
    "name": "Parker Thonhart",
@@ -1385,20 +1399,6 @@
    "id": 36365452,
    "name": "Unagi Nagi",
    "text": "earned Son of a... — only 0.9% of players have it, and 99 more"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 60429500,
-   "name": "Janna Minerva",
-   "text": "reached level 100 on Astrologian!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 15308846,
-   "name": "Aqua Eleison",
-   "text": "earned Critical Analysis III — only 2.6% of players have it"
   }
  ]
 }
