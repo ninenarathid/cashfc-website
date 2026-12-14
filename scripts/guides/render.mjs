@@ -133,6 +133,9 @@ async function trimmed(id) {
   return t;
 }
 
+/** How much of a boss the party's badges may hide before it steps aside. */
+const BOSS_HIDDEN = Number(process.env.BOSS_HIDDEN ?? 0.3);
+
 /** How long a sprite's longer side is drawn, for a badge of `px`. */
 const bossSide = (px) => Math.round(px * 1.3);
 
@@ -160,7 +163,7 @@ async function still(id, px, rim) {
   const sized = t.box.w * k === w && t.box.h * k === h ? up
     : await sharp(up).resize(w, h, { kernel: "lanczos3" }).png().toBuffer();
   if (!rim) {
-    stills.set(key, { uri: `data:image/png;base64,${sized.toString("base64")}`, w, h });
+    stills.set(key, { uri: `data:image/png;base64,${sized.toString("base64")}`, w, h, mask: await silhouette(sized) });
     return;
   }
   // The rim: the sprite's shape grown by a few pixels, light and half seen, under it.
@@ -182,7 +185,19 @@ async function still(id, px, rim) {
   }
   const buf = await sharp(ring, { raw: { width: W2, height: H2, channels: 4 } })
     .composite([{ input: sized, left: r, top: r }]).png().toBuffer();
-  stills.set(key, { uri: `data:image/png;base64,${buf.toString("base64")}`, w: W2, h: H2 });
+  stills.set(key, { uri: `data:image/png;base64,${buf.toString("base64")}`, w: W2, h: H2, mask: await silhouette(buf) });
+}
+
+/** Where a still is drawn, as points across its box (fractions), 16 by 16. */
+async function silhouette(png) {
+  const { data, info } = await sharp(png).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const out = [];
+  for (let j = 0; j < 16; j++) for (let i = 0; i < 16; i++) {
+    const x = Math.min(info.width - 1, Math.floor(((i + 0.5) / 16) * info.width));
+    const y = Math.min(info.height - 1, Math.floor(((j + 0.5) / 16) * info.height));
+    if (data[(y * info.width + x) * 4 + 3] > 64) out.push([(i + 0.5) / 16, (j + 0.5) / 16]);
+  }
+  return out;
 }
 
 /** Makes ready every boss still a fight's pictures will draw. Call before sceneSvg. */
@@ -292,6 +307,21 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
   // A sprite stands centred on its point, a soft shadow under its feet so it
   // reads as standing on the floor; its box is drawn at whole pixels, so the
   // still lands on the picture's own pixels without being drawn again.
+  //
+  // It is kept inside the picture (a boss on the edge lost its head or its
+  // feet), and the party's badges, drawn over it, may hide most of it where
+  // everyone stacks on the boss: then it steps a little aside, to where the
+  // badges hide least, and only if that hides under half as much.
+  const is = S(scene.iconSize ?? defaults.iconSize ?? 6.5);
+  const badges = SEATS.flatMap((seat) => pts(scene.roles?.[seat]).map((p) => [X(p[0]) - is / 2, Y(p[1]) - is / 2]));
+  const hidden = (x, y, s) => s.mask.length ? s.mask.filter(([fx, fy]) => {
+    const px = x + fx * s.w, py = y + fy * s.h;
+    return badges.some(([bx, by]) => px >= bx && px <= bx + is && py >= by && py <= by + is);
+  }).length / s.mask.length : 0;
+  const inside = (x, y, s) => [
+    Math.round(s.w + 4 > W ? (W - s.w) / 2 : Math.min(Math.max(x, 2), W - s.w - 2)),
+    Math.round(s.h + 4 > H ? (H - s.h) / 2 : Math.min(Math.max(y, 2), H - s.h - 2)),
+  ];
   for (const b of pts(scene.boss)) {
     const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
     const id = bossAt(b, at.slug, at.step);
@@ -301,14 +331,25 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       out.push(`<image href="${icon("boss")}" x="${X(b[0]) - bs / 2}" y="${Y(b[1]) - bs / 2}" width="${bs}" height="${bs}"/>`);
       continue;
     }
-    const x = Math.round(X(b[0]) - s.w / 2), y = Math.round(Y(b[1]) - s.h / 2);
+    let [x, y] = inside(X(b[0]) - s.w / 2, Y(b[1]) - s.h / 2, s);
+    const was = hidden(x, y, s);
+    if (was > BOSS_HIDDEN) {
+      const side = Math.max(s.w, s.h);
+      let best = { x, y, score: was };
+      for (const m of [0.25, 0.4, 0.55]) for (let k = 0; k < 8; k++) {
+        const [nx, ny] = inside(x + Math.cos((k * Math.PI) / 4) * m * side, y + Math.sin((k * Math.PI) / 4) * m * side, s);
+        const score = hidden(nx, ny, s) + 0.3 * m;
+        if (score < best.score) best = { x: nx, y: ny, score };
+      }
+      if (hidden(best.x, best.y, s) < was / 2) ({ x, y } = best);
+    }
+    at.stats?.push({ id, was, now: hidden(x, y, s) });
     out.push(`<ellipse cx="${x + s.w / 2}" cy="${y + s.h - s.h * 0.04}" rx="${s.w * 0.42}" ry="${Math.max(4, s.h * 0.07)}" fill="#000" fill-opacity="0.38"/>`);
     out.push(`<image href="${s.uri}" x="${x}" y="${y}" width="${s.w}" height="${s.h}" style="image-rendering:pixelated" image-rendering="pixelated"/>`);
   }
 
   // The party: the game's role badge, with the seat written on it, because
   // MT and ST wear the same badge in the game.
-  const is = S(scene.iconSize ?? defaults.iconSize ?? 6.5);
   for (const seat of SEATS) {
     for (const p of pts(scene.roles?.[seat])) {
       const x = X(p[0]), y = Y(p[1]);

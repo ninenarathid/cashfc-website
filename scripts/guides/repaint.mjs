@@ -99,7 +99,7 @@ async function main() {
     if (!same) { skipped.push(`#${i} ${step.en?.name ?? step.name}${row ? "" : " (no row)"}`); continue; }
     const { svg, w, h } = sceneSvg(step.scene, defaults, { slug: g.slug, step });
     const buf = await sharp(Buffer.from(svg)).webp({ quality: 90, smartSubsample: true }).toBuffer();
-    swaps.push({ id: row.id, old: row.picture, path: nextTo(row.picture), buf, w, h, i });
+    swaps.push({ id: row.id, name: row.name, phase: row.phase, old: row.picture, path: nextTo(row.picture), buf, w, h, i });
   }
 
   // The cheatsheet: its panels with a boss, and the whole sheet, which shows every panel.
@@ -144,32 +144,53 @@ async function main() {
   }
   if (dry || !n) { if (dry) console.log("dry run: nothing written"); return; }
 
-  // New files first; a row moves to its new picture only once the file is there.
-  const uploaded = [];
-  const moved = [];
+  // New files first; a row moves to its new picture only once the file is
+  // there, and only if it is still the row that was read: the same picture,
+  // name and phase (someone may be editing the guide in the page meanwhile).
+  const made = [...swaps, ...(cheat?.files ?? [])];
+  let moved = 0, stale = 0, failed = null;
   try {
-    for (const s of [...swaps, ...(cheat?.files ?? [])]) { await upload(s.path, s.buf); uploaded.push(s.path); }
+    for (const s of made) await upload(s.path, s.buf);
     for (const s of swaps) {
-      await rest(`guide_steps?id=eq.${s.id}`, {
-        method: "PATCH", headers: { prefer: "return=minimal" },
-        body: JSON.stringify({ picture: s.path, pic_w: s.w, pic_h: s.h }),
-      });
-      moved.push(s);
+      const q = [`id=eq.${s.id}`, `picture=eq.${encodeURIComponent(s.old)}`, `name=eq.${encodeURIComponent(s.name)}`,
+        s.phase == null ? "phase=is.null" : `phase=eq.${encodeURIComponent(s.phase)}`].join("&");
+      const got = await rest(`guide_steps?${q}`, { method: "PATCH", body: JSON.stringify({ picture: s.path, pic_w: s.w, pic_h: s.h }) });
+      if (got?.length === 1) moved++; else stale++;
     }
     if (cheat) {
-      await rest(`guides?id=eq.${guide.id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify(cheat.patch) });
-      moved.push(...cheat.files);
+      const [now] = await rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guide.id}`);
+      const same = ["cheat_panels", "cheat_pics", "cheat_pics_en"].every((k) => JSON.stringify(now?.[k] ?? null) === JSON.stringify(guide[k] ?? null));
+      if (same) {
+        await rest(`guides?id=eq.${guide.id}`, { method: "PATCH", headers: { prefer: "return=minimal" }, body: JSON.stringify(cheat.patch) });
+        moved += cheat.files.length;
+      } else stale += cheat.files.length;
     }
   } catch (e) {
-    // What no row points at goes back out; what moved keeps its new picture.
-    const used = new Set(moved.map((m) => m.path));
-    await removeFiles(uploaded.filter((p) => !used.has(p)));
-    await removeFiles(moved.map((m) => m.old));
-    console.error(`stopped after ${moved.length} of ${n}: ${e.message ?? e}`);
+    failed = e;
+  }
+
+  // Tidy by what the database says now, not by what this run thinks it did (a
+  // write can land with its answer lost): a file of this run, old or new, goes
+  // only when no step and no cheatsheet points at it.
+  const [steps, sheets] = await Promise.all([
+    rest(`guide_steps?select=picture&guide_id=eq.${guide.id}`).catch(() => null),
+    rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guide.id}`).catch(() => null),
+  ]);
+  if (!steps || !sheets) {
+    console.error(`could not read the guide back, so nothing was taken out of the bucket; this run's files:\n  ${made.flatMap((s) => [s.old, s.path]).join("\n  ")}`);
     process.exit(1);
   }
-  await removeFiles(moved.map((m) => m.old));
-  console.log(`written: ${moved.length} pictures in /guides/${g.slug}, the old ones taken out`);
+  const used = new Set([
+    ...steps.map((r) => r.picture),
+    ...["cheat_panels", "cheat_pics", "cheat_pics_en"].flatMap((k) => (sheets[0]?.[k] ?? []).map((p) => p.path)),
+  ].filter(Boolean));
+  const loose = [...new Set(made.flatMap((s) => [s.old, s.path]))].filter((p) => !used.has(p));
+  await removeFiles(loose);
+  if (failed) {
+    console.error(`stopped after ${moved} of ${n} (${stale} changed in the page since): ${failed.message ?? failed}; ${loose.length} files no row uses were taken out`);
+    process.exit(1);
+  }
+  console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${loose.length} files no row uses taken out`);
 }
 
 main().catch((e) => { console.error(e.message ?? e); process.exit(1); });

@@ -375,7 +375,7 @@
     "waymarks": null,
     "markSize": 6.2,
     "iconSize": 6.2,
-    "bossSize": 5,
+    "bossSize": 8,
     "shapes": [
      {
       "t": "rect",
