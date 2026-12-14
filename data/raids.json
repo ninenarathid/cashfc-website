@@ -9472,11 +9472,11 @@
     "name": "Dancing Mad",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 37.03,
-    "phase": 4,
-    "pulls": 59,
-    "last": "2026-12-08",
-    "last_ts": 1796748501
+    "pct": 82.62,
+    "phase": 5,
+    "pulls": 55,
+    "last": "2026-12-13",
+    "last_ts": 1797180586
    }
   ]
  },
@@ -10926,7 +10926,7 @@
     "state": "learning",
     "pct": 81.15,
     "phase": 2,
-    "pulls": 28,
+    "pulls": 14,
     "last": "2026-12-06",
     "last_ts": 1796564397
    }
@@ -29770,20 +29770,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1079,
-    "name": "Futures Rewritten",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.54,
-    "phase": 4,
-    "pulls": 24,
-    "last": "2026-12-04",
-    "last_ts": 1796400502
-   }
-  ]
+  "_status": "ok"
  },
  "26433344": {
   "current": {
@@ -37385,8 +37372,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1085,
     "name": "Dancing Mad",
-    "best": 66,
-    "kills": 9,
+    "best": 68,
+    "kills": 10,
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
@@ -54812,7 +54799,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1085,
+    "name": "Dancing Mad",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 82.89,
+    "phase": 5,
+    "pulls": 24,
+    "last": "2026-12-12",
+    "last_ts": 1797094094
+   }
+  ]
  },
  "31923628": {
   "current": {
@@ -64991,20 +64991,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1079,
-    "name": "Futures Rewritten",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.54,
-    "phase": 4,
-    "pulls": 24,
-    "last": "2026-12-04",
-    "last_ts": 1796400502
-   }
-  ]
+  "_status": "ok"
  },
  "36149590": {
   "current": {
@@ -74522,11 +74509,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 208,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 20.98,
+    "phase": 4,
+    "pulls": 151,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },
@@ -80344,11 +80331,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 83,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 20.98,
+    "phase": 4,
+    "pulls": 126,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },
@@ -83704,11 +83691,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 208,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 20.98,
+    "phase": 4,
+    "pulls": 151,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },
@@ -84256,20 +84243,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1079,
-    "name": "Futures Rewritten",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.54,
-    "phase": 4,
-    "pulls": 24,
-    "last": "2026-12-04",
-    "last_ts": 1796400502
-   }
-  ]
+  "_status": "ok"
  },
  "47548993": {
   "current": {
@@ -85661,11 +85635,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
-    "phase": 3,
-    "pulls": 127,
-    "last": "2026-12-08",
-    "last_ts": 1796747715
+    "pct": 20.98,
+    "phase": 4,
+    "pulls": 96,
+    "last": "2026-12-13",
+    "last_ts": 1797180207
    }
   ]
  },

@@ -2353,7 +2353,7 @@
   "mounts": 115,
   "minions": 255,
   "rare": 11,
-  "level": 100,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -2380,7 +2380,7 @@
    "Valigarmanda"
   ],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-14"
  },
  "57375278": {
   "name": "Komi Kona",
@@ -3751,7 +3751,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 97,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -6357,7 +6357,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -6370,7 +6370,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-13"
+  "chg": "2026-12-14"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6886,7 +6886,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 100,
+  "level": 62,
   "cc": [
    false,
    false,
@@ -6908,7 +6908,7 @@
   "mounts": 48,
   "minions": 177,
   "rare": null,
-  "level": 100,
+  "level": 20,
   "cc": [
    false,
    false,
@@ -6921,7 +6921,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-14"
  },
  "47218599": {
   "name": "Kawa Lynn",
@@ -7799,7 +7799,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 95,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -7812,7 +7812,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-13"
+  "chg": "2026-12-14"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8306,7 +8306,7 @@
   "mounts": 11,
   "minions": 28,
   "rare": null,
-  "level": 44,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8493,7 +8493,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 15,
-  "level": 79,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -8663,7 +8663,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -8685,7 +8685,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 85,
+  "level": 86,
   "cc": [
    false,
    false,
@@ -9153,7 +9153,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -9207,7 +9207,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -11890,7 +11890,7 @@
   "mounts": 144,
   "minions": 351,
   "rare": 71,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -11992,7 +11992,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-13"
+  "chg": "2026-12-14"
  },
  "15785511": {
   "name": "Eric Luminous",

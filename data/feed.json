@@ -3,6 +3,34 @@
   {
    "date": "2026-12-14",
    "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 45194317,
+   "name": "Sweet Dango",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 42845691,
+   "name": "Yuukizuz Akino",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
    "id": 57387464,
    "name": "Kanao Rin",
    "text": "reached level 100 on Scholar!"
@@ -1371,34 +1399,6 @@
    "id": 36365452,
    "name": "Unagi Nagi",
    "text": "is now a Expert Relic grinder ✨"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "job_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "is now a Expert Black Mage"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "job_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "is now a Master Viper"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "minions_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "passed 300 minions"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "earned Son of a... — only 0.9% of players have it, and 99 more"
   }
  ]
 }
