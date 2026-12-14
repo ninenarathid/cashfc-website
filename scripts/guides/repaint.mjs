@@ -3,12 +3,18 @@
  * Draws a guide's pictures again and puts them in place, changing nothing else.
  *
  *   node scripts/guides/repaint.mjs scripts/guides/data/<slug>.json [--all] [--dry] [--out <dir>]
+ *   node scripts/guides/repaint.mjs scripts/guides/data/<slug>.json --sweep      (a day or so later)
  *
  * import.mjs replaces a guide whole: it deletes the guide's row and writes it
  * again, and what members said under the guide (guide_comments, v349, "on
  * delete cascade") goes with the row. This one only draws the step pictures
  * (and the cheatsheet) again, uploads them under new names, points the rows
- * already there at them, and then takes the old files out of the bucket.
+ * already there at them. The old files stay in the bucket for now: a step
+ * editor opened before the run still holds the old path and writes it back on
+ * its next save, so a file taken out at once would leave that step with a
+ * missing picture. Their names go in scripts/guides/.work/repaint-old/<slug>.json
+ * (not in git), and --sweep, run once the open editors are gone, takes out the
+ * ones no step and no cheatsheet points at.
  *
  * Made for the bosses on the maps (2026-12-14): by default only the pictures
  * with a boss on them are drawn again; --all draws every scene.
@@ -20,7 +26,7 @@
  *
  * Run from the project folder (it reads .env.local for the service key).
  */
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -37,7 +43,8 @@ const file = args.find((a) => !a.startsWith("--") && args[args.indexOf(a) - 1] !
 const all = args.includes("--all");
 const dry = args.includes("--dry");
 const outDir = args.includes("--out") ? args[args.indexOf("--out") + 1] : null;
-if (!file) { console.error("usage: repaint.mjs <fight.json> [--all] [--dry] [--out dir]"); process.exit(1); }
+const sweep = args.includes("--sweep");
+if (!file) { console.error("usage: repaint.mjs <fight.json> [--all] [--dry] [--out dir] | <fight.json> --sweep"); process.exit(1); }
 
 const env = Object.fromEntries(
   readFileSync(".env.local", "utf8").split(/\r?\n/)
@@ -79,10 +86,47 @@ const hasBoss = (scene) => scene?.boss != null && (!Array.isArray(scene.boss) ||
 let t = Date.now();
 const nextTo = (old) => `${old.slice(0, old.lastIndexOf("/"))}/g-${t++}-${rand()}.webp`;
 
+/** What points at a guide's pictures now: its steps and its cheatsheet. Null when it cannot be read. */
+async function inUse(guideId) {
+  const [steps, sheets] = await Promise.all([
+    rest(`guide_steps?select=picture&guide_id=eq.${guideId}`).catch(() => null),
+    rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guideId}`).catch(() => null),
+  ]);
+  if (!steps || !sheets) return null;
+  return new Set([
+    ...steps.map((r) => r.picture),
+    ...["cheat_panels", "cheat_pics", "cheat_pics_en"].flatMap((k) => (sheets[0]?.[k] ?? []).map((p) => p.path)),
+  ].filter(Boolean));
+}
+
+const ledgerOf = (slug) => join(repo, "scripts/guides/.work/repaint-old", `${slug}.json`);
+const readLedger = (slug) => (existsSync(ledgerOf(slug)) ? JSON.parse(readFileSync(ledgerOf(slug), "utf8")) : []);
+function writeLedger(slug, paths) {
+  mkdirSync(dirname(ledgerOf(slug)), { recursive: true });
+  writeFileSync(ledgerOf(slug), JSON.stringify([...new Set(paths)], null, 1));
+}
+
 async function main() {
   const fight = JSON.parse(readFileSync(file, "utf8"));
   const g = fight.guide;
   const defaults = fight.defaults ?? {};
+
+  if (sweep) {
+    const old = readLedger(g.slug);
+    if (!old.length) { console.log(`nothing waiting to be taken out for ${g.slug}`); return; }
+    const [guide] = await rest(`guides?select=id&slug=eq.${encodeURIComponent(g.slug)}`);
+    if (!guide) throw new Error(`no guide ${g.slug} in the database`);
+    const used = await inUse(guide.id);
+    if (!used) throw new Error("could not read the guide back; nothing taken out");
+    // A file a step points at again (an editor wrote it back) is in use: it
+    // stays, and leaves the list.
+    const loose = old.filter((p) => !used.has(p));
+    await removeFiles(loose);
+    writeLedger(g.slug, []);
+    console.log(`${g.slug}: ${loose.length} old pictures taken out${old.length - loose.length ? `, ${old.length - loose.length} in use again and kept` : ""}`);
+    return;
+  }
+
   await prepareBosses(fight);
 
   const [guide] = await rest(`guides?select=id,cheat_panels,cheat_pics,cheat_pics_en&slug=eq.${encodeURIComponent(g.slug)}`);
@@ -177,27 +221,23 @@ async function main() {
   }
 
   // Tidy by what the database says now, not by what this run thinks it did (a
-  // write can land with its answer lost): a file of this run, old or new, goes
-  // only when no step and no cheatsheet points at it.
-  const [steps, sheets] = await Promise.all([
-    rest(`guide_steps?select=picture&guide_id=eq.${guide.id}`).catch(() => null),
-    rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guide.id}`).catch(() => null),
-  ]);
-  if (!steps || !sheets) {
+  // write can land with its answer lost). A new file of this run no step and
+  // no cheatsheet points at goes now (nobody can hold its name). An old file
+  // no longer pointed at waits for --sweep (an open editor may write it back).
+  const used = await inUse(guide.id);
+  if (!used) {
     console.error(`could not read the guide back, so nothing was taken out of the bucket; this run's files:\n  ${made.flatMap((s) => [s.old, s.path]).join("\n  ")}`);
     process.exit(1);
   }
-  const used = new Set([
-    ...steps.map((r) => r.picture),
-    ...["cheat_panels", "cheat_pics", "cheat_pics_en"].flatMap((k) => (sheets[0]?.[k] ?? []).map((p) => p.path)),
-  ].filter(Boolean));
-  const loose = [...new Set(made.flatMap((s) => [s.old, s.path]))].filter((p) => !used.has(p));
+  const loose = [...new Set(made.map((s) => s.path))].filter((p) => !used.has(p));
   await removeFiles(loose);
+  const old = [...new Set(made.map((s) => s.old).filter(Boolean))].filter((p) => !used.has(p));
+  writeLedger(g.slug, [...readLedger(g.slug), ...old]);
   if (failed) {
-    console.error(`stopped after ${moved} of ${n} (${stale} changed in the page since): ${failed.message ?? failed}; ${loose.length} files no row uses were taken out`);
+    console.error(`stopped after ${moved} of ${n} (${stale} changed in the page since): ${failed.message ?? failed}; ${loose.length} new files no row uses were taken out; ${old.length} old ones wait for --sweep`);
     process.exit(1);
   }
-  console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${loose.length} files no row uses taken out`);
+  console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${old.length} old pictures wait for --sweep (${ledgerOf(g.slug)})`);
 }
 
 main().catch((e) => { console.error(e.message ?? e); process.exit(1); });
