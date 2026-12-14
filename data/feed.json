@@ -1,6 +1,83 @@
 {
  "events": [
   {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned Bring Your S Game IV — only 3.1% of players have it"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned A Knife to Remember — only 4.6% of players have it"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 30667251,
+   "name": "Roxas Akatsuki",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 8836061,
+   "name": "Allusia Heartfilia",
+   "text": "earned Going with the Grain: Initiate"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Behind Enemy Lines I"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 28002758,
+   "name": "Kyon Okami",
+   "text": "earned R&D: Stellar Saw"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "earned Just One More Spin II"
+  },
+  {
+   "date": "2026-12-14",
+   "type": "rare_up",
+   "id": 13533056,
+   "name": "Akemi Rei",
+   "text": "earned Tool Order: Skybuilders' Frypan"
+  },
+  {
    "date": "2026-12-13",
    "type": "level_100",
    "id": 44409962,
@@ -1322,83 +1399,6 @@
    "id": 15308846,
    "name": "Aqua Eleison",
    "text": "earned Critical Analysis III — only 2.6% of players have it"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "earned I Collected That V — only 4.6% of players have it"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned An Ode to Gemcraft — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 44970350,
-   "name": "Allen Crist",
-   "text": "earned R&D: Raising Hammer of Stars — only 4.5% of players have it"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 22461237,
-   "name": "Metatron Vtretikh",
-   "text": "earned Le Morte d'Allagan Monstrosities V"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "rare_up",
-   "id": 44133352,
-   "name": "Seville Beoulve",
-   "text": "earned Skyward Gemstone II — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 57419573,
-   "name": "A'kane Dorothy",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 42845691,
-   "name": "Yuukizuz Akino",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "new_member",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "joined the FC — welcome!"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "grade_up",
-   "id": 14476396,
-   "name": "Arawn A'nnwn",
-   "text": "is now a Expert Relic grinder ✨"
-  },
-  {
-   "date": "2026-11-26",
-   "type": "level_100",
-   "id": 29339718,
-   "name": "Gabriel Winford",
-   "text": "reached level 100 on White Mage!"
   }
  ]
 }
