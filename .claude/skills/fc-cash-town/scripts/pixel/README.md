@@ -1458,3 +1458,24 @@ One call, $0.0291 (the same model and settings, drawn once); the ledger then sto
   - A clone drawn on Black Cat’s own point (ring 3.4, Tempestuous Tear and Nailchipper) stays a dot, because the boss sprite is already there.
   - A sweetheart is size 5.5.
   - A groupbee is size 9 (its lance takes half the box), moved in by `clearOf` until it is whole in the frame.
+
+### AAC Light-heavyweight M3 (Savage) (2026-12-15)
+
+One call, $0.0291 (drawn once); the ledger then stood at $72.629 of $75. `guide-field-m3s-things` holds three sprites:
+
+- `m3s-clone`: Brute Bomber’s pale copies in Tag Team.
+- `m3s-bomb-long` and `m3s-bomb-short`: Final Fusedown’s lit fuses. Telling the long fuse (a tall hook) from the short one (a stub) is the mechanic.
+
+The towers, chains, Fusefield’s lines and the knockback telegraphs stay as shapes.
+
+- **References**:
+  - Hamukatsu’s 1080p video at t=345 (the long-fuse bomb) and Nukemaru’s at t=418 (a clone);
+  - our cut Brute Bomber sprite (×4 nearest).
+
+  They are in `work/ref-guides/game-m3s-{bomb,clone}.png` and `ours-m3s-brute-bomber.png`.
+- **Codex’s read** (2026-12-15-09-33-47-art-35044), taken:
+  - the fuse is a two-pixel yellow core with a dark outline, and the hanging part has an open gap from the pot;
+  - the clone is fully opaque, and only its pale palette makes it ghostly.
+- **On the maps** the builder draws them itself (`builders/m3s/m3s/tools/scenes.py`, `bomb()` and `add()`), so a rerun of `gen.py` keeps them:
+  - **Bombs**: the pot sits on the old dot. Each box is offset by where the pot is in the cut, at 0.1% of the width per art pixel. That makes the long bomb size 11.1 and the short one 7.8, so both pots come out the same size.
+  - **Clones**: size 9, moved in from the edge until the whole figure is in the frame.

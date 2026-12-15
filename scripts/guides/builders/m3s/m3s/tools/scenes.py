@@ -6,7 +6,7 @@ by laying ours over game8's at half strength (overlay.mjs) and on build.mjs's co
 The arena is game8's square floor (brown, a pattern of eight overlapping circles): centre (49.9, 50.1), 90.8 wide.
 Final Fusedown is drawn as game8 draws it, turned so the lone long-fuse bomb is at the top: the floor as a diamond.
 
-Brute Bomber is the boss point. His two clones (brute distortion) of Tag Team are boss points marked "add".
+Brute Bomber is the boss point. His two clones (brute distortion) of Tag Team are the m3s-clone picture.
 Everything else players watch is a plain shape, to be replaced by pixel pictures later: the lit-fuse bombs
 (a navy dot with a yellow fuse, long = a tall hook, short = a stub), Barbarous Barrage's knockback towers (an
 orange disc with white chevrons), the dive's landing mark at the edge (light-blue chevrons), Chain Deathmatch's
@@ -172,18 +172,18 @@ def dive_mark(c):
     return out
 
 
+def art(id_, size, at):
+    """A game picture (scripts/guides/field-art.json), its size the longer side in % of the width."""
+    return {"t": "art", "id": id_, "size": size, "at": [R(at[0]), R(at[1])]}
+
+
 def bomb(p, long):
-    """A lit fuse: a navy bomb; long fuse = a tall yellow hook, short fuse = a stub."""
+    """A lit fuse, as the game's bomb: long fuse = a tall hook, short fuse = a stub. The pot sits on p (the
+    picture's box is offset by where the pot is in it, measured on the cut: 0.1 % of the width an art pixel)."""
     x, y = p
-    out = [dot(p, 2.4, "#2d2f63"), ring(p, 2.9, "#9aa0e8", 0.3, 0.9)]
     if long:
-        pts = [(x + 1.6, y - 1.6), (x + 3.4, y - 6.0), (x + 6.0, y - 6.6), (x + 7.3, y - 3.0), (x + 6.0, y + 2.0)]
-    else:
-        pts = [(x + 1.5, y - 1.6), (x + 2.8, y - 3.8)]
-    for a, b in zip(pts, pts[1:]):
-        out.append(line(a, b, FUSE, 0.55, 0.98))
-    out.append(dot(pts[-1], 0.7, "#ff8a2a"))
-    return out
+        return [art("m3s-bomb-long", 11.1, (x + 1.65, y - 2.6))]
+    return [art("m3s-bomb-short", 7.8, (x + 0.27, y - 1.43))]
 
 
 def chain(p0, p1):
@@ -203,9 +203,14 @@ def roles(**kw):
     return {k: [R(v[0]), R(v[1])] for k, v in kw.items()}
 
 
+CLONE_W, CLONE_H = 9 * 148 / 193, 9  # m3s-clone is 148x193 at size 9
+
+
 def add(p):
-    """A clone (brute distortion) at the edge."""
-    return [R(p[0]), R(p[1]), "add"]
+    """A clone (brute distortion) at the edge: its picture, moved in until the whole figure is in the frame."""
+    x = min(max(p[0], CLONE_W / 2 + 0.5), 100 - CLONE_W / 2 - 0.5)
+    y = min(max(p[1], CLONE_H / 2 + 0.5), 100 - CLONE_H / 2 - 0.5)
+    return art("m3s-clone", 9, (x, y))
 
 
 def board(shapes=(), boss=C, ring_=True, adds=(), **kw):
@@ -213,12 +218,10 @@ def board(shapes=(), boss=C, ring_=True, adds=(), **kw):
     sh = floor() + list(shapes)
     if boss is not None and ring_:
         sh.append(target(boss))
+    sh += [add(a) for a in adds]
     s = {"shapes": sh, "waymarks": None}
-    pts = ([[R(boss[0]), R(boss[1])]] if boss is not None else []) + [add(a) for a in adds]
-    if len(pts) == 1:
-        s["boss"] = pts[0]
-    elif pts:
-        s["boss"] = pts
+    if boss is not None:
+        s["boss"] = [R(boss[0]), R(boss[1])]
     s.update(kw)
     return s
 

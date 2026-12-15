@@ -371,6 +371,24 @@
     "h": 97,
     "frames": 1
   },
+  "m3s-bomb-long": {
+    "src": "scripts/guides/field/m3s-bomb-long-a39fa6c0f2.png",
+    "w": 88,
+    "h": 111,
+    "frames": 1
+  },
+  "m3s-bomb-short": {
+    "src": "scripts/guides/field/m3s-bomb-short-43d8b956e2.png",
+    "w": 56,
+    "h": 78,
+    "frames": 1
+  },
+  "m3s-clone": {
+    "src": "scripts/guides/field/m3s-clone-162fec6331.png",
+    "w": 148,
+    "h": 193,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,
