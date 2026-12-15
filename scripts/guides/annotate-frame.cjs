@@ -20,12 +20,13 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
   for (const [x, y, w, h] of spec.blur ?? []) {
     const X = Math.max(0, x), Y = Math.max(0, y), W = Math.min(w, cw - X), H = Math.min(h, ch - Y);
     // Two pipelines: sharp keeps only the last resize of one, which skipped the pixelate.
-    // Blocks grow with the box (a fifth of its short side, at least 8 px): with 8 px blocks
-    // a big bold title stayed legible.
-    const b = Math.max(8, Math.round(Math.min(W, H) / 5));
+    // Blocks grow with the box (a fifth of its short side, 8 to 20 px) and the blur is a
+    // block wide: with 8 px blocks a big bold title stayed legible, with uncapped blocks
+    // a large box became coarse patches.
+    const b = Math.min(20, Math.max(8, Math.round(Math.min(W, H) / 5)));
     const small = await sharp(img).extract({ left: X, top: Y, width: W, height: H })
       .resize(Math.max(1, Math.round(W / b)), Math.max(1, Math.round(H / b)), { kernel: "nearest" }).toBuffer();
-    const piece = await sharp(small).resize(W, H, { kernel: "nearest" }).blur(Math.min(40, Math.max(8, b / 2))).toBuffer();
+    const piece = await sharp(small).resize(W, H, { kernel: "nearest" }).blur(b).toBuffer();
     comps.push({ input: piece, left: X, top: Y });
   }
   if (comps.length) img = await sharp(img).composite(comps).toBuffer();

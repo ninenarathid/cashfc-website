@@ -4,6 +4,7 @@
  *
  *   node scripts/guides/repaint.mjs scripts/guides/data/<slug>.json [--all] [--dry] [--out <dir>]
  *   node scripts/guides/repaint.mjs scripts/guides/data/<slug>.json --sweep      (a day or so later)
+ *   node scripts/guides/repaint.mjs scripts/guides/data/<slug>.json --refs [--dry] [--out <dir>]
  *
  * import.mjs replaces a guide whole: it deletes the guide's row and writes it
  * again, and what members said under the guide (guide_comments, v349, "on
@@ -26,6 +27,11 @@
  * left as it is and listed. --dry draws and checks and writes nothing (with
  * --out, the new pictures are saved there to look at).
  *
+ * --refs puts the footage pictures (a step's refs cut from a video, files
+ * under data/frames/) up again instead, after the frames were made again
+ * (2026-12-15: annotate-frame's blur). A step's refs move to the new files
+ * only if they are still what was read; the old files wait for --sweep.
+ *
  * Run from the project folder (it reads .env.local for the service key).
  */
 import { readFileSync, mkdirSync, writeFileSync, existsSync } from "node:fs";
@@ -46,7 +52,8 @@ const all = args.includes("--all");
 const dry = args.includes("--dry");
 const outDir = args.includes("--out") ? args[args.indexOf("--out") + 1] : null;
 const sweep = args.includes("--sweep");
-if (!file) { console.error("usage: repaint.mjs <fight.json> [--all] [--dry] [--out dir] | <fight.json> --sweep"); process.exit(1); }
+const refsOnly = args.includes("--refs");
+if (!file) { console.error("usage: repaint.mjs <fight.json> [--all] [--dry] [--out dir] | <fight.json> --sweep | <fight.json> --refs [--dry] [--out dir]"); process.exit(1); }
 
 const env = Object.fromEntries(
   readFileSync(".env.local", "utf8").split(/\r?\n/)
@@ -94,12 +101,13 @@ const nextTo = (old) => `${old.slice(0, old.lastIndexOf("/"))}/g-${t++}-${rand()
 /** What points at a guide's pictures now: its steps and its cheatsheet. Null when it cannot be read. */
 async function inUse(guideId) {
   const [steps, sheets] = await Promise.all([
-    rest(`guide_steps?select=picture&guide_id=eq.${guideId}`).catch(() => null),
+    rest(`guide_steps?select=picture,refs&guide_id=eq.${guideId}`).catch(() => null),
     rest(`guides?select=cheat_panels,cheat_pics,cheat_pics_en&id=eq.${guideId}`).catch(() => null),
   ]);
   if (!steps || !sheets) return null;
   return new Set([
     ...steps.map((r) => r.picture),
+    ...steps.flatMap((r) => (r.refs ?? []).map((x) => x?.path)),
     ...["cheat_panels", "cheat_pics", "cheat_pics_en"].flatMap((k) => (sheets[0]?.[k] ?? []).map((p) => p.path)),
   ].filter(Boolean));
 }
@@ -131,6 +139,8 @@ async function main() {
     console.log(`${g.slug}: ${loose.length} unused pictures taken out${old.length - loose.length ? `, ${old.length - loose.length} in use and kept` : ""}`);
     return;
   }
+
+  if (refsOnly) return refsRun(fight);
 
   await prepareBosses(fight);
 
@@ -237,6 +247,66 @@ async function main() {
     process.exit(1);
   }
   console.log(`written: ${moved} pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${unused.length} unused files wait for --sweep (${ledgerOf(g.slug)})`);
+}
+
+/** --refs: the footage pictures of every step, from their files, under new names. */
+async function refsRun(fight) {
+  const g = fight.guide;
+  const [guide] = await rest(`guides?select=id&slug=eq.${encodeURIComponent(g.slug)}`);
+  if (!guide) throw new Error(`no guide ${g.slug} in the database: import it first`);
+  const rows = await rest(`guide_steps?select=id,sort,phase,name,refs&guide_id=eq.${guide.id}&order=sort`);
+  const bySort = new Map(rows.map((r) => [r.sort, r]));
+  const swaps = []; // { id, refs (as read), next, files: [{ old, path, buf }] }
+  const skipped = [];
+  for (const [i, step] of fight.steps.entries()) {
+    const local = (step.refs ?? []).slice(0, 4);
+    if (!local.some((r) => r.src && !/^https?:\/\//.test(r.src))) continue;
+    const row = bySort.get(i + 1);
+    const live = row?.refs ?? [];
+    const same = row && row.name === step.name.slice(0, 80) && (row.phase ?? null) === (step.phase ?? null)
+      && live.length === local.length && live.every((x, k) => (x.url ?? null) === (local[k].url ?? null));
+    if (!same) { skipped.push(`#${i} ${step.en?.name ?? step.name}${row ? "" : " (no row)"}`); continue; }
+    const next = live.map((x) => ({ ...x }));
+    const files = [];
+    for (const [k, r] of local.entries()) {
+      if (!r.src || /^https?:\/\//.test(r.src) || !live[k]?.path) continue;
+      const src = readFileSync(resolve(dirname(resolve(file)), r.src));
+      const m = await sharp(src).metadata();
+      const scale = Math.min(1, 1000 / (m.width ?? 1000));
+      const w = Math.round((m.width ?? 1000) * scale), h = Math.round((m.height ?? 750) * scale);
+      const path = nextTo(live[k].path);
+      files.push({ old: live[k].path, path, buf: await sharp(src).resize(w, h).webp({ quality: 85 }).toBuffer(), name: `${String(i).padStart(3, "0")}-${k}` });
+      Object.assign(next[k], { path, w, h });
+    }
+    if (files.length) swaps.push({ id: row.id, refs: live, next, files });
+  }
+  const made = swaps.flatMap((s) => s.files);
+  console.log(`${g.slug}: ${made.length} footage pictures in ${swaps.length} steps to put up again`);
+  if (skipped.length) console.log(`left as they are (changed in the page since, or missing):\n  ${skipped.join("\n  ")}`);
+  if (outDir) {
+    mkdirSync(outDir, { recursive: true });
+    for (const f of made) writeFileSync(join(outDir, `${f.name}.webp`), f.buf);
+  }
+  if (dry || !made.length) { if (dry) console.log("dry run: nothing written"); return; }
+  let moved = 0, stale = 0, failed = null;
+  try {
+    for (const f of made) await upload(f.path, f.buf);
+    for (const s of swaps) {
+      const q = `id=eq.${s.id}&refs=eq.${encodeURIComponent(JSON.stringify(s.refs))}`;
+      const got = await rest(`guide_steps?${q}`, { method: "PATCH", body: JSON.stringify({ refs: s.next }) });
+      if (got?.length === 1) moved += s.files.length; else stale += s.files.length;
+    }
+  } catch (e) {
+    failed = e;
+  }
+  const used = await inUse(guide.id);
+  const unused = [...new Set(made.flatMap((f) => [f.old, f.path]))].filter((p) => !used?.has(p));
+  writeLedger(g.slug, [...readLedger(g.slug), ...unused]);
+  if (failed) {
+    console.error(`stopped after ${moved} of ${made.length} (${stale} changed in the page since): ${failed.message ?? failed}; ${unused.length} files wait for --sweep (${ledgerOf(g.slug)})`);
+    process.exit(1);
+  }
+  console.log(`written: ${moved} footage pictures in /guides/${g.slug}${stale ? `, ${stale} left (changed in the page since)` : ""}; ${unused.length} unused files wait for --sweep (${ledgerOf(g.slug)})`);
 }
 
 main().catch((e) => { console.error(e.message ?? e); process.exit(1); });
