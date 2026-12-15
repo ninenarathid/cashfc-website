@@ -353,6 +353,24 @@
     "h": 58,
     "frames": 1
   },
+  "m1s-soulshade": {
+    "src": "scripts/guides/field/m1s-soulshade-6d958913f3.png",
+    "w": 114,
+    "h": 148,
+    "frames": 1
+  },
+  "m2s-groupbee": {
+    "src": "scripts/guides/field/m2s-groupbee-5cf82b098c.png",
+    "w": 131,
+    "h": 95,
+    "frames": 1
+  },
+  "m2s-sweetheart": {
+    "src": "scripts/guides/field/m2s-sweetheart-5e48219f22.png",
+    "w": 89,
+    "h": 97,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,

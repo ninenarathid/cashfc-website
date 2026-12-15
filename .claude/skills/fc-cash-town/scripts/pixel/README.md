@@ -1415,3 +1415,20 @@ One call, $0.0400 (the same model and settings, drawn once); the ledger then sto
 - **Codex's read** (2026-12-15-07-19-47-art-10200), taken: the eye is a grey-violet eyeball with a small red pupil, not a red eyeball.
 - **The sheet came out softer than the template** (fuzzy cloud edges, no dark outline on the sheet). It was cut anyway on grid 4.00, and the cut has a clean dark outline with nothing outside it.
 - **On the maps** (scratch spec `specs/cod-chaotic.mjs`, run after the builder's `gen.py`): a cloudlet is size 8 and keeps its number over it. A fired cloudlet keeps the shape's half opacity. An eye is size 7.5, moved clear by `clearOf`; the red gaze marks in front of the eyes stay.
+
+### AAC Light-heavyweight M1 and M2 (Savage) (2026-12-15)
+
+One call, $0.0291 (the same model and settings, drawn once); the ledger then stood at $72.482 of $75. `guide-field-aac-lh-things`: `m1s-soulshade` (Black Cat’s red copy, the soulshades and the Copy Cat), `m2s-sweetheart` (Loveseeker’s sweethearts) and `m2s-groupbee` (Alarm Pheromones’ bees at the edge). The hearts over heads, the towers, the poison markers and the debuff tags stay as shapes.
+
+- **References**:
+  - crops from Nukemaru’s 1080p videos: M1S at t=121, and M2S’s second video (`p9tE-x0XEC4`) at t=232 and t=486;
+  - our own cut Black Cat sprite (the first frame, ×4 nearest), so that the copy keeps her shape.
+
+  They are in `work/ref-guides/game-m1s-soulshade.png`, `ours-m1s-black-cat.png`, `game-m2s-sweetheart.png` and `game-m2s-groupbee.png`.
+- **Codex’s read** (2026-12-15-08-47-04-art-30232), taken: the bee’s wings are “opaque pale amber”, because the cutter drops pixels under alpha 128.
+- **Cut on grid 4.00**: each sprite is one piece with no half-transparent pixel. The bee’s antennae stay joined.
+- **On the maps** (scratch specs `specs/m1s.mjs` and `specs/m2s.mjs`, run after each builder’s `gen.py`):
+  - A soulshade takes the place of the clone’s gold body inside its red ring and under its facing wedge. It is size 8.5 in a ring of 7 or more, and 7 in a ring of 6.
+  - A clone drawn on Black Cat’s own point (ring 3.4, Tempestuous Tear and Nailchipper) stays a dot, because the boss sprite is already there.
+  - A sweetheart is size 5.5.
+  - A groupbee is size 9 (its lance takes half the box), moved in by `clearOf` until it is whole in the frame.
