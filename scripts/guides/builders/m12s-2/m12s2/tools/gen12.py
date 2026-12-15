@@ -1019,7 +1019,7 @@ rewards = [
 ]
 
 guide = {
-    "slug": "m12s-2", "short": "M12S-2", "sort": 5,
+    "slug": "m12s-2", "short": "M12S-2", "sort": 13,
     "name": "Lindwurm · AAC Heavyweight M4 (Savage)",
     "category": "savage", "expansion": "Dawntrail", "patch": "7.4",
     "source_name": "game8", "source_url": "https://game8.jp/ff14/757988",

@@ -740,7 +740,7 @@ rewards = [
 ]
 
 guide = {
-    "slug": "m11s", "short": "M11S", "sort": 3,
+    "slug": "m11s", "short": "M11S", "sort": 11,
     "name": "The Tyrant · AAC Heavyweight M3 (Savage)",
     "category": "savage", "expansion": "Dawntrail", "patch": "7.4",
     "source_name": "game8", "source_url": "https://game8.jp/ff14/755154",

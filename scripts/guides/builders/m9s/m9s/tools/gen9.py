@@ -545,7 +545,7 @@ rewards = [
 
 # ------------------------------------------------------------------ the guide
 guide = {
-    "slug": "m9s", "short": "M9S", "sort": 1,
+    "slug": "m9s", "short": "M9S", "sort": 9,
     "name": "Vamp Fatale · AAC Heavyweight M1 (Savage)",
     "category": "savage", "expansion": "Dawntrail", "patch": "7.4",
     "source_name": "game8", "source_url": "https://game8.jp/ff14/754895",

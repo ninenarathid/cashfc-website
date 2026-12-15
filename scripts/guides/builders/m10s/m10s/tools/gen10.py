@@ -788,7 +788,7 @@ rewards = [
 ]
 
 guide = {
-    "slug": "m10s", "short": "M10S", "sort": 2,
+    "slug": "m10s", "short": "M10S", "sort": 10,
     "name": "The Xtremes · AAC Heavyweight M2 (Savage)",
     "category": "savage", "expansion": "Dawntrail", "patch": "7.4",
     "source_name": "game8", "source_url": "https://game8.jp/ff14/755672",
