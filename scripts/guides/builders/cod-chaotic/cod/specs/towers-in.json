@@ -1,0 +1,52 @@
+{
+ "src": "scripts/guides/.work/cod-chaotic/fr/n-1410.png",
+ "out": "scripts/guides/data/frames/cod-chaotic/towers-in.webp",
+ "crop": [
+  140,
+  0,
+  1620,
+  720
+ ],
+ "blur": [
+  [
+   1050,
+   590,
+   160,
+   130
+  ],
+  [
+   760,
+   30,
+   120,
+   40
+  ],
+  [
+   710,
+   610,
+   260,
+   110
+  ]
+ ],
+ "marks": [
+  {
+   "t": "ring",
+   "at": [
+    230,
+    490
+   ],
+   "r": 70
+  },
+  {
+   "t": "label",
+   "at": [
+    10,
+    620
+   ],
+   "lines": [
+    "Particle Concentration: tower 4 แบบ"
+   ],
+   "size": 50
+  }
+ ],
+ "width": 1000
+}

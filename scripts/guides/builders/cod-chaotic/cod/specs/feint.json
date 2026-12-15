@@ -1,0 +1,47 @@
+{
+ "src": "scripts/guides/.work/cod-chaotic/fr/n-1950.png",
+ "out": "scripts/guides/data/frames/cod-chaotic/feint.webp",
+ "crop": [
+  60,
+  40,
+  1720,
+  640
+ ],
+ "blur": [
+  [
+   1130,
+   450,
+   180,
+   150
+  ],
+  [
+   920,
+   130,
+   140,
+   50
+  ]
+ ],
+ "marks": [
+  {
+   "t": "ring",
+   "at": [
+    540,
+    480
+   ],
+   "r": 110
+  },
+  {
+   "t": "label",
+   "at": [
+    20,
+    10
+   ],
+   "lines": [
+    "ทิ้ง AoE แรกชิดขอบช่อง",
+    "ให้ Tank เข้าแทนได้ง่าย"
+   ],
+   "size": 53
+  }
+ ],
+ "width": 1000
+}
