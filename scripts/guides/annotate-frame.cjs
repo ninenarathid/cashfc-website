@@ -19,9 +19,13 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
   const comps = [];
   for (const [x, y, w, h] of spec.blur ?? []) {
     const X = Math.max(0, x), Y = Math.max(0, y), W = Math.min(w, cw - X), H = Math.min(h, ch - Y);
-    const piece = await sharp(img).extract({ left: X, top: Y, width: W, height: H })
-      .resize(Math.max(1, Math.round(W / 8)), Math.max(1, Math.round(H / 8)), { kernel: "nearest" })
-      .resize(W, H, { kernel: "nearest" }).blur(8).toBuffer();
+    // Two pipelines: sharp keeps only the last resize of one, which skipped the pixelate.
+    // Blocks grow with the box (a fifth of its short side, at least 8 px): with 8 px blocks
+    // a big bold title stayed legible.
+    const b = Math.max(8, Math.round(Math.min(W, H) / 5));
+    const small = await sharp(img).extract({ left: X, top: Y, width: W, height: H })
+      .resize(Math.max(1, Math.round(W / b)), Math.max(1, Math.round(H / b)), { kernel: "nearest" }).toBuffer();
+    const piece = await sharp(small).resize(W, H, { kernel: "nearest" }).blur(Math.min(40, Math.max(8, b / 2))).toBuffer();
     comps.push({ input: piece, left: X, top: Y });
   }
   if (comps.length) img = await sharp(img).composite(comps).toBuffer();
