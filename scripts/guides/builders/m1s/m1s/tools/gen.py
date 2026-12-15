@@ -583,7 +583,7 @@ rewards = [
 guide = {
     "slug": "m1s", "short": "M1S", "sort": 1,
     "name": "Black Cat · AAC Light-heavyweight M1 (Savage)",
-    "category": "savage", "expansion": "Dawntrail", "patch": "7.0",
+    "category": "savage", "expansion": "Dawntrail", "patch": "7.05",
     "source_name": "game8", "source_url": "https://game8.jp/ff14/630292",
     "content_key": "leg:986",
     "note": NOTE, "en": {"note": NOTE_EN},
