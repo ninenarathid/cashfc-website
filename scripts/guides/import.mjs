@@ -220,6 +220,7 @@ async function main() {
     } catch { /* no rewards table yet */ }
     await rest(`guides?id=eq.${old[0].id}`, { method: "DELETE" });
   }
+  // A guide the database refuses (a check it fails) leaves no pictures behind either.
   const [row] = await rest("guides", {
     method: "POST",
     body: JSON.stringify({
@@ -235,7 +236,7 @@ async function main() {
       content_key: g.content_key ?? null,
       published: !draft, sort: g.sort ?? 0,
     }),
-  });
+  }).catch(async (e) => { await removeFiles(uploads.map(([p]) => p)); throw e; });
   try {
     await rest("guide_steps", { method: "POST", body: JSON.stringify(steps.map((s) => ({ ...s, guide_id: row.id }))) });
     if (rewards.length) {
