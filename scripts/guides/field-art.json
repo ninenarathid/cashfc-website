@@ -59,6 +59,18 @@
     "h": 66,
     "frames": 1
   },
+  "cod-cloudlet": {
+    "src": "scripts/guides/field/cod-cloudlet-4bc2235407.png",
+    "w": 173,
+    "h": 188,
+    "frames": 1
+  },
+  "cod-sinister-eye": {
+    "src": "scripts/guides/field/cod-sinister-eye-667e9a9a32.png",
+    "w": 140,
+    "h": 154,
+    "frames": 1
+  },
   "dmu-black-hole": {
     "src": "scripts/guides/field/dmu-black-hole-4215f1d9e2.png",
     "w": 79,

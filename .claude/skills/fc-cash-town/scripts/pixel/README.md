@@ -1390,3 +1390,12 @@ The owner, the same day: "ทำ อีก 17 ไกด์ด้วย". The sav
 - **The redraw**: the first Oni's Claw (`rokkon-things`) ran off its grid with an open edge and no outline. It was drawn again alone (`rokkon-hand`) and cut with `GRID=rokkon-hand:7-9.5`. The first cut is kept under the id `rokkon-giant-hand-first-cut` and is not in `field-art.json`.
 - **A turned picture**: `build-guide-field.mjs` has a `TURNED` map. `aloalo-spring-crystal` is `aloalo-spring-crystal-lying` turned a quarter, so the two always match.
 - **Seen on the maps** at 340 px (a phone) and 640 px (a desktop) as contact sheets, read twice by Codex. The first read found 12 faults in 9 scenes, mostly sizes and covering. Pictures that would cover a waymark, a role badge, the boss, a facing arrow or the frame's edge now stand just beside it: M12S's Lindschrat, Rokkon's soldiers and Oni's Claws, M9S's bat and M11S's weapons. A Zeless Gah fireball sits on its brand's upper corner. Sizes: Aloalo's balloon 17.5, Zoraal Ja's swords 9/7.2 and orbs 7.2/6.6, M11S's weapons 15.5, the Lindschrat 9.5/9, M12S's rift 13, Zeless Gah's brand 6.5. On the second read the phone sheet passed whole; the desktop sheet's last fault, the M11S axe beside D4, was then moved.
+
+### The Cloud of Darkness (Chaotic) (2026-12-15)
+
+One call, $0.0400 (the same model and settings, drawn once); the ledger then stood at $72.414 of $75. `guide-field-cod-things`: `cod-cloudlet` (the cloudlets of darkness that fire Razing-volley Particle Beam, steps 8–12) and `cod-sinister-eye` (Break IV's gaze adds, step 17). The towers, the thorn patches, the Active-pivot band and the Feint trails stay as shapes, because they are areas.
+
+- **References**: three crops from Nukemaru's 1080p video (t=241 and 661), in `work/ref-guides/game-cod-chaotic-{cloudlet,sinister-eye-front,sinister-eye-side}.png`. His own red circles on the eye frames are named in the prompt, to be ignored.
+- **Codex's read** (2026-12-15-07-19-47-art-10200), taken: the eye is a grey-violet eyeball with a small red pupil, not a red eyeball.
+- **The sheet came out softer than the template** (fuzzy cloud edges, no dark outline on the sheet). It was cut anyway on grid 4.00, and the cut has a clean dark outline with nothing outside it.
+- **On the maps** (scratch spec `specs/cod-chaotic.mjs`, run after the builder's `gen.py`): a cloudlet is size 8 and keeps its number over it. A fired cloudlet keeps the shape's half opacity. An eye is size 7.5, moved clear by `clearOf`; the red gaze marks in front of the eyes stay.
