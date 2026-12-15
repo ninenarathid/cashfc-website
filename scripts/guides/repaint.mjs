@@ -85,7 +85,8 @@ async function removeFiles(paths) {
 }
 
 const rand = () => Math.random().toString(36).slice(2, 8).padEnd(4, "0");
-const hasBoss = (scene) => scene?.boss != null && (!Array.isArray(scene.boss) || scene.boss.length > 0);
+const hasBoss = (scene) => (scene?.boss != null && (!Array.isArray(scene.boss) || scene.boss.length > 0))
+  || (scene?.shapes ?? []).some((s) => s.t === "art"); // a boss's sprite or a thing's picture
 /** A new name in the same folder as the picture it replaces. */
 let t = Date.now();
 const nextTo = (old) => `${old.slice(0, old.lastIndexOf("/"))}/g-${t++}-${rand()}.webp`;

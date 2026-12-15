@@ -56,6 +56,15 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const pts = (v) => (v == null ? [] : Array.isArray(v[0]) ? v : [v]);
 
 /*
+ * A boss point may say more after its name: `[x, y, "omega-m", { "size": 6.5, "o": 0.5 }]`.
+ * `size` is that one boss's size (in place of the scene's bossSize), for a
+ * clone drawn smaller than the boss beside it; `o` draws it half seen, for
+ * the pair that is not the one to read.
+ */
+const pointOpts = (b) => (b[3] && typeof b[3] === "object" ? b[3] : {});
+const bossPct = (b, scene, defaults) => Number(pointOpts(b).size ?? scene.bossSize ?? defaults.bossSize ?? 9);
+
+/*
  * The bosses on the maps (the owner, 2026-12-14: "เอา icon ... ไปช่วยอธิบายในแต่ละแผน
  * แทนที่รูปม่วงๆนี้ ถ้าท่าไหนต้องดูบอสหลายตัว ใช้รูปแยกได้จะดีมาก"): the pixel sprite
  * the page shows beside the phase, standing still (its first frame), where the
@@ -70,6 +79,21 @@ const pts = (v) => (v == null ? [] : Array.isArray(v[0]) ? v : [v]);
  */
 const BOSS_PHASES = JSON.parse(readFileSync(join(repo, "lib/guides/boss-phases.json"), "utf8"));
 const BOSS_ART = JSON.parse(readFileSync(join(repo, "lib/guides/boss-art.json"), "utf8"));
+/*
+ * The things in the arena to watch that are not bosses (the owner, 2026-12-15:
+ * "ของที่ต้องสังเกตนอกจากบอส เช่นดวงตา ... มังกรเล็กใน DSR รูปปั้นเทพ DMU"): a
+ * shape `{ "t": "art", "id": "top-optical-unit", "at": [x, y], "size": 7 }`,
+ * one still each, drawn where it stands (it never steps aside: where it is,
+ * and which way it looks, is the mechanic). `size` is its longer side in
+ * percent of the width; `flip` mirrors it; `o` draws it half seen; `shadow: 0`
+ * leaves out the shadow under a thing that floats. A boss's sprite may be
+ * named too, for a clone that stands still.
+ */
+// Only these pictures are drawn into: the page never shows them, so they stay
+// out of public/ (scripts/guides/field/, cut by build-guide-field.mjs).
+const FIELD_ART = JSON.parse(readFileSync(join(repo, "scripts/guides/field-art.json"), "utf8"));
+const artOf = (id) => FIELD_ART[id] ?? BOSS_ART[id];
+const artSide = (s) => Math.max(8, Math.round((Number(s.size ?? 6) / 100) * W));
 const PHASE = /^\s*P(\d{1,2})\b[\s:.\-–—]*/i;
 const PREP = /เตรียมตัว|^\s*prep/i;
 const NOBODY = /overview|trash|^setup$|เตรียมตัว/i;
@@ -119,8 +143,8 @@ const trims = new Map(); // id → { data, w, h, box }
 
 async function trimmed(id) {
   if (trims.has(id)) return trims.get(id);
-  const a = BOSS_ART[id];
-  const file = join(repo, "public", a.src.replace(/^\//, ""));
+  const a = artOf(id);
+  const file = FIELD_ART[id] ? join(repo, a.src) : join(repo, "public", a.src.replace(/^\//, ""));
   const { data, info } = await sharp(file).extract({ left: 0, top: 0, width: a.w, height: a.h })
     .ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   let x0 = a.w, y0 = a.h, x1 = -1, y1 = -1;
@@ -149,8 +173,7 @@ function darkFloor(scene, defaults) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.35;
 }
 
-async function still(id, px, rim) {
-  const side = bossSide(px);
+async function still(id, side, rim) {
   const key = `${id}@${side}@${rim ? 1 : 0}`;
   if (stills.has(key)) return;
   const t = await trimmed(id);
@@ -200,7 +223,7 @@ async function silhouette(png) {
   return out;
 }
 
-/** Makes ready every boss still a fight's pictures will draw. Call before sceneSvg. */
+/** Makes ready every boss and field still a fight's pictures will draw. Call before sceneSvg. */
 export async function prepareBosses(fight) {
   const slug = fight.guide?.slug;
   const defaults = fight.defaults ?? {};
@@ -210,11 +233,15 @@ export async function prepareBosses(fight) {
     const scene = item.scene;
     if (!scene) continue;
     const step = item.panel ? {} : item;
-    const px = (Number(scene.bossSize ?? defaults.bossSize ?? 9) / 100) * W;
     const rim = darkFloor(scene, defaults);
     for (const b of pts(scene.boss)) {
       const id = bossAt(b, slug, step);
-      if (id) await still(id, px, rim);
+      if (id) await still(id, bossSide((bossPct(b, scene, defaults) / 100) * W), rim);
+    }
+    for (const s of scene.shapes ?? []) {
+      if (s.t !== "art") continue;
+      if (!artOf(s.id)) throw new Error(`no picture for "${s.id}" (scripts/guides/field-art.json)`);
+      await still(s.id, artSide(s), rim);
     }
   }
 }
@@ -270,8 +297,14 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     if (s.t === "text") continue;
     const w = plateOf(s);
     if (w) { markOf.get(w).members.push(s); markOf.set(s, markOf.get(w)); }
-    else if (s.t === "dot" && (s.r ?? 1.6) <= 4.5) { const m = { members: [s] }; marks.push(m); markOf.set(s, m); }
+    else if ((s.t === "dot" && (s.r ?? 1.6) <= 4.5) || s.t === "art") { const m = { members: [s] }; marks.push(m); markOf.set(s, m); }
   }
+  const rimmed = darkFloor(scene, defaults) ? 1 : 0;
+  const artStill = (s) => {
+    const sp = stills.get(`${s.id}@${artSide(s)}@${rimmed}`);
+    if (!sp) throw new Error(`art ${s.id} not prepared: call prepareBosses(fight) first`);
+    return sp;
+  };
   // Boxes, in the picture's pixels, a mark's moved by [dx, dy].
   const boxOf = (s, [dx, dy] = [0, 0]) => {
     if (s.t === "text") { const h = halfOf(s), z = sizeOf(s) / 2; return [X(s.at[0]) + dx - h, Y(s.at[1]) + dy - z, X(s.at[0]) + dx + h, Y(s.at[1]) + dy + z]; }
@@ -279,6 +312,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       const r = (s.rot ?? 0) % 90 ? Math.hypot(S(s.w), S(s.h)) / 2 : null, hw = r ?? S(s.w) / 2, hh = r ?? S(s.h) / 2;
       return [X(s.at[0]) + dx - hw, Y(s.at[1]) + dy - hh, X(s.at[0]) + dx + hw, Y(s.at[1]) + dy + hh];
     }
+    if (s.t === "art") { const sp = artStill(s); return [X(s.at[0]) + dx - sp.w / 2, Y(s.at[1]) + dy - sp.h / 2, X(s.at[0]) + dx + sp.w / 2, Y(s.at[1]) + dy + sp.h / 2]; }
     if (s.t === "dot" || s.t === "circle" || s.t === "ring") { const r = S(s.r ?? 1.6); return [X(s.at[0]) + dx - r, Y(s.at[1]) + dy - r, X(s.at[0]) + dx + r, Y(s.at[1]) + dy + r]; }
     if (s.t === "line" || s.t === "arrow") {
       const w = S(s.wd ?? 0.7) * 3;
@@ -323,7 +357,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     Math.round(sp.h + 4 > H ? (H - sp.h) / 2 : Math.min(Math.max(y, 2), H - sp.h - 2)),
   ];
   const bodies = pts(scene.boss).map((b, n) => {
-    const bs = S(scene.bossSize ?? defaults.bossSize ?? 9);
+    const bs = S(bossPct(b, scene, defaults));
     const id = ids[n];
     const sp = id ? stills.get(`${id}@${bossSide(bs)}@${darkFloor(scene, defaults) ? 1 : 0}`) : null;
     if (!sp) {
@@ -345,7 +379,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       if (best) ({ x, y } = best);
     }
     at.stats?.push({ id, was, now: hidden(x, y, sp), rim: onRim(x, y, sp) });
-    return { id, sp, x, y };
+    return { id, sp, x, y, o: pointOpts(b).o };
   });
 
   // A name lying on its own boss's body moves, with its plate, just below
@@ -429,6 +463,13 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       const size = S(s.size ?? 3.2);
       const tx = X(s.at[0]), ty = Y(s.at[1]);
       out.push(`<text x="${tx}" y="${ty}" font-family="Arial, Leelawadee UI, sans-serif" font-weight="700" font-size="${size}" fill="${c === COLOR.orange ? "#fff" : c}" text-anchor="middle" dominant-baseline="middle" stroke="#000" stroke-opacity="0.6" stroke-width="${size * 0.12}" paint-order="stroke">${esc(s.s)}</text>`);
+    } else if (s.t === "art") {
+      const sp = artStill(s);
+      const x = Math.round(X(s.at[0]) - sp.w / 2), y = Math.round(Y(s.at[1]) - sp.h / 2);
+      const fade = s.o == null ? "" : ` opacity="${s.o}"`;
+      if (s.shadow !== 0) out.push(`<ellipse cx="${x + sp.w / 2}" cy="${y + sp.h - sp.h * 0.04}" rx="${sp.w * 0.4}" ry="${Math.max(3, sp.h * 0.06)}" fill="#000" fill-opacity="${+(0.32 * (s.o ?? 1)).toFixed(3)}"/>`);
+      const turn = s.flip ? ` transform="matrix(-1 0 0 1 ${2 * x + sp.w} 0)"` : "";
+      out.push(`<image href="${sp.uri}" x="${x}" y="${y}" width="${sp.w}" height="${sp.h}"${fade}${turn} style="image-rendering:pixelated" image-rendering="pixelated"/>`);
     } else if (s.t === "dot") {
       out.push(`<circle cx="${X(s.at[0])}" cy="${Y(s.at[1])}" r="${S(s.r ?? 1.6)}" fill="${c}" fill-opacity="${s.o ?? 1}" stroke="#000" stroke-opacity="0.5" stroke-width="${S(0.25)}"/>`);
     } else {
@@ -449,13 +490,13 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
   // shadow under its feet so it reads as standing on the floor; its box is
   // at whole pixels, so the still lands on the picture's own pixels without
   // being drawn again.
-  for (const { b, bs, sp: s, x, y } of bodies) {
+  for (const { b, bs, sp: s, x, y, o } of bodies) {
     if (!s) {
       out.push(`<image href="${icon("boss")}" x="${X(b[0]) - bs / 2}" y="${Y(b[1]) - bs / 2}" width="${bs}" height="${bs}"/>`);
       continue;
     }
-    out.push(`<ellipse cx="${x + s.w / 2}" cy="${y + s.h - s.h * 0.04}" rx="${s.w * 0.42}" ry="${Math.max(4, s.h * 0.07)}" fill="#000" fill-opacity="0.38"/>`);
-    out.push(`<image href="${s.uri}" x="${x}" y="${y}" width="${s.w}" height="${s.h}" style="image-rendering:pixelated" image-rendering="pixelated"/>`);
+    out.push(`<ellipse cx="${x + s.w / 2}" cy="${y + s.h - s.h * 0.04}" rx="${s.w * 0.42}" ry="${Math.max(4, s.h * 0.07)}" fill="#000" fill-opacity="${o == null ? 0.38 : +(0.38 * o).toFixed(3)}"/>`);
+    out.push(`<image href="${s.uri}" x="${x}" y="${y}" width="${s.w}" height="${s.h}"${o == null ? "" : ` opacity="${o}"`} style="image-rendering:pixelated" image-rendering="pixelated"/>`);
   }
   over.forEach(draw);
 
