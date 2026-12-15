@@ -6,6 +6,14 @@ import type { DutyOption } from "@/lib/guides";
 const KINDS = new Set(["extreme", "savage", "ultimate", "chaotic", "alliance", "criterion"]);
 
 /**
+ * An older savage floor (AAC Light-heavyweight M1 (Savage) and the like): the
+ * party finder lists it among the older raids, by its duty id, so a guide for
+ * a past tier is tied to it there. Only the savage ones, so the picker stays
+ * short.
+ */
+const olderSavage = (c: { kind: string; name: string }) => c.kind === "legacy" && /\(Savage\)$/.test(c.name);
+
+/**
  * The duties a guide can be tied to, in the party finder's own words and keys.
  *
  * Built from the same seeds the party page builds its picker from, so a
@@ -15,7 +23,7 @@ const KINDS = new Set(["extreme", "savage", "ultimate", "chaotic", "alliance", "
 export function guideDuties(): DutyOption[] {
   const seeds = partySeeds();
   return catalogue(seeds)
-    .filter((c) => KINDS.has(c.kind))
+    .filter((c) => KINDS.has(c.kind) || olderSavage(c))
     .map((c) => ({
       key: c.key,
       label: [c.badge && c.badge !== c.name ? c.badge : null, c.name].filter(Boolean).join(" · "),
