@@ -1,0 +1,41 @@
+{
+ "src": "scripts/guides/.work/m1s/fr/h-298.png",
+ "out": "scripts/guides/data/frames/m1s/copycat-knock-up.webp",
+ "crop": [
+  500,
+  250,
+  1100,
+  600
+ ],
+ "blur": [
+  [
+   940,
+   260,
+   160,
+   210
+  ]
+ ],
+ "marks": [
+  {
+   "t": "ring",
+   "at": [
+    480,
+    130
+   ],
+   "r": 120
+  },
+  {
+   "t": "label",
+   "at": [
+    20,
+    440
+   ],
+   "lines": [
+    "Copycat: แขนขวาเรือง + ย่อตัว = ดีดลอย",
+    "ปลิวไปทางที่ตัวเองหันหน้า"
+   ],
+   "size": 32
+  }
+ ],
+ "width": 1000
+}

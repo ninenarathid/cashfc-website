@@ -1,0 +1,41 @@
+{
+ "src": "scripts/guides/.work/m1s/fr/h-335.png",
+ "out": "scripts/guides/data/frames/m1s/copycat-slam.webp",
+ "crop": [
+  400,
+  200,
+  1100,
+  600
+ ],
+ "blur": [
+  [
+   900,
+   330,
+   200,
+   220
+  ]
+ ],
+ "marks": [
+  {
+   "t": "ring",
+   "at": [
+    750,
+    220
+   ],
+   "r": 140
+  },
+  {
+   "t": "label",
+   "at": [
+    20,
+    20
+   ],
+   "lines": [
+    "Copycat: แขนซ้ายเรือง + ยืนตรง = stun",
+    "ทุบลงตรงจุดที่ผู้เล่นยืน"
+   ],
+   "size": 32
+  }
+ ],
+ "width": 1000
+}
