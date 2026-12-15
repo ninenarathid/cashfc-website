@@ -1564,3 +1564,15 @@ One call, $0.0236 (drawn once); the ledger then stood at $73.291 of $75. `guide-
 - **Codex's read** (2026-12-15-14-04-05-art-30844) returned FIX, and its words were taken: the dead flower's upper petals are medium-light grey, so it stays readable on the dark floor.
 - **Cutting**: the sheet came out on an 8-pixel grid: `GRID=m7s-things:7-11` (87x73 and 82x60 cells).
 - **On the maps** the builder draws them itself (`builders/m7s/m7s/tools/scenes.py`, `art()` and `add()`, size 5.5), in steps 13-15 and 58-60. The seeds, tethers, towers and markers stay as shapes.
+
+### AAC Cruiserweight M4 (Savage) (2026-12-15)
+
+One call, $0.0273 (drawn once); the ledger then stood at $73.318 of $75. `guide-field-m8s-things` holds three things of the M8S (Howling Blade) guide:
+- `m8s-head-wind`: the green wind wolf head (Millennial Decay, Terrestrial Rage's first lines, Tactical Pack's wind wolf);
+- `m8s-head-stone`: the gold stone wolf head with rock chunks (Terrestrial Rage's lines after the Reign, Beckon Moonlight's X, Tactical Pack's stone wolf);
+- `m8s-shadow`: the boss's clone, the Howling Blade sprite redrawn in indigo and violet.
+
+- **References**: four of Nukemaru's frames of the heads and the boss's own sprite sheet, in one numbered picture (`work/ref-guides/game-m8s-things.png`). The clones are too busy to read in the footage, so the shadow was drawn from the sprite.
+- **Codex's read** (2026-12-15-15-17-52-art-29552) returned FIX, and its words were taken: the heads face the viewer with both eyes and a centred muzzle (which way a head fires is a separate chevron; a picture can be flipped but never turned), and every sprite is opaque inside, its spectral look made with solid colours.
+- **Cutting**: the sheet came out on an 8-pixel grid, larger than the 32-pixel cells asked for: `GRID=m8s-things:5-11` (56x66, 55x66 and 60x72 cells).
+- **On the maps** the builder draws them itself (`builders/m8s/m8s/tools/scenes.py`, `art()`, `head()` at size 6.5 with no shadow, `clone()` at 7 beside the boss's 7.5). The Titans' stone pillars stay discs: they reach to within 2% of the boss sprite on either side, and a picture touching the sprite would be drawn over it. Fangs stay shapes too, because which way a fang points is the mechanic.

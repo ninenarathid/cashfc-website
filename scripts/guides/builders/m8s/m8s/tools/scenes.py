@@ -87,6 +87,14 @@ def text(c, s, size=3.0, col="#ffffff"):
     return {"t": "text", "at": [R(c[0]), R(c[1])], "s": s, "size": size, "c": col}
 
 
+def art(id_, size, c, shadow=True):
+    """A picture of a thing in the arena (scripts/guides/field-art.json), drawn where it stands."""
+    s = {"t": "art", "id": id_, "size": size, "at": [R(c[0]), R(c[1])]}
+    if not shadow:
+        s["shadow"] = 0
+    return s
+
+
 def arrow(p0, p1, c="#ffffff", wd=0.9, o=0.98):
     return {"t": "arrow", "from": [R(p0[0]), R(p0[1])], "to": [R(p1[0]), R(p1[1])], "c": c, "wd": wd, "o": o}
 
@@ -175,16 +183,18 @@ def fangs(lst):
     return out
 
 
-HEADC = {"gold": ("#f2c94c", "#8a6a12"), "pale": ("#cdeedd", "#3d7a5a"), "wind": ("#5fd38a", "#1d6b3e"), "stone": ("#f0a23a", "#7a4a10")}
+# A wolf head's picture: the wind head (green, as the game shows the heads of Millennial Decay, Terrestrial
+# Rage's first lines and Tactical Pack's wind wolf) or the stone head (gold: Terrestrial Rage's lines after the
+# Reign, Beckon Moonlight's X and Tactical Pack's stone wolf). "pale" and "gold" are the names the scenes use.
+HEADART = {"pale": "m8s-head-wind", "wind": "m8s-head-wind", "gold": "m8s-head-stone", "stone": "m8s-head-stone"}
+HEADEDGE = {"pale": "#1d6b3e", "wind": "#1d6b3e", "gold": "#7a4a10", "stone": "#7a4a10"}
 
 
 def head(c, kind="gold", d=None):
-    """A wolf head: a disc, gold (the heads of Millennial Decay, Terrestrial Rage, Beckon Moonlight), green for the
-    wind head, amber for the stone head; a small chevron shows which way it fires, where game8 shows it."""
-    f, e = HEADC[kind]
-    out = [dot(c, 2.6, f, 0.98), ring(c, 2.6, e, 0.5, 0.95)]
+    """A wolf head, floating (no shadow), facing us; a small chevron shows which way it fires, where game8 shows it."""
+    out = [art(HEADART[kind], 6.5, c, shadow=False)]
     if d is not None:
-        out += chevron(off(c, d, 3.6), d, 2.4, 1.1, e, 0.7)
+        out += chevron(off(c, d, 4.4), d, 2.4, 1.1, HEADEDGE[kind], 0.7)
     return out
 
 
@@ -196,8 +206,8 @@ def heads(lst, kind="pale"):
 
 
 def clone(c):
-    """A moonlit shadow (one of Howling Blade's clones)."""
-    return [dot(c, 2.5, "#7b6fe0", 0.95), ring(c, 2.5, WHITE, 0.4, 0.9), dot(c, 0.9, WHITE, 0.95)]
+    """A moonlit shadow (one of Howling Blade's clones): the boss drawn again in violet, a little smaller."""
+    return [art("m8s-shadow", 7, c)]
 
 
 def clones(lst):

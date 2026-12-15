@@ -497,6 +497,24 @@
     "h": 60,
     "frames": 1
   },
+  "m8s-head-stone": {
+    "src": "scripts/guides/field/m8s-head-stone-9dcc3d53c3.png",
+    "w": 55,
+    "h": 66,
+    "frames": 1
+  },
+  "m8s-head-wind": {
+    "src": "scripts/guides/field/m8s-head-wind-c914550d62.png",
+    "w": 56,
+    "h": 66,
+    "frames": 1
+  },
+  "m8s-shadow": {
+    "src": "scripts/guides/field/m8s-shadow-4472e51f77.png",
+    "w": 60,
+    "h": 72,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,
