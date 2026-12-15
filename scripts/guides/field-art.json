@@ -389,6 +389,36 @@
     "h": 193,
     "frames": 1
   },
+  "m4s-cubes": {
+    "src": "scripts/guides/field/m4s-cubes-d286783541.png",
+    "w": 48,
+    "h": 51,
+    "frames": 1
+  },
+  "m4s-replica": {
+    "src": "scripts/guides/field/m4s-replica-7461de0609.png",
+    "w": 66,
+    "h": 77,
+    "frames": 1
+  },
+  "m4s-replica-gun": {
+    "src": "scripts/guides/field/m4s-replica-gun-5fcf933d77.png",
+    "w": 70,
+    "h": 92,
+    "frames": 1
+  },
+  "m4s-replica-wing": {
+    "src": "scripts/guides/field/m4s-replica-wing-1eebd06e16.png",
+    "w": 104,
+    "h": 96,
+    "frames": 1
+  },
+  "m4s-sword": {
+    "src": "scripts/guides/field/m4s-sword-51193012cb.png",
+    "w": 38,
+    "h": 78,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,

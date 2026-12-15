@@ -11,12 +11,12 @@ After Stampeding Thunder only the east column of the floor is left (Electron Str
 Second half: a new floor, a rectangle (4 by 3 tiles) with Wicked Thunder, grown huge, beyond its north edge: the
 boss point at the top. Azure Thunder leaves a round floor in it; Flame Slash leaves two strips, west and east.
 
-Everything else players watch is a plain shape, to be replaced by pixel pictures later: the Gun Batteries (a
-violet diamond at the edge), the Electromines (a violet diamond in the corners), the boss's tell over her head
+The things players watch that game8 draws as pictures are our pixel pictures (field-art.json): the Gun Batteries
+(a small clump of violet cubes at the edge), the Electromines (the same cubes, bigger, in the corners), the Wicked
+Replicas (plain, gun-armed, winged) and Chain Lightning's swords. The rest are plain shapes: the boss's tell over her head
 (pink diamonds close together / dark diamonds apart), the Electrical Condenser debuff (a violet tag with 22 / 42),
 Positron / Negatron (a yellow / blue tag with 3), the Electron Stream debuffs (a violet orb, a green tag, a white
-ring), the Wicked Replicas (a pale disc with a violet rim; the gun-armed ones with a dark rim, the winged ones
-with a white rim), the exaflares of Wicked Blaze (orange rings with white chevrons), Raining Swords' towers (red
+ring), the exaflares of Wicked Blaze (orange rings with white chevrons), Raining Swords' towers (red
 rings) and game8's generic role chips T / H / D (anybody of that role).
 """
 import math
@@ -174,14 +174,19 @@ def cell_at(r, c):
     return ((CELL[c - 1] + CELL[c]) / 2, (CELL[r - 1] + CELL[r]) / 2)
 
 
+def art(id_, size, at, **kw):
+    """A field picture (scripts/guides/field-art.json), centred on `at`; the render keeps it inside the frame."""
+    return {"t": "art", "id": id_, "size": size, "at": [R(at[0]), R(at[1])], **kw}
+
+
 def gun(c):
-    """A Gun Battery (game8's violet drone): a violet diamond."""
-    return [rect(c, 3.4, 3.4, 45, VIOLET, 0.95, 0.3), rect(c, 1.5, 1.5, 45, "#d9c8ff", 0.95, 0.1)]
+    """A Gun Battery: game8's small clump of violet cubes at the edge (it floats: no shadow)."""
+    return [art("m4s-cubes", 5.4, c, shadow=0)]
 
 
 def mine(c):
-    """An Electromine in a corner: a bigger violet diamond."""
-    return [rect(c, 5.0, 5.0, 45, VIOLET, 0.95, 0.35), rect(c, 2.2, 2.2, 45, "#e6dcff", 0.95, 0.1)]
+    """An Electromine in a corner: the same cubes, bigger."""
+    return [art("m4s-cubes", 7.5, c, shadow=0)]
 
 
 def condenser(c, n):
@@ -695,9 +700,10 @@ def mustard(step):
 
 # ------------------------------------------------------------------ Twilight Sabbath
 def replica(c, kind="plain"):
-    """A Wicked Replica: a pale disc with a violet rim (gun-armed: a dark rim; winged: a white rim)."""
-    rim = {"plain": "#7a4fd0", "gun": "#2a2a3a", "wing": "#ffffff"}[kind]
-    return [circle(c, 3.0, "#e6dcff", 0.95, 0.2), ring(c, 3.0, rim, 0.8), dot(c, 0.9, "#7a4fd0")]
+    """A Wicked Replica: the pale copy leaping; the gun-armed one holds a huge cannon across her, the winged one
+    spreads dark ragged wings."""
+    pic, size = {"plain": ("m4s-replica", 9.0), "gun": ("m4s-replica-gun", 9.5), "wing": ("m4s-replica-wing", 10.5)}[kind]
+    return [art(pic, size, c)]
 
 
 def portal(c, r=7.5):
@@ -829,8 +835,8 @@ def strips(sh, roles_=None):
 
 
 def sword(c):
-    """A sword left where a tower was (Chain Lightning)."""
-    return [line((c[0], c[1] - 3.0), (c[0], c[1] + 2.5), "#d8d8e8", 0.5), line((c[0] - 1.4, c[1] - 1.6), (c[0] + 1.4, c[1] - 1.6), "#d8d8e8", 0.4)]
+    """A sword left where a tower was (Chain Lightning), stuck point-down in the floor."""
+    return [art("m4s-sword", 8.5, (c[0], c[1] - 1.5))]
 
 
 def flame_slash():

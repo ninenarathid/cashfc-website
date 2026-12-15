@@ -1479,3 +1479,31 @@ The towers, chains, Fusefield’s lines and the knockback telegraphs stay as sha
 - **On the maps** the builder draws them itself (`builders/m3s/m3s/tools/scenes.py`, `bomb()` and `add()`), so a rerun of `gen.py` keeps them:
   - **Bombs**: the pot sits on the old dot. Each box is offset by where the pot is in the cut, at 0.1% of the width per art pixel. That makes the long bomb size 11.1 and the short one 7.8, so both pots come out the same size.
   - **Clones**: size 9, moved in from the edge until the whole figure is in the frame.
+
+### AAC Light-heavyweight M4 (Savage) (2026-12-15)
+
+Two calls, $0.0486 together (each drawn once); the ledger then stood at $72.678 of $75. Five sprites from two sheets:
+
+- `guide-field-m4s-things`: `m4s-cubes` (game8 draws this violet clump for both the Gun Batteries at the edge and the Electromines in the corners), `m4s-replica` (a plain Wicked Replica, leaping) and `m4s-sword` (Chain Lightning's sword stuck in the floor). Its items 3 and 4 came out as the same figure: both copied the boss sprite's gold-tipped barrel wings, so the gun replica could not be told from the winged one. They are cut as `m4s-replica-gun-first` and `m4s-replica-wing-first`, which nothing uses.
+- `guide-field-m4s-replicas`, the redraw of those two: `m4s-replica-gun` holds one huge cannon diagonally across her body, and `m4s-replica-wing` spreads ragged dark feathered wings. The boss sprite was left out of the references. The plain replica cut from the first sheet was the body and style reference, with game8's two icons for the gun and the wings.
+- **References**:
+  - game8's icon strip (`work/ref-guides/game8-m4s-icons.png`, and `game8-m4s-gunwing.png` for the redraw);
+  - video crops of the mine and the sword (`game-m4s-mine-sword.png`);
+  - our boss sprite (`ours-m4s-wicked-thunder.png`, first sheet only);
+  - the plain replica (`ours-m4s-replica.png`, redraw only).
+- **Codex's reads**, taken:
+  - first sheet (2026-12-15-10-44-23-art-33548): the replicas are fully opaque, there is one cannon bundle a side, the plain replica has neither cannons nor wings, the gun replica has no wings and the winged replica has no cannons;
+  - redraw (2026-12-15-10-48-57-art-35520): the mining style reference was dropped, and the cannon's diagonal is described in the viewer's terms.
+- **Cutting**: the redraw came out on an 8-pixel grid, which the default range (3.5–4.8) reads as 4. It is cut with `GRID=m4s-replicas:7-9`, so it matches the rest of the set's pixel size.
+- **On the maps** the builder draws them itself (`builders/m4s/m4s/tools/scenes.py`: `art()`, `gun()`, `mine()`, `replica()`, `sword()`). The sizes are:
+
+  | Thing | Size |
+  |---|---|
+  | Cubes, Gun Battery | 5.4, no shadow (they float) |
+  | Cubes, Electromine | 7.5, no shadow |
+  | Plain replica | 9 |
+  | Gun replica | 9.5 |
+  | Winged replica | 10.5 |
+  | Sword | 8.5, raised 1.5 so its point is on the tower's spot |
+
+  The tells, debuffs, exaflares and towers stay as shapes.
