@@ -419,6 +419,12 @@
     "h": 78,
     "frames": 1
   },
+  "m5s-frog": {
+    "src": "scripts/guides/field/m5s-frog-5d4a979559.png",
+    "w": 57,
+    "h": 100,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,

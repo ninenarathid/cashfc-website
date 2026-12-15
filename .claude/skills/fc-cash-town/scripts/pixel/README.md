@@ -1507,3 +1507,12 @@ Two calls, $0.0486 together (each drawn once); the ledger then stood at $72.678 
   | Sword | 8.5, raised 1.5 so its point is on the tower's spot |
 
   The tells, debuffs, exaflares and towers stay as shapes.
+
+### AAC Cruiserweight M1 (Savage) (2026-12-15)
+
+One call, $0.0223 (drawn once); the ledger then stood at $72.700 of $75. `guide-field-m5s-things` holds one sprite, `m5s-frog`: the Frogtourage, Dancing Green's afro'd frog dancers in white disco shirts and green bell-bottoms, one arm up in the disco pose.
+
+- **References**: two of Nukemaru's frames of a frog (`work/ref-guides/game-m5s-frog.png`, from `scripts/guides/.work/m5s/watch/`).
+- **Codex's read** (2026-12-15-11-38-10-art-33628): send as written.
+- **Cutting**: the sheet came out on an 8-pixel grid, so it is cut with `GRID=m5s-things:7-11` (57x100 cells).
+- **On the maps** the builder draws it itself (`builders/m5s/m5s/tools/scenes.py`, `art()` and `frog()`, size 7.5), in steps 28–29 and 32–37. The spotlights, the Wavelength tags, the hand and half-room arcs and the red disco tiles stay as shapes.

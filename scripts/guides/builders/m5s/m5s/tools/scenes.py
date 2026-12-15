@@ -11,8 +11,8 @@ Disco Infernal and Funky Floor turn the floor into a checkerboard of red (damage
 pattern with the tile north-east of the centre red, "even" the other one. The spotlights are yellow discs at tile
 centres. game8's three pictures that are cropped to the floor's edge (the debuff spots) are mapped onto ours.
 
-The things players watch, drawn as plain shapes (pixel pictures may replace them): the frogtourage (a green disc
-with a pale rim), the spotlights (yellow discs, or a yellow ring round a player), the Wavelength alpha / beta debuffs
+The frogtourage is a pixel picture (m5s-frog in field-art.json). The other things players watch are plain shapes:
+the spotlights (yellow discs, or a yellow ring round a player), the Wavelength alpha / beta debuffs
 (an orange / blue tag), the boss's lit hand and the frogs' half-room tells (arcs), and game8's generic role chips
 T / H / D (anybody of that role).
 """
@@ -200,9 +200,14 @@ def spot_ring(c, r=5.3):
     return [circle(c, r, YELLOW, 0.25, 0.2), ring(c, r, YELLOW, 0.9, 0.95)]
 
 
+def art(id_, size, at, **kw):
+    """A field picture (scripts/guides/field-art.json), centred on `at`; the render keeps it inside the frame."""
+    return {"t": "art", "id": id_, "size": size, "at": [R(at[0]), R(at[1])], **kw}
+
+
 def frog(c):
-    """A frogtourage (plain: a green disc with a pale rim)."""
-    return [dot(c, 2.5, "#3f9a4a"), ring(c, 2.5, "#d8f5c0", 0.45, 0.95)]
+    """A frogtourage: the afro'd frog dancer in his white disco shirt (pixel picture m5s-frog)."""
+    return [art("m5s-frog", 7.5, c)]
 
 
 def frogs(lst):
