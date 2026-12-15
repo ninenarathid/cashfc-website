@@ -1,4 +1,64 @@
 {
+  "aloalo-balloon": {
+    "src": "scripts/guides/field/aloalo-balloon-8d5604de5b.png",
+    "w": 52,
+    "h": 65,
+    "frames": 1
+  },
+  "aloalo-bomb": {
+    "src": "scripts/guides/field/aloalo-bomb-0f8958be37.png",
+    "w": 48,
+    "h": 66,
+    "frames": 1
+  },
+  "aloalo-bomb-lit": {
+    "src": "scripts/guides/field/aloalo-bomb-lit-0dbf5582f4.png",
+    "w": 52,
+    "h": 69,
+    "frames": 1
+  },
+  "aloalo-bubble": {
+    "src": "scripts/guides/field/aloalo-bubble-553421c182.png",
+    "w": 61,
+    "h": 61,
+    "frames": 1
+  },
+  "aloalo-doll": {
+    "src": "scripts/guides/field/aloalo-doll-5a84a397f4.png",
+    "w": 49,
+    "h": 66,
+    "frames": 1
+  },
+  "aloalo-roar-add": {
+    "src": "scripts/guides/field/aloalo-roar-add-6bf60cc193.png",
+    "w": 68,
+    "h": 93,
+    "frames": 1
+  },
+  "aloalo-spring-crystal": {
+    "src": "scripts/guides/field/aloalo-spring-crystal-9a016d87c7.png",
+    "w": 36,
+    "h": 60,
+    "frames": 1
+  },
+  "aloalo-spring-crystal-lying": {
+    "src": "scripts/guides/field/aloalo-spring-crystal-lying-4839e7f42a.png",
+    "w": 60,
+    "h": 36,
+    "frames": 1
+  },
+  "aloalo-white-orb": {
+    "src": "scripts/guides/field/aloalo-white-orb-d00e05282f.png",
+    "w": 48,
+    "h": 49,
+    "frames": 1
+  },
+  "arkveld-crystal": {
+    "src": "scripts/guides/field/arkveld-crystal-4360f41b54.png",
+    "w": 52,
+    "h": 66,
+    "frames": 1
+  },
   "dmu-black-hole": {
     "src": "scripts/guides/field/dmu-black-hole-4215f1d9e2.png",
     "w": 79,
@@ -65,6 +125,114 @@
     "h": 79,
     "frames": 1
   },
+  "ex1-beacon-fire": {
+    "src": "scripts/guides/field/ex1-beacon-fire-9c4775ec6a.png",
+    "w": 66,
+    "h": 80,
+    "frames": 1
+  },
+  "ex1-beacon-ice": {
+    "src": "scripts/guides/field/ex1-beacon-ice-28f3a170f4.png",
+    "w": 66,
+    "h": 80,
+    "frames": 1
+  },
+  "ex1-beacon-thunder": {
+    "src": "scripts/guides/field/ex1-beacon-thunder-460cdc9618.png",
+    "w": 66,
+    "h": 80,
+    "frames": 1
+  },
+  "ex1-ice-orb": {
+    "src": "scripts/guides/field/ex1-ice-orb-9f1c8eb5b0.png",
+    "w": 74,
+    "h": 78,
+    "frames": 1
+  },
+  "ex2-orb-dark": {
+    "src": "scripts/guides/field/ex2-orb-dark-bdd27140d3.png",
+    "w": 50,
+    "h": 64,
+    "frames": 1
+  },
+  "ex2-orb-fire": {
+    "src": "scripts/guides/field/ex2-orb-fire-d435ebb53b.png",
+    "w": 49,
+    "h": 64,
+    "frames": 1
+  },
+  "ex2-sword": {
+    "src": "scripts/guides/field/ex2-sword-3d2b812bc1.png",
+    "w": 48,
+    "h": 112,
+    "frames": 1
+  },
+  "ex3-icicle": {
+    "src": "scripts/guides/field/ex3-icicle-2fc5cff224.png",
+    "w": 34,
+    "h": 114,
+    "frames": 1
+  },
+  "ex3-rock": {
+    "src": "scripts/guides/field/ex3-rock-c38197e2b4.png",
+    "w": 75,
+    "h": 77,
+    "frames": 1
+  },
+  "ex4-rose-orb": {
+    "src": "scripts/guides/field/ex4-rose-orb-40bfb991e5.png",
+    "w": 74,
+    "h": 78,
+    "frames": 1
+  },
+  "ex5-giant-hand": {
+    "src": "scripts/guides/field/ex5-giant-hand-e8831149fb.png",
+    "w": 79,
+    "h": 71,
+    "frames": 1
+  },
+  "ex5-orb": {
+    "src": "scripts/guides/field/ex5-orb-88c5eb3da9.png",
+    "w": 93,
+    "h": 75,
+    "frames": 1
+  },
+  "ex6-lightning-ring": {
+    "src": "scripts/guides/field/ex6-lightning-ring-73895a334c.png",
+    "w": 84,
+    "h": 76,
+    "frames": 1
+  },
+  "ex6-teleporter": {
+    "src": "scripts/guides/field/ex6-teleporter-d219a8c040.png",
+    "w": 78,
+    "h": 62,
+    "frames": 1
+  },
+  "ex6-turret": {
+    "src": "scripts/guides/field/ex6-turret-2b154ad8a9.png",
+    "w": 84,
+    "h": 57,
+    "frames": 1
+  },
+  "ex6-turret-glow": {
+    "src": "scripts/guides/field/ex6-turret-glow-14c1906a97.png",
+    "w": 84,
+    "h": 57,
+    "frames": 1
+  },
+  "ex7-void": {
+    "src": "scripts/guides/field/ex7-void-d6f8744835.png",
+    "w": 66,
+    "h": 72,
+    "frames": 1
+  },
+  "ex7-void-gold": {
+    "src": "scripts/guides/field/ex7-void-gold-443b1125cd.png",
+    "w": 66,
+    "h": 72,
+    "frames": 1
+  },
   "fru-crystal-dark": {
     "src": "scripts/guides/field/fru-crystal-dark-0f86a2d7ae.png",
     "w": 51,
@@ -101,6 +269,138 @@
     "h": 97,
     "frames": 1
   },
+  "m11s-axe": {
+    "src": "scripts/guides/field/m11s-axe-d096e8278d.png",
+    "w": 51,
+    "h": 158,
+    "frames": 1
+  },
+  "m11s-rock": {
+    "src": "scripts/guides/field/m11s-rock-4c9755162d.png",
+    "w": 66,
+    "h": 72,
+    "frames": 1
+  },
+  "m11s-scythe": {
+    "src": "scripts/guides/field/m11s-scythe-77787ac436.png",
+    "w": 74,
+    "h": 143,
+    "frames": 1
+  },
+  "m11s-sword": {
+    "src": "scripts/guides/field/m11s-sword-d7f248b615.png",
+    "w": 40,
+    "h": 156,
+    "frames": 1
+  },
+  "m12s-arm": {
+    "src": "scripts/guides/field/m12s-arm-015dc41674.png",
+    "w": 64,
+    "h": 119,
+    "frames": 1
+  },
+  "m12s-cell": {
+    "src": "scripts/guides/field/m12s-cell-7c1fa50764.png",
+    "w": 76,
+    "h": 73,
+    "frames": 1
+  },
+  "m12s-eye": {
+    "src": "scripts/guides/field/m12s-eye-5420a97ef5.png",
+    "w": 80,
+    "h": 56,
+    "frames": 1
+  },
+  "m12s-lindschrat": {
+    "src": "scripts/guides/field/m12s-lindschrat-7b7ed1f42e.png",
+    "w": 91,
+    "h": 100,
+    "frames": 1
+  },
+  "m12s-orb-green": {
+    "src": "scripts/guides/field/m12s-orb-green-2420509c30.png",
+    "w": 57,
+    "h": 58,
+    "frames": 1
+  },
+  "m12s-orb-purple": {
+    "src": "scripts/guides/field/m12s-orb-purple-12e18dd1e7.png",
+    "w": 57,
+    "h": 58,
+    "frames": 1
+  },
+  "m12s-rift": {
+    "src": "scripts/guides/field/m12s-rift-577e6546ef.png",
+    "w": 71,
+    "h": 73,
+    "frames": 1
+  },
+  "m12s-white-orb": {
+    "src": "scripts/guides/field/m12s-white-orb-235eae3423.png",
+    "w": 56,
+    "h": 58,
+    "frames": 1
+  },
+  "m9s-bat": {
+    "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
+    "w": 82,
+    "h": 48,
+    "frames": 1
+  },
+  "merchants-chocobo-chick": {
+    "src": "scripts/guides/field/merchants-chocobo-chick-1a47422357.png",
+    "w": 73,
+    "h": 95,
+    "frames": 1
+  },
+  "merchants-gem-red": {
+    "src": "scripts/guides/field/merchants-gem-red-cb5edd1b92.png",
+    "w": 69,
+    "h": 75,
+    "frames": 1
+  },
+  "merchants-pufferfish": {
+    "src": "scripts/guides/field/merchants-pufferfish-3eea4117db.png",
+    "w": 91,
+    "h": 81,
+    "frames": 1
+  },
+  "merchants-rock": {
+    "src": "scripts/guides/field/merchants-rock-fe0637a594.png",
+    "w": 83,
+    "h": 81,
+    "frames": 1
+  },
+  "rokkon-giant-hand": {
+    "src": "scripts/guides/field/rokkon-giant-hand-a2e7c189d7.png",
+    "w": 156,
+    "h": 112,
+    "frames": 1
+  },
+  "rokkon-soldier-blue": {
+    "src": "scripts/guides/field/rokkon-soldier-blue-05b92df760.png",
+    "w": 73,
+    "h": 98,
+    "frames": 1
+  },
+  "rokkon-soldier-red": {
+    "src": "scripts/guides/field/rokkon-soldier-red-77ea34d2b9.png",
+    "w": 72,
+    "h": 98,
+    "frames": 1
+  },
+  "rokkon-stormcloud": {
+    "src": "scripts/guides/field/rokkon-stormcloud-4dba4f481c.png",
+    "w": 67,
+    "h": 77,
+    "frames": 1
+  },
+  "rokkon-yuki": {
+    "src": "scripts/guides/field/rokkon-yuki-9d53e97bef.png",
+    "w": 54,
+    "h": 94,
+    "frames": 1
+  },
   "ser-guerrique": {
     "src": "scripts/guides/field/ser-guerrique-0ebc307807.png",
     "w": 120,
@@ -111,6 +411,42 @@
     "src": "scripts/guides/field/ser-zephirin-6f57b7d91c.png",
     "w": 79,
     "h": 162,
+    "frames": 1
+  },
+  "sildihn-brand": {
+    "src": "scripts/guides/field/sildihn-brand-8e33b92338.png",
+    "w": 76,
+    "h": 85,
+    "frames": 1
+  },
+  "sildihn-fireball": {
+    "src": "scripts/guides/field/sildihn-fireball-b895f6b506.png",
+    "w": 53,
+    "h": 70,
+    "frames": 1
+  },
+  "sildihn-puff": {
+    "src": "scripts/guides/field/sildihn-puff-94d35d3fcb.png",
+    "w": 57,
+    "h": 58,
+    "frames": 1
+  },
+  "sildihn-puff-ice": {
+    "src": "scripts/guides/field/sildihn-puff-ice-1f9ee3313e.png",
+    "w": 58,
+    "h": 62,
+    "frames": 1
+  },
+  "sildihn-puff-lightning": {
+    "src": "scripts/guides/field/sildihn-puff-lightning-df5eae4319.png",
+    "w": 57,
+    "h": 70,
+    "frames": 1
+  },
+  "sildihn-puff-wind": {
+    "src": "scripts/guides/field/sildihn-puff-wind-27a966a4e1.png",
+    "w": 57,
+    "h": 66,
     "frames": 1
   },
   "tea-embolus": {

@@ -63,6 +63,18 @@ for (const file of fs.readdirSync(OUT).filter((n) => /^guide-field-[a-z0-9-]+\.p
   } catch (err) { failed.push(sheet); console.log(`FAILED ${sheet}: ${err.message}`); }
 }
 
+// A thing whose lie on the floor is the mechanic and that is drawn once: the other way is the same pixels turned a
+// quarter (exact for pixel art). Aloalo's Spring Crystals lie east-west or north-south.
+const TURNED = { "aloalo-spring-crystal": "aloalo-spring-crystal-lying" };
+for (const [to, from] of Object.entries(TURNED)) {
+  const f = art[from]?.pending;
+  if (!f) continue;
+  const buf = Buffer.alloc(f.buf.length);
+  for (let y = 0; y < f.h; y++) for (let x = 0; x < f.w; x++) f.buf.copy(buf, ((f.w - 1 - x) * f.h + y) * 4, (y * f.w + x) * 4, (y * f.w + x) * 4 + 4);
+  art[to] = { pending: { ...f, buf, w: f.h, h: f.w } };
+  looks.push({ id: to, f: art[to].pending });
+}
+
 for (const [id, a] of Object.entries(art)) {
   if (!a.pending) continue;
   const f = a.pending;
