@@ -382,5 +382,17 @@
     "w": 68,
     "h": 95,
     "frames": 6
+  },
+  "cloud-of-darkness-chaotic": {
+    "src": "/guides/bosses/cloud-of-darkness-chaotic-37ccfde2b3.png",
+    "w": 59,
+    "h": 91,
+    "frames": 6
+  },
+  "stygian-shadow": {
+    "src": "/guides/bosses/stygian-shadow-632eb8e6d5.png",
+    "w": 53,
+    "h": 67,
+    "frames": 6
   }
 }

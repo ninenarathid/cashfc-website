@@ -89,6 +89,8 @@ const NAMES: Record<string, string> = {
   "ser-charibert": "Ser Charibert",
   hraesvelgr: "Hraesvelgr",
   "dragon-king-thordan": "Dragon-king Thordan",
+  "cloud-of-darkness-chaotic": "The Cloud of Darkness",
+  "stygian-shadow": "Stygian Shadow",
 };
 
 /**

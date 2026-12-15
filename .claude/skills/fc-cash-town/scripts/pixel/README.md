@@ -1359,6 +1359,19 @@ The owner: "Gen รูป ให้หมดทุกแผนที่เรา
 - **The cut** (`build-guide-bosses.mjs` takes every `work/out/guide-boss-*.png`): each on its own finest grid in 3.5–4.8 (`GRID=id:lo-hi` by hand, `--only id,…` to cut a few). Two rules added for the set: a frame whose figure lays on the first with under 35% of the best frame's agreeing cells is replaced by the frame before it (Kefka's and the Usurper's frame 4 had swung away), and any detached part under 60 cells is dropped (`dropSpecks`: Zelenia's loose rose petals two or three cells off her body, Living Liquid's droplets). Frames 48 to 74 wide and 34 to 132 high; all 64 strips are 1.1 MB.
 - **Seen on the page** at 1280x860 and 384x730: the chips of all 24 guides (124 sprites) and ten phase headings with one boss or two. Wing-beaters (Valigarmanda, Ketuduke, Hraesvelgr, Garuda, Nidhogg) move their whole body a little, which reads as flight and was kept. The darkest at chip size: Zoraal Ja, Doomtrain, the Gladiator of Sil'dih.
 
+### The Cloud of Darkness (Chaotic) (2026-12-15)
+
+The first new guide after the 24 (the owner: "เพิ่ม Chaotic The Cloud of Darkness / Arcadion patch เก่าๆ ให้ด้วย ใช้มาตรฐานเดิมที่เรามีได้เลย"). Two calls, $0.0395, each sheet drawn once (same settings and template); the ledger then stood at $72.374 of $75.
+
+- **`guide-boss-cloud-of-darkness-chaotic`**: the look is from the Console Games wiki's `COD_Chaotic_boss.jpg` (the intro card). She is a giant green woman with a mane of serpent-like tendrils, glowing pale-yellow eyes and a violet gem on her brow, wrapped in pale violet petals over a dark cloud.
+- **`guide-boss-stygian-shadow`**: the two adds of the second half, which the outer parties fight. The wiki's Stygian Shadow page gives `Edens promise concept1.png` (model 480, the Eden Cloud of Darkness) as its picture, and the intro card shows two such figures beside the boss. She is a pale woman with white hair, a black and crimson bodice, red claws, and a black cape with a crimson lining like wings. Two gold tendrils end in serpent heads.
+- **Codex's read** (2026-12-15-07-13-32-art-22936) fixed both prompts and was taken whole:
+  - opaque scalloped cloud and petals, with flat pale cells for their light (otherwise mist and bloom cut badly);
+  - light from the upper left, with charcoal mid-tones on the black cape, so it does not sink into the panel;
+  - the serpent tendrils at least two cells thick, joined to the body and inside the cape's span, so `dropSpecks` keeps them.
+- **The cut:** the Cloud of Darkness is 59x91, with a crisp overlay. The shadow is 53x67 (grid 4.67). Her six frames overlay softer, because her head and hair sway a little between frames; each frame on its own is clean.
+- **On the maps:** the scenes name their points (`[x,y,"cloud-of-darkness-chaotic"]` at the centre, `[x,y,"stygian-shadow",{size}]` on the islands) in the builder's `scenes.py`. The first half's single point takes the boss from `boss-phases.json`.
+
 ## The raid guides' field pictures (2026-12-15)
 
 Not Cash Town: the things a player watches on the guides' strat maps besides the boss (the owner, 2026-12-15: "ของที่ต้องสังเกตุนอกจากบอส เช่นดวงตาภาพนี้ช่วย Gen ภาพออกมาให้ด้วย ขอให้ review ทุกไกท์ ... สามารถ gen ออกมาเหมือนต้นแบบ 100% ได้เลย"), drawn by `scripts/guides/render.mjs`'s `art` shape (or a boss point, for a knight). This round, the seven ultimates. Eight calls, $0.1746 (`gpt-image-2.5-sunburst`, low, 1536x1024, each sheet drawn once); the ledger then stood at 3,851 calls and $71.926 of $75. Prompts `prompts/guides/guide-field-<sheet>.txt`, the ids left to right in `.ids` beside each.
