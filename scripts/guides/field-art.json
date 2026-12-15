@@ -425,6 +425,66 @@
     "h": 100,
     "frames": 1
   },
+  "m6s-bomb": {
+    "src": "scripts/guides/field/m6s-bomb-8b250aca82.png",
+    "w": 34,
+    "h": 40,
+    "frames": 1
+  },
+  "m6s-cat": {
+    "src": "scripts/guides/field/m6s-cat-b263501725.png",
+    "w": 51,
+    "h": 60,
+    "frames": 1
+  },
+  "m6s-cloud": {
+    "src": "scripts/guides/field/m6s-cloud-a16541375d.png",
+    "w": 40,
+    "h": 39,
+    "frames": 1
+  },
+  "m6s-hbomb": {
+    "src": "scripts/guides/field/m6s-hbomb-85bb2d0f04.png",
+    "w": 36,
+    "h": 31,
+    "frames": 1
+  },
+  "m6s-jabber": {
+    "src": "scripts/guides/field/m6s-jabber-8f83792d5d.png",
+    "w": 58,
+    "h": 63,
+    "frames": 1
+  },
+  "m6s-morbol": {
+    "src": "scripts/guides/field/m6s-morbol-4a8a28e303.png",
+    "w": 37,
+    "h": 40,
+    "frames": 1
+  },
+  "m6s-mu": {
+    "src": "scripts/guides/field/m6s-mu-2b0d596021.png",
+    "w": 38,
+    "h": 59,
+    "frames": 1
+  },
+  "m6s-ray": {
+    "src": "scripts/guides/field/m6s-ray-f8deae4ee1.png",
+    "w": 59,
+    "h": 58,
+    "frames": 1
+  },
+  "m6s-succubus": {
+    "src": "scripts/guides/field/m6s-succubus-4e196381ad.png",
+    "w": 34,
+    "h": 38,
+    "frames": 1
+  },
+  "m6s-yan": {
+    "src": "scripts/guides/field/m6s-yan-f2b4d92226.png",
+    "w": 60,
+    "h": 56,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,

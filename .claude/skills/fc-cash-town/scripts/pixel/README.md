@@ -1516,3 +1516,40 @@ One call, $0.0223 (drawn once); the ledger then stood at $72.700 of $75. `guide-
 - **Codex's read** (2026-12-15-11-38-10-art-33628): send as written.
 - **Cutting**: the sheet came out on an 8-pixel grid, so it is cut with `GRID=m5s-things:7-11` (57x100 cells).
 - **On the maps** the builder draws it itself (`builders/m5s/m5s/tools/scenes.py`, `art()` and `frog()`, size 7.5), in steps 28–29 and 32–37. The spotlights, the Wavelength tags, the hand and half-room arcs and the red disco tiles stay as shapes.
+
+### AAC Cruiserweight M2 (Savage) (2026-12-15)
+
+Two calls, $0.0536 together (each drawn once); the ledger then stood at $73.242 of $75. They hold the ten things the M6S (Sugar Riot) guide watches:
+
+| Sheet | Sprites |
+|---|---|
+| `guide-field-m6s-paint` | Her paintings: `m6s-succubus`, `m6s-morbol`, `m6s-bomb`, `m6s-hbomb` (the winged heaven bomb), and `m6s-cloud` (the tempest piece's thundercloud, seen from above). |
+| `guide-field-m6s-adds` | The adds: `m6s-yan`, `m6s-mu`, `m6s-cat` (Gimme Cat), `m6s-ray` (Feather Ray) and `m6s-jabber` (Jabberwock). |
+
+- **References**:
+  - The paint sheet uses game8's five icons, cut from its diagrams (`work/ref-guides/game8-m6s-paint.png`).
+  - The adds sheet uses Lucrezia's video frames of the five adds, with game8's small icons of them underneath (`work/ref-guides/game-m6s-adds.png`). game8's add icons alone were too small and blurred to draw from.
+- **Codex's reads** returned FIX on both sheets, and its words were taken:
+  - Paint (2026-12-15-12-53-08-art-31356): each thing is drawn in its icon's view, so the morbol faces the viewer and the cloud is seen from above.
+  - Adds (2026-12-15-12-53-13-art-37684):
+    - the raid is named M6S (Sugar Riot);
+    - the Yan is a dark woolly body with yellow tufts, not a shell;
+    - the sheet is asked at eight canvas pixels per art pixel.
+- **Cutting**:
+  - The paint sheet came out on an 8-pixel grid: `GRID=m6s-paint:7-11` gives 34-40 cells.
+  - The adds sheet cut at 10.66 with 7-11, which is twice its real pitch and lost the Yan's drill and the cat's wings. It is cut with `GRID=m6s-adds:5-6` (grid 5.33, 38-63 cells).
+- **On the maps** the builder draws them itself (`builders/m6s/m6s/tools/scenes.py`, `art()`; the cheatsheet panels take them too). Sizes in % of the width:
+
+  | Thing | Size |
+  |---|---|
+  | Succubus, morbol | 8.5, no shadow (paintings in the air) |
+  | Bomb | 7, no shadow |
+  | Heaven bomb | 8, no shadow |
+  | Yan | 8 |
+  | Mu | 5.6 |
+  | Gimme Cat | 7.5, no shadow (it flies) |
+  | Feather Ray | 8.5, no shadow |
+  | Jabberwock | 9.5 |
+  | Thundercloud | twice the old circle's radius (28), no shadow |
+
+  The cacti, quicksand, towers, puddles, wings and markers stay as shapes.

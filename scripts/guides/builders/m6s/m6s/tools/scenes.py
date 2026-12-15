@@ -16,9 +16,9 @@ Waymarks: xivjpraids' preset (game8 draws none; its text names A and C): ABCD 8.
 1 north-west, 2 north-east, 3 south-east, 4 south-west at (+-8.625, +-8.625) yalms.
 
 The boss is Sugar Riot's sprite (boss-phases.json: m6s -> sugar-riot), where game8 draws her (the middle, or the
-south island in the magma). Everything else the players watch is a plain shape for now, to be swapped for pixel
-art: the paintings (succubus, morbol, paint bomb, heaven bomb), the adds (Yan, Mu, Gimme Cat, Feather Ray,
-Jabberwock), the tempest piece (thundercloud), cacti, quicksand, towers, puddles, wings and markers.
+south island in the magma). The paintings (succubus, morbol, paint bomb, heaven bomb), the adds (Yan, Mu, Gimme
+Cat, Feather Ray, Jabberwock) and the tempest piece (thundercloud) are pixel art (field pictures m6s-*, cut from
+guide-field-m6s-paint and guide-field-m6s-adds); cacti, quicksand, towers, puddles, wings and markers stay shapes.
 """
 import math
 
@@ -158,29 +158,34 @@ def target(c=C, r=8.0):
     return ring(c, r, RED, 0.6, 0.95)
 
 
-# ------------------------------------------------------------------ the things to watch (plain shapes for now)
+# ------------------------------------------------------------------ the things to watch (pixel art, field pictures)
+def art(id_, size, at, **kw):
+    """A field picture (scripts/guides/field): size is its longer side in % of the width, at its centre."""
+    return {"t": "art", "id": id_, "size": size, "at": [R(at[0]), R(at[1])], **kw}
+
+
 def succubus(c):
-    return word(c, "Succubus", 2.7, "#ffffff", "#5b3f8f")
+    return [art("m6s-succubus", 8.5, c, shadow=0)]
 
 
 def morbol(c):
-    return word(c, "Morbol", 2.9, "#ffffff", "#2a7f52")
+    return [art("m6s-morbol", 8.5, c, shadow=0)]
 
 
 def bomb(c):
-    return word(c, "Bomb", 2.9, "#ffffff", "#22324a")
+    return [art("m6s-bomb", 7.0, c, shadow=0)]
 
 
 def hbomb(c):
-    return word(c, "Heaven bomb", 2.4, "#ffffff", "#4a58a8")
+    return [art("m6s-hbomb", 8.0, c, shadow=0)]
 
 
 def yan(c):
-    return word(c, "Yan", 2.9, "#2a2208", "#e3c64a")
+    return [art("m6s-yan", 8.0, c)]
 
 
 def mu(c):
-    return word(c, "Mu", 2.6, "#ffffff", "#7a4a2a")
+    return [art("m6s-mu", 5.6, c)]
 
 
 def mus(lst):
@@ -191,15 +196,15 @@ def mus(lst):
 
 
 def cat(c):
-    return word(c, "Cat", 2.9, "#ffffff", "#5e4aa0")
+    return [art("m6s-cat", 7.5, c, shadow=0)]
 
 
 def ray(c):
-    return word(c, "Ray", 2.9, "#08302c", "#5fd6c4")
+    return [art("m6s-ray", 8.5, c, shadow=0)]
 
 
 def jabber(c):
-    return word(c, "Jabberwock", 2.5, "#ffffff", "#a0303a")
+    return [art("m6s-jabber", 9.5, c)]
 
 
 def tether(a, b, col=BLUE, wd=0.6):
@@ -247,8 +252,8 @@ def marker(c, col="#b06ae0"):
 
 
 def cloud(c, r=12):
-    """The tempest piece: the thundercloud."""
-    return [circle(c, r, "#4b4fa8", 0.88, 0.4), ring(c, r, "#a98be8", 0.7, 0.9), text(c, "Tempest piece", 1.9)]
+    """The tempest piece: the thundercloud, as wide as game8 draws it."""
+    return [art("m6s-cloud", R(2 * r), c, shadow=0)]
 
 
 def cactus(c, r):
