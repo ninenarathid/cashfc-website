@@ -78430,13 +78430,13 @@
       "kills": 5,
       "best": 53
      },
+     "Monk": {
+      "kills": 4,
+      "best": 45
+     },
      "Reaper": {
       "kills": 1,
       "best": 47
-     },
-     "Monk": {
-      "kills": 2,
-      "best": 36
      },
      "Dancer": {
       "kills": 2,
@@ -78648,6 +78648,10 @@
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
+     "Summoner": {
+      "kills": 2,
+      "best": 78
+     },
      "Ninja": {
       "kills": 1,
       "best": 50
@@ -88082,9 +88086,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1072,
     "name": "Zoraal Ja",
-    "best": 22,
-    "kills": 15,
-    "job": "DarkKnight",
+    "best": 61,
+    "kills": 17,
+    "job": "Paladin",
     "cleared": true,
     "job_kills": {
      "Dragoon": {

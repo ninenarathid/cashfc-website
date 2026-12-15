@@ -1,6 +1,76 @@
 {
  "events": [
   {
+   "date": "2026-12-15",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned Skyward Gemstone II — only 3.1% of players have it"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned Clare Obscurum: Longpole Obscurum — only 4.7% of players have it"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "level_100",
+   "id": 42948817,
+   "name": "Karuma Amamiya",
+   "text": "reached level 100 on Red Mage!"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Phantom of the Umbra: Codex Umbrae"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Ninja!"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "level_100",
+   "id": 24114157,
+   "name": "Kapi Nampla",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "parse_up",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "set a new best parse: 61 on Zoraal Ja as Paladin"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Clare Obscurum: Twinfangs Obscurum"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Sage!"
+  },
+  {
    "date": "2026-12-14",
    "type": "level_100",
    "id": 9444020,
@@ -1329,76 +1399,6 @@
    "id": 50821570,
    "name": "Haruki Mizumoto",
    "text": "reached level 100 on Monk!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "rare_up",
-   "id": 34509521,
-   "name": "Liliya Quintilis",
-   "text": "earned Working the Bellows: Genius"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "rare_up",
-   "id": 37056222,
-   "name": "Lucine Nokomis",
-   "text": "earned The Might Phantastick: Blade Penumbrae"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned Clare Obscurum: Guillotine Obscurum"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 36624109,
-   "name": "Tamazon Kitsu",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 36183541,
-   "name": "Nagi Amano",
-   "text": "reached level 100 on Dragoon!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "level_100",
-   "id": 45194317,
-   "name": "Sweet Dango",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "grade_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "is now a Expert Gatherer ✨"
-  },
-  {
-   "date": "2026-11-27",
-   "type": "grade_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "is now a Expert Relic grinder ✨"
   }
  ]
 }
