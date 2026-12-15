@@ -1388,6 +1388,32 @@ M1S’s Black Cat and M2S’s Honey B. Lovely: two calls, $0.0397, each sheet dr
 
 Cuts: Black Cat 64x109 (grid 3.76), Honey B. Lovely 52x67 (grid 4.63).
 
+### The rest of the Arcadion floors, M3S to M8S (2026-12-15)
+
+Six calls, $0.1177, each sheet drawn once: Brute Bomber, Wicked Thunder, Dancing Green, Sugar Riot, Brute Abombinator and Howling Blade. The ledger then stood at $72.600 of $75. The looks come from the Console Games Wiki’s six renders (`<Name> render.png`), laid side by side for Codex.
+
+Codex’s first read (2026-12-15-08-52-20-art-31860) fixed all six:
+
+- **A standing boss no longer breathes.** Its torso and chest shading stay still and only one named part sways, staying joined: Brute Bomber’s mane tips, Dancing Green’s scarf end, Sugar Riot’s ribbon tip, Abombinator’s tendril tips and Howling Blade’s tail tip. This is the Black Cat rule, now the rule for every standing boss.
+- **The three dark bosses got the lighting sentence:** upper-left light, readable mid-tones and solid highlights on a charcoal panel. They are Bomber, Abombinator and Howling Blade.
+- **Wicked Thunder’s wings** are fans of long gun barrels with silver tips and small pale-yellow lights, not blocks of buildings.
+- **Howling Blade** holds his long sword (a solid cyan-white edge, no light trail). His four blade pods overlap his shoulders and cape so that the cutter does not drop them as specks. He was drawn and cut first, as Codex asked, before the other five were paid for.
+
+The three prompts it had left empty (Dancing Green, Sugar Riot, Abombinator) were mended at their source and passed on a second read (2026-12-15-08-55-01-art-32180).
+
+Cuts:
+
+| Boss | Frame | Grid |
+|---|---|---|
+| Brute Bomber | 55x76 | 4.44 |
+| Wicked Thunder | 48x95 | 4.80 |
+| Dancing Green | 72x124 | 4.00 |
+| Sugar Riot | 65x73 | 4.13 |
+| Brute Abombinator | 53x77 | 4.26 |
+| Howling Blade | 64x85 | 4.06 |
+
+Each was looked at on charcoal at 30 and 60 px: one piece, no stray pixels, and still the boss at 60 px.
+
 ## The raid guides' field pictures (2026-12-15)
 
 Not Cash Town: the things a player watches on the guides' strat maps besides the boss (the owner, 2026-12-15: "ของที่ต้องสังเกตุนอกจากบอส เช่นดวงตาภาพนี้ช่วย Gen ภาพออกมาให้ด้วย ขอให้ review ทุกไกท์ ... สามารถ gen ออกมาเหมือนต้นแบบ 100% ได้เลย"), drawn by `scripts/guides/render.mjs`'s `art` shape (or a boss point, for a knight). This round, the seven ultimates. Eight calls, $0.1746 (`gpt-image-2.5-sunburst`, low, 1536x1024, each sheet drawn once); the ledger then stood at 3,851 calls and $71.926 of $75. Prompts `prompts/guides/guide-field-<sheet>.txt`, the ids left to right in `.ids` beside each.

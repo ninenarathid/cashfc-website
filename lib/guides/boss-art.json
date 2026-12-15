@@ -406,5 +406,41 @@
     "w": 52,
     "h": 67,
     "frames": 6
+  },
+  "howling-blade": {
+    "src": "/guides/bosses/howling-blade-cc117433a2.png",
+    "w": 64,
+    "h": 85,
+    "frames": 6
+  },
+  "brute-abombinator": {
+    "src": "/guides/bosses/brute-abombinator-dd81dd6da8.png",
+    "w": 53,
+    "h": 77,
+    "frames": 6
+  },
+  "brute-bomber": {
+    "src": "/guides/bosses/brute-bomber-3305ec4f86.png",
+    "w": 55,
+    "h": 76,
+    "frames": 6
+  },
+  "dancing-green": {
+    "src": "/guides/bosses/dancing-green-558a73cdca.png",
+    "w": 72,
+    "h": 124,
+    "frames": 6
+  },
+  "sugar-riot": {
+    "src": "/guides/bosses/sugar-riot-9dcf30aaef.png",
+    "w": 65,
+    "h": 73,
+    "frames": 6
+  },
+  "wicked-thunder": {
+    "src": "/guides/bosses/wicked-thunder-5abbf892c6.png",
+    "w": 48,
+    "h": 95,
+    "frames": 6
   }
 }

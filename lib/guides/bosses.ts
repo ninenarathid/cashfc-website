@@ -93,6 +93,12 @@ const NAMES: Record<string, string> = {
   "stygian-shadow": "Stygian Shadow",
   "black-cat": "Black Cat",
   "honey-b-lovely": "Honey B. Lovely",
+  "brute-bomber": "Brute Bomber",
+  "wicked-thunder": "Wicked Thunder",
+  "dancing-green": "Dancing Green",
+  "sugar-riot": "Sugar Riot",
+  "brute-abombinator": "Brute Abombinator",
+  "howling-blade": "Howling Blade",
 };
 
 /**
