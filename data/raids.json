@@ -91761,7 +91761,7 @@
     "state": "learning",
     "pct": 50.28,
     "phase": 3,
-    "pulls": 179,
+    "pulls": 108,
     "last": "2026-12-10",
     "last_ts": 1796920107
    }
@@ -93945,9 +93945,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1076,
     "name": "Dragonsong's Reprise",
-    "best": 65,
-    "kills": 6,
-    "job": "DarkKnight",
+    "best": 97,
+    "kills": 8,
+    "job": "Warrior",
     "cleared": true
    },
    {
@@ -104285,8 +104285,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1079,
     "name": "Futures Rewritten",
-    "best": 57,
-    "kills": 5,
+    "best": 62,
+    "kills": 7,
     "job": "Monk",
     "cleared": true
    },
