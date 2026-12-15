@@ -105565,12 +105565,12 @@
       "wd": 0.45,
       "o": 0.95
      },
-     {"t": "art", "id": "dsr-flare-nova", "size": 5, "shadow": 0, "at": [15, 50]},
-     {"t": "art", "id": "dsr-flare-nova", "size": 5, "shadow": 0, "at": [85, 50]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 63]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 63]}
+     {"t": "art", "id": "dsr-flare-nova", "size": 6, "shadow": 0, "at": [15, 50]},
+     {"t": "art", "id": "dsr-flare-nova", "size": 6, "shadow": 0, "at": [85, 50]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 63]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 63]}
     ],
     "roles": {
      "D1": [
@@ -106500,10 +106500,10 @@
       "wd": 0.45,
       "o": 0.95
      },
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 63]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 63]}
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 63]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 63]}
     ],
     "roles": {
      "MT": [
@@ -107411,10 +107411,10 @@
       "wd": 0.45,
       "o": 0.95
      },
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [29, 63]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 38]},
-     {"t": "art", "id": "dsr-flare-star", "size": 4, "shadow": 0, "at": [71, 63]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [29, 63]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 38]},
+     {"t": "art", "id": "dsr-flare-star", "size": 5, "shadow": 0, "at": [71, 63]},
      {
       "t": "line",
       "from": [

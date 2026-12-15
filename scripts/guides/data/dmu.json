@@ -17788,7 +17788,7 @@
       "o": 0.9
      },
      {"t": "art", "id": "dmu-crystal-water", "size": 6.5, "at": [26, 29]},
-     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [72, 29]},
+     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [77, 29]},
      {"t": "art", "id": "dmu-crystal-fire", "size": 6.5, "at": [72, 75.42]},
      {
       "t": "ring",
@@ -18265,7 +18265,7 @@
       "o": 0.9
      },
      {"t": "art", "id": "dmu-crystal-water", "size": 6.5, "at": [26, 29]},
-     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [72, 29]},
+     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [77, 29]},
      {"t": "art", "id": "dmu-crystal-fire", "size": 6.5, "at": [72, 75.42]},
      {
       "t": "ring",
@@ -18447,7 +18447,7 @@
       "o": 0.3,
       "wd": 0.01
      },
-     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [72, 29]},
+     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [77, 29]},
      {
       "t": "ring",
       "at": [
@@ -18641,7 +18641,7 @@
       "o": 0.6,
       "wd": 0.01
      },
-     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [72, 29]},
+     {"t": "art", "id": "dmu-crystal-wind", "size": 6.5, "at": [77, 29]},
      {
       "t": "ring",
       "at": [
