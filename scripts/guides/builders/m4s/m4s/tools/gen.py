@@ -782,34 +782,69 @@ step(P2, SQ, "③ safe เหนือ 2 / ตะวันตก / ตะวั�
      strict=True, pic=107, scene=S.quiver(3), says=SQP[0], says_en=SQP[1])
 
 # ------------------------------------------------------------------ guide
-NOTE = ("แผนตาม game8 (2 หน้า: ช่วงแรก / ช่วงหลัง): macro ตามวิดีโอของ Nukemaru\n"
-        "Marker: ABCD บนเส้นกากบาท / 1234 กลางช่องพื้นช่องใน (ดูขั้นแรก)\n\n"
-        "Electrifying Witch Hunt: spread แนวตั้ง\nแถว 1: D3 / D4\nแถว 2: MT / ST\nแถว 3: D1 / D2\nแถว 4: H1 / H2\n\n"
-        "Widening / Narrowing Witch Hunt (DN):\nแถวเหนือ: D3 / MT / D4\nกลาง: D1 / D2\nแถวใต้: H1 / ST / H2\n\n"
-        "Electrope Edge ครั้งที่ 1: MT ใต้เท้าบอส / ST กลางที่ safe\nคู่: MT·D1 / H1·D3 ซ้าย / ST·D2 / H2·D4 ขวา\n\n"
-        "Electrope Edge ครั้งที่ 2: spread พื้นฐาน\nแถวเหนือ: D3 / MT / D4\nกลาง: H1 / H2\nแถวใต้: D1 / ST / D2\nLightning Cage: TH ตะวันตก / DPS ตะวันออก\n\n"
-        "Electron Stream: TH ด้านนอก / DPS ด้านใน\n\n"
-        "Electrope Transplant (ตามทิศบอส): MT·D3 / ST·D4 / D1·H1 / D2·H2\n\n"
-        "Wicked Blaze: กลุ่ม MT (MT D1 H1 D3) ตะวันตก / กลุ่ม ST (ST D2 H2 D4) ตะวันออก\n\n"
-        "Mustard Bomb รับ debuff: MT ← D1 > D3 > H1 / ST ← D2 > D4 > H2\n\n"
-        "Midnight Sabbath (จากเหนือ ตามเข็ม): MT > D2 > ST > D4 > H2 > D3 > H1 > D1\n\n"
-        "Raining Swords (บนลงล่าง): ซ้าย MT > D1 > H1 > D3 / ขวา ST > D2 > H2 > D4\n\n"
-        "Sunrise Sabbath: tower TH ใต้ / ตะวันตก / DPS เหนือ / ตะวันออก\n\n"
-        "Sword Quiver: MT·D1 / ST·D2 / H1·D3 / H2·D4")
-NOTE_EN = ("Plan follows game8 (two pages: first half / second half): the macro is from Nukemaru's videos\n"
-           "Waymarks: ABCD on the cross / 1234 in the middle of the inner tiles (see the first step)\n\n"
-           "Electrifying Witch Hunt: the vertical spread\nRow 1: D3 / D4\nRow 2: MT / ST\nRow 3: D1 / D2\nRow 4: H1 / H2\n\n"
-           "Widening / Narrowing Witch Hunt (DN):\nNorth row: D3 / MT / D4\nMiddle: D1 / D2\nSouth row: H1 / ST / H2\n\n"
-           "Electrope Edge, first: MT at the boss's feet / ST in the middle of the safe part\nPairs: MT·D1 / H1·D3 left / ST·D2 / H2·D4 right\n\n"
-           "Electrope Edge, second: the basic spread\nNorth row: D3 / MT / D4\nMiddle: H1 / H2\nSouth row: D1 / ST / D2\nLightning Cage: tanks and healers west / DPS east\n\n"
-           "Electron Stream: tanks and healers outer / DPS inner\n\n"
-           "Electrope Transplant (by the boss's facing): MT·D3 / ST·D4 / D1·H1 / D2·H2\n\n"
-           "Wicked Blaze: MT's group (MT D1 H1 D3) west / ST's group (ST D2 H2 D4) east\n\n"
-           "Mustard Bomb, taking the debuff: MT ← D1 > D3 > H1 / ST ← D2 > D4 > H2\n\n"
-           "Midnight Sabbath (from north, clockwise): MT > D2 > ST > D4 > H2 > D3 > H1 > D1\n\n"
-           "Raining Swords (top to bottom): left MT > D1 > H1 > D3 / right ST > D2 > H2 > D4\n\n"
-           "Sunrise Sabbath: towers tanks and healers south / west / DPS north / east\n\n"
-           "Sword Quiver: MT·D1 / ST·D2 / H1·D3 / H2·D4")
+# NOTE is held under 1000 characters (the guides table's check), in both languages.
+NOTE = ('แผนตาม game8 (2 หน้า) / macro ตามวิดีโอ Nukemaru\n'
+        'Marker: ABCD บนกากบาท / 1234 กลางช่องใน (ดูขั้นแรก)\n'
+        '\n'
+        'Electrifying Witch Hunt (spread แนวตั้ง):\n'
+        '1) D3 / D4\n'
+        '2) MT / ST\n'
+        '3) D1 / D2\n'
+        '4) H1 / H2\n'
+        '\n'
+        'Widening / Narrowing Witch Hunt (DN):\n'
+        'เหนือ: D3 / MT / D4\n'
+        'กลาง: D1 / D2\n'
+        'ใต้: H1 / ST / H2\n'
+        '\n'
+        'Electrope Edge 1: MT ใต้เท้าบอส / ST กลางที่ safe\n'
+        'คู่: MT·D1 / H1·D3 ซ้าย / ST·D2 / H2·D4 ขวา\n'
+        '\n'
+        'Electrope Edge 2 (spread พื้นฐาน):\n'
+        'เหนือ: D3 / MT / D4\n'
+        'กลาง: H1 / H2\n'
+        'ใต้: D1 / ST / D2\n'
+        'Lightning Cage: TH ตะวันตก / DPS ตะวันออก\n'
+        '\n'
+        'Electron Stream: TH ด้านนอก / DPS ด้านใน\n'
+        'Electrope Transplant (ตามทิศบอส): MT·D3 / ST·D4 / D1·H1 / D2·H2\n'
+        'Wicked Blaze: MT D1 H1 D3 ตะวันตก / ST D2 H2 D4 ตะวันออก\n'
+        'Mustard Bomb รับ debuff: MT ← D1 > D3 > H1 / ST ← D2 > D4 > H2\n'
+        'Midnight Sabbath (เหนือ ตามเข็ม): MT > D2 > ST > D4 > H2 > D3 > H1 > D1\n'
+        'Raining Swords (บนลงล่าง): ซ้าย MT > D1 > H1 > D3 / ขวา ST > D2 > H2 > D4\n'
+        'Sunrise Sabbath: tower TH ใต้ / ตะวันตก, DPS เหนือ / ตะวันออก\n'
+        'Sword Quiver: MT·D1 / ST·D2 / H1·D3 / H2·D4')
+NOTE_EN = ("Plan: game8 (2 pages); macro: Nukemaru's videos\n"
+        'Waymarks: ABCD on the cross / 1234 mid inner tiles (step 1)\n'
+        '\n'
+        'Electrifying Witch Hunt (vertical spread):\n'
+        '1) D3 / D4\n'
+        '2) MT / ST\n'
+        '3) D1 / D2\n'
+        '4) H1 / H2\n'
+        '\n'
+        'Widening / Narrowing Witch Hunt (DN):\n'
+        'North: D3 / MT / D4\n'
+        'Middle: D1 / D2\n'
+        'South: H1 / ST / H2\n'
+        '\n'
+        "Electrope Edge 1: MT at the boss's feet / ST mid safe part\n"
+        'Pairs: MT·D1 / H1·D3 left / ST·D2 / H2·D4 right\n'
+        '\n'
+        'Electrope Edge 2 (basic spread):\n'
+        'North: D3 / MT / D4\n'
+        'Middle: H1 / H2\n'
+        'South: D1 / ST / D2\n'
+        'Lightning Cage: TH west / DPS east\n'
+        '\n'
+        'Electron Stream: TH outer / DPS inner\n'
+        "Electrope Transplant (boss's facing): MT·D3 / ST·D4 / D1·H1 / D2·H2\n"
+        'Wicked Blaze: MT D1 H1 D3 west / ST D2 H2 D4 east\n'
+        'Mustard Bomb takers: MT ← D1 > D3 > H1 / ST ← D2 > D4 > H2\n'
+        'Midnight Sabbath (N, clockwise): MT > D2 > ST > D4 > H2 > D3 > H1 > D1\n'
+        'Raining Swords (top down): left MT > D1 > H1 > D3 / right ST > D2 > H2 > D4\n'
+        'Sunrise Sabbath towers: TH south / west, DPS north / east\n'
+        'Sword Quiver: MT·D1 / ST·D2 / H1·D3 / H2·D4')
 
 WEAPONS = [  # (weapon, job, icon)
     ("Sword", "PLD", "030000/030677"), ("Kite Shield", "PLD", "030000/030266"), ("Jamadhars", "MNK", "030000/030842"),
