@@ -394,5 +394,17 @@
     "w": 53,
     "h": 67,
     "frames": 6
+  },
+  "black-cat": {
+    "src": "/guides/bosses/black-cat-975dd195bf.png",
+    "w": 64,
+    "h": 109,
+    "frames": 6
+  },
+  "honey-b-lovely": {
+    "src": "/guides/bosses/honey-b-lovely-30e8962213.png",
+    "w": 52,
+    "h": 67,
+    "frames": 6
   }
 }

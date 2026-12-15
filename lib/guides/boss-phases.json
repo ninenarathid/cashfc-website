@@ -23,5 +23,7 @@
   "fru": {"p1": ["fatebreaker"], "p2": ["usurper-of-frost"], "p3": ["oracle-of-darkness"], "p4": ["usurper-of-frost", "oracle-of-darkness"], "p5": ["pandora"]},
   "dmu": {"p1": ["kefka"], "p2": ["god-kefka"], "p3": ["exdeath", "chaos"], "p4": ["kefka", "neo-exdeath"], "p5": ["ultimate-kefka"]},
   "dsr": {"p1": ["ser-adelphel", "ser-grinnaux"], "p2": ["king-thordan"], "p3": ["nidhogg"], "p4 eyes": ["eyes-of-nidhogg"], "p4 saving haurchefant": ["haurchefant", "ser-charibert"], "p5": ["king-thordan"], "p6": ["nidhogg", "hraesvelgr"], "p7": ["dragon-king-thordan"]},
-  "cod-chaotic": {"first half": ["cloud-of-darkness-chaotic"], "second half: inner": ["cloud-of-darkness-chaotic"], "second half: outer": ["stygian-shadow", "cloud-of-darkness-chaotic"], "after looming chaos": ["cloud-of-darkness-chaotic", "stygian-shadow"], "raising": [], "*": ["cloud-of-darkness-chaotic"]}
+  "cod-chaotic": {"first half": ["cloud-of-darkness-chaotic"], "second half: inner": ["cloud-of-darkness-chaotic"], "second half: outer": ["stygian-shadow", "cloud-of-darkness-chaotic"], "after looming chaos": ["cloud-of-darkness-chaotic", "stygian-shadow"], "raising": [], "*": ["cloud-of-darkness-chaotic"]},
+  "m1s": {"*": ["black-cat"]},
+  "m2s": {"*": ["honey-b-lovely"]}
 }

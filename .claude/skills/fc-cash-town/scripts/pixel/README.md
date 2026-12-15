@@ -1372,6 +1372,22 @@ The first new guide after the 24 (the owner: "เพิ่ม Chaotic The Cloud 
 - **The cut:** the Cloud of Darkness is 59x91, with a crisp overlay. The shadow is 53x67 (grid 4.67). Her six frames overlay softer, because her head and hair sway a little between frames; each frame on its own is clean.
 - **On the maps:** the scenes name their points (`[x,y,"cloud-of-darkness-chaotic"]` at the centre, `[x,y,"stygian-shadow",{size}]` on the islands) in the builder's `scenes.py`. The first half's single point takes the boss from `boss-phases.json`.
 
+### The older Arcadion floors (2026-12-15)
+
+M1S’s Black Cat and M2S’s Honey B. Lovely: two calls, $0.0397, each sheet drawn once (same template). The looks are from the Console Games wiki’s infobox renders (`Black Cat render.png`, `Honey B. Lovely render.png`), and the ledger then stood at $72.453 of $75. Codex’s read (2026-12-15-08-39-21-art-29840) fixed both prompts and was taken whole:
+
+- **Black Cat:**
+  - only the tail tip moves; her chest stays still;
+  - her asymmetric suit, bare raised thigh and arm bands are drawn as the render shows them;
+  - grey mid-tones and light from the upper left keep dark grey fur readable on the panel.
+- **Honey B. Lovely:**
+  - four opaque amber wings, a long upper pair and a shorter lower pair;
+  - the lance is joined to one hand and points out to the left;
+  - her ribbons and bows stay connected;
+  - only the wings move (the template’s tail line went, since she has none).
+
+Cuts: Black Cat 64x109 (grid 3.76), Honey B. Lovely 52x67 (grid 4.63).
+
 ## The raid guides' field pictures (2026-12-15)
 
 Not Cash Town: the things a player watches on the guides' strat maps besides the boss (the owner, 2026-12-15: "ของที่ต้องสังเกตุนอกจากบอส เช่นดวงตาภาพนี้ช่วย Gen ภาพออกมาให้ด้วย ขอให้ review ทุกไกท์ ... สามารถ gen ออกมาเหมือนต้นแบบ 100% ได้เลย"), drawn by `scripts/guides/render.mjs`'s `art` shape (or a boss point, for a knight). This round, the seven ultimates. Eight calls, $0.1746 (`gpt-image-2.5-sunburst`, low, 1536x1024, each sheet drawn once); the ledger then stood at 3,851 calls and $71.926 of $75. Prompts `prompts/guides/guide-field-<sheet>.txt`, the ids left to right in `.ids` beside each.
