@@ -116,7 +116,8 @@ export function phaseBosses(slug, step) {
 /** Who stands at one boss point of a step, or null for the plain badge. */
 export function bossAt(point, slug, step) {
   const own = point[2];
-  if (typeof own === "string") return BOSS_ART[own] ? own : null;
+  // (a field picture may stand at a boss point too: Omega-M with his shield, drawn as the boss is)
+  if (typeof own === "string") return artOf(own) ? own : null;
   const ids = phaseBosses(slug, step);
   return ids.length === 1 ? ids[0] : null;
 }
@@ -300,6 +301,10 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
     else if ((s.t === "dot" && (s.r ?? 1.6) <= 4.5) || s.t === "art") { const m = { members: [s] }; marks.push(m); markOf.set(s, m); }
   }
   const rimmed = darkFloor(scene, defaults) ? 1 : 0;
+  const artAt = (s, sp, [dx, dy] = [0, 0]) => [
+    Math.round(Math.min(Math.max(X(s.at[0]) + dx - sp.w / 2, 2), W - sp.w - 2)),
+    Math.round(Math.min(Math.max(Y(s.at[1]) + dy - sp.h / 2, 2), H - sp.h - 2)),
+  ];
   const artStill = (s) => {
     const sp = stills.get(`${s.id}@${artSide(s)}@${rimmed}`);
     if (!sp) throw new Error(`art ${s.id} not prepared: call prepareBosses(fight) first`);
@@ -312,7 +317,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       const r = (s.rot ?? 0) % 90 ? Math.hypot(S(s.w), S(s.h)) / 2 : null, hw = r ?? S(s.w) / 2, hh = r ?? S(s.h) / 2;
       return [X(s.at[0]) + dx - hw, Y(s.at[1]) + dy - hh, X(s.at[0]) + dx + hw, Y(s.at[1]) + dy + hh];
     }
-    if (s.t === "art") { const sp = artStill(s); return [X(s.at[0]) + dx - sp.w / 2, Y(s.at[1]) + dy - sp.h / 2, X(s.at[0]) + dx + sp.w / 2, Y(s.at[1]) + dy + sp.h / 2]; }
+    if (s.t === "art") { const sp = artStill(s), [x, y] = artAt(s, sp, [dx, dy]); return [x, y, x + sp.w, y + sp.h]; }
     if (s.t === "dot" || s.t === "circle" || s.t === "ring") { const r = S(s.r ?? 1.6); return [X(s.at[0]) + dx - r, Y(s.at[1]) + dy - r, X(s.at[0]) + dx + r, Y(s.at[1]) + dy + r]; }
     if (s.t === "line" || s.t === "arrow") {
       const w = S(s.wd ?? 0.7) * 3;
@@ -465,7 +470,7 @@ export function sceneSvg(scene, defaults = {}, at = {}) {
       out.push(`<text x="${tx}" y="${ty}" font-family="Arial, Leelawadee UI, sans-serif" font-weight="700" font-size="${size}" fill="${c === COLOR.orange ? "#fff" : c}" text-anchor="middle" dominant-baseline="middle" stroke="#000" stroke-opacity="0.6" stroke-width="${size * 0.12}" paint-order="stroke">${esc(s.s)}</text>`);
     } else if (s.t === "art") {
       const sp = artStill(s);
-      const x = Math.round(X(s.at[0]) - sp.w / 2), y = Math.round(Y(s.at[1]) - sp.h / 2);
+      const [x, y] = artAt(s, sp);
       const fade = s.o == null ? "" : ` opacity="${s.o}"`;
       if (s.shadow !== 0) out.push(`<ellipse cx="${x + sp.w / 2}" cy="${y + sp.h - sp.h * 0.04}" rx="${sp.w * 0.4}" ry="${Math.max(3, sp.h * 0.06)}" fill="#000" fill-opacity="${+(0.32 * (s.o ?? 1)).toFixed(3)}"/>`);
       const turn = s.flip ? ` transform="matrix(-1 0 0 1 ${2 * x + sp.w} 0)"` : "";
