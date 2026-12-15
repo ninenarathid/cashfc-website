@@ -26,6 +26,8 @@ const ONLY = arg("--only") ? new Set(arg("--only").split(",")) : null;
 // The sheet's grid is looked for in this range (the boss sheets came out at 3.5–4.8); GRID=<sheet>:<lo>-<hi>,… by hand.
 const DEFAULT_RANGE = [3.5, 4.8];
 const byHand = Object.fromEntries(String(process.env.GRID ?? "").split(",").filter(Boolean).map((p) => { const [id, r] = p.split(":"); return [id, r.split("-").map(Number)]; }));
+// Colours a sheet is snapped to (48; PAL=<sheet>:<n>,… by hand): at 48 the Jagd Doll's small red lens went brown.
+const palHand = { "uwu-tea": 96, ...Object.fromEntries(String(process.env.PAL ?? "").split(",").filter(Boolean).map((p) => { const [id, n] = p.split(":"); return [id, Number(n)]; })) };
 
 const dir = path.join(TREE, "scripts", "guides", "field");
 fs.mkdirSync(dir, { recursive: true });
@@ -43,14 +45,15 @@ for (const file of fs.readdirSync(OUT).filter((n) => /^guide-field-[a-z0-9-]+\.p
     const raw = await L.loadRaw(path.join(OUT, file));
     const grid = L.detectGrid(raw, null, byHand[name] ?? DEFAULT_RANGE);
     const g = L.cellsOf(raw, grid);
-    L.snap(g, L.paletteOf([g], 48));
+    L.snap(g, L.paletteOf([g], palHand[name] ?? 48));
     const spans = L.spansOf(g, ids.length);
     if (spans.length !== ids.length) throw new Error(`${spans.length} things, not ${ids.length} (spans ${JSON.stringify(spans)})`);
     const figs = L.figures(g, spans);
     figs.forEach((set, k) => {
       const id = ids[k];
       if (ONLY && !ONLY.has(id)) return;
-      dropSpecks(g, set, id);
+      // a field picture is one body: anything apart from it goes, up to 150 cells (the Liquid Hand's droplet was 60+)
+      dropSpecks(g, set, id, 150);
       closeSmallHoles(g, set);
       const f = L.crop(g, set);
       looks.push({ id, f });
@@ -85,7 +88,7 @@ if (LOOK && looks.length) {
   const rows = Math.ceil(tiles.length / cols), comp = [];
   tiles.forEach((t, k) => {
     const x = (k % cols) * cw * 2 + gap, y = Math.floor(k / cols) * ch + gap;
-    comp.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw * 2 - gap}" height="${ch - gap}"><rect width="${cw - gap / 2}" height="100%" fill="#2b3a52"/><rect x="${cw - gap / 2}" width="${cw - gap / 2}" height="100%" fill="#c9ccd2"/><text x="4" y="16" font-size="14" font-family="Arial" fill="#fff">${id}</text></svg>`), left: x, top: y });
+    comp.push({ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${cw * 2 - gap}" height="${ch - gap}"><rect width="${cw - gap / 2}" height="100%" fill="#2b3a52"/><rect x="${cw - gap / 2}" width="${cw - gap / 2}" height="100%" fill="#c9ccd2"/><text x="4" y="16" font-size="14" font-family="Arial" fill="#fff">${t.id}</text></svg>`), left: x, top: y });
     comp.push({ input: t.big, left: x + Math.round((cw - gap / 2 - t.w) / 2), top: y + 22 }, { input: t.big, left: x + cw - gap / 2 + Math.round((cw - gap / 2 - t.w) / 2), top: y + 22 });
   });
   await L.sharp({ create: { width: cols * cw * 2 + gap, height: rows * ch + gap, channels: 4, background: "#111" } }).composite(comp).png().toFile(LOOK);

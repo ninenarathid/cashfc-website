@@ -1,0 +1,12 @@
+The first attached picture is only the reference for the pixel art style and the thick dark outline of a cozy 2D town game. Draw a new sprite sheet of 6 separate things from Final Fantasy XIV's Futures Rewritten ultimate raid, in the same pixel art style, each seen from the front three-quarters and a little from above, as it stands or floats in the arena; they are shown small on a top-down strat map of the fight, beside the party's role icons:
+
+1) the blue mirror: a tall standing mirror with an ornate silver frame and pale icy blue glass.
+2) a red mirror: the same tall mirror with a dark red frame and glowing red glass.
+3) a Crystal of Light: a tall pointed white crystal glowing pale gold-white.
+4) a Crystal of Darkness: a tall pointed black crystal with deep purple facets.
+5) an hourglass: a large floating hourglass in an ornate gold frame with glowing pale sand.
+6) a Light Rampant orb: a glowing white sphere of holy light with a pale yellow edge.
+
+Each thing is drawn on its own 32 by 32 pixel grid, using one shared square-pixel scale and grid alignment across the whole sheet, scaled up big so every pixel is a large crisp square, simple and bold so it reads clearly when shown small, with a thick dark outline and two or three tones per colour. Light comes from the upper left. A thing that glows in the game is drawn with its bright light colours and a one-pixel light edge inside its outline, never a soft halo around it. Every part of each thing fits completely inside its own grid. 6 things in one row across the canvas, in the order listed, evenly spaced with wide empty gaps between them, not touching, not overlapping.
+
+Crisp pixel art with hard square pixel edges, no anti-aliasing, no blur, no gradients, no glow. Transparent background, no frames or boxes around the things, no shadows, no text, no letters, no numbers.

@@ -1,0 +1,12 @@
+The first attached picture is only the reference for the pixel art style and the thick dark outline of a cozy 2D town game. Draw a new sprite sheet of 6 separate things from Final Fantasy XIV's Weapon's Refrain and Epic of Alexander ultimate raids, in the same pixel art style, each seen from the front three-quarters and a little from above, as it stands or floats in the arena; they are shown small on a top-down strat map of the fight, beside the party's role icons:
+
+1) a Granite Gaol: a lumpy pillar of grey-brown granite rock big enough to trap a person, cracked.
+2) an Aetheric Boom orb: a glowing purple sphere of aether with a pale violet core.
+3) the Liquid Hand: a giant hand of shining silver liquid metal, an open palm with spread fingers, rising out of a small silver puddle.
+4) a Jagd Doll: a small mechanical humanoid of Alexander, brass and dark steel, a round head with a glowing red lens and thin limbs.
+5) an Embolus: a floating glossy pale blue sphere of liquid with a white highlight.
+6) the True Heart: a small golden mechanical heart with gears and a glowing core, floating.
+
+Each thing is drawn on its own 32 by 32 pixel grid, using one shared square-pixel scale and grid alignment across the whole sheet, scaled up big so every pixel is a large crisp square, simple and bold so it reads clearly when shown small, with a thick dark outline and two or three tones per colour. Light comes from the upper left. A thing that glows in the game is drawn with its bright light colours and a one-pixel light edge inside its outline, never a soft halo around it. Every part of each thing fits completely inside its own grid. 6 things in one row across the canvas, in the order listed, evenly spaced with wide empty gaps between them, not touching, not overlapping.
+
+Crisp pixel art with hard square pixel edges, no anti-aliasing, no blur, no gradients, no glow. Transparent background, no frames or boxes around the things, no shadows, no text, no letters, no numbers.

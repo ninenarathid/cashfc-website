@@ -1,0 +1,12 @@
+The first attached picture is only the reference for the pixel art style and the thick dark outline of a cozy 2D town game. The second attached picture shows only item 5, an Infernal Nail, in the game: copy its shape and colours as faithfully as the pixel grid allows, and take nothing else from it (no background, no names, no interface). Draw a new sprite sheet of 6 separate things from Final Fantasy XIV's Unending Coil of Bahamut and Weapon's Refrain ultimate raids, in the same pixel art style, each seen from the front three-quarters and a little from above, as it stands or floats in the arena; they are shown small on a top-down strat map of the fight, beside the party's role icons:
+
+1) one of Nael's dragons: a small dark grey wyvern with leathery wings spread, a horned head and a long tail, flying, seen a little from above.
+2) a Satin Plume: a small soft pale pink feather, glowing faintly, floating upright.
+3) a Spiny Plume: a larger teal-green feather whose barbs stick out as jagged spikes, floating upright.
+4) a Razor Plume: a slim pale green feather glowing softly, curved like a blade, floating upright.
+5) an Infernal Nail, as in the second attached picture: a very tall thin golden spike of molten metal, orange flames licking up its lower half and jagged hooked golden blades projecting from its lower-middle shaft above a narrow rooted base, standing point up out of the floor.
+6) a Bomb Boulder: a round brown rock with a grumpy stony face, its cracks glowing orange as if about to explode.
+
+Each thing is drawn on its own 32 by 32 pixel grid, using one shared square-pixel scale and grid alignment across the whole sheet, scaled at approximately four canvas pixels per art pixel, so each grid is approximately 128 by 128 canvas pixels; keep this pixel scale even when it leaves generous empty canvas around the row, simple and bold so it reads clearly when shown small, with a thick dark outline and two or three tones per colour. Light comes from the upper left. A thing that glows in the game is drawn with its bright light colours and a one-pixel light edge inside its outline, never a soft halo around it. Every part of each thing fits completely inside its own grid. 6 things in one row across the canvas, in the order listed, evenly spaced with wide empty gaps between them, not touching, not overlapping.
+
+Crisp pixel art with hard square pixel edges, no anti-aliasing, no blur, no gradients, no glow. Transparent background, no frames or boxes around the things, no shadows, no text, no letters, no numbers.

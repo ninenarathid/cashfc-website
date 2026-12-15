@@ -1,1 +1,218 @@
-{}
+{
+  "dmu-black-hole": {
+    "src": "scripts/guides/field/dmu-black-hole-4215f1d9e2.png",
+    "w": 79,
+    "h": 80,
+    "frames": 1
+  },
+  "dmu-crystal-fire": {
+    "src": "scripts/guides/field/dmu-crystal-fire-123d4a9829.png",
+    "w": 50,
+    "h": 91,
+    "frames": 1
+  },
+  "dmu-crystal-water": {
+    "src": "scripts/guides/field/dmu-crystal-water-1214211a36.png",
+    "w": 50,
+    "h": 91,
+    "frames": 1
+  },
+  "dmu-crystal-wind": {
+    "src": "scripts/guides/field/dmu-crystal-wind-f87e64f964.png",
+    "w": 50,
+    "h": 91,
+    "frames": 1
+  },
+  "dmu-statue": {
+    "src": "scripts/guides/field/dmu-statue-74ce3a304d.png",
+    "w": 74,
+    "h": 146,
+    "frames": 1
+  },
+  "dsr-dragon-eye": {
+    "src": "scripts/guides/field/dsr-dragon-eye-dcb2f75092.png",
+    "w": 71,
+    "h": 85,
+    "frames": 1
+  },
+  "dsr-flare-nova": {
+    "src": "scripts/guides/field/dsr-flare-nova-6e18985251.png",
+    "w": 76,
+    "h": 83,
+    "frames": 1
+  },
+  "dsr-flare-star": {
+    "src": "scripts/guides/field/dsr-flare-star-dd3d6b4c79.png",
+    "w": 50,
+    "h": 52,
+    "frames": 1
+  },
+  "dsr-knight": {
+    "src": "scripts/guides/field/dsr-knight-bcb5a8ede0.png",
+    "w": 88,
+    "h": 214,
+    "frames": 1
+  },
+  "dsr-left-eye": {
+    "src": "scripts/guides/field/dsr-left-eye-0c44a15a73.png",
+    "w": 70,
+    "h": 80,
+    "frames": 1
+  },
+  "dsr-right-eye": {
+    "src": "scripts/guides/field/dsr-right-eye-e9ad0f6411.png",
+    "w": 68,
+    "h": 79,
+    "frames": 1
+  },
+  "fru-crystal-dark": {
+    "src": "scripts/guides/field/fru-crystal-dark-0f86a2d7ae.png",
+    "w": 51,
+    "h": 93,
+    "frames": 1
+  },
+  "fru-crystal-light": {
+    "src": "scripts/guides/field/fru-crystal-light-51c6cefd8b.png",
+    "w": 50,
+    "h": 93,
+    "frames": 1
+  },
+  "fru-hourglass": {
+    "src": "scripts/guides/field/fru-hourglass-b1c749d895.png",
+    "w": 50,
+    "h": 109,
+    "frames": 1
+  },
+  "fru-light-orb": {
+    "src": "scripts/guides/field/fru-light-orb-0c21f1a4d0.png",
+    "w": 47,
+    "h": 49,
+    "frames": 1
+  },
+  "fru-mirror-blue": {
+    "src": "scripts/guides/field/fru-mirror-blue-72408ab39f.png",
+    "w": 49,
+    "h": 97,
+    "frames": 1
+  },
+  "fru-mirror-red": {
+    "src": "scripts/guides/field/fru-mirror-red-29c3ab8d4e.png",
+    "w": 49,
+    "h": 97,
+    "frames": 1
+  },
+  "ser-guerrique": {
+    "src": "scripts/guides/field/ser-guerrique-0ebc307807.png",
+    "w": 120,
+    "h": 170,
+    "frames": 1
+  },
+  "ser-zephirin": {
+    "src": "scripts/guides/field/ser-zephirin-6f57b7d91c.png",
+    "w": 79,
+    "h": 162,
+    "frames": 1
+  },
+  "tea-embolus": {
+    "src": "scripts/guides/field/tea-embolus-180a8a2b54.png",
+    "w": 47,
+    "h": 47,
+    "frames": 1
+  },
+  "tea-jagd-doll": {
+    "src": "scripts/guides/field/tea-jagd-doll-446dc2a1b6.png",
+    "w": 48,
+    "h": 70,
+    "frames": 1
+  },
+  "tea-liquid-hand": {
+    "src": "scripts/guides/field/tea-liquid-hand-c8ea05cd23.png",
+    "w": 57,
+    "h": 73,
+    "frames": 1
+  },
+  "tea-true-heart": {
+    "src": "scripts/guides/field/tea-true-heart-347d99dc72.png",
+    "w": 51,
+    "h": 61,
+    "frames": 1
+  },
+  "top-comet": {
+    "src": "scripts/guides/field/top-comet-b120e3d000.png",
+    "w": 64,
+    "h": 74,
+    "frames": 1
+  },
+  "top-cosmo-meteor": {
+    "src": "scripts/guides/field/top-cosmo-meteor-ea6193f4e9.png",
+    "w": 69,
+    "h": 72,
+    "frames": 1
+  },
+  "top-rocket-punch-blue": {
+    "src": "scripts/guides/field/top-rocket-punch-blue-6093eeb3af.png",
+    "w": 87,
+    "h": 67,
+    "frames": 1
+  },
+  "top-rocket-punch-yellow": {
+    "src": "scripts/guides/field/top-rocket-punch-yellow-6c74859cbd.png",
+    "w": 87,
+    "h": 67,
+    "frames": 1
+  },
+  "ucob-dragon": {
+    "src": "scripts/guides/field/ucob-dragon-1fe4ea5faa.png",
+    "w": 72,
+    "h": 74,
+    "frames": 1
+  },
+  "uwu-aetheric-orb": {
+    "src": "scripts/guides/field/uwu-aetheric-orb-d71985d0a2.png",
+    "w": 44,
+    "h": 45,
+    "frames": 1
+  },
+  "uwu-bomb-boulder": {
+    "src": "scripts/guides/field/uwu-bomb-boulder-ff283b995c.png",
+    "w": 51,
+    "h": 55,
+    "frames": 1
+  },
+  "uwu-granite-gaol": {
+    "src": "scripts/guides/field/uwu-granite-gaol-ccfd4780d2.png",
+    "w": 45,
+    "h": 68,
+    "frames": 1
+  },
+  "uwu-infernal-nail": {
+    "src": "scripts/guides/field/uwu-infernal-nail-6b8dda98b6.png",
+    "w": 37,
+    "h": 120,
+    "frames": 1
+  },
+  "uwu-razor-plume": {
+    "src": "scripts/guides/field/uwu-razor-plume-1a5300014f.png",
+    "w": 24,
+    "h": 61,
+    "frames": 1
+  },
+  "uwu-satin-plume": {
+    "src": "scripts/guides/field/uwu-satin-plume-b0bed78475.png",
+    "w": 23,
+    "h": 57,
+    "frames": 1
+  },
+  "uwu-spiny-plume": {
+    "src": "scripts/guides/field/uwu-spiny-plume-1ae24874f0.png",
+    "w": 35,
+    "h": 68,
+    "frames": 1
+  },
+  "vedrfolnir": {
+    "src": "scripts/guides/field/vedrfolnir-33e5a6ac84.png",
+    "w": 370,
+    "h": 192,
+    "frames": 1
+  }
+}
