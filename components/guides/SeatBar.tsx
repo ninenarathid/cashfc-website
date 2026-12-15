@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
-import { SEATS, isSeat, seatColor, seatIcon, type Seat } from "@/lib/guides";
+import { SEATS, isParty, isSeat, seatColor, seatIcon, type Party, type Seat } from "@/lib/guides";
 
 const KEY = "cashfc_guide_slot";
+const PARTY_KEY = "cashfc_guide_party";
 
 /**
  * Which seat this reader plays, remembered per browser.
@@ -27,6 +28,25 @@ export function useSeat(): [Seat, (s: Seat) => void] {
   return [seat, setSeat];
 }
 
+/** An alliance raid's party choice, handed down to wherever the seat is picked. */
+export interface PartyPick { party: Party; parties: readonly Party[]; onParty: (p: Party) => void }
+
+/** Which party of an alliance raid this reader plays in, remembered per browser. A until they say otherwise. */
+export function useParty(): [Party, (p: Party) => void] {
+  const [party, setPartyState] = useState<Party>("A");
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(PARTY_KEY);
+      if (isParty(saved)) setPartyState(saved);
+    } catch { /* private window; A it is */ }
+  }, []);
+  const setParty = (p: Party) => {
+    setPartyState(p);
+    try { window.localStorage.setItem(PARTY_KEY, p); } catch { /* ignore */ }
+  };
+  return [party, setParty];
+}
+
 /**
  * The seats, under the guide's opening lines: eight, or the four of a
  * criterion dungeon's party.
@@ -37,10 +57,18 @@ export function useSeat(): [Seat, (s: Seat) => void] {
  * (GuideTimeline, 2026-12-14), so this one stays where it is.
  */
 export default function SeatBar(
-  { seat, seats = SEATS, onSeat }: { seat: Seat; seats?: readonly Seat[]; onSeat: (s: Seat) => void },
+  { seat, seats = SEATS, onSeat, party, parties, onParty }:
+  {
+    seat: Seat; seats?: readonly Seat[]; onSeat: (s: Seat) => void;
+    /** An alliance raid's three parties, picked above the seats. */
+    party?: Party; parties?: readonly Party[] | null; onParty?: (p: Party) => void;
+  },
 ) {
   return (
     <div className="-mx-4 border-y border-line bg-bg/60 px-2 py-2 sm:mx-0 sm:rounded-xl sm:border sm:px-3">
+      {parties && party && onParty && (
+        <PartyRow party={party} parties={parties} onParty={onParty} className="mx-auto mb-1.5 max-w-xl sm:mb-2" />
+      )}
       <SeatGrid seat={seat} seats={seats} onSeat={onSeat}
                 className={seats.length === 4 ? "mx-auto max-w-sm" : "mx-auto max-w-xl"} />
     </div>
@@ -68,6 +96,32 @@ export function SeatGrid(
             <img src={seatIcon(s)} alt="" width={20} height={20} decoding="async"
                  className={`size-5 rounded-[5px] ${on ? "" : "opacity-70 grayscale-[35%]"}`} />
             <span className="font-data text-label font-semibold leading-none">{s}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+/**
+ * An alliance raid's three parties as one choice, above the seats: which
+ * party's spot each picture lights. Three across, as tall as a seat.
+ */
+export function PartyRow(
+  { party, parties, onParty, className = "" }:
+  { party: Party; parties: readonly Party[]; onParty: (p: Party) => void; className?: string },
+) {
+  const { t } = useLang();
+  return (
+    <div role="radiogroup" aria-label={t("guide.party")} className={`grid grid-cols-3 gap-1 ${className}`}>
+      {parties.map((p) => {
+        const on = p === party;
+        return (
+          <button key={p} type="button" role="radio" aria-checked={on}
+                  onClick={() => onParty(p)}
+                  className={`flex min-h-11 items-center justify-center gap-1.5 rounded-lg border transition-colors ${on ? "border-accent bg-accent/20 text-ink shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-line bg-surface text-muted hover:border-line-strong hover:text-ink"}`}>
+            <span className="text-ui">{t("guide.partyWord")}</span>
+            <span className="font-data text-title font-bold leading-none">{p}</span>
           </button>
         );
       })}

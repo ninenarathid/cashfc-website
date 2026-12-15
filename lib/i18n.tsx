@@ -64,6 +64,8 @@ const DICT = {
   "guide.draftTitle": { en: "Draft — only admins can see this guide", th: "ร่าง — ตอนนี้เห็นแค่แอดมิน" },
   "guide.source": { en: "Strategy from {name}", th: "อ้างอิงแผนจาก {name}" },
   "guide.seat": { en: "Your role", th: "ตำแหน่งของคุณ" },
+  "guide.party": { en: "Your party", th: "ปาร์ตี้ของคุณ" },
+  "guide.partyWord": { en: "Party", th: "ปาร์ตี้" },
   "guide.showAll": { en: "Whole picture", th: "ดูทั้งภาพ" },
   "guide.showMine": { en: "My spot", th: "จุดของฉัน" },
   "guide.enlarge": { en: "View large", th: "ดูภาพใหญ่" },

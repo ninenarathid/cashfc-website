@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import { useLang } from "@/lib/i18n";
 import { Popover } from "@/components/ui/Popover";
 import BossSprite from "@/components/guides/BossSprite";
-import { SeatGrid } from "@/components/guides/SeatBar";
+import { PartyRow, SeatGrid, type PartyPick } from "@/components/guides/SeatBar";
 import { bossesOf } from "@/lib/guides/bosses";
 import { partHref, phaseLabel, type NavPhase } from "@/lib/guides/navigation";
 import { inLang, seatColor, seatIcon, type Seat } from "@/lib/guides";
@@ -62,10 +62,12 @@ const inPlace = (e: MouseEvent) => !(e.metaKey || e.ctrlKey || e.shiftKey || e.a
  * `part` is the phase shown, -1 the overview.
  */
 export default function GuideTimeline(
-  { nav, part, onPart, slug, seat, seats, onSeat }:
+  { nav, part, onPart, slug, seat, seats, onSeat, pick = null }:
   {
     nav: NavPhase[]; part: number; onPart: (part: number) => void;
     slug: string; seat: Seat; seats: readonly Seat[]; onSeat: (s: Seat) => void;
+    /** An alliance raid's party, picked with the seat. */
+    pick?: PartyPick | null;
   },
 ) {
   const { t } = useLang();
@@ -189,13 +191,13 @@ export default function GuideTimeline(
                       className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left">
                 <Here phase={phase} mech={mech} slug={slug} />
               </button>
-              <SeatButton seat={seat} seats={seats} onSeat={onSeat} slim />
+              <SeatButton seat={seat} seats={seats} onSeat={onSeat} pick={pick} slim />
             </div>
           ) : (
             <div className="flex items-center gap-2 px-2.5 pb-2 pt-3">
               <Track phase={phase} mech={mech} onJump={jump} live slug={slug}
                      label={(lab) => <PartMenu nav={nav} part={part} slug={slug} onPart={onPart}>{lab}</PartMenu>} />
-              <SeatButton seat={seat} seats={seats} onSeat={onSeat} />
+              <SeatButton seat={seat} seats={seats} onSeat={onSeat} pick={pick} />
             </div>
           )}
         </nav>,
@@ -376,8 +378,8 @@ function Here({ phase, mech, slug }: { phase: NavPhase; mech: number | null; slu
 
 /** The reader's seat, one press from anywhere in the guide; the eight to choose from open above it. */
 function SeatButton(
-  { seat, seats, onSeat, slim = false }:
-  { seat: Seat; seats: readonly Seat[]; onSeat: (s: Seat) => void; slim?: boolean },
+  { seat, seats, onSeat, pick, slim = false }:
+  { seat: Seat; seats: readonly Seat[]; onSeat: (s: Seat) => void; pick: PartyPick | null; slim?: boolean },
 ) {
   const { t } = useLang();
   const [open, setOpen] = useState(false);
@@ -386,19 +388,21 @@ function SeatButton(
     <>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={seatIcon(seat)} alt="" width={20} height={20} className="size-5 rounded-[5px]" />
-      <span className="font-data text-label font-bold leading-none">{seat}</span>
+      <span className="font-data text-label font-bold leading-none">{pick ? `${pick.party}·${seat}` : seat}</span>
     </>
   );
   return (
     <Popover open={open} onOpenChange={setOpen} side="top" align="end"
              trigger={
-               <button type="button" aria-label={t("guide.tl.seat", { seat })}
+               <button type="button" aria-label={t("guide.tl.seat", { seat: pick ? `${pick.party}·${seat}` : seat })}
                        className={`flex flex-none items-center justify-center rounded-xl border text-ink transition-colors ${slim ? "min-h-11 gap-1.5 px-2.5" : "size-12 flex-col gap-0.5"}`}
                        style={{ borderColor: c, backgroundColor: `${c}2e` }}>
                  {face}
                </button>
              }>
       <div className="mb-2 px-0.5 text-ui text-muted">{t("guide.tl.seatAs")}</div>
+      {/* The party first, and the chooser stays open for the seat. */}
+      {pick && <PartyRow party={pick.party} parties={pick.parties} onParty={pick.onParty} className="mb-1.5" />}
       <SeatGrid seat={seat} seats={seats} onSeat={(s) => { onSeat(s); setOpen(false); }} cols={4} />
     </Popover>
   );

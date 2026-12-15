@@ -41,6 +41,21 @@ export const seatsFor = (contentKey: string | null | undefined): readonly Seat[]
 export const seatAmong = (seat: Seat, seats: readonly Seat[]): Seat =>
   seats.includes(seat) ? seat : LIGHT_OF[seat];
 
+/** The three parties of an alliance raid, as its guides name them. */
+export const PARTIES = ["A", "B", "C"] as const;
+export type Party = (typeof PARTIES)[number];
+
+export const isParty = (p: unknown): p is Party =>
+  typeof p === "string" && (PARTIES as readonly string[]).includes(p);
+
+/**
+ * The parties a guide is read by: a chaotic alliance raid is twenty-four, so
+ * its reader picks a party as well as a seat (the owner, 2026-12-15: "ช่วยทำ
+ * ให้เลือกดูได้ด้วยว่า เล่นตำแหน่งไหนใน party ไหน"). None for everything else.
+ */
+export const partiesFor = (contentKey: string | null | undefined): readonly Party[] | null =>
+  contentKey?.startsWith("cha:") ? PARTIES : null;
+
 /** Which role a seat is, for its colour. D3 the physical ranged, D4 the caster. */
 export const SEAT_ROLE: Record<Seat, "tank" | "healer" | "dps"> = {
   MT: "tank", ST: "tank", H1: "healer", H2: "healer",
@@ -447,6 +462,39 @@ export function withSeat(spots: Spots, seat: Seat, next: SeatSpot): Spots {
   const sayEn = next.say_en?.trim() ? next.say_en : undefined;
   if (!at && !say && !sayEn) delete out[seat];
   else out[seat] = { ...(at ? { at } : {}), ...(say ? { say } : {}), ...(sayEn ? { say_en: sayEn } : {}) };
+  return out;
+}
+
+/**
+ * One seat's spot as one party reads it. A twenty-four's guide gives a seat
+ * its parties' points in order, A then B then C, so a seat with three points
+ * stands at its own party's, and one point is everybody's. A line written
+ * "B: …" belongs to party B alone and is shown without its letter; a line
+ * with no letter is everybody's.
+ */
+export function spotForParty(spot: SeatSpot, party: Party): SeatSpot {
+  const k = PARTIES.indexOf(party);
+  const at = spot.at?.length === PARTIES.length ? [spot.at[k]] : spot.at;
+  const own = (s: string | undefined) => {
+    if (!s) return undefined;
+    const kept = s.split("\n").flatMap((line) => {
+      const m = /^\s*([ABC])\s*[:：]\s*/.exec(line);
+      if (!m) return [line];
+      return m[1] === party ? [line.slice(m[0].length)] : [];
+    }).join("\n").trim();
+    return kept || undefined;
+  };
+  const say = own(spot.say), sayEn = own(spot.say_en);
+  return { ...(at?.length ? { at } : {}), ...(say ? { say } : {}), ...(sayEn ? { say_en: sayEn } : {}) };
+}
+
+/** Every seat's spot as one party reads it (see spotForParty). */
+export function spotsForParty(spots: Spots, party: Party): Spots {
+  const out: Spots = {};
+  for (const [seat, spot] of Object.entries(spots) as [Seat, SeatSpot][]) {
+    const mine = spotForParty(spot, party);
+    if (mine.at || mine.say || mine.say_en) out[seat] = mine;
+  }
   return out;
 }
 

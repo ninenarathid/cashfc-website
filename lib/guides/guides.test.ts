@@ -179,3 +179,26 @@ describe("cleanRefs", () => {
     expect(cleanRefs("nope")).toEqual([]);
   });
 });
+
+describe("a twenty-four read by party (2026-12-15)", () => {
+  it("gives the parties only to a chaotic alliance raid", async () => {
+    const { partiesFor } = await import("./index");
+    expect(partiesFor("cha:The Cloud of Darkness (Chaotic)")).toEqual(["A", "B", "C"]);
+    expect(partiesFor("ex:Enuo")).toBeNull();
+    expect(partiesFor("cri:Another Aloalo Island (Savage)")).toBeNull();
+    expect(partiesFor(null)).toBeNull();
+  });
+
+  it("stands a seat with three points at its own party's, and keeps one point for everybody", async () => {
+    const { spotsForParty } = await import("./index");
+    const spots = { MT: { at: [[10, 10], [50, 50], [90, 90]] as [number, number][] }, H1: { at: [[30, 30]] as [number, number][] } };
+    expect(spotsForParty(spots, "B")).toEqual({ MT: { at: [[50, 50]] }, H1: { at: [[30, 30]] } });
+    expect(spotsForParty(spots, "C").MT?.at).toEqual([[90, 90]]);
+  });
+
+  it("keeps a party's own lines without the letter, and everybody's lines", async () => {
+    const { spotsForParty } = await import("./index");
+    const spots = { D1: { say: "ทุกคน stack\nA: ไปเหนือ\nB: ไปตะวันตก\nC: ไปตะวันออก", say_en: "A: north\nB: west\nC: east" } };
+    expect(spotsForParty(spots, "B")).toEqual({ D1: { say: "ทุกคน stack\nไปตะวันตก", say_en: "west" } });
+  });
+});

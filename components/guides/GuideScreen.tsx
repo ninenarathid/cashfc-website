@@ -9,7 +9,7 @@ import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 import Skeleton from "@/components/ui/Skeleton";
 import FocusPicture from "@/components/guides/FocusPicture";
-import SeatBar, { useSeat } from "@/components/guides/SeatBar";
+import SeatBar, { useParty, useSeat } from "@/components/guides/SeatBar";
 import PartyIcon from "@/components/party/PartyIcon";
 import ImageLightbox from "@/components/ui/ImageLightbox";
 import Tabs from "@/components/ui/Tabs";
@@ -26,7 +26,7 @@ import type { PersonOption } from "@/lib/people";
 import { bossesOf } from "@/lib/guides/bosses";
 import { guideNav, idFromHash, partHref, partOf, placeOf, type NavPhase } from "@/lib/guides/navigation";
 import {
-  GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, stepsUnder, videosOf,
+  GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partiesFor, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, spotsForParty, stepsUnder, videosOf,
   type Block, type DutyOption, type GuideRow, type RewardRow, type Seat, type StepRow,
 } from "@/lib/guides";
 
@@ -56,6 +56,7 @@ export default function GuideScreen(
   const { t, lang } = useLang();
   const { isAdmin, realAdmin, ready } = useAdmin();
   const [mySeat, setSeat] = useSeat();
+  const [party, setParty] = useParty();
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [editing, setEditing] = useState(false);
 
@@ -181,6 +182,15 @@ export default function GuideScreen(
   // A party of four is read by its own four seats; an H2 reads it as its healer.
   const seats = seatsFor(guide.content_key);
   const seat = seatAmong(mySeat, seats);
+  // A twenty-four is read by party as well as by seat (2026-12-15): every
+  // picture, the cheatsheet and the seat's own lines follow the reader's party.
+  // The editor keeps every party's points.
+  const parties = partiesFor(guide.content_key);
+  const pick = parties ? { party, parties, onParty: setParty } : null;
+  const shown = parties ? steps.map((s) => ({ ...s, spots: spotsForParty(s.spots, party) })) : steps;
+  const sheet = parties
+    ? { ...guide, cheat_panels: guide.cheat_panels.map((p) => (p.spots ? { ...p, spots: spotsForParty(p.spots, party) } : p)) }
+    : guide;
   // Functional, because several steps save themselves at once while editing.
   const setGuide = (g: GuideRow) => setLoad((l) => (l.kind === "ok" ? { ...l, guide: g } : l));
   const setSteps = (fn: (prev: StepRow[]) => StepRow[]) =>
@@ -238,7 +248,7 @@ export default function GuideScreen(
       {/* The guide's pages in one row, and on a phase's page its mechanics in
           a line that docks to the bottom of the screen once scrolled past
           (2026-12-14). */}
-      {!editing && <GuideTimeline nav={nav} part={part} onPart={goPart} slug={guide.slug} seat={seat} seats={seats} onSeat={setSeat} />}
+      {!editing && <GuideTimeline nav={nav} part={part} onPart={goPart} slug={guide.slug} seat={seat} seats={seats} onSeat={setSeat} pick={pick} />}
 
       {!guide.published && (
         <p className="mt-3 rounded-xl border border-chili/50 bg-chili/10 px-3.5 py-2 text-read text-ink/90">
@@ -254,7 +264,7 @@ export default function GuideScreen(
           with a tick on the seats already placed; two seat bars would be one too many. */}
       {!(editing && isAdmin) && (
         <>
-          <div className="mt-4"><SeatBar seat={seat} seats={seats} onSeat={setSeat} /></div>
+          <div className="mt-4"><SeatBar seat={seat} seats={seats} onSeat={setSeat} party={party} parties={parties} onParty={setParty} /></div>
         </>
       )}
 
@@ -266,17 +276,17 @@ export default function GuideScreen(
           {/* The cheatsheet and the macro first (the owner, 2026-11-25: "ควรอยู่
               ด้านบน"): what somebody wants just before a pull. Under the role
               bar, so the cheatsheet is lit for the seat picked there. */}
-          <GuideCheatsheet guide={guide} seat={seat} />
+          <GuideCheatsheet guide={sheet} seat={seat} />
           <GuideMacro guide={guide} />
           {nav.length > 0
             ? <div className="mt-4 flex"><PartLink part={0} nav={nav} slug={guide.slug} onPart={goPart} lead={t("guide.part.start")} /></div>
-            : <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} part={-1} slug={guide.slug} />}
+            : <Steps steps={shown} seat={seat} guideId={guide.id} nav={nav} part={-1} slug={guide.slug} />}
           <GuideRewards rewards={rewards} />
           <GuideTalk guideId={guide.id} people={people} />
         </>
       ) : (
         <>
-          <Steps steps={steps} seat={seat} guideId={guide.id} nav={nav} part={part} slug={guide.slug} />
+          <Steps steps={shown} seat={seat} guideId={guide.id} nav={nav} part={part} slug={guide.slug} />
           {/* Where the phase ends: the docked line goes away from here, and
               leaves the way to the next page uncovered. */}
           <div id="guide-steps-end" aria-hidden />
