@@ -485,6 +485,18 @@
     "h": 56,
     "frames": 1
   },
+  "m7s-abom": {
+    "src": "scripts/guides/field/m7s-abom-e476c6f32c.png",
+    "w": 87,
+    "h": 73,
+    "frames": 1
+  },
+  "m7s-abom-dead": {
+    "src": "scripts/guides/field/m7s-abom-dead-eb9f45a7cc.png",
+    "w": 82,
+    "h": 60,
+    "frames": 1
+  },
   "m9s-bat": {
     "src": "scripts/guides/field/m9s-bat-b59de9aa29.png",
     "w": 82,

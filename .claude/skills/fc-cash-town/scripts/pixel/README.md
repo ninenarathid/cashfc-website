@@ -1553,3 +1553,14 @@ Two calls, $0.0536 together (each drawn once); the ledger then stood at $73.242 
   | Thundercloud | twice the old circle's radius (28), no shadow |
 
   The cacti, quicksand, towers, puddles, wings and markers stay as shapes.
+
+### AAC Cruiserweight M3 (Savage) (2026-12-15)
+
+One call, $0.0236 (drawn once); the ledger then stood at $73.291 of $75. `guide-field-m7s-things` holds the M7S (Brute Abombinator) guide's add, the Blooming Abomination, in two states:
+- `m7s-abom`: alive, a violet flower spotted crimson, ringed by black thorns;
+- `m7s-abom-dead`: wilted grey, for the steps where the dead adds are cover against Quarry Swamp.
+
+- **References**: two of Nukemaru's frames of the adds (`work/ref-guides/game-m7s-abomination.png`). game8 draws the adds as a generic cream icon with pink cones, so its icon was not used; the game's look was drawn instead.
+- **Codex's read** (2026-12-15-14-04-05-art-30844) returned FIX, and its words were taken: the dead flower's upper petals are medium-light grey, so it stays readable on the dark floor.
+- **Cutting**: the sheet came out on an 8-pixel grid: `GRID=m7s-things:7-11` (87x73 and 82x60 cells).
+- **On the maps** the builder draws them itself (`builders/m7s/m7s/tools/scenes.py`, `art()` and `add()`, size 5.5), in steps 13-15 and 58-60. The seeds, tethers, towers and markers stay as shapes.

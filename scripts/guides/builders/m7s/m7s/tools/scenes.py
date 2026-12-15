@@ -15,7 +15,7 @@ and 1-4 in P3, 10 yalms from the middle. P1 has none.
 
 The boss is Brute Abombinator's sprite (boss-phases.json: m7s -> brute-abombinator) where game8 draws him. The things
 to watch that are not the boss are plain shapes for now (to be replaced with pixel pictures): the blooming
-abomination adds (cream dots, dark when dead), the thorn tethers from the walls (green lines), the seed markers on
+abomination adds (pixel art, wilted grey when dead), the thorn tethers from the walls (green lines), the seed markers on
 players (a magenta disc), the Slaminator tower (a red ring), the dropped seeds' bursts (magenta dots) and the lines
 they fire (magenta bands).
 """
@@ -161,12 +161,16 @@ def facing(boss, d, ln=13):
     return [arrow(off(boss, d, 4), off(boss, d, ln), WHITE, 1.0, 0.98)]
 
 
-# ------------------------------------------------------------------ the things to watch (plain shapes for now)
+# ------------------------------------------------------------------ the things to watch
+def art(id_, size, at, **kw):
+    """A field picture (scripts/guides/field): size is its longer side in % of the width, at its centre."""
+    return {"t": "art", "id": id_, "size": size, "at": [R(at[0]), R(at[1])], **kw}
+
+
 def add(c, dead=False):
-    """A blooming abomination (the adds): a cream dot; dark when it is dead (a wall against Quarry Swamp)."""
-    if dead:
-        return [dot(c, 2.3, "#2e2a2c"), ring(c, 2.3, "#c04050", 0.45)]
-    return [dot(c, 2.3, "#f0dcae"), ring(c, 2.3, "#e0559a", 0.45)]
+    """A blooming abomination (the adds), pixel art from the game's look; wilted grey when it is dead (a wall
+    against Quarry Swamp). Field pictures m7s-abom / m7s-abom-dead, sheet guide-field-m7s-things."""
+    return [art("m7s-abom-dead" if dead else "m7s-abom", 5.5, c)]
 
 
 def adds(lst, dead=False):
