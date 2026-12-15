@@ -377,7 +377,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 92,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -392,7 +392,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-15"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -3751,7 +3751,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 100,
+  "level": 94,
   "cc": [
    true,
    true,
@@ -3854,7 +3854,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-14"
+  "chg": "2026-12-15"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -6357,7 +6357,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 92,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -6521,7 +6521,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 94,
-  "level": 99,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6640,7 +6640,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-14"
+  "chg": "2026-12-15"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -6886,7 +6886,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 55,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8393,7 +8393,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 58,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -8604,7 +8604,7 @@
  },
  "34874723": {
   "name": "Allen Fliegen",
-  "parse": 54,
+  "parse": 78,
   "ult": 0,
   "mounts": 73,
   "minions": 149,
@@ -8630,7 +8630,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-12"
+  "chg": "2026-12-15"
  },
  "47525984": {
   "name": "Dasei Mizumoto",
@@ -8685,7 +8685,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 26,
+  "level": 86,
   "cc": [
    false,
    false,
@@ -9148,7 +9148,7 @@
  },
  "60972300": {
   "name": "Mizuki Sekine",
-  "parse": null,
+  "parse": 7,
   "ult": 0,
   "mounts": 14,
   "minions": 48,
@@ -9167,7 +9167,10 @@
   ],
   "tiers": {},
   "jobs": {},
-  "ex": [],
+  "ex": [
+   "Valigarmanda",
+   "Zoraal Ja"
+  ],
   "ults": [],
   "chg": "2026-12-15"
  },
@@ -9202,7 +9205,7 @@
  },
  "61489984": {
   "name": "Poly Umami",
-  "parse": 13,
+  "parse": 58,
   "ult": 0,
   "mounts": 101,
   "minions": 207,
@@ -9237,7 +9240,9 @@
   "jobs": {},
   "ex": [
    "Queen Eternal",
-   "Valigarmanda"
+   "Valigarmanda",
+   "Zelenia",
+   "Zoraal Ja"
   ],
   "ults": [],
   "chg": "2026-12-15"

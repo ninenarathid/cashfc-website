@@ -10470,8 +10470,8 @@
     "cleared": true,
     "job_kills": {
      "Sage": {
-      "kills": 4,
-      "best": 37
+      "kills": 6,
+      "best": 66
      }
     }
    }
@@ -88184,7 +88184,7 @@
   "legacy": []
  },
  "60972300": {
-  "_status": "none",
+  "_status": "ok",
   "current": {
    "zone": "AAC Heavyweight",
    "zone_id": 73,
@@ -88199,7 +88199,30 @@
    ]
   },
   "ultimates": [],
-  "extremes": [],
+  "extremes": [
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1071,
+    "name": "Valigarmanda",
+    "best": 7,
+    "kills": 4,
+    "job": "Gunbreaker",
+    "cleared": true
+   },
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1072,
+    "name": "Zoraal Ja",
+    "best": 4,
+    "kills": 2,
+    "job": "Gunbreaker",
+    "cleared": true
+   }
+  ],
   "legacy": []
  },
  "61748681": {
@@ -98091,7 +98114,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 48,
-    "kills": 15,
+    "kills": 19,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -98256,8 +98279,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 32,
-    "kills": 13,
+    "best": 75,
+    "kills": 17,
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
@@ -98281,9 +98304,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1072,
     "name": "Zoraal Ja",
-    "best": 41,
-    "kills": 2,
-    "job": "Samurai",
+    "best": 78,
+    "kills": 4,
+    "job": "Monk",
     "cleared": true,
     "job_kills": {
      "Samurai": {
@@ -99734,8 +99757,8 @@
     "cleared": true,
     "job_kills": {
      "Machinist": {
-      "kills": 12,
-      "best": 39
+      "kills": 13,
+      "best": 61
      }
     }
    },
@@ -99807,6 +99830,17 @@
   "ultimates": [],
   "extremes": [
    {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1080,
+    "name": "Zelenia",
+    "best": 15,
+    "kills": 2,
+    "job": "Viper",
+    "cleared": true
+   },
+   {
     "zone": "Trials I (Extreme)",
     "zone_id": 58,
     "expansion": "Dawntrail",
@@ -99833,33 +99867,20 @@
     "kills": 1,
     "job": "Viper",
     "cleared": true
-   }
-  ],
-  "legacy": [],
-  "progress": [
-   {
-    "encounter_id": 1074,
-    "name": "The Weapon's Refrain",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 47.64,
-    "phase": 5,
-    "pulls": 15,
-    "last": "2026-12-02",
-    "last_ts": 1796239840
    },
    {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 30.53,
-    "phase": 0,
-    "pulls": 11,
-    "last": "2026-12-05",
-    "last_ts": 1796482943
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1072,
+    "name": "Zoraal Ja",
+    "best": 58,
+    "kills": 2,
+    "job": "WhiteMage",
+    "cleared": true
    }
-  ]
+  ],
+  "legacy": []
  },
  "50581858": {
   "current": {
@@ -104552,31 +104573,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1074,
-    "name": "The Weapon's Refrain",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 47.64,
-    "phase": 5,
-    "pulls": 15,
-    "last": "2026-12-02",
-    "last_ts": 1796239840
-   },
-   {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 30.53,
-    "phase": 0,
-    "pulls": 11,
-    "last": "2026-12-05",
-    "last_ts": 1796482943
-   }
-  ]
+  "_status": "ok"
  },
  "45724865": {
   "current": {

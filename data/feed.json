@@ -2,6 +2,62 @@
  "events": [
   {
    "date": "2026-12-15",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "parse_up",
+   "id": 34874723,
+   "name": "Allen Fliegen",
+   "text": "set a new best parse: 78 on Zoraal Ja as Monk"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "parse_up",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "set a new best parse: 7 on Valigarmanda as Gunbreaker"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "ex_clear",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "cleared Valigarmanda (Extreme)"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "ex_clear",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "cleared Zoraal Ja (Extreme)"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "parse_up",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "set a new best parse: 58 on Zoraal Ja as Whit\u0001 \u0002age"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "ex_clear",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "cleared Zelenia (Extreme)"
+  },
+  {
+   "date": "2026-12-15",
+   "type": "ex_clear",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "cleared Zoraal Ja (Extreme)"
+  },
+  {
+   "date": "2026-12-15",
    "type": "rare_up",
    "id": 38152072,
    "name": "Parker Thonhart",
@@ -1343,62 +1399,6 @@
    "id": 61489984,
    "name": "Poly Umami",
    "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 49929911,
-   "name": "Sun Prism",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 61014734,
-   "name": "Hanna Doss",
-   "text": "reached level 100 on Ninja!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "new_member",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "joined the FC — welcome!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 60429500,
-   "name": "Janna Minerva",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "rare_up",
-   "id": 29152036,
-   "name": "Fluffy Tinytail",
-   "text": "earned Phantom of the Umbra: Flat Brush Umbrae"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 28579232,
-   "name": "Dessiny Valkyrie",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-28",
-   "type": "level_100",
-   "id": 50821570,
-   "name": "Haruki Mizumoto",
-   "text": "reached level 100 on Monk!"
   }
  ]
 }
