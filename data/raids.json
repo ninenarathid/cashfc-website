@@ -34310,7 +34310,7 @@
     "state": "learning",
     "pct": 1.89,
     "phase": 0,
-    "pulls": 13,
+    "pulls": 6,
     "last": "2026-12-09",
     "last_ts": 1796828957
    }
@@ -88217,7 +88217,13 @@
     "best": 7,
     "kills": 4,
     "job": "Gunbreaker",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Gunbreaker": {
+      "kills": 7,
+      "best": 7
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -88228,7 +88234,13 @@
     "best": 4,
     "kills": 2,
     "job": "Gunbreaker",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Gunbreaker": {
+      "kills": 2,
+      "best": 4
+     }
+    }
    }
   ],
   "legacy": []
@@ -98135,8 +98147,12 @@
       "best": 43
      },
      "WhiteMage": {
-      "kills": 3,
+      "kills": 4,
       "best": 29
+     },
+     "Astrologian": {
+      "kills": 6,
+      "best": 19
      },
      "Sage": {
       "kills": 1,
@@ -98293,8 +98309,12 @@
     "cleared": true,
     "job_kills": {
      "Samurai": {
+      "kills": 4,
+      "best": 75
+     },
+     "Viper": {
       "kills": 1,
-      "best": 32
+      "best": 33
      },
      "Sage": {
       "kills": 9,
@@ -98317,6 +98337,10 @@
     "job": "Monk",
     "cleared": true,
     "job_kills": {
+     "Monk": {
+      "kills": 2,
+      "best": 78
+     },
      "Samurai": {
       "kills": 2,
       "best": 41
@@ -99846,7 +99870,13 @@
     "best": 15,
     "kills": 2,
     "job": "Viper",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Viper": {
+      "kills": 2,
+      "best": 15
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -99885,7 +99915,13 @@
     "best": 58,
     "kills": 2,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "WhiteMage": {
+      "kills": 2,
+      "best": 58
+     }
+    }
    }
   ],
   "legacy": []
