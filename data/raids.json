@@ -36305,7 +36305,7 @@
     "cleared": true,
     "job_kills": {
      "Reaper": {
-      "kills": 52,
+      "kills": 53,
       "best": 80
      }
     }
@@ -72790,8 +72790,12 @@
     "cleared": true,
     "job_kills": {
      "Machinist": {
-      "kills": 2,
-      "best": 34
+      "kills": 4,
+      "best": 58
+     },
+     "RedMage": {
+      "kills": 3,
+      "best": 44
      }
     }
    },
@@ -88066,16 +88070,20 @@
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
-     "Paladin": {
-      "kills": 24,
-      "best": 36
-     },
      "DarkKnight": {
-      "kills": 10,
-      "best": 20
+      "kills": 12,
+      "best": 68
+     },
+     "Paladin": {
+      "kills": 26,
+      "best": 38
      },
      "Dragoon": {
       "kills": 6,
+      "best": 3
+     },
+     "Sage": {
+      "kills": 1,
       "best": 3
      }
     }
@@ -88091,17 +88099,17 @@
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
+     "Paladin": {
+      "kills": 3,
+      "best": 61
+     },
+     "DarkKnight": {
+      "kills": 10,
+      "best": 42
+     },
      "Dragoon": {
       "kills": 4,
       "best": 5
-     },
-     "DarkKnight": {
-      "kills": 9,
-      "best": 22
-     },
-     "Paladin": {
-      "kills": 2,
-      "best": 14
      }
     }
    }

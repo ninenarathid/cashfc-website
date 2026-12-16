@@ -8393,7 +8393,7 @@
   "mounts": 48,
   "minions": 76,
   "rare": null,
-  "level": 50,
+  "level": 60,
   "cc": [
    false,
    false,
@@ -8406,7 +8406,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-16"
  },
  "33608576": {
   "name": "Verles Eisner",
@@ -8663,7 +8663,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -8676,7 +8676,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-16"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -9210,7 +9210,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 88,
   "cc": [
    false,
    false,
@@ -9245,7 +9245,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-16"
  },
  "21388050": {
   "name": "Riizerk Ciel",
