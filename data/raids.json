@@ -92607,11 +92607,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 151,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 148,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -95243,11 +95243,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 153,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 149,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -104652,11 +104652,11 @@
     "name": "The Weapon's Refrain",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 60.7,
+    "pct": 54.56,
     "phase": 5,
-    "pulls": 12,
-    "last": "2026-12-10",
-    "last_ts": 1796924748
+    "pulls": 23,
+    "last": "2026-12-15",
+    "last_ts": 1797348011
    }
   ]
  },
