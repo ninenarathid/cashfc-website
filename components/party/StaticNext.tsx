@@ -128,7 +128,7 @@ function Editor({ party, now, onCancel, onSave }: {
                className="min-h-11 rounded-lg border border-line bg-surface px-3 text-read tabular-nums text-ink sm:min-h-9" />
         <span className="text-ui text-muted">{t("static.thaiTime")}</span>
       </label>
-      <label className="flex cursor-pointer items-start gap-2.5">
+      <label className="flex min-h-11 cursor-pointer items-start gap-2.5 py-1">
         <input type="checkbox" checked={announce} onChange={(e) => setAnnounce(e.target.checked)} className="mt-1" />
         <span className="flex flex-col gap-0.5">
           <span className="text-read text-ink">{t("static.announceLabel")}</span>

@@ -74,7 +74,7 @@ export function StreamNote({ line, view, phone, onWatch }: {
     : t("live.lenM", { m: ran });
   const watch = on && view ? (phone ? (
     <a href={channelUrl(view.login)} target="_blank" rel="noopener noreferrer"
-       className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-chili px-3 font-data text-ui font-semibold text-white hover:bg-chili/85">
+       className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-chili px-3.5 font-data text-ui font-semibold text-white hover:bg-chili/85">
       {t("live.chatWatch")}
     </a>
   ) : (
