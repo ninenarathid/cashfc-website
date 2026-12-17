@@ -940,11 +940,15 @@ export async function setNextSession(
 
 /**
  * Whether the stored start is still this one: read just before telling the
- * room, so a lead and an admin moving it at the same moment cannot leave the
- * newest message saying a time the listing no longer has.
+ * room, so a lead and an admin moving it moments apart do not leave the newest
+ * message saying a time the listing no longer has. (Two saves in the same
+ * second can still cross; the listing, and the room's line drawn from it,
+ * stay right either way.) A read that fails says nothing either way: the save
+ * itself went through, so the room is told.
  */
 export async function nextSessionIs(supabase: SupabaseClient, partyId: string, startsAt: string): Promise<boolean> {
-  const { data } = await supabase.from("party_posts").select("starts_at").eq("id", Number(partyId)).maybeSingle();
+  const { data, error } = await supabase.from("party_posts").select("starts_at").eq("id", Number(partyId)).maybeSingle();
+  if (error) return true;
   return !!data && Date.parse(String(data.starts_at)) === Date.parse(startsAt);
 }
 

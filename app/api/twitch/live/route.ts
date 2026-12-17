@@ -52,6 +52,15 @@ export async function GET() {
   const since = Date.now() - 2 * 86_400_000;
   const all = (rows as Row[]).filter((c) => Date.parse(c.broadcast_at) >= since);
   const stale = (rows as Row[]).filter((c) => !(Date.parse(c.broadcast_at) >= since));
+  // Exactly as read, as below; and before Twitch is asked, which they do not
+  // need and which may not answer.
+  const clear = (over: readonly Row[]) => {
+    const admin = over.length ? serviceDb() : null;
+    return admin ? Promise.all(over.map((c) => admin.from("party_streams").delete()
+      .eq("user_id", c.user_id).eq("party_id", c.party_id)
+      .eq("broadcast_at", c.broadcast_at).eq("claimed_at", c.claimed_at))) : null;
+  };
+  await clear(stale);
   // Every claimed channel, the closed rooms' too: one of them stopping is
   // still the end of that room's stream.
   const streams = all.length ? await liveStreams([...new Set(all.map((c) => c.twitch_id))]) : [];
@@ -60,16 +69,11 @@ export async function GET() {
     return Response.json(NOTHING,
       { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } });
   }
-  const over = [...endedClaims(all, streams), ...stale];
-  const admin = over.length ? serviceDb() : null;
-  if (admin) {
-    // Only the row exactly as it was read. A claim made again while Twitch
-    // was being asked — another room, or the same broadcast said again — has
-    // a new claimed_at, and is not the one this run saw end.
-    await Promise.all(over.map((c) => admin.from("party_streams").delete()
-      .eq("user_id", c.user_id).eq("party_id", c.party_id)
-      .eq("broadcast_at", c.broadcast_at).eq("claimed_at", c.claimed_at)));
-  }
+  // Only the row exactly as it was read. A claim made again while Twitch was
+  // being asked — another room, or the same broadcast said again — has a new
+  // claimed_at, and is not the one this run saw end.
+  const over = endedClaims(all, streams);
+  await clear(over);
   const gone = new Set(over.map((c) => c.user_id));
 
   // Only parties still up: one taken down or closed is not a room to watch.
