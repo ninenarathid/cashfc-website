@@ -20504,7 +20504,7 @@
     "cleared": true,
     "job_kills": {
      "Monk": {
-      "kills": 7,
+      "kills": 10,
       "best": 75
      },
      "Warrior": {
@@ -36287,7 +36287,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 80,
-    "kills": 52,
+    "kills": 55,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -49380,11 +49380,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 15.6,
-    "phase": 2,
-    "pulls": 72,
-    "last": "2026-12-10",
-    "last_ts": 1796918424
+    "pct": 46.77,
+    "phase": 3,
+    "pulls": 133,
+    "last": "2026-12-17",
+    "last_ts": 1797523283
    }
   ]
  },
@@ -72779,8 +72779,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 34,
-    "kills": 2,
+    "best": 57,
+    "kills": 9,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -80342,11 +80342,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 126,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 118,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -88027,9 +88027,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 9,
-    "kills": 11,
-    "job": "DarkKnight",
+    "best": 34,
+    "kills": 14,
+    "job": "Paladin",
     "cleared": true,
     "job_kills": {
      "DarkKnight": {
@@ -88072,9 +88072,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 36,
-    "kills": 40,
-    "job": "Paladin",
+    "best": 68,
+    "kills": 47,
+    "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
      "DarkKnight": {
@@ -99810,7 +99810,13 @@
     "best": 48,
     "kills": 3,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 3,
+      "best": 48
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -99838,7 +99844,13 @@
     "best": 91,
     "kills": 8,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 8,
+      "best": 91
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -99849,7 +99861,13 @@
     "best": 93,
     "kills": 2,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 2,
+      "best": 93
+     }
+    }
    }
   ],
   "legacy": []

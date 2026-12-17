@@ -2,6 +2,13 @@
  "events": [
   {
    "date": "2026-12-17",
+   "type": "parse_up",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "set a new best parse: 68 on Valigarmanda as Dar\u0001 \u0002night"
+  },
+  {
+   "date": "2026-12-17",
    "type": "ex_clear",
    "id": 58199536,
    "name": "Areeya Lovekin",
@@ -1392,13 +1399,6 @@
    "id": 32857279,
    "name": "Harp Abel",
    "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Scholar!"
   }
  ]
 }
