@@ -2,6 +2,90 @@
  "events": [
   {
    "date": "2026-12-17",
+   "type": "ex_clear",
+   "id": 58199536,
+   "name": "Areeya Lovekin",
+   "text": "cleared Necron (Extreme)"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned Phantom of the Umbra: War Scythe Umbrae"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "parse_up",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "set a new best parse: 93 on Zoraal Ja as Machinist"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "ex_clear",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "cleared Necron (Extreme)"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "ex_clear",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "cleared Zoraal Ja (Extreme)"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "job_up",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "is now a Expert Machinist"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned Phantom of the Umbra: Arquebus Umbrae, and 1 more"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "level_100",
+   "id": 44409962,
+   "name": "Elynn Faenys",
+   "text": "reached level 100 on Dragoon!"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "level_100",
+   "id": 44475864,
+   "name": "Porokon Savant",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "rare_up",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "earned The Might Phantastick: Twinfangs Penumbrae"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "rare_up",
+   "id": 36365452,
+   "name": "Unagi Nagi",
+   "text": "earned Take Your S Game Further I"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "rare_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "earned Unbreakable II — only 1.8% of players have it, and 7 more"
+  },
+  {
+   "date": "2026-12-17",
    "type": "level_100",
    "id": 17473430,
    "name": "Bigon Truesilver",
@@ -1315,90 +1399,6 @@
    "id": 57387464,
    "name": "Kanao Rin",
    "text": "reached level 100 on Scholar!"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "level_100",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "reached level 100 on Dark Knight!"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "earned Fueling the Storm III, and 1 more"
-  },
-  {
-   "date": "2026-11-30",
-   "type": "level_100",
-   "id": 60429500,
-   "name": "Janna Minerva",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned An Ode to Clothcraft — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 58202955,
-   "name": "Trevas Aka",
-   "text": "reached level 100 on Botanist!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 17473430,
-   "name": "Bigon Truesilver",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 30596644,
-   "name": "Noelle Eisner",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 1607774,
-   "name": "Shiomi Shirogane",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "grade_up",
-   "id": 61014734,
-   "name": "Hanna Doss",
-   "text": "is now a Expert Explorer ✨"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "grade_up",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "is now a Master Relic grinder ✨"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "grade_up",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "is now a Legendary Gold Saucer collector ✨"
   }
  ]
 }

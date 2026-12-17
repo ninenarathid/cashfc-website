@@ -9474,9 +9474,9 @@
     "state": "learning",
     "pct": 82.62,
     "phase": 5,
-    "pulls": 55,
-    "last": "2026-12-13",
-    "last_ts": 1797180586
+    "pulls": 69,
+    "last": "2026-12-15",
+    "last_ts": 1797353997
    }
   ]
  },
@@ -10464,8 +10464,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1072,
     "name": "Zoraal Ja",
-    "best": 37,
-    "kills": 4,
+    "best": 66,
+    "kills": 6,
     "job": "Sage",
     "cleared": true,
     "job_kills": {
@@ -10917,20 +10917,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1075,
-    "name": "The Epic of Alexander",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 81.15,
-    "phase": 2,
-    "pulls": 14,
-    "last": "2026-12-06",
-    "last_ts": 1796564397
-   }
-  ]
+  "_status": "ok"
  },
  "12003402": {
   "current": {
@@ -20512,7 +20499,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 78,
-    "kills": 52,
+    "kills": 55,
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
@@ -64847,14 +64834,22 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 63,
-    "kills": 13,
-    "job": "BlackMage",
+    "best": 74,
+    "kills": 16,
+    "job": "Samurai",
     "cleared": true,
     "job_kills": {
      "Samurai": {
-      "kills": 8,
-      "best": 38
+      "kills": 9,
+      "best": 74
+     },
+     "Reaper": {
+      "kills": 1,
+      "best": 60
+     },
+     "Ninja": {
+      "kills": 1,
+      "best": 32
      },
      "BlackMage": {
       "kills": 5,
@@ -74513,11 +74508,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 151,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 117,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -78426,7 +78421,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 92,
-    "kills": 55,
+    "kills": 57,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78496,7 +78491,7 @@
     "encounter_id": 1081,
     "name": "Necron",
     "best": 70,
-    "kills": 15,
+    "kills": 18,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78508,13 +78503,13 @@
       "kills": 5,
       "best": 43
      },
+     "Warrior": {
+      "kills": 4,
+      "best": 67
+     },
      "Paladin": {
       "kills": 7,
       "best": 70
-     },
-     "Warrior": {
-      "kills": 1,
-      "best": 46
      },
      "DarkKnight": {
       "kills": 1,
@@ -78591,7 +78586,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 93,
-    "kills": 39,
+    "kills": 46,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78620,7 +78615,7 @@
       "best": 51
      },
      "Warrior": {
-      "kills": 6,
+      "kills": 9,
       "best": 93
      },
      "Paladin": {
@@ -78638,6 +78633,14 @@
      "DarkKnight": {
       "kills": 1,
       "best": 29
+     },
+     "Sage": {
+      "kills": 3,
+      "best": 73
+     },
+     "Scholar": {
+      "kills": 1,
+      "best": 45
      }
     }
    },
@@ -78648,7 +78651,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 92,
-    "kills": 20,
+    "kills": 22,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78697,9 +78700,9 @@
     "state": "cleared",
     "pct": null,
     "phase": 0,
-    "pulls": 16,
-    "last": "2026-12-10",
-    "last_ts": 1796911774
+    "pulls": 1,
+    "last": "2026-12-16",
+    "last_ts": 1797437955
    }
   ]
  },
@@ -83699,11 +83702,11 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 151,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 117,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -84104,12 +84107,12 @@
     "encounter_id": 1081,
     "name": "Necron",
     "best": 93,
-    "kills": 24,
+    "kills": 27,
     "job": "Viper",
     "cleared": true,
     "job_kills": {
      "Viper": {
-      "kills": 6,
+      "kills": 9,
       "best": 93
      },
      "Dragoon": {
@@ -85628,26 +85631,15 @@
   "_status": "ok",
   "progress": [
    {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 8,
-    "last": "2026-12-09",
-    "last_ts": 1796809725
-   },
-   {
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 20.98,
+    "pct": 20.9,
     "phase": 4,
-    "pulls": 96,
-    "last": "2026-12-13",
-    "last_ts": 1797180207
+    "pulls": 42,
+    "last": "2026-12-15",
+    "last_ts": 1797352577
    }
   ]
  },
@@ -86813,6 +86805,17 @@
     }
    },
    {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 27,
+    "kills": 3,
+    "job": "Bard",
+    "cleared": true
+   },
+   {
     "zone": "Trials I (Extreme)",
     "zone_id": 58,
     "expansion": "Dawntrail",
@@ -86836,17 +86839,17 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 63,
-    "kills": 21,
+    "kills": 25,
     "job": "Summoner",
     "cleared": true,
     "job_kills": {
+     "Viper": {
+      "kills": 4,
+      "best": 43
+     },
      "Summoner": {
       "kills": 5,
       "best": 63
-     },
-     "Viper": {
-      "kills": 1,
-      "best": 35
      },
      "Pictomancer": {
       "kills": 12,
@@ -86855,6 +86858,10 @@
      "Reaper": {
       "kills": 2,
       "best": 32
+     },
+     "Ninja": {
+      "kills": 1,
+      "best": 20
      },
      "WhiteMage": {
       "kills": 1,
@@ -99783,8 +99790,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 39,
-    "kills": 12,
+    "best": 61,
+    "kills": 13,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -99793,6 +99800,17 @@
       "best": 61
      }
     }
+   },
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 48,
+    "kills": 3,
+    "job": "Machinist",
+    "cleared": true
    },
    {
     "zone": "Trials I (Extreme)",
@@ -99817,8 +99835,19 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 3,
-    "kills": 1,
+    "best": 91,
+    "kills": 8,
+    "job": "Machinist",
+    "cleared": true
+   },
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
+    "encounter_id": 1072,
+    "name": "Zoraal Ja",
+    "best": 93,
+    "kills": 2,
     "job": "Machinist",
     "cleared": true
    }
