@@ -45,7 +45,9 @@ import { freeAt, helpersIn } from "@/lib/suggest";
 import {
   headSay, kindSay, lengthSay, lootLine, whenFull, whyEstimate,
 } from "@/lib/party-i18n";
-import PartySeats, { NeedLine, seatState } from "@/components/party/PartySeats";
+import PartySeats, { NeedLine, SeatLive, seatState } from "@/components/party/PartySeats";
+import PartyLive, { LivePill, useLiveViews } from "@/components/party/PartyLive";
+import type { LiveView } from "@/lib/party-stream";
 import { OneEachMark, jobFits } from "@/components/party/JobRule";
 import TagIcon from "@/components/TagIcon";
 import PartyIcon from "@/components/party/PartyIcon";
@@ -151,11 +153,19 @@ const EMPTY = {
  * Now the link arrives at the party. Which is what a link to a party should do,
  * and is the whole reason the address carries an id.
  */
+/** No views on air: one shared empty list, so the room's memo has nothing new to see. */
+const NO_VIEWS: readonly LiveView[] = [];
+
 function PartyDetail(
   { party, def, now, people, me, userId, supabase, refresh, setErr, setParties,
-    parties, onClose, onEdit, suggest = [], labels = [], content = [] }: {
+    parties, onClose, onEdit, suggest = [], labels = [], content = [],
+    live = NO_VIEWS, liveAgain }: {
     /** The catalogue, for which other fights' pictures this one may borrow. */
     content?: readonly ContentDef[];
+    /** Its members' Twitch streams that are on air now (v356). See PartyLive. */
+    live?: readonly LiveView[];
+    /** Ask Twitch again now, after this browser claimed or dropped a stream. */
+    liveAgain?: () => void;
     /** Everybody's records, for who in this party has already cleared it. */
     suggest?: SuggestRow[];
     /** The tier's labels, which is how the savage clears are indexed. */
@@ -268,6 +278,26 @@ function PartyDetail(
     greeted.current = true;
     setChatting(true);
   }, [roomBeside]);
+  /*
+   * On Twitch (v356).
+   *
+   * The several-screens wall wants the room's whole width, so it puts the
+   * conversation away while it is open and offers it back after. Which views
+   * are on the screen goes to the seat grid, for the marks on those seats.
+   */
+  const [wall, setWall] = useState(false);
+  const [watchingIds, setWatchingIds] = useState<number[]>([]);
+  const seatLive = useMemo(() => ({
+    live: new Set(live.map((v) => v.characterId)), watching: new Set(watchingIds),
+  }), [live, watchingIds]);
+  const onWall = useCallback((open: boolean) => {
+    setWall(open);
+    if (open) setChatting(false);
+    else if (roomBeside) setChatting(true);
+  }, [roomBeside]);
+  /** Whether the reader has said yes to a place in it: only they can put a stream on it. */
+  const iSit = !!me && [...Object.values(party.seats), ...(party.floating ?? [])]
+    .some((w) => w.characterId === me.id && !!w.confirmedAt);
   /** The conversation, and the last thing said in it, for the door into it. */
   const talk = party.comments ?? [];
   const last = talk.length ? talk[talk.length - 1] : null;
@@ -288,8 +318,14 @@ function PartyDetail(
    */
   const edited = !!party.updatedAt
     && new Date(party.updatedAt).getTime() - new Date(party.createdAt).getTime() > 60_000;
-  /** The lead's own picture, or the duty's banner. */
-  const art = partyArt(party.cover, def);
+  /**
+   * The lead's own picture, or the duty's banner.
+   *
+   * Not while somebody is streaming the fight: the fight itself is on the
+   * screen just above, and a still of it under the live one is the same thing
+   * twice, pushing the seats down by its height.
+   */
+  const art = live.length ? null : partyArt(party.cover, def);
   /** Whether the picture's own button is drawn. See below. */
   const canCover = !!(onEdit && supabase && userId && def && coversReady());
   return (
@@ -311,6 +347,11 @@ function PartyDetail(
              ? `${fmtDay(party.startsAt)} · ${fmtTime(party.startsAt)}`
              : `${fmtDay(party.startsAt)} · ${fmtTime(party.startsAt)} → ${fmtTime(endsAt(party))}`}>
       <div className="flex flex-col gap-3">
+        <SeatLive.Provider value={seatLive}>
+        {/* Its members' streams, and the seated reader's own line about theirs. */}
+        <PartyLive party={party} views={live} seated={iSit} phone={phone}
+                   supabase={supabase} userId={userId} wall={wall} onWall={onWall}
+                   onChanged={liveAgain ?? noop} onWatching={setWatchingIds} />
         {/*
           * The still from the fight, across the top.
           *
@@ -411,7 +452,7 @@ function PartyDetail(
               {onEdit && (
                 <>
                   <button onClick={onEdit}
-                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
                     ✎ {t("pf.edit")}
                   </button>
                   {/*
@@ -425,7 +466,7 @@ function PartyDetail(
                     */}
                   {party.outcome !== "success" && party.outcome !== "test" && (
                     <button onClick={() => setEnding(true)}
-                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title text-ink/85 transition-colors hover:border-jade hover:text-jade">
+                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-jade hover:text-jade">
                       {t("pf.closeParty")}
                     </button>
                   )}
@@ -435,12 +476,12 @@ function PartyDetail(
                       board. Delete is still there beside it. */}
                   {party.endedAt && !isEmpty(party) && (
                     <button onClick={() => void run(() => finishParty(supabase!, party.id, false))}
-                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
                       {t("pf.reopenParty")}
                     </button>
                   )}
                   <button onClick={() => setDropping(true)}
-                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title text-chili/90 transition-colors hover:border-chili hover:text-chili">
+                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-chili/90 transition-colors hover:border-chili hover:text-chili">
                     {t("pf.deleteParty")}
                   </button>
                 </>
@@ -461,7 +502,7 @@ function PartyDetail(
                 */}
               {(isFight(def?.kind) || def?.kind === "legacy") && (
                 <button onClick={() => setPf(true)}
-                        className="flex items-center gap-1.5 rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                        className="flex items-center gap-1.5 rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
                   {/* The same badge the "new party" button wears, because it
                       is the same act — putting a party up. That one puts it up
                       here and this one puts it up in the game, and a sword
@@ -1016,10 +1057,13 @@ function PartyDetail(
                           }
                         : undefined} />
           </Sheet>
+        </SeatLive.Provider>
       </div>
     </Modal>
   );
 }
+
+function noop() {}
 
 export default function PartyBoard(
   { people, extremes, savage, ultimates, alliances, chaotics, criterions, art,
@@ -1260,6 +1304,19 @@ export default function PartyBoard(
 
   /** One clock for the board. See PartyClock. */
   const now = useNow(parties);
+
+  /*
+   * Who is streaming (v356), for the LIVE mark on a row and the player in the
+   * room. Asked about the parties that could be on now: the hour before, the
+   * evening itself and just after — and statics, whose start is only their
+   * first session. The same list for everybody looking, whatever they filter,
+   * so the answer is one cached copy for the whole board.
+   */
+  const liveIds = useMemo(() => parties
+    .filter((p) => !p.endedAt
+      && (p.isStatic || ["soon", "live", "justEnded"].includes(partyStatus(p, now))))
+    .map((p) => p.id), [parties, now]);
+  const onAir = useLiveViews(liveIds);
 
   /**
    * Where this reader stands with a party — which of the three it is.
@@ -1673,6 +1730,7 @@ export default function PartyBoard(
                   the name and its own shorthand breaks the name in
                   half. */}
               {p.isStatic ? <StaticTag /> : <StatusPill status={partyStatus(p, now)} />}
+              {onAir.parties[p.id]?.length ? <LivePill n={onAir.parties[p.id].length} /> : null}
               {p.outcome === "success" && <SuccessTag />}
             </span>
 
@@ -2250,6 +2308,7 @@ export default function PartyBoard(
           <PartyDetail party={p} def={byKey[p.contentKey]} now={now}
                        parties={parties} suggest={suggest} labels={labels}
                        content={content}
+                       live={onAir.parties[p.id]} liveAgain={onAir.again}
                        people={people} me={me} userId={userId} supabase={supabase}
                        refresh={refresh} setErr={setErr} setParties={setParties}
                        /* Theirs to change. The policy says the same thing and

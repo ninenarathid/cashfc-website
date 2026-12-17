@@ -67,7 +67,7 @@ export default function ShareParty({ id }: { id: string }) {
 
   return (
     <button onClick={copy}
-            className="rounded-lg border border-line px-2.5 py-1 text-read text-muted transition-colors hover:border-muted hover:text-ink">
+            className="rounded-lg border border-line px-2.5 py-1 text-read text-muted transition-colors hover:border-muted hover:text-ink max-sm:min-h-11">
       {said ? `✓ ${t("party.copied")}` : `🔗 ${t("party.copyLink")}`}
     </button>
   );

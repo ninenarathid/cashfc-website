@@ -8,7 +8,7 @@ import {
   shortfallOf,
   slotsOf,
 } from "@/lib/party";
-import { Fragment, useState } from "react";
+import { Fragment, createContext, useContext, useState } from "react";
 import JobIcon, { jobLabel } from "@/components/JobIcon";
 import { jobFits, jobsForSlot } from "@/components/party/JobRule";
 import { Popover } from "@/components/ui/Popover";
@@ -247,6 +247,19 @@ function FlexLine(
   );
 }
 
+/**
+ * Who in the party is on air right now, and whose view the room is playing.
+ *
+ * A context rather than two more props down through the grid: the seats are
+ * drawn by several layouts (light, full, alliance, the compact row), and only
+ * the open room ever has anything to say here. The mark is a label and not a
+ * button — switching views is the tiles' job, and a second way to do it on a
+ * seat the size of a name is a second thing to miss.
+ */
+export const SeatLive = createContext<{
+  live: ReadonlySet<number>; watching: ReadonlySet<number>;
+} | null>(null);
+
 function Seat(
   { slot, party, res, onPick, pick, compact, helpers }: {
     helpers?: ReadonlySet<number>;
@@ -261,6 +274,7 @@ function Seat(
   },
 ) {
   const { t } = useLang();
+  const liveCtx = useContext(SeatLive);
   const state = seatState(party, slot.id, res);
   const who = res.seats[slot.id];
   const maybe = res.maybe[slot.id] ?? [];
@@ -308,6 +322,14 @@ function Seat(
             have cleared this fight. Only once they are in it: an unanswered
             seat is somebody who has not said yes, and labelling them would
             advertise a helper the party does not have. */}
+        {state === "taken" && who?.characterId != null && liveCtx?.live.has(who.characterId) && (
+          <span className={`ml-auto inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-[1px] font-data text-meta font-semibold uppercase tracking-[0.1em] ${
+            liveCtx.watching.has(who.characterId)
+              ? "bg-chili text-white" : "border border-chili/70 bg-chili/15 text-ink"}`}>
+            <span aria-hidden className="size-1.5 rounded-full bg-current" />
+            {liveCtx.watching.has(who.characterId) ? t("live.watching") : t("live.badge")}
+          </span>
+        )}
         {state === "taken" && who?.characterId != null && helpers?.has(who.characterId) && (
           <span className="ml-auto rounded-full border border-jade/55 bg-jade/15 px-2 py-[1px] font-data text-meta font-semibold uppercase tracking-[0.1em] text-jade">
             {t("pf.helperTag")}

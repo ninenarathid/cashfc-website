@@ -19,6 +19,7 @@ import { useMyFace } from "@/lib/avatars";
 import { useAdmin } from "@/lib/admin";
 import { EMPTY, isEmpty } from "@/lib/availability";
 import SignIn, { PROVIDERS } from "@/components/SignIn";
+import ProfileTwitch from "@/components/TwitchLink";
 
 interface Option { id: number; name: string; avatar?: string | null }
 
@@ -348,7 +349,7 @@ export default function ProfileForm({ memberOptions }: { memberOptions: Option[]
                         setLinking(null);
                         if (error) setLinkErr(error.message);
                       }}
-                      className={`rounded-lg border px-3.5 py-1.5 text-ui transition-colors ${
+                      className={`min-h-11 rounded-lg border px-3.5 py-1.5 text-ui transition-colors ${
                         linked ? "border-jade/40 bg-jade/5 text-jade"
                                : "border-line text-muted hover:border-accent hover:text-accent"} disabled:opacity-50`}>
                 {linked ? `${prov.label} ✓`
@@ -370,6 +371,9 @@ export default function ProfileForm({ memberOptions }: { memberOptions: Option[]
           </p>
         )}
       </section>
+
+      {/* A Twitch channel to watch them from their parties (v356). */}
+      <ProfileTwitch supabase={supabase} userId={user?.id ?? null} verified={!!verifiedAt} />
 
       {/* Character claim */}
       <section className="mt-3 rounded-xl border border-line bg-surface p-4">
