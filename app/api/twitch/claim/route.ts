@@ -1,6 +1,8 @@
+import { after } from "next/server";
 import { liveStreams, twitchConfigured } from "@/lib/twitch";
 import { asker, myLink, serviceDb } from "@/lib/twitch-db";
 import { isFfxiv, sameBroadcast } from "@/lib/party-stream";
+import { pokeBoard } from "@/lib/discord/poke.server";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +51,9 @@ export async function POST(req: Request) {
     p_user: me.id, p_party: party, p_broadcast: s.started_at,
   });
   if (error) return Response.json({ error: "db" }, { status: 500 });
+  // The Discord board shows who is live (2026-12-17): redrawn now rather than
+  // at its next tick, so the channel hears of it while the pull is still on.
+  if (data === "live") after(pokeBoard);
   return data === "live"
     ? Response.json({ ok: true })
     : Response.json({ error: String(data) }, { status: 409 });

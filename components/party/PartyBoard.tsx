@@ -1418,6 +1418,17 @@ export default function PartyBoard(
    */
   const [liveOnly, setLiveOnly] = useState(false);
   useEffect(() => { if (liveOnly && !onAir.on) setLiveOnly(false); }, [liveOnly, onAir.on]);
+  /*
+   * ?live=1 turns it on, once, and leaves the plain board's address behind:
+   * the "ดูไลฟ์ตอนนี้" button under the Discord board (2026-12-17). Once the
+   * site knows it has Twitch, or the line above would let it straight go.
+   */
+  const askedLive = params.get("live") === "1";
+  useEffect(() => {
+    if (!askedLive || !onAir.on) return;
+    setLiveOnly(true);
+    router.replace("/party", { scroll: false });
+  }, [askedLive, onAir.on, router]);
 
   /**
    * Where this reader stands with a party — which of the three it is.

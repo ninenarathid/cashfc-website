@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 import type { SlotRole } from "@/lib/party";
 import { KIND_COLOR, KIND_ICON, KIND_LABEL, endsAt, fmtTime } from "@/lib/party";
 import { contentByKey } from "@/lib/party-seeds";
-import { cardNeeds, partyCard, partyCover, seatCount } from "@/lib/party-card";
+import { cardNeeds, partyAir, partyCard, partyCover, seatCount } from "@/lib/party-card";
 import { coverFromBucket, gameIcon, kanit, stillFromDisk, uiIcon } from "@/lib/party-art.server";
 import { TAG_ICON } from "@/lib/tag-icons";
 
@@ -38,6 +38,8 @@ const ART_H = 384;
 const BG = "#0f1319";
 const INK = "#eef1f6";
 const MUTED = "#9aa3b2";
+/** The site's own red for live (the chili token). */
+const LIVE = "#d14b3a";
 
 const ROLE_FILE: Record<SlotRole, string> = {
   tank: "roles/tank.png", healer: "roles/healer.png", dps: "roles/dps.png",
@@ -73,10 +75,19 @@ async function asJpeg(img: ImageResponse, headers: Record<string, string>): Prom
 }
 
 export async function GET(
-  _req: Request, { params }: { params: Promise<{ id: string }> },
+  req: Request, { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
-  const [card, cover] = await Promise.all([partyCard(id), partyCover(id)]);
+  const [card, cover, air] = await Promise.all([partyCard(id), partyCover(id), partyAir(id)]);
+  /*
+   * LIVE where the board says Twitch has the stream on air (on=1) and a stream
+   * is claimed for the party; "จะมีไลฟ์" where the lead ticked that there will
+   * be one (2026-12-17). Both are in the board's address for this picture, so
+   * Discord asks again when either changes. Not the clock-free rule broken:
+   * the address changes with the party's state, as it always has.
+   */
+  const live = new URL(req.url).searchParams.get("on") === "1" && air.claimed;
+  const plan = !live && air.willStream;
   const fonts = kanit();
   const headers = {
     // The address carries the party's version, so a copy may be kept; a day
@@ -170,6 +181,31 @@ export async function GET(
               {name}
             </div>
           </div>
+          {/*
+            * LIVE, or that there will be: top left, where every banner's art
+            * is quietest and the title is not. A pill of the site's red with a
+            * dot, as the site draws it; words and shapes, no icon.
+            */}
+          {(live || plan) && (
+            <div style={{
+              position: "absolute", left: 48, top: 40, display: "flex", alignItems: "center",
+              gap: 16, height: live ? 88 : 84, padding: live ? "0 34px 0 28px" : "0 34px 0 26px",
+              borderRadius: 999, boxShadow: "0 4px 18px rgba(0,0,0,0.55)",
+              ...(live ? { background: LIVE }
+                : { background: "rgba(12,15,20,0.82)", border: "3px solid rgba(255,255,255,0.22)" }),
+            }}>
+              <div style={{
+                display: "flex", width: live ? 26 : 28, height: live ? 26 : 28, borderRadius: 999,
+                ...(live ? { background: "#ffffff" } : { border: `6px solid ${LIVE}` }),
+              }} />
+              <div style={{
+                display: "flex", color: "#ffffff", lineHeight: 1.2,
+                ...(live ? { fontSize: 54, fontWeight: 800, letterSpacing: 2 } : { fontSize: 46, fontWeight: 500 }),
+              }}>
+                {live ? "LIVE" : "จะมีไลฟ์"}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* ── when, what is wanted, how full ── */}

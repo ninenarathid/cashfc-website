@@ -4,7 +4,7 @@ import type { SlotRole } from "@/lib/party";
 import { KIND_COLOR, KIND_ICON, KIND_LABEL } from "@/lib/party";
 import { contentByKey } from "@/lib/party-seeds";
 import type { PartyCard } from "@/lib/party-card";
-import { cardNeeds, partyCard, partyCover, seatCount } from "@/lib/party-card";
+import { cardNeeds, partyAir, partyCard, partyCover, seatCount } from "@/lib/party-card";
 import { coverFromBucket, gameIcon, kanit, stillFromDisk, uiIcon } from "@/lib/party-art.server";
 import { TAG_ICON } from "@/lib/tag-icons";
 import { STATICS_PICTURED } from "@/lib/discord/board";
@@ -31,6 +31,8 @@ const GAP = 8;
 const BG = "#0f1319";
 const INK = "#eef1f6";
 const MUTED = "#9aa3b2";
+/** The site's own red for live (the chili token). */
+const LIVE = "#d14b3a";
 const ROLE_FILE: Record<SlotRole, string> = {
   tank: "roles/tank.png", healer: "roles/healer.png", dps: "roles/dps.png",
 };
@@ -52,20 +54,25 @@ interface Strip {
   card: PartyCard;
   art: string | null;
   kindIcon: string | null;
+  /** On air (asked for, and a stream claimed), or only going to be (2026-12-17). */
+  live: boolean;
+  plan: boolean;
 }
 
-async function stripOf(id: string): Promise<Strip | null> {
-  const [card, cover] = await Promise.all([partyCard(id), partyCover(id)]);
+async function stripOf(id: string, askedLive: boolean): Promise<Strip | null> {
+  const [card, cover, air] = await Promise.all([partyCard(id), partyCover(id), partyAir(id)]);
   if (!card) return null;
+  const live = askedLive && air.claimed;
+  const plan = !live && air.willStream;
   const def = contentByKey(card.contentKey);
   const art = (cover ? await coverFromBucket(cover, W, STRIP) : null)
     ?? await stillFromDisk(def?.art, def?.focus, W, STRIP);
   const tag = def ? KIND_ICON[def.kind] : undefined;
   const kindIcon = !art && tag && TAG_ICON[tag] ? await gameIcon(TAG_ICON[tag].path) : null;
-  return { card, art, kindIcon };
+  return { card, art, kindIcon, live, plan };
 }
 
-function StripView({ card, art, kindIcon }: Strip) {
+function StripView({ card, art, kindIcon, live, plan }: Strip) {
   const def = contentByKey(card.contentKey);
   const tint = def ? KIND_COLOR[def.kind] : "#8b93a1";
   const name = def?.duty ?? def?.name ?? card.contentKey;
@@ -119,6 +126,30 @@ function StripView({ card, art, kindIcon }: Strip) {
           }}>
             {full ? "ครบแล้ว" : "กำลังหาคน"}
           </div>
+          {/*
+            * Beside the status, a size above it: the one thing on the strip a
+            * reader in the channel may act on right now. As the evening
+            * banner's pill, the site's red with a dot; "จะมีไลฟ์" in grey.
+            */}
+          {(live || plan) && (
+            <div style={{
+              display: "flex", alignItems: "center", gap: 12, height: live ? 64 : 58,
+              padding: "0 24px 0 20px", borderRadius: 999,
+              ...(live ? { background: LIVE, boxShadow: "0 3px 12px rgba(0,0,0,0.5)" }
+                : { background: "rgba(12,15,20,0.82)", border: "3px solid rgba(255,255,255,0.22)" }),
+            }}>
+              <div style={{
+                display: "flex", width: 18, height: 18, borderRadius: 999,
+                ...(live ? { background: "#ffffff" } : { border: `4px solid ${LIVE}` }),
+              }} />
+              <div style={{
+                display: "flex", color: "#ffffff", lineHeight: 1.2,
+                ...(live ? { fontSize: 38, fontWeight: 800, letterSpacing: 1.5 } : { fontSize: 33, fontWeight: 500 }),
+              }}>
+                {live ? "LIVE" : "จะมีไลฟ์"}
+              </div>
+            </div>
+          )}
           {needs.map(([roles, n]) => (
             <div key={roles.join("/") || "more"} style={{ display: "flex", alignItems: "center", gap: 4 }}>
               {roles.length
@@ -164,10 +195,14 @@ function StripView({ card, art, kindIcon }: Strip) {
 }
 
 export async function GET(req: Request) {
-  const raw = new URL(req.url).searchParams.get("ids") ?? "";
+  const q = new URL(req.url).searchParams;
+  const raw = q.get("ids") ?? "";
   const ids = raw.split(",").filter((x) => /^\d{1,9}$/.test(x)).slice(0, STATICS_PICTURED);
+  // Which strips the board says are on air; each is checked against its claims.
+  const on = new Set((q.get("on") ?? "").split(",").filter((x) => /^\d{1,9}$/.test(x)));
   const headers = { "cache-control": "public, max-age=3600, s-maxage=86400" };
-  const strips = (await Promise.all(ids.map(stripOf))).filter((s): s is Strip => !!s);
+  const strips = (await Promise.all(ids.map((id) => stripOf(id, on.has(id)))))
+    .filter((s): s is Strip => !!s);
   const fonts = kanit();
 
   if (!strips.length) {

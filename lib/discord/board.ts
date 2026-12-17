@@ -7,6 +7,48 @@ import type { BoardData } from "@/lib/types";
 import { everyone } from "@/lib/people";
 import type { ContentDef, Party, SlotRole } from "@/lib/party";
 import { partySeeds } from "@/lib/party-seeds";
+import { channelUrl, type LiveView } from "@/lib/party-stream";
+import { nextState } from "@/lib/static-next";
+
+/**
+ * What is on air, as the board is handed it (the owner, 2026-12-17: "ให้ส่วนนี้
+ * ใน discord โชว์ว่า ตี้ไหนมี live ด้วย").
+ *
+ * Worked out by lib/party-onair.server, the same reading the site's own LIVE
+ * marks come from, and Twitch-checked in the same run that draws the board.
+ */
+export interface BoardAir {
+  /** Party id → who is on air in it. */
+  live: Record<number, LiveView[]>;
+  /** Character id → their name in that party, for the line under the title. */
+  who: Record<string, { name: string }>;
+}
+
+const NO_AIR: BoardAir = { live: {}, who: {} };
+
+/** The site's own red for live (the chili token), as the card's left bar. */
+const LIVE_COLOR = 0xd14b3a;
+
+/** Who is on air in a party, as the board was told. */
+const viewsOf = (p: Party, air: BoardAir): LiveView[] => air.live[Number(p.id)] ?? [];
+
+/** A name made safe to sit inside Discord's markdown, a link's text included. */
+const md = (s: string) => s.replace(/([\\*_~`|[\]()<>#-])/g, "\\$1");
+
+/**
+ * "ไลฟ์อยู่ · Kaozuai Xino · ดูพร้อมแชตบนเว็บ".
+ *
+ * Each name opens that member's Twitch channel, which on a phone is the
+ * Twitch app; the last link opens the room on the site, where every view
+ * plays side by side next to the party's chat. Four names at most: a whole
+ * static on air is still one line.
+ */
+function liveLine(p: Party, views: readonly LiveView[], air: BoardAir): string {
+  const names = views.slice(0, 4).map((v) =>
+    `[${md(air.who[v.characterId]?.name || v.channel)}](${channelUrl(v.login)})`);
+  const head = views.length > 1 ? `**ไลฟ์อยู่ ${views.length} จอ**` : "**ไลฟ์อยู่**";
+  return [head, ...names, `[ดูพร้อมแชตบนเว็บ](${SITE}/party?p=${p.id})`].join(" · ");
+}
 
 /**
  * The party board, as one Discord message.
@@ -178,14 +220,16 @@ function shortfall(p: Party): string {
  * it was; row ids only ever climb) and which cover it wears (v332: the one thing
  * a member changes by hand and then goes to Discord to look for).
  */
-function pictureVersion(p: Party): string {
+function pictureVersion(p: Party, air: BoardAir = NO_AIR): string {
   const { here, seats, spare } = headcount(p);
   const who = [
     ...Object.values(p.seats).map((m) => m.seatRowId ?? 0),
     ...(p.floating ?? []).map((m) => m.seatRowId ?? 0),
   ].sort((a, b) => a - b).join("-");
   const pic = p.cover?.match(/-([a-z0-9]+)\.[a-z]+$/)?.[1] ?? "d";
-  return `${BUILD}.${here}.${seats}${spare ? `p${spare}` : ""}.${stamp(p.updatedAt ?? p.createdAt)}.${who}.${pic}`;
+  // And whether it wears LIVE or "จะมีไลฟ์" (2026-12-17): both are drawn in.
+  const air_ = viewsOf(p, air).length ? ".L" : p.willStream ? ".W" : "";
+  return `${BUILD}.${here}.${seats}${spare ? `p${spare}` : ""}.${stamp(p.updatedAt ?? p.createdAt)}.${who}.${pic}${air_}`;
 }
 
 /** A short, stable digest of a long string, for an address. FNV-1a, 32 bits. */
@@ -200,8 +244,9 @@ function digest(s: string): string {
 
 function embedFor(
   p: Party, defs: Record<string, ContentDef>, names: Map<number, Lead>,
-  faces: Map<number, string>,
+  faces: Map<number, string>, air: BoardAir = NO_AIR,
 ) {
+  const views = viewsOf(p, air);
   const def = defs[p.contentKey];
   const lead = names.get(p.ownerCharacterId);
   /*
@@ -302,7 +347,12 @@ function embedFor(
    * address changes. Row ids only ever climb, so any change to who is in it is
    * a change to this.
    */
-  const card = `${SITE}/party/${p.id}/banner?v=${pictureVersion(p)}`;
+  /*
+   * `on=1` asks the picture for its LIVE mark. The route draws it only where
+   * a stream is claimed for the party, so the address cannot be used to put
+   * LIVE on a party nobody is streaming.
+   */
+  const card = `${SITE}/party/${p.id}/banner?v=${pictureVersion(p, air)}${views.length ? "&on=1" : ""}`;
 
   return {
     // The lead, with their face and nothing else. An embed with somebody in
@@ -325,11 +375,19 @@ function embedFor(
      * is in the picture, which is why this line is only the hour and how long
      * until it.
      */
+    /*
+     * Then who is on air, or that somebody will be (2026-12-17). Both sit
+     * above the note, which is the only line fitEmbeds may cut.
+     */
     description: [
       `**${STATUS_WORD[status] ?? ""}** · เริ่ม <t:${at}:t> · <t:${at}:R>`,
+      views.length ? liveLine(p, views, air) : p.willStream ? "-# จะมีไลฟ์ให้ดูตอนเล่น" : null,
       p.note ? p.note.slice(0, 400) : null,
     ].filter(Boolean).join("\n"),
-    color: def ? Number.parseInt(KIND_COLOR[def.kind].slice(1), 16) : 0x8b93a1,
+    // The site's red while it is on air: the one mark that shows before the
+    // picture has loaded.
+    color: views.length ? LIVE_COLOR
+      : def ? Number.parseInt(KIND_COLOR[def.kind].slice(1), 16) : 0x8b93a1,
     // How full and what is wanted are in the picture now; these are the
     // details that read better as words.
     fields: [
@@ -373,7 +431,7 @@ function embedFor(
  */
 function joinRow(
   parties: readonly Party[], defs: Record<string, ContentDef>,
-  names: Map<number, Lead>, now: number,
+  names: Map<number, Lead>, now: number, air: BoardAir = NO_AIR,
 ) {
   if (!parties.length) return [];
   return [{
@@ -397,6 +455,7 @@ function joinRow(
          */
         const bits = [
           STATUS_WORD[partyStatus(p, now)] ?? null,
+          viewsOf(p, air).length ? "ไลฟ์อยู่" : null,
           lead ? `โดย ${lead}` : null,
           whenShort(p.startsAt, now),
           (seats ? `${here}/${seats}` : `${here} คน`)
@@ -421,12 +480,20 @@ function joinRow(
  * opens the board with the form already open (?new=1, see PartyBoard).
  * Link buttons need no handler: Discord opens the address itself.
  */
-function linkRow() {
+function linkRow(anyLive = false) {
   return {
     type: 1,
     components: [
       { type: 2, style: 5, label: "ตั้งปาร์ตี้", url: `${SITE}/party?new=1` },
       { type: 2, style: 5, label: "เปิดบอร์ดบนเว็บ", url: `${SITE}/party` },
+      /*
+       * Only while somebody is on air: the board with its "live now" chip
+       * already on (?live=1, see PartyBoard), every room on air and nothing
+       * else.
+       */
+      ...(anyLive
+        ? [{ type: 2, style: 5, label: "ดูไลฟ์ตอนนี้", url: `${SITE}/party?live=1` }]
+        : []),
     ],
   };
 }
@@ -455,16 +522,46 @@ export const STATICS_PICTURED = 4;
  * Null where no static is open, so the board ends with the evening's parties
  * as it did before.
  */
-export function staticsEmbed(all: readonly Party[]) {
+/**
+ * The line under a static's name about when to come and watch (2026-12-17).
+ *
+ * On air: who, linked. Otherwise its next session, which is what a static's
+ * start is (lib/static-next): the hour and how long until it in the reader's
+ * own timezone, the date as well once it is more than a day off, and "จะมีไลฟ์"
+ * where the lead ticked that there will be a stream. Nothing once a session
+ * has gone by with no next one set: there is no time to give.
+ */
+function staticWhen(p: Party, air: BoardAir, now: number): string | null {
+  const views = viewsOf(p, air);
+  if (views.length) return liveLine(p, views, air);
+  const at = stamp(p.startsAt);
+  const will = p.willStream ? " · จะมีไลฟ์" : "";
+  switch (nextState(p, now)) {
+    case "ahead":
+      return Date.parse(p.startsAt) - now < 86_400_000
+        ? `รอบถัดไป <t:${at}:t> · <t:${at}:R>${will}`
+        : `รอบถัดไป <t:${at}:f>${will}`;
+    case "playing":
+      return `กำลังเล่นรอบนี้ · เริ่ม <t:${at}:t>${will}`;
+    default:
+      return null;
+  }
+}
+
+export function staticsEmbed(all: readonly Party[], air: BoardAir = NO_AIR, now = Date.now()) {
   const defs = byKey();
   const names = roster();
   const full = (p: Party) => {
     const { here, seats } = headcount(p);
     return seats > 0 && here >= seats;
   };
+  const onAir = (p: Party) => viewsOf(p, air).length > 0;
+  // The ones on air first, as on the site's board (2026-12-17); then the
+  // ones still looking.
   const open = all
     .filter((p) => p.isStatic && !p.endedAt)
-    .sort((a, b) => Number(full(a)) - Number(full(b))
+    .sort((a, b) => Number(onAir(b)) - Number(onAir(a))
+      || Number(full(a)) - Number(full(b))
       || +new Date(b.createdAt) - +new Date(a.createdAt));
   if (!open.length) return null;
   const listed = open.slice(0, STATICS_LISTED);
@@ -477,7 +574,8 @@ export function staticsEmbed(all: readonly Party[]) {
       [state, seats ? `${here}/${seats}` : `${here} คน`,
         spare ? `สำรอง ${spare}` : null, lead ? `โดย ${lead}` : null]
         .filter(Boolean).join(" · "),
-    ].join("\n");
+      staticWhen(p, air, now),
+    ].filter(Boolean).join("\n");
   });
   const more = open.length - listed.length;
   const looking = open.filter((p) => !full(p)).length;
@@ -489,8 +587,12 @@ export function staticsEmbed(all: readonly Party[]) {
    * versions, digested, so a change to any of them is a new picture.
    */
   const pictured = open.slice(0, STATICS_PICTURED);
+  // `on` names the strips that wear LIVE; the route checks each against the
+  // claims, as the evening banner does.
+  const live = pictured.filter(onAir).map((p) => p.id);
   const picture = `${SITE}/party/statics-banner?ids=${pictured.map((p) => p.id).join(",")}`
-    + `&v=${BUILD}.${digest(pictured.map(pictureVersion).join("|"))}`;
+    + (live.length ? `&on=${live.join(",")}` : "")
+    + `&v=${BUILD}.${digest(pictured.map((p) => pictureVersion(p, air)).join("|"))}`;
   return {
     title: "CASH Static Finder",
     url: `${SITE}/party#statics`,
@@ -525,20 +627,26 @@ function fitEmbeds<T extends { description?: string; fields?: { name: string; va
   embeds: T[],
   /** Whether the last embed is the statics card, which is cut last of all. */
   sparesLast: boolean,
+  /**
+   * How many of each party's first lines are never cut: the status and the
+   * time, and the live line under it where there is one. One where not given.
+   */
+  keep: readonly number[] = [],
 ): T[] {
   const total = () => embeds.reduce((n, e) => n + embedText(e), 0);
   const parties = sparesLast ? embeds.slice(0, -1) : embeds;
   for (const cap of [200, 120, 60]) {
     if (total() <= EMBED_TEXT_MAX - 100) break;
-    for (const e of parties) {
+    parties.forEach((e, i) => {
       if (e.description && e.description.length > cap) {
-        // The first line is the status and the time; only the note is cut.
-        const [first, ...rest] = e.description.split("\n");
-        const note = rest.join(" ");
-        e.description = note ? `${first}\n${note.slice(0, cap)}…` : first;
+        // Only the note is cut; the lines above it are what the card is for.
+        const lines = e.description.split("\n");
+        const held = lines.slice(0, keep[i] ?? 1).join("\n");
+        const note = lines.slice(keep[i] ?? 1).join(" ");
+        e.description = note ? `${held}\n${note.slice(0, cap)}…` : held;
       }
       for (const f of e.fields ?? []) if (f.value.length > cap) f.value = `${f.value.slice(0, cap)}…`;
-    }
+    });
   }
   return embeds;
 }
@@ -550,18 +658,38 @@ export function boardMessage(
   faces: Map<number, string> = new Map(),
   /** The open statics, listed as the board's last card. See staticsEmbed. */
   statics: readonly Party[] = [],
+  /** Who is on air, Twitch-checked in this run. See BoardAir. */
+  air: BoardAir = NO_AIR,
 ) {
   const defs = byKey();
   const names = roster();
-  const open = boardParties(all, now);
+  const onAir = (p: Party) => viewsOf(p, air).length > 0;
+  /*
+   * The rooms on air first, then by start as before: the order the site's
+   * own board keeps (2026-12-17). Stable, so the rest keep their order.
+   */
+  const open = boardParties(all, now)
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => Number(onAir(b.p)) - Number(onAir(a.p)) || a.i - b.i)
+    .map(({ p }) => p);
   const shown = open.slice(0, MAX_EMBEDS);
   const rest = open.length - shown.length;
 
-  const staticCard = staticsEmbed(statics);
-  const header = open.length
+  const openStatics = statics.filter((p) => p.isStatic && !p.endedAt);
+  const staticCard = staticsEmbed(openStatics, air, now);
+  /*
+   * How many rooms are on air, the statics' included, on a line of its own,
+   * and only while there are any. Said where it counts statics, because the
+   * line above it does not.
+   */
+  const liveParties = open.filter(onAir).length;
+  const liveStatics = openStatics.filter(onAir).length;
+  const liveCount = liveParties + liveStatics;
+  const header = (open.length
     ? `## CASH Party Finder\n${open.length} ปาร์ตี้ที่ยังเปิดอยู่`
       + (rest > 0 ? ` · อีก ${rest} ปาร์ตี้ดูได้บนเว็บ` : "")
-    : `## CASH Party Finder\nตอนนี้ยังไม่มีปาร์ตี้ที่เปิดอยู่`;
+    : `## CASH Party Finder\nตอนนี้ยังไม่มีปาร์ตี้ที่เปิดอยู่`)
+    + (liveCount ? `\n**กำลังไลฟ์ ${liveCount} ห้อง**${liveStatics ? " (รวม Static)" : ""}` : "");
 
   return {
     content: `${header}\n-# อัปเดตล่าสุด <t:${Math.floor(now / 1000)}:R>`,
@@ -569,10 +697,10 @@ export function boardMessage(
       description?: string; fields?: { name: string; value: string }[];
       image?: { url: string }; url?: string; title?: string;
     }>([
-      ...shown.map((p) => embedFor(p, defs, names, faces)),
+      ...shown.map((p) => embedFor(p, defs, names, faces, air)),
       ...(staticCard ? [staticCard] : []),
-    ], !!staticCard),
-    components: [...joinRow(shown, defs, names, now), linkRow()],
+    ], !!staticCard, shown.map((p) => (onAir(p) || p.willStream ? 2 : 1))),
+    components: [...joinRow(shown, defs, names, now, air), linkRow(liveCount > 0)],
     // Nothing this message says is worth pinging anybody for. The board is
     // read when somebody is looking for a party, not pushed at them.
     allowed_mentions: { parse: [] as string[] },

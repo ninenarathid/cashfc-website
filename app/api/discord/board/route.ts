@@ -3,7 +3,9 @@ import { createClient } from "@supabase/supabase-js";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import { loadParties } from "@/lib/party-db";
 import { pingWants } from "@/lib/wants-ping";
-import { boardMessage, boardParties } from "@/lib/discord/board";
+import { boardMessage, boardParties, type BoardAir } from "@/lib/discord/board";
+import { twitchConfigured } from "@/lib/twitch";
+import { readOnAir } from "@/lib/party-onair.server";
 import {
   botId, CHANNEL_ID, deleteMessage, editMessage, listMessages, postMessage,
 } from "@/lib/discord/api";
@@ -167,7 +169,18 @@ export async function POST(req: Request) {
    * it back.
    */
   const statics = await loadParties(supabase, { statics: true });
-  const payload = boardMessage(parties, now, faces, statics);
+  /*
+   * Who is on air (the owner, 2026-12-17), asked of Twitch in this run by the
+   * same reading the site's own LIVE marks come from — and, like the site's,
+   * the reading that clears a claim whose stream has ended, so the board's
+   * five-minute tick notices a stream stop even when nobody is on the site.
+   * A read that cannot be trusted draws this tick with no LIVE on it rather
+   * than not drawing it.
+   */
+  const read = twitchConfigured() ? await readOnAir(supabase, now) : null;
+  const air: BoardAir = read?.state === "ok"
+    ? { live: read.parties, who: read.who } : { live: {}, who: {} };
+  const payload = boardMessage(parties, now, faces, statics, air);
 
   const { data: row, error: rowErr } = await supabase
     .from("discord_board")
@@ -248,6 +261,33 @@ export async function POST(req: Request) {
     : [];
 
   /*
+   * And a room going on air for the first time today is news as well (the
+   * owner, 2026-12-17): somebody in the channel may want to go and watch the
+   * pull, and an edit would not tell them. Its first "on" line of the Thai day
+   * (v357's log) came after the board was last drawn, and it is on air now.
+   *
+   * Once a day a room: a stream that drops and comes back, or a second member
+   * going on air in the same room, is an edit, as a seat filling is. A log
+   * that will not answer announces nothing; the LIVE is drawn regardless.
+   */
+  let freshLive: string[] = [];
+  const liveIds = Object.keys(air.live).map(Number).filter(Number.isSafeInteger);
+  if (liveIds.length && row?.updated_at) {
+    const day = 86_400_000, bkk = 7 * 3_600_000;
+    const dayStart = new Date(Math.floor((now + bkk) / day) * day - bkk).toISOString();
+    const { data: ons } = await supabase.from("party_stream_log")
+      .select("party_id, at").eq("kind", "on").in("party_id", liveIds)
+      .gte("at", dayStart).order("at", { ascending: true }).limit(500);
+    const first = new Map<number, string>();
+    for (const r of (ons ?? []) as { party_id: number; at: string }[]) {
+      if (!first.has(r.party_id)) first.set(r.party_id, r.at);
+    }
+    const last = Date.parse(row.updated_at);
+    freshLive = [...first].filter(([, a]) => Date.parse(a) > last).map(([id]) => String(id));
+  }
+  const news = fresh.length + freshLive.length;
+
+  /*
    * And only one tick gets to be the one that announces them.
    *
    * Opening a party is two statements — the party, then the lead's own seat —
@@ -260,7 +300,7 @@ export async function POST(req: Request) {
    * the winner is posting the same board, off the same parties, a moment
    * later.
    */
-  if (fresh.length) {
+  if (news) {
     const claim = supabase.from("discord_board")
       .update({ party_ids: ids, updated_at: at }).eq("id", 1);
     const { data: won } = await (row?.updated_at
@@ -271,14 +311,14 @@ export async function POST(req: Request) {
     }
   }
 
-  if (known && !fresh.length) {
+  if (known && !news) {
     const edited = await editMessage(channel, known, payload);
     if ("ok" in edited) {
       await supabase.from("discord_board")
         .update({ party_ids: ids, updated_at: at }).eq("id", 1);
       const swept = await onlyOne(supabase, channel);
       return NextResponse.json({
-        edited: known, parties: payload.embeds.length, swept, pinged,
+        edited: known, parties: payload.embeds.length, live: liveIds.length, swept, pinged,
       });
     }
     /*
@@ -311,8 +351,10 @@ export async function POST(req: Request) {
      * all: the next tick would read them as old news and go back to editing a
      * message that nobody is told has changed.
      */
-    if (fresh.length) {
-      await supabase.from("discord_board").update({ party_ids: seen }).eq("id", 1);
+    if (news) {
+      // The time as well, so a room that went on air is still news next tick.
+      await supabase.from("discord_board")
+        .update({ party_ids: seen, updated_at: row?.updated_at ?? null }).eq("id", 1);
     }
     return NextResponse.json({ error: posted.error }, { status: 502 });
   }
@@ -352,6 +394,6 @@ export async function POST(req: Request) {
   const swept = await onlyOne(supabase, channel);
   return NextResponse.json({
     posted: posted.ok.id, parties: payload.embeds.length,
-    fresh: fresh.length, swept, pinged,
+    fresh: fresh.length, freshLive: freshLive.length, swept, pinged,
   });
 }

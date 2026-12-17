@@ -269,3 +269,42 @@ export async function partyCover(id: string): Promise<string | null> {
     return null;
   }
 }
+
+/**
+ * Whether a party says there will be a stream (v357's `will_stream`), and
+ * whether anybody has claimed one for it (v356's party_streams), for the marks
+ * on its Discord pictures (2026-12-17).
+ *
+ * The board asks for LIVE in the picture's address once Twitch has said so;
+ * the claim read here is what stops that address being used to put LIVE on a
+ * party nobody is streaming. Both rows are public. Any failure is "no", which
+ * is the picture as it was.
+ */
+export async function partyAir(id: string): Promise<{ willStream: boolean; claimed: boolean }> {
+  const none = { willStream: false, claimed: false };
+  if (!supabaseConfigured) return none;
+  const n = Number(id);
+  if (!Number.isInteger(n) || n <= 0) return none;
+  const ask = async (path: string): Promise<unknown[] | null> => {
+    try {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
+        headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}` },
+        signal: AbortSignal.timeout(FETCH_MS),
+        cache: "no-store",
+      });
+      if (!res.ok) return null;
+      const rows = await res.json() as unknown;
+      return Array.isArray(rows) ? rows : null;
+    } catch {
+      return null;
+    }
+  };
+  const [post, claims] = await Promise.all([
+    ask(`party_posts?id=eq.${n}&select=will_stream`),
+    ask(`party_streams?party_id=eq.${n}&select=party_id&limit=1`),
+  ]);
+  return {
+    willStream: (post?.[0] as { will_stream?: unknown } | undefined)?.will_stream === true,
+    claimed: (claims?.length ?? 0) > 0,
+  };
+}
