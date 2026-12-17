@@ -269,7 +269,7 @@ function Chip({ on, onClick, children, dot }: {
 }) {
   return (
     <button type="button" onClick={onClick} aria-pressed={on}
-            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-ui transition-colors ${
+            className={`inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-ui transition-colors max-sm:min-h-11 max-sm:px-2.5 ${
               on ? "border-accent bg-accent/15 text-accent" : "border-line text-muted hover:border-accent/60"}`}>
       {dot && <span aria-hidden className="size-2 rounded-full" style={{ background: dot }} />}
       {children}
