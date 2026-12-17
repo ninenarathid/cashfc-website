@@ -75,7 +75,10 @@ create table if not exists public.party_streams (
   user_id      uuid primary key references public.twitch_links(user_id) on delete cascade,
   party_id     bigint not null references public.party_posts(id) on delete cascade,
   character_id bigint not null,
-  login        text not null check (login ~ '^[a-z0-9_]{1,25}$'),
+  -- The channel by Twitch's account id, copied from the link when claimed.
+  -- Not the login: a login can be renamed and later taken by somebody else,
+  -- and the id is the thing the member proved through Twitch's sign-in.
+  twitch_id    text not null check (twitch_id ~ '^[0-9]{1,20}$'),
   -- Twitch's started_at for the broadcast that was said to be this party. A
   -- new broadcast has a new one, and the page asks again.
   broadcast_at timestamptz not null,
@@ -171,12 +174,12 @@ begin
   delete from public.party_streams s
    where s.party_id = p_party and s.character_id = mine and s.user_id <> p_user;
 
-  insert into public.party_streams (user_id, party_id, character_id, login, broadcast_at)
-  values (p_user, p_party, mine, link.login, p_broadcast)
+  insert into public.party_streams (user_id, party_id, character_id, twitch_id, broadcast_at)
+  values (p_user, p_party, mine, link.twitch_id, p_broadcast)
   on conflict (user_id) do update
      set party_id = excluded.party_id,
          character_id = excluded.character_id,
-         login = excluded.login,
+         twitch_id = excluded.twitch_id,
          broadcast_at = excluded.broadcast_at,
          claimed_at = now();
   return 'live';

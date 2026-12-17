@@ -1,6 +1,6 @@
 import { liveStreams, twitchConfigured } from "@/lib/twitch";
 import { asker, myLink, serviceDb } from "@/lib/twitch-db";
-import { isFfxiv } from "@/lib/party-stream";
+import { isFfxiv, sameBroadcast } from "@/lib/party-stream";
 
 export const dynamic = "force-dynamic";
 
@@ -21,21 +21,27 @@ export async function POST(req: Request) {
   }
   if (!twitchConfigured()) return Response.json({ error: "off" }, { status: 503 });
 
-  const body = await req.json().catch(() => null) as { party?: unknown } | null;
+  const body = await req.json().catch(() => null) as { party?: unknown; startedAt?: unknown } | null;
   const party = Number(body?.party);
   if (!Number.isSafeInteger(party) || party <= 0) return Response.json({ error: "party" }, { status: 400 });
+  // The broadcast the member was shown and said yes to. A restart since then
+  // is a new broadcast, and a new question: the yes was not about it.
+  const asked = typeof body?.startedAt === "string" ? body.startedAt : "";
+  if (!asked) return Response.json({ error: "party" }, { status: 400 });
 
   const me = await asker();
   if (!me) return Response.json({ error: "signin" }, { status: 401 });
   if (!me.verified) return Response.json({ error: "unverified" }, { status: 403 });
   const link = await myLink(me.db, me.id);
+  if (link === "missing") return Response.json({ error: "off" }, { status: 503 });
   if (!link) return Response.json({ error: "unlinked" }, { status: 409 });
 
-  const streams = await liveStreams([link.login]);
+  const streams = await liveStreams([link.twitch_id]);
   if (!streams) return Response.json({ error: "twitch" }, { status: 502 });
   const s = streams[0];
   if (!s || s.type !== "live") return Response.json({ error: "offline" }, { status: 409 });
   if (!isFfxiv(s)) return Response.json({ error: "game" }, { status: 409 });
+  if (!sameBroadcast(asked, s.started_at)) return Response.json({ error: "changed" }, { status: 409 });
 
   const db = serviceDb();
   if (!db) return Response.json({ error: "server" }, { status: 500 });

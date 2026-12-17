@@ -326,8 +326,8 @@ function PartyDetail(
    * twice, pushing the seats down by its height.
    */
   const art = live.length ? null : partyArt(party.cover, def);
-  /** Whether the picture's own button is drawn. See below. */
-  const canCover = !!(onEdit && supabase && userId && def && coversReady());
+  /** Whether the picture's own button is drawn. See below. Not while it is hidden for the stream. */
+  const canCover = !!(onEdit && supabase && userId && def && coversReady()) && !live.length;
   return (
     /* Wide, because a party is not a column of fields: a still across the
        top, a seat grid eight cells across, a write-up with screenshots in it
@@ -394,14 +394,17 @@ function PartyDetail(
                  // Grown from the top where the picture's button sits in the
                  // corner: at 110px the lead's buttons wrap up into it on a
                  // phone. A banner with art has the room already.
-                 : canCover ? "min-h-[110px] pt-14" : "h-[110px]"}`}>
+                 : canCover ? "min-h-[110px] pt-14"
+                 // Live: the stream is the picture, and this is only its row
+                 // of clock and buttons, as short as they are.
+                 : live.length ? "pt-2" : "h-[110px]"}`}>
           {/* Only as dark as the words need. It used to be 85% black at the
               bottom fading to 20% at the top, which is a scrim over the whole
               picture; the clock and the countdown sit along the bottom edge,
               so that is the only part that has to be dark. */}
           <span aria-hidden
                 className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-          {!art && def && (def.icon || KIND_ICON[def.kind]) && (
+          {!art && !live.length && def && (def.icon || KIND_ICON[def.kind]) && (
             /* Not on a phone, where it lands on the clock.
                The banner is a fixed 110px and the row along its bottom wraps
                to two lines at 400px wide, which puts the time and the
@@ -1307,15 +1310,25 @@ export default function PartyBoard(
 
   /*
    * Who is streaming (v356), for the LIVE mark on a row and the player in the
-   * room. Asked about the parties that could be on now: the hour before, the
-   * evening itself and just after — and statics, whose start is only their
-   * first session. The same list for everybody looking, whatever they filter,
-   * so the answer is one cached copy for the whole board.
+   * room. Asked about every party that could be on now: anything not closed
+   * that starts within the hour or has started — not only those inside their
+   * planned hours, because an evening that runs long is still being streamed
+   * — and statics, whose start is only their first session. The board holds
+   * twelve hours back, so that is as far as "has started" reaches.
+   *
+   * The same list for everybody looking, whatever they filter, so the answer
+   * is one cached copy for the whole board. Forty at most (the route's cap),
+   * the parties nearest now first and statics after them.
    */
-  const liveIds = useMemo(() => parties
-    .filter((p) => !p.endedAt
-      && (p.isStatic || ["soon", "live", "justEnded"].includes(partyStatus(p, now))))
-    .map((p) => p.id), [parties, now]);
+  const liveIds = useMemo(() => {
+    const gap = (p: Party) => Math.abs(new Date(p.startsAt).getTime() - now);
+    return parties
+      .filter((p) => !p.endedAt
+        && (p.isStatic || new Date(p.startsAt).getTime() <= now + 3_600_000))
+      .sort((a, b) => Number(!!a.isStatic) - Number(!!b.isStatic) || gap(a) - gap(b))
+      .slice(0, 40)
+      .map((p) => p.id);
+  }, [parties, now]);
   const onAir = useLiveViews(liveIds);
 
   /**

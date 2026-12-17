@@ -16,6 +16,8 @@ export async function GET(req: Request) {
   const me = await asker();
   if (!me) return Response.json({ on: true, signedIn: false }, { headers: PRIVATE });
   const link = await myLink(me.db, me.id);
+  // Before v356 has run there is nothing to link to: say "off", draw nothing.
+  if (link === "missing") return Response.json({ on: false }, { headers: PRIVATE });
   if (!link) {
     return Response.json({ on: true, signedIn: true, verified: me.verified, linked: false },
       { headers: PRIVATE });
@@ -23,7 +25,7 @@ export async function GET(req: Request) {
 
   const party = Number(new URL(req.url).searchParams.get("party")) || null;
   const [streams, claim] = await Promise.all([
-    liveStreams([link.login]),
+    liveStreams([link.twitch_id]),
     me.db.from("party_streams").select("party_id, broadcast_at").eq("user_id", me.id).maybeSingle(),
   ]);
   const s = streams?.[0];
@@ -34,7 +36,8 @@ export async function GET(req: Request) {
   const current = !!(c && live && sameBroadcast(c.broadcast_at, live.startedAt));
   return Response.json({
     on: true, signedIn: true, verified: me.verified, linked: true,
-    login: link.login, display: link.display_name, live,
+    // Twitch's spelling today where it has just said, the saved one otherwise.
+    login: s?.user_login?.toLowerCase() ?? link.login, display: link.display_name, live,
     claim: c ? { party: c.party_id, here: c.party_id === party, current } : null,
   }, { headers: PRIVATE });
 }

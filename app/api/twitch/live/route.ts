@@ -21,8 +21,10 @@ export async function GET(req: Request) {
   if (!ids.length || !db) return Response.json({ on: true, parties: {} }, { headers: CACHE });
 
   // Before v356 has run the table is missing: an empty answer, not an error.
-  const { data: claims } = await db.from("party_streams")
-    .select("party_id, character_id, login, broadcast_at").in("party_id", ids);
+  const { data: claims, error: unread } = await db.from("party_streams")
+    .select("party_id, character_id, twitch_id, broadcast_at").in("party_id", ids);
+  // Before v356 has run: the same as no Twitch app at all.
+  if (unread) return Response.json({ on: false, parties: {} }, { headers: CACHE });
   if (!claims?.length) return Response.json({ on: true, parties: {} }, { headers: CACHE });
 
   const { data: seats } = await db.from("party_members")
@@ -32,7 +34,7 @@ export async function GET(req: Request) {
     .not("confirmed_at", "is", null);
   const seated = new Set((seats ?? []).map((s) => seatKey(s.party_id, s.character_id)));
 
-  const streams = await liveStreams(claims.map((c) => c.login as string));
+  const streams = await liveStreams(claims.map((c) => c.twitch_id as string));
   if (!streams) {
     // Twitch did not answer: say so briefly, so the next minute asks again.
     return Response.json({ on: true, parties: {} },

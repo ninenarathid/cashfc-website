@@ -47,12 +47,22 @@ async function appToken(fresh = false): Promise<string | null> {
  * Which of these channels are live now. A hundred logins a call is Twitch's
  * limit; the pages never ask about that many, so more are simply dropped.
  */
-export async function liveStreams(logins: readonly string[]): Promise<TwitchStream[] | null> {
-  const uniq = [...new Set(logins.map((l) => l.toLowerCase()))].slice(0, 100);
+export async function liveStreams(ids: readonly string[]): Promise<TwitchStream[] | null> {
+  const uniq = [...new Set(ids)].filter((id) => /^[0-9]{1,20}$/.test(id));
   if (!uniq.length) return [];
   if (!twitchConfigured()) return null;
+  // A hundred is Twitch's most for one call; forty parties of an alliance each
+  // can be more than that. Ten calls at most, side by side.
+  const chunks: string[][] = [];
+  for (let i = 0; i < uniq.length && chunks.length < 10; i += 100) chunks.push(uniq.slice(i, i + 100));
+  const parts = await Promise.all(chunks.map(streamsOf));
+  return parts.some((p) => p === null) ? null : parts.flat() as TwitchStream[];
+}
+
+/** One call to Get Streams, for up to a hundred account ids. */
+async function streamsOf(ids: string[]): Promise<TwitchStream[] | null> {
   const q = new URLSearchParams({ type: "live", first: "100" });
-  for (const l of uniq) q.append("user_login", l);
+  for (const id of ids) q.append("user_id", id);
   for (const fresh of [false, true]) {
     const token = await appToken(fresh);
     if (!token) return null;

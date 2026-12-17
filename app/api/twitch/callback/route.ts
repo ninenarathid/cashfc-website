@@ -46,6 +46,6 @@ export async function GET(req: Request) {
   if (error?.code === "23505") return back("taken");
   if (error) return back("failed");
   // A new channel on the same account: an old claim was about the old one.
-  await db.from("party_streams").delete().eq("user_id", me.id).neq("login", who.login);
+  await db.from("party_streams").delete().eq("user_id", me.id).neq("twitch_id", who.id);
   return back("linked");
 }

@@ -37,11 +37,16 @@ export async function asker(): Promise<{
   };
 }
 
-/** The member's own Twitch link, or null (also null before v356 has run). */
-export async function myLink(db: SupabaseClient, userId: string): Promise<
-  { login: string; display_name: string } | null
-> {
+export interface TwitchLinkRow { twitch_id: string; login: string; display_name: string }
+
+/**
+ * The member's own Twitch link: the row, null for none, or "missing" when the
+ * table could not be read — before v356 has run, which must not read as
+ * "not linked yet" and draw a button whose other end cannot save anything.
+ */
+export async function myLink(db: SupabaseClient, userId: string): Promise<TwitchLinkRow | null | "missing"> {
   const { data, error } = await db.from("twitch_links")
-    .select("login, display_name").eq("user_id", userId).maybeSingle();
-  return error || !data ? null : data as { login: string; display_name: string };
+    .select("twitch_id, login, display_name").eq("user_id", userId).maybeSingle();
+  if (error) return "missing";
+  return (data as TwitchLinkRow | null) ?? null;
 }

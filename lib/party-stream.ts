@@ -8,6 +8,8 @@
 
 /** What Twitch's Get Streams hands back for one channel, as far as we read it. */
 export interface TwitchStream {
+  /** The account's id, which never changes. What a claim is matched on. */
+  user_id: string;
   user_login: string;
   user_name: string;
   game_name: string;
@@ -22,7 +24,8 @@ export interface TwitchStream {
 export interface StreamClaim {
   party_id: number;
   character_id: number;
-  login: string;
+  /** Twitch's account id (see v356): a login can change hands, this cannot. */
+  twitch_id: string;
   broadcast_at: string;
 }
 
@@ -85,10 +88,10 @@ export function liveViews(
   seated: ReadonlySet<string>,
   now = Date.now(),
 ): Record<number, LiveView[]> {
-  const byLogin = new Map(streams.map((s) => [s.user_login.toLowerCase(), s]));
+  const byId = new Map(streams.map((s) => [s.user_id, s]));
   const out: Record<number, LiveView[]> = {};
   for (const c of claims) {
-    const s = byLogin.get(c.login.toLowerCase());
+    const s = byId.get(c.twitch_id);
     if (!s || s.type !== "live" || !isFfxiv(s)) continue;
     if (!sameBroadcast(c.broadcast_at, s.started_at)) continue;
     if (!seated.has(seatKey(c.party_id, c.character_id))) continue;

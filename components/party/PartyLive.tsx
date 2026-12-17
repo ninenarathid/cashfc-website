@@ -454,13 +454,15 @@ function MeCard({ party, supabase, userId, onChanged }: {
     try {
       const r = await fetch("/api/twitch/claim", {
         method: "POST", headers: { "content-type": "application/json" },
-        body: JSON.stringify({ party: Number(party.id) }),
+        body: JSON.stringify({ party: Number(party.id), startedAt: live.startedAt }),
       });
       const body = await r.json().catch(() => ({})) as { ok?: boolean; error?: string };
       if (!r.ok || !body.ok) {
         setErr(t(body.error === "offline" ? "live.err.offline"
           : body.error === "game" ? "live.err.game"
           : body.error === "not seated" ? "live.err.seat" : "live.err.other"));
+        // The broadcast moved on under the question: ask about the new one.
+        if (body.error === "changed") { setErr(null); void load(); return; }
         if (body.error === "offline" || body.error === "game") void load();
         return;
       }
@@ -544,7 +546,9 @@ export default function PartyLive({
     onWall(true);
   };
   const toggle = (id: number) => setPicked((p) => {
-    const now = p.length ? p : wallViews.map((v) => v.characterId);
+    // Only views still on air count against the four: one that ended keeps no seat on the wall.
+    const onAir = p.filter((x) => views.some((v) => v.characterId === x));
+    const now = onAir.length ? onAir : wallViews.map((v) => v.characterId);
     if (now.includes(id)) return now.length > 1 ? now.filter((x) => x !== id) : now;
     return now.length >= 4 ? [...now.slice(1), id] : [...now, id];
   });

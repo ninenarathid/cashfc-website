@@ -5,13 +5,13 @@ import {
 } from "./party-stream";
 
 const stream = (over: Partial<TwitchStream> = {}): TwitchStream => ({
-  user_login: "mira_live", user_name: "Mira_Live", game_name: "Final Fantasy XIV Online",
+  user_id: "1001", user_login: "mira_live", user_name: "Mira_Live", game_name: "Final Fantasy XIV Online",
   title: "FRU P4 prog", viewer_count: 28, started_at: "2026-12-17T13:00:00Z",
   thumbnail_url: "https://static-cdn.jtvnw.net/previews-ttv/live_user_mira_live-{width}x{height}.jpg",
   type: "live", ...over,
 });
 const claim = (over: Partial<StreamClaim> = {}): StreamClaim => ({
-  party_id: 7, character_id: 2001, login: "mira_live", broadcast_at: "2026-12-17T13:00:30Z", ...over,
+  party_id: 7, character_id: 2001, twitch_id: "1001", broadcast_at: "2026-12-17T13:00:30Z", ...over,
 });
 const seated = new Set([seatKey(7, 2001), seatKey(7, 2003)]);
 
@@ -57,8 +57,12 @@ describe("liveViews", () => {
     expect(liveViews([claim()], [], seated)).toEqual({});
     expect(liveViews([claim()], [stream({ type: "" })], seated)).toEqual({});
   });
-  it("matches logins whatever their case", () => {
-    expect(liveViews([claim({ login: "MIRA_LIVE" })], [stream()], seated)[7]).toHaveLength(1);
+  it("matches the account, not the name: a login that changed hands is not the channel", () => {
+    expect(liveViews([claim()], [stream({ user_id: "2002" })], seated)).toEqual({});
+  });
+  it("follows a channel that was renamed, and plays it under its new name", () => {
+    const v = liveViews([claim()], [stream({ user_login: "Mira_Renamed" })], seated);
+    expect(v[7][0].login).toBe("mira_renamed");
   });
   it("keeps a thumbnail only from Twitch's own image host", () => {
     const v = liveViews([claim()], [stream({ thumbnail_url: "https://evil.example/x-{width}x{height}.jpg" })], seated);
