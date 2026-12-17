@@ -271,6 +271,7 @@ export async function POST(req: Request) {
    * that will not answer announces nothing; the LIVE is drawn regardless.
    */
   let freshLive: string[] = [];
+  let drawnAt = at;
   const liveIds = Object.keys(air.live).map(Number).filter(Number.isSafeInteger);
   if (liveIds.length && row?.updated_at) {
     const day = 86_400_000, bkk = 7 * 3_600_000;
@@ -283,7 +284,15 @@ export async function POST(req: Request) {
       if (!first.has(r.party_id)) first.set(r.party_id, r.at);
     }
     const last = Date.parse(row.updated_at);
-    freshLive = [...first].filter(([, a]) => Date.parse(a) > last).map(([id]) => String(id));
+    const newOn = [...first].filter(([, a]) => Date.parse(a) > last);
+    freshLive = newOn.map(([id]) => String(id));
+    /*
+     * The board's memory of when it last drew is set no earlier than the
+     * starts it has announced. Its own clock is Vercel's and the log's is the
+     * database's; one a little behind the other would leave the start still
+     * looking new, and the room announced twice.
+     */
+    for (const [, a] of newOn) if (Date.parse(a) > Date.parse(drawnAt)) drawnAt = new Date(Date.parse(a)).toISOString();
   }
   const news = fresh.length + freshLive.length;
 
@@ -302,7 +311,7 @@ export async function POST(req: Request) {
    */
   if (news) {
     const claim = supabase.from("discord_board")
-      .update({ party_ids: ids, updated_at: at }).eq("id", 1);
+      .update({ party_ids: ids, updated_at: drawnAt }).eq("id", 1);
     const { data: won } = await (row?.updated_at
       ? claim.eq("updated_at", row.updated_at)
       : claim.is("updated_at", null)).select("id");
@@ -360,7 +369,7 @@ export async function POST(req: Request) {
   }
   await supabase.from("discord_board").update({
     channel_id: channel, message_id: posted.ok.id, party_ids: ids,
-    posted_at: at, updated_at: at,
+    posted_at: at, updated_at: drawnAt,
   }).eq("id", 1);
 
   /*
