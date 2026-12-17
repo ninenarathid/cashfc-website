@@ -117,6 +117,23 @@ const serverSnapshot = () => NONE;
  */
 export const askOnAirAgain = (key?: string) => { void ask(true, key); };
 
+/*
+ * A streamer's unanswered "which party is it?", folded away on a phone
+ * (components/TwitchAsk): nothing floats over the page there, and the red dot
+ * on the Party finder tab stands for it instead (his word, 2026-12-17:
+ * "มือถือเหลือแค่จุดแดง"). Opening that tab opens the question again.
+ */
+let askWaiting = false;
+const askListeners = new Set<() => void>();
+export function setAskWaiting(on: boolean) {
+  if (askWaiting === on) return;
+  askWaiting = on;
+  askListeners.forEach((f) => f());
+}
+const askSubscribe = (f: () => void) => { askListeners.add(f); return () => { askListeners.delete(f); }; };
+/** Whether the Party finder tab should carry the streamer's folded question. */
+export const useAskWaiting = () => useSyncExternalStore(askSubscribe, () => askWaiting, () => false);
+
 /** The parties on air, refreshed every `every` ms at most while the tab is in view. */
 export function useOnAir(every: number): LiveState & { again: () => void } {
   useEffect(() => {

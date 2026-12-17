@@ -427,7 +427,12 @@ function PartyDetail(
                  // that — leaving the picture a strip too thin to make out.
                  // Below the floor it crops the sides instead, which these
                  // are composed to survive: the subject is in the middle.
-                 ? "aspect-[1128/360] min-h-[168px]"
+                 // On a phone it grows with what is in it instead: the
+                 // lead's row of buttons wraps to two or three lines there,
+                 // and a fixed ratio cut the clock off the top (his word,
+                 // 2026-12-17: fix the lead's buttons). Room at the top for
+                 // the picture's own button, as below.
+                 ? `aspect-[1128/360] min-h-[168px] max-sm:aspect-auto ${canCover ? "max-sm:pt-14" : ""}`
                  // Grown from the top where the picture's button sits in the
                  // corner: at 110px the lead's buttons wrap up into it on a
                  // phone. A banner with art has the room already.
@@ -479,7 +484,7 @@ function PartyDetail(
             {party.outcome === "success" && <SuccessTag />}
             <WhenLine party={party} now={now}
                       className="font-data text-lead text-white/85 drop-shadow" />
-            <span className="ml-auto flex items-center gap-1.5">
+            <span className="ml-auto flex flex-wrap items-center justify-end gap-1.5 max-sm:ml-0 max-sm:w-full">
               {/*
                 * The lead's two, only for the lead.
                 *
@@ -492,7 +497,7 @@ function PartyDetail(
               {onEdit && (
                 <>
                   <button onClick={onEdit}
-                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                          className="whitespace-nowrap rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 max-sm:flex-auto text-ink/85 transition-colors hover:border-accent hover:text-accent">
                     ✎ {t("pf.edit")}
                   </button>
                   {/*
@@ -506,7 +511,7 @@ function PartyDetail(
                     */}
                   {party.outcome !== "success" && party.outcome !== "test" && (
                     <button onClick={() => setEnding(true)}
-                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-jade hover:text-jade">
+                            className="whitespace-nowrap rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 max-sm:flex-auto text-ink/85 transition-colors hover:border-jade hover:text-jade">
                       {t("pf.closeParty")}
                     </button>
                   )}
@@ -516,12 +521,12 @@ function PartyDetail(
                       board. Delete is still there beside it. */}
                   {party.endedAt && !isEmpty(party) && (
                     <button onClick={() => void run(() => finishParty(supabase!, party.id, false))}
-                            className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                            className="whitespace-nowrap rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 max-sm:flex-auto text-ink/85 transition-colors hover:border-accent hover:text-accent">
                       {t("pf.reopenParty")}
                     </button>
                   )}
                   <button onClick={() => setDropping(true)}
-                          className="rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-chili/90 transition-colors hover:border-chili hover:text-chili">
+                          className="whitespace-nowrap rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 max-sm:flex-auto text-chili/90 transition-colors hover:border-chili hover:text-chili">
                     {t("pf.deleteParty")}
                   </button>
                 </>
@@ -542,7 +547,7 @@ function PartyDetail(
                 */}
               {(isFight(def?.kind) || def?.kind === "legacy") && (
                 <button onClick={() => setPf(true)}
-                        className="flex items-center gap-1.5 rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 text-ink/85 transition-colors hover:border-accent hover:text-accent">
+                        className="flex items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-line/70 bg-bg/70 px-2.5 py-1 text-title max-sm:min-h-11 max-sm:flex-auto text-ink/85 transition-colors hover:border-accent hover:text-accent">
                   {/* The same badge the "new party" button wears, because it
                       is the same act — putting a party up. That one puts it up
                       here and this one puts it up in the game, and a sword

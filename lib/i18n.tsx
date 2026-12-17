@@ -3708,6 +3708,8 @@ const DICT = {
   "live.ask.no": { en: "No", th: "ไม่ใช่" },
   "live.ask.yes": { en: "Yes, show it LIVE", th: "ใช่ ขึ้น LIVE" },
   "live.ask.fold": { en: "Fold away", th: "ย่อเก็บ" },
+  "live.ask.foldedPhone": { en: "Folded into the red dot on Party: tap it to pick the room.", th: "เก็บไว้ที่จุดแดงบนแท็บปาร์ตี้แล้ว แตะเพื่อเลือกห้องได้เลย" },
+  "live.ask.tabDot": { en: "You are live: pick the party", th: "คุณกำลังไลฟ์ · เลือกห้อง" },
   "live.mine": { en: "You're streaming this party · {n} watching", th: "คุณไลฟ์ห้องนี้อยู่ · {n} คนดู" },
   "live.stop": { en: "Stop showing it here", th: "หยุดแสดงในห้องนี้" },
   "live.err.offline": { en: "Twitch says you're not live right now.", th: "Twitch บอกว่าตอนนี้คุณยังไม่ได้ไลฟ์" },

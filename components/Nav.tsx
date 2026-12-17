@@ -16,7 +16,7 @@ import { GALLERY_PUBLIC_KEY } from "@/lib/gallery";
 import { useAdmin } from "@/lib/admin";
 import NotificationBell from "@/components/NotificationBell";
 import { NAV_ICON, MoreIcon } from "@/components/ui/NavIcons";
-import { useOnAir } from "@/components/party/onAir";
+import { useAskWaiting, useOnAir } from "@/components/party/onAir";
 
 type Tab = {
   href: string;
@@ -164,10 +164,14 @@ export default function Nav() {
    */
   const onAir = useOnAir(180_000);
   const liveRooms = Object.keys(onAir.parties).length;
+  // The streamer's own question, folded away on a phone (components/TwitchAsk).
+  const askWaiting = useAskWaiting();
 
   const dot = (tab: Tab) =>
     contestLive && tab.href === GALLERY_TAB.href
       ? <LiveDot label={t("nav.contestLive")} />
+    : askWaiting && tab.href === PARTY_TAB.href
+      ? <LiveDot tone="chili" label={t("live.ask.tabDot")} />
     : liveRooms > 0 && tab.href === PARTY_TAB.href
       ? <LiveDot tone="chili" label={t("nav.partyLive", { n: liveRooms })} />
     : null;
