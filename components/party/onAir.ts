@@ -50,24 +50,31 @@ let state: LiveState = NONE;
 let off = false;
 let last = 0;
 let asking: Promise<void> | null = null;
+// Each request's number, and the newest one whose answer was used: an older
+// answer that arrives late must not undo a newer one (a fresh ask after a claim).
+let issued = 0;
+let applied = 0;
 const listeners = new Set<() => void>();
 const paces = new Map<symbol, number>();
 let timer: number | undefined;
 
 const pace = () => Math.min(...paces.values());
 
-async function ask(fresh = false): Promise<void> {
+async function ask(fresh = false, key?: string): Promise<void> {
   if (off || typeof document === "undefined") return;
   if (document.visibilityState === "hidden" && !fresh) return;
   if (asking && !fresh) return asking;
   last = Date.now();
+  const mine = ++issued;
   const run = (async () => {
     try {
       // A fresh copy only right after this browser changed something; the
       // shared minute-old one is right for everybody else.
-      const r = await fetch(fresh ? `/api/twitch/live?fresh=${last}` : "/api/twitch/live");
+      const r = await fetch(fresh ? `/api/twitch/live?fresh=${encodeURIComponent(key ?? String(last))}` : "/api/twitch/live");
       if (!r.ok) return;
       const body = await r.json() as LiveState;
+      if (mine < applied) return;
+      applied = mine;
       state = { on: !!body.on, parties: body.parties ?? {}, rooms: body.rooms ?? {}, who: body.who ?? {} };
       if (!state.on) off = true;
       listeners.forEach((f) => f());
@@ -103,8 +110,12 @@ const subscribe = (f: () => void) => { listeners.add(f); return () => { listener
 const snapshot = () => state;
 const serverSnapshot = () => NONE;
 
-/** Ask again now, past the shared copy: for whoever has just changed what is on air. */
-export const askOnAirAgain = () => { void ask(true); };
+/**
+ * Ask again now, past the shared copy: for whoever has just changed what is on
+ * air. With a key, a fresh copy everybody asking about the same change shares
+ * (a new line in a room's chat, v357): one trip to Twitch, not one a reader.
+ */
+export const askOnAirAgain = (key?: string) => { void ask(true, key); };
 
 /** The parties on air, refreshed every `every` ms at most while the tab is in view. */
 export function useOnAir(every: number): LiveState & { again: () => void } {

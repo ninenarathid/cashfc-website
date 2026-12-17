@@ -1,7 +1,8 @@
 "use client";
 
 import {
-  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
+  Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
+  type ReactNode,
 } from "react";
 import Link from "next/link";
 import type { PartyComment } from "@/lib/party";
@@ -94,8 +95,17 @@ const ctl = (extra: string) =>
   "grid size-9 shrink-0 place-items-center rounded-full border border-line"
   + ` bg-surface text-[20px] leading-none shadow-sm transition-colors ${extra}`;
 
+/**
+ * Something that happened in the room, drawn in the thread at its moment.
+ *
+ * Not a message, like `notice`: nobody wrote it and it cannot be answered.
+ * Unlike `notice` it has a time, so it stands between the messages said
+ * before and after it — a member going live in a party's room (v357).
+ */
+export interface ThreadEvent { key: string; at: string; node: ReactNode }
+
 export default function Messages(
-  { comments, people, me, userId, notice, onAdd, onReact, onEdit, onDrop,
+  { comments, people, me, userId, notice, events, onAdd, onReact, onEdit, onDrop,
     upload, write, chat = false, closed, placeholder, limit = 2000 }: {
     comments: PartyComment[];
     /**
@@ -125,6 +135,8 @@ export default function Messages(
      * job to write it, would arrive late, and could be written twice.
      */
     notice?: string;
+    /** Things that happened, each between the messages around its time. See ThreadEvent. */
+    events?: readonly ThreadEvent[];
     /**
      * The roster, for reading names out of a message.
      *
@@ -420,6 +432,16 @@ export default function Messages(
     else setMissed((n) => n + grew);
   }, [comments.length, chat, toFoot]);
 
+  // A line that happened follows the thread down like a message does, for a
+  // reader already at the foot; one reading higher up is left where they are.
+  const seenEvents = useRef(events?.length ?? 0);
+  useLayoutEffect(() => {
+    const n = events?.length ?? 0;
+    const grew = n - seenEvents.current;
+    seenEvents.current = n;
+    if (chat && grew > 0 && landed.current && footed.current) toFoot();
+  }, [events?.length, chat, toFoot]);
+
   /*
    * And stays at the foot while the thread finishes drawing itself.
    *
@@ -456,6 +478,30 @@ export default function Messages(
 
   /** By id, for the line a reply quotes. */
   const byId = new Map(comments.map((c) => [c.id, c]));
+
+  /*
+   * The events, each put before the first message said after it. Those older
+   * than the first message shown stay behind "show earlier" with the messages
+   * of their time.
+   */
+  const evBefore = new Map<number, ThreadEvent[]>();
+  let evAfter: ThreadEvent[] = [];
+  if (events?.length) {
+    const t0 = hidden && view.length ? Date.parse(view[0].at) : -Infinity;
+    const evs = events.filter((e) => Date.parse(e.at) >= t0)
+      .sort((a, b) => Date.parse(a.at) - Date.parse(b.at));
+    let ei = 0;
+    view.forEach((c, i) => {
+      const at = Date.parse(c.at);
+      const list: ThreadEvent[] = [];
+      while (ei < evs.length && Date.parse(evs[ei].at) <= at) list.push(evs[ei++]);
+      if (list.length) evBefore.set(i, list);
+    });
+    evAfter = evs.slice(ei);
+  }
+  const eventLine = (e: ThreadEvent) => (
+    <div key={e.key} className="my-1 flex self-stretch">{e.node}</div>
+  );
 
   const send = () => {
     if (!text.trim() && !shots.length) return;
@@ -529,12 +575,15 @@ export default function Messages(
       {view.map((c, i) => {
         const src = face(c.author.characterId, c.author.avatar);
         const mine = !!me && c.author.characterId === me.id;
-        const cont = sameSpeaker(c, view[i - 1]);
+        // Something happening between two of somebody's messages starts a new run.
+        const cont = !evBefore.has(i) && sameSpeaker(c, view[i - 1]);
         // Whether the next one carries on, so the tail of a run keeps its
         // corner square and only the last bubble is rounded off.
-        const goes = sameSpeaker(view[i + 1] ?? c, c) && i + 1 < view.length;
+        const goes = sameSpeaker(view[i + 1] ?? c, c) && i + 1 < view.length && !evBefore.has(i + 1);
         return (
-          <article key={c.id}
+          <Fragment key={c.id}>
+          {evBefore.get(i)?.map(eventLine)}
+          <article
                    className={`flex w-[min(46rem,100%)] max-w-full gap-2.5 ${
                      cont ? "-mt-1.5" : ""} ${
                      mine ? "flex-row-reverse self-end" : "self-start"}`}>
@@ -887,8 +936,10 @@ export default function Messages(
               )}
             </div>
           </article>
+          </Fragment>
         );
       })}
+      {evAfter.map(eventLine)}
 
       {/* Across the thread rather than down one side of it: it is addressed
           to the room, and a bubble would put it in somebody's mouth. */}

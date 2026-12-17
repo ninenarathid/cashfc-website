@@ -20,7 +20,7 @@ import type { createClient } from "@/lib/supabase/client";
 import JobIcon from "@/components/JobIcon";
 import { useLang } from "@/lib/i18n";
 import {
-  ROLE_COLOR, resolveParty, slotsOf, type Party, type SlotRole, type Wing,
+  ROLE_COLOR, fmtTime, resolveParty, slotsOf, type Party, type SlotRole, type StreamLine, type Wing,
 } from "@/lib/party";
 import { channelUrl, playerUrl, type LiveView } from "@/lib/party-stream";
 import { TWITCH_BUTTON, connectHref, useTwitchBack, type TwitchMe } from "@/components/TwitchLink";
@@ -48,6 +48,57 @@ export function LivePill({ n, className = "" }: { n?: number; className?: string
     <span className={`inline-flex shrink-0 items-center gap-1 rounded-md bg-chili px-1.5 py-[1px] font-data text-meta font-bold uppercase tracking-[0.1em] text-white ${className}`}>
       <span aria-hidden className="size-1.5 rounded-full bg-white" />
       {t("live.badge")}{n && n > 1 ? ` ${n}` : ""}
+    </span>
+  );
+}
+
+/**
+ * A member going on air in the room, or coming off, as a line in its chat
+ * (v357). Across the thread like the clock's notice, because nobody said it.
+ * "Watch" only while that stream is actually on the screen to be watched:
+ * a computer puts it in the room's player, a phone opens the Twitch app.
+ */
+export function StreamNote({ line, view, phone, onWatch }: {
+  line: StreamLine;
+  /** The stream, while it is on air in this room. */
+  view: LiveView | null;
+  phone: boolean;
+  onWatch: (characterId: number) => void;
+}) {
+  const { t } = useLang();
+  const on = line.kind === "on";
+  const name = line.name || t("live.someone");
+  const ran = Math.max(1, Math.round((Date.parse(line.at) - Date.parse(line.broadcastAt)) / 60_000));
+  const len = ran >= 60
+    ? t("live.lenHM", { h: Math.floor(ran / 60), m: ran % 60 })
+    : t("live.lenM", { m: ran });
+  const watch = on && view ? (phone ? (
+    <a href={channelUrl(view.login)} target="_blank" rel="noopener noreferrer"
+       className="inline-flex min-h-9 shrink-0 items-center rounded-full bg-chili px-3 font-data text-ui font-semibold text-white hover:bg-chili/85">
+      {t("live.chatWatch")}
+    </a>
+  ) : (
+    <button type="button" onClick={() => onWatch(line.characterId)}
+            className="min-h-9 shrink-0 rounded-full bg-chili px-3 font-data text-ui font-semibold text-white hover:bg-chili/85">
+      {t("live.chatWatch")}
+    </button>
+  )) : null;
+  return (
+    <span className="flex w-full items-center gap-2">
+      <span aria-hidden className={`h-px flex-1 ${on ? "bg-chili/30" : "bg-line"}`} />
+      <span className={`flex min-w-0 max-w-[min(34rem,100%)] items-center gap-2 rounded-2xl border py-1 pl-3 ${
+        watch ? "pr-1" : "pr-3"} ${on ? "border-chili/45 bg-chili/[0.08]" : "border-line bg-surface"}`}>
+        <span aria-hidden className={`relative flex size-2 shrink-0 ${on && view ? "" : "opacity-70"}`}>
+          {on && view && <span className="absolute inset-0 animate-ping rounded-full bg-chili/70 motion-reduce:animate-none" />}
+          <span className={`relative size-2 rounded-full ${on ? "bg-chili" : "bg-muted"}`} />
+        </span>
+        <span className={`min-w-0 font-data text-read ${on ? "text-ink" : "text-muted"}`}>
+          {on ? t("live.chatOn", { name }) : t("live.chatOff", { name, len })}
+          <span className="text-muted"> · {fmtTime(line.at)}</span>
+        </span>
+        {watch}
+      </span>
+      <span aria-hidden className={`h-px flex-1 ${on ? "bg-chili/30" : "bg-line"}`} />
     </span>
   );
 }
@@ -462,7 +513,7 @@ function MeCard({ party, supabase, userId, onChanged }: {
  * the room closes the conversation when it opens and offers it back after.
  */
 export default function PartyLive({
-  party, views, seated, phone, supabase, userId, wall, onWall, onChanged, onWatching,
+  party, views, seated, phone, supabase, userId, wall, onWall, onChanged, onWatching, focus,
 }: {
   party: Party;
   views: readonly LiveView[];
@@ -476,6 +527,8 @@ export default function PartyLive({
   onChanged: () => void;
   /** Whose views are on the screen, for the seat grid's marks (PartySeats' SeatLive). */
   onWatching: (ids: number[]) => void;
+  /** Put this member's view on the screen: "Watch" on a line in the chat. A new n each time. */
+  focus?: { id: number; n: number } | null;
 }) {
   const { t } = useLang();
   const host = useHost();
@@ -501,6 +554,15 @@ export default function PartyLive({
     setSound(null);
     onWall(true);
   };
+  // From the chat's "Watch": that view in the player, with its sound, and on
+  // the wall too when the wall is up.
+  useEffect(() => {
+    if (!focus) return;
+    setWatching({ id: focus.id, picked: true });
+    setPicked((p) => (p.includes(focus.id) ? p : [...p.slice(-3), focus.id]));
+    setSound(focus.id);
+  }, [focus]);
+
   const toggle = (id: number) => setPicked((p) => {
     // Only views still on air count against the four: one that ended keeps no seat on the wall.
     const onAir = p.filter((x) => views.some((v) => v.characterId === x));

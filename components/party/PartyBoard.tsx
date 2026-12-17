@@ -30,7 +30,7 @@ import {
   kickMember,
   moveMember,
   setOwnSeat,
-  updateParty,
+  updateParty, setNextSession,
   recentSetups,
   coversReady, streamReady,
   setPartyCover,
@@ -46,8 +46,10 @@ import {
   headSay, kindSay, lengthSay, lootLine, whenFull, whyEstimate,
 } from "@/lib/party-i18n";
 import PartySeats, { NeedLine, SeatLive, seatState } from "@/components/party/PartySeats";
-import PartyLive, { LivePill, PlannedPill } from "@/components/party/PartyLive";
-import { useOnAir } from "@/components/party/onAir";
+import PartyLive, { LivePill, PlannedPill, StreamNote } from "@/components/party/PartyLive";
+import StaticNext, { staticWhenKey } from "@/components/party/StaticNext";
+import { askOnAirAgain, useOnAir } from "@/components/party/onAir";
+import type { ThreadEvent } from "@/components/ui/Messages";
 import type { LiveView } from "@/lib/party-stream";
 import { OneEachMark, jobFits } from "@/components/party/JobRule";
 import TagIcon from "@/components/TagIcon";
@@ -259,6 +261,39 @@ function PartyDetail(
   const roomBeside = useRoomBeside();
   /** And where they share the height instead. See Modal's `beside`. */
   const phone = useIsPhone();
+
+  /*
+   * Its members going on air and coming off, as lines in the chat (v357, his
+   * word 2026-12-17: "แจ้งเตือนในแชท party นั้นด้วย พร้อม ดูได้ทันที"). The
+   * last line about somebody carries "Watch" while their stream is on the
+   * screen to be watched; pressing it puts that view in the player above and
+   * brings the player into sight — out from under the chat where the two
+   * cannot stand side by side.
+   */
+  const liveTop = useRef<HTMLSpanElement>(null);
+  const [focus, setFocus] = useState<{ id: number; n: number } | null>(null);
+  const watchFromChat = useCallback((id: number) => {
+    setFocus((f) => ({ id, n: (f?.n ?? 0) + 1 }));
+    if (!roomBeside) setChatting(false);
+    requestAnimationFrame(() => liveTop.current?.scrollIntoView({
+      block: "start",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+    }));
+  }, [roomBeside]);
+  const streamEvents = useMemo<ThreadEvent[]>(() => {
+    const log = party.streamLog ?? [];
+    const lastOf = new Map<number, number>();
+    log.forEach((l) => lastOf.set(l.characterId, l.id));
+    return log.map((l) => ({
+      key: `stream-${l.id}`,
+      at: l.at,
+      node: (
+        <StreamNote line={l} phone={phone} onWatch={watchFromChat}
+                    view={l.kind === "on" && lastOf.get(l.characterId) === l.id
+                      ? live.find((v) => v.characterId === l.characterId) ?? null : null} />
+      ),
+    }));
+  }, [party.streamLog, live, phone, watchFromChat]);
   /*
    * And open with the party, where there is room for it.
    *
@@ -350,7 +385,8 @@ function PartyDetail(
       <div className="flex flex-col gap-3">
         <SeatLive.Provider value={seatLive}>
         {/* Its members' streams, and the seated reader's own line about theirs. */}
-        <PartyLive party={party} views={live} seated={iSit} phone={phone}
+        <span ref={liveTop} aria-hidden className="-mt-3 block scroll-mt-2" />
+        <PartyLive party={party} views={live} seated={iSit} phone={phone} focus={focus}
                    supabase={supabase} userId={userId} wall={wall} onWall={onWall}
                    onChanged={liveAgain ?? noop} onWatching={setWatchingIds} />
         {/*
@@ -523,6 +559,31 @@ function PartyDetail(
             </span>
           </span>
         </div>
+
+        {/*
+          * A static's next session (his word, 2026-12-17: the same room is
+          * used week after week, so say when the next one is). Its start time
+          * IS the next session — the leads already move it on the day they
+          * play — so this is that time said plainly, and a two-tap way for the
+          * lead to move it that can tell the room in the same step.
+          */}
+        {party.isStatic && !party.endedAt && (
+          <StaticNext party={party} now={now} canEdit={!!(onEdit && supabase && userId)}
+                      onSave={async (at, announce) => {
+                        if (!supabase || !userId) return t("live.err.other");
+                        const r = await setNextSession(supabase, party.id, at);
+                        if (r.error) return t("live.err.other");
+                        if (announce && me) {
+                          const text = t("static.announceText", { when: `${fmtDay(at)} · ${fmtTime(at)}` });
+                          await addComment(supabase, userId, party.id, {
+                            characterId: me.id, name: me.name, avatar: me.avatar,
+                            text, images: [], mentionsAll: true,
+                          });
+                        }
+                        await refresh();
+                        return null;
+                      }} />
+        )}
 
         {/* The group photos, on the party they were taken at. Only inside the
             party, not on its row: the row carries the Success tag and that is
@@ -986,6 +1047,7 @@ function PartyDetail(
                          watching the board and starts watching the game. */
                       notice={partyStatus(party, now) === "live"
                         ? t("party.timeToInvite") : undefined}
+                      events={streamEvents}
                       onReact={(cid, emoji, on, who) =>
                         // Shown at once; the write and the
                         // realtime event follow behind it.
@@ -1316,6 +1378,21 @@ export default function PartyBoard(
    * every minute while the board is open.
    */
   const onAir = useOnAir(60_000);
+  /*
+   * A new line about a stream starting or stopping has just reached the board
+   * (v357's hint): ask who is on air now rather than at the next minute, so
+   * the player is up for everybody in the room the moment the line is. Asked
+   * under the line's number, so every reader of the board shares one fresh
+   * copy at the edge instead of each going past it.
+   */
+  const lastLine = useMemo(() => parties.reduce((m, p) => Math.max(m,
+    ...(p.streamLog ?? []).map((l) => l.id)), 0), [parties]);
+  const lineSeen = useRef<number | null>(null);
+  useEffect(() => {
+    if (!parties.length) return;
+    if (lineSeen.current !== null && lastLine > lineSeen.current) askOnAirAgain(`l${lastLine}`);
+    lineSeen.current = Math.max(lineSeen.current ?? 0, lastLine);
+  }, [lastLine, parties.length]);
   const isLive = useCallback(
     (p: Party) => !!onAir.parties[p.id]?.length, [onAir.parties]);
   /** The rooms on air that this board has, for the chip's count. */
@@ -1761,6 +1838,13 @@ export default function PartyBoard(
                 under it is relative — neither is the thing you copy
                 into a Discord post when you tell people to be there. */}
             <span className="font-data text-ui tabular-nums text-muted">
+              {/* A static's date is its next session, or its last one once
+                  that has gone by: said, so November is not read as coming. */}
+              {p.isStatic && !p.endedAt && (
+                <span className={staticWhenKey(p, now) === "static.last" ? "" : "text-steel"}>
+                  {t(staticWhenKey(p, now))} ·{" "}
+                </span>
+              )}
               {whenFull(p)}
             </span>
 

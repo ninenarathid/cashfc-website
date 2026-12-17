@@ -40,7 +40,11 @@ export async function GET(req: Request) {
     ? { startedAt: s.started_at, ffxiv: isFfxiv(s), viewers: s.viewer_count, title: s.title.slice(0, 140) }
     : null;
   const c = claim.data as { party_id: number; broadcast_at: string } | null;
-  const current = !!(c && live && sameBroadcast(c.broadcast_at, live.startedAt));
+  // This broadcast, and a room they still sit in that is still up: a claim on a
+  // party they have left, or one that has closed, must not keep the question
+  // about the party they are actually playing from being asked.
+  const current = !!(c && live && sameBroadcast(c.broadcast_at, live.startedAt))
+    && await stillThere(me.db, c!.party_id, me.characterId);
 
   let ask: { id: number; name: string; isStatic: boolean }[] | undefined;
   if (params.get("ask") === "1" && live?.ffxiv && !current && me.verified && me.characterId) {
@@ -56,13 +60,32 @@ export async function GET(req: Request) {
   }, { headers: PRIVATE });
 }
 
+/** Whether the party is up and the character still has a confirmed seat in it. */
+async function stillThere(
+  db: NonNullable<Awaited<ReturnType<typeof asker>>>["db"], party: number, characterId: number | null,
+): Promise<boolean> {
+  if (!characterId) return false;
+  const [{ data: post }, { data: seat }] = await Promise.all([
+    db.from("party_posts").select("id").eq("id", party)
+      .is("deleted_at", null).is("ended_at", null).maybeSingle(),
+    db.from("party_members").select("id").eq("party_id", party).eq("character_id", characterId)
+      .not("confirmed_at", "is", null).limit(1).maybeSingle(),
+  ]);
+  return !!post && !!seat;
+}
+
 /** The parties this character has a confirmed seat in that it could be, by the duty's name. */
 async function askAbout(
   db: NonNullable<Awaited<ReturnType<typeof asker>>>["db"], characterId: number,
 ): Promise<{ id: number; name: string; isStatic: boolean }[]> {
+  // Only seats in parties still up, newest first: a long-standing member has
+  // hundreds of seats in evenings long gone, and they must not fill the window
+  // before tonight's is reached.
   const { data: seats } = await db.from("party_members")
-    .select("party_id").eq("character_id", characterId)
-    .not("confirmed_at", "is", null).limit(200);
+    .select("party_id, party_posts!inner(id)").eq("character_id", characterId)
+    .not("confirmed_at", "is", null)
+    .is("party_posts.deleted_at", null).is("party_posts.ended_at", null)
+    .order("party_id", { ascending: false }).limit(200);
   const ids = [...new Set((seats ?? []).map((r) => r.party_id as number))];
   if (!ids.length) return [];
   const cols = "id, content_key, starts_at, is_static, ended_at, deleted_at";

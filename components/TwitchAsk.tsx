@@ -28,6 +28,8 @@ import { askOnAirAgain } from "@/components/party/onAir";
 import type { TwitchMe } from "@/components/TwitchLink";
 
 const NO_KEY = (startedAt: string) => `tw_ask_no:${startedAt}`;
+/** Seen open once this visit: from the next page on it waits folded (Codex's UI review). */
+const SEEN_KEY = (startedAt: string) => `tw_ask_seen:${startedAt}`;
 
 export default function TwitchAsk() {
   const pathname = usePathname();
@@ -98,7 +100,24 @@ function Asking() {
   }, [startedAt]);
 
   const ask = me?.ask ?? [];
-  if (!linked || !waiting || !ask.length || said.has(startedAt)) return null;
+  /*
+   * Folded: a small LIVE pill in the corner instead of the card. The card is
+   * a question, and on a page with its own controls along the bottom — the
+   * members' filters — a question left open covers them. Open the first
+   * time it is seen; folded on every page after that, and whenever the
+   * member folds it, for the rest of this broadcast and this visit.
+   */
+  const [fold, setFold] = useState(false);
+  const showing = linked && waiting && ask.length > 0 && !said.has(startedAt);
+  useEffect(() => {
+    if (!showing || !startedAt) return;
+    try {
+      if (sessionStorage.getItem(SEEN_KEY(startedAt))) setFold(true);
+      else sessionStorage.setItem(SEEN_KEY(startedAt), "1");
+    } catch { /* private mode: it stays open, as it was */ }
+  }, [showing, startedAt, pathname]);
+
+  if (!showing) return null;
   // The room it would name is open: it asks there, in its own words.
   if (pathname === "/party" && openRoom && ask.some((p) => String(p.id) === openRoom)) return null;
 
@@ -132,6 +151,21 @@ function Asking() {
     }
   };
 
+  if (fold) {
+    return (
+      <button type="button" onClick={() => setFold(false)} aria-expanded={false}
+              className="fixed bottom-[calc(8.5rem+env(safe-area-inset-bottom))] right-3 z-[55] flex min-h-11 items-center gap-2 rounded-full border border-[#9146FF]/55 bg-card py-1 pl-2 pr-3.5 shadow-[0_10px_30px_rgba(0,0,0,.45)] transition duration-200 ease-out hover:border-[#9146FF] starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none sm:bottom-5 sm:right-5">
+        <span className="inline-flex shrink-0 items-center gap-1 rounded bg-chili px-1.5 py-px font-data text-label font-bold text-white">
+          <span aria-hidden className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" />
+          LIVE
+        </span>
+        <span className="text-ui font-semibold text-ink">
+          {t(ask.length === 1 ? "live.ask.thisOne" : "live.ask.which")}
+        </span>
+      </button>
+    );
+  }
+
   const one = ask.length === 1 ? ask[0] : null;
   const staticTag = (
     <span className="shrink-0 rounded border border-line px-1.5 font-data text-label text-muted">Static</span>
@@ -141,8 +175,15 @@ function Asking() {
     <section aria-label={t("live.ask.onAir")}
              className="lit-top fixed inset-x-3 bottom-[calc(8.5rem+env(safe-area-inset-bottom))] z-[55] mx-auto max-w-md overflow-hidden rounded-2xl border border-[#9146FF]/55 bg-card p-3.5 shadow-[0_14px_40px_rgba(0,0,0,.5)] transition duration-200 ease-out starting:translate-y-3 starting:opacity-0 motion-reduce:transition-none sm:inset-x-auto sm:bottom-5 sm:right-5 sm:mx-0 sm:w-[23rem]">
       <span aria-hidden className="pointer-events-none absolute inset-0 bg-[#9146FF]/[0.07]" />
+      <button type="button" onClick={() => setFold(true)} aria-label={t("live.ask.fold")} title={t("live.ask.fold")}
+              aria-expanded
+              className="absolute right-1.5 top-1.5 z-10 grid size-11 place-items-center rounded-lg text-muted transition-colors hover:bg-surface hover:text-ink sm:size-9">
+        <svg aria-hidden viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 6.5 8 10.5 12 6.5" />
+        </svg>
+      </button>
       <div className="relative">
-        <p className="flex items-center gap-2">
+        <p className="flex items-center gap-2 pr-9">
           <span className="inline-flex shrink-0 items-center gap-1 rounded bg-chili px-1.5 py-px font-data text-label font-bold text-white">
             <span aria-hidden className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" />
             LIVE

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  isFfxiv, liveViews, partiesToAsk, playerUrl, safeNext, sameBroadcast, seatKey, thumbAt,
+  endedClaims, isFfxiv, liveViews, partiesToAsk, playerUrl, safeNext, sameBroadcast, seatKey, thumbAt,
   type SeatedParty, type StreamClaim, type TwitchStream,
 } from "./party-stream";
 
@@ -33,6 +33,26 @@ describe("sameBroadcast", () => {
   });
   it("is never true about nonsense", () => {
     expect(sameBroadcast("", "2026-12-17T13:00:00Z")).toBe(false);
+  });
+});
+
+describe("endedClaims", () => {
+  const at = Date.parse("2026-12-17T14:00:00Z");
+  const old = (over: Partial<StreamClaim> = {}) => ({ ...claim(over), claimed_at: "2026-12-17T13:05:00Z" });
+  it("keeps a claim whose broadcast is on air", () => {
+    expect(endedClaims([old()], [stream()], at)).toEqual([]);
+  });
+  it("keeps it on air in another game", () => {
+    expect(endedClaims([old()], [stream({ game_name: "Just Chatting" })], at)).toEqual([]);
+  });
+  it("ends it when the channel is off air", () => {
+    expect(endedClaims([old()], [], at)).toHaveLength(1);
+  });
+  it("ends it when the channel is on a later broadcast", () => {
+    expect(endedClaims([old()], [stream({ started_at: "2026-12-17T13:50:00Z" })], at)).toHaveLength(1);
+  });
+  it("leaves a claim alone in its first minutes", () => {
+    expect(endedClaims([{ ...claim(), claimed_at: "2026-12-17T13:58:30Z" }], [], at)).toEqual([]);
   });
 });
 

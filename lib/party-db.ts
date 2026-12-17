@@ -2,7 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { makeFull, MAX_UPLOAD_BYTES } from "@/lib/gallery";
 import { knownRoulettes } from "@/lib/roulettes";
 import type {
-  Floater, Flex, GroupPhoto, LengthUnit, Loot, MapPlan, Party, PartyBlock, PartyComment,
+  Floater, Flex, GroupPhoto, LengthUnit, Loot, MapPlan, Party, PartyBlock, PartyComment, StreamLine,
   Progress, Reaction, SeatRule, Shape, SlotTaken, Spot,
 } from "@/lib/party";
 import { askedAbout, endsAt } from "@/lib/party";
@@ -124,6 +124,8 @@ let knowsStatic = true;
 let knowsCover = true;
 /** Whether v356's will_stream is there: the same ladder, one rung higher. */
 let knowsStream = true;
+/** Whether v357's party_stream_log is there; not asked again for the page's life once it is not. */
+let knowsStreamLog = true;
 async function readPosts<R>(
   run: (cols: string) => PromiseLike<{ data: R | null; error: { message: string } | null }>,
 ): Promise<{ data: R | null; error: { message: string } | null }> {
@@ -439,6 +441,13 @@ export async function loadParties(
    * with no photos rather than a board with no parties — so an error here is
    * read as none.
    */
+  // Asked now and read after the pictures, so it costs no extra wait.
+  const logAsk = knowsStreamLog
+    ? supabase.from("party_stream_log")
+      .select("id, party_id, character_id, name, kind, at, broadcast_at")
+      .in("party_id", ids)
+      .order("id", { ascending: true })
+    : null;
   const photoOf = new Map<number, GroupPhoto[]>();
   {
     const { data: shots, error: noShots } = await supabase.from("party_photos")
@@ -451,6 +460,25 @@ export async function loadParties(
         const at = photoOf.get(r.party_id) ?? [];
         at.push({ id: String(r.id), url: r.url, at: r.created_at });
         photoOf.set(r.party_id, at);
+      }
+    }
+  }
+
+  const logOf = new Map<number, StreamLine[]>();
+  if (logAsk) {
+    const { data: lines, error: noLog } = await logAsk;
+    if (noLog) {
+      if (/party_stream_log/.test(noLog.message)) knowsStreamLog = false;
+    } else {
+      for (const r of (lines ?? []) as unknown as {
+        id: number; party_id: number; character_id: number; name: string;
+        kind: string; at: string; broadcast_at: string;
+      }[]) {
+        if (r.kind !== "on" && r.kind !== "off") continue;
+        const on = logOf.get(r.party_id) ?? [];
+        on.push({ id: r.id, characterId: r.character_id, name: r.name ?? "", kind: r.kind,
+                  at: r.at, broadcastAt: r.broadcast_at });
+        logOf.set(r.party_id, on);
       }
     }
   }
@@ -501,6 +529,7 @@ export async function loadParties(
     comments: talkOf.get(p.id) ?? [],
     photos: photoOf.get(p.id) ?? [],
     polls: pollOf ? (pollOf.get(p.id) ?? []) : undefined,
+    ...(logOf.has(p.id) ? { streamLog: logOf.get(p.id) } : {}),
   }));
 }
 
@@ -535,6 +564,7 @@ interface Roster {
   photos?: GroupPhoto[];
   /** Undefined where the database has no questions yet. See knowsPolls. */
   polls?: PartyPoll[];
+  streamLog?: StreamLine[];
 }
 
 /** A listing with nobody in it yet. See recentSetups. */
@@ -590,6 +620,7 @@ function partyOf(p: PostRow, who: Roster): Party {
     isStatic: !!p.is_static,
     ...(isCoverPath(p.cover) ? { cover: p.cover } : {}),
     ...(p.will_stream ? { willStream: true } : {}),
+    ...(who.streamLog?.length ? { streamLog: who.streamLog } : {}),
   });
 }
 
@@ -892,6 +923,21 @@ export async function askToJoin(
  * updated_at is the database's, not ours: a trigger sets it on every update, so
  * a client with a wrong clock cannot claim a party was edited tomorrow.
  */
+/**
+ * A static's next session: its start, moved by its lead (lib/static-next.ts).
+ * Only the start, so nothing else the lead had set can be written back stale.
+ */
+export async function setNextSession(
+  supabase: SupabaseClient, partyId: string, startsAt: string,
+): Promise<{ error?: string }> {
+  const { data, error } = await supabase.from("party_posts")
+    .update({ starts_at: startsAt }).eq("id", Number(partyId)).select("id");
+  if (error) return { error: error.message };
+  // Zero rows is the policy saying no: not theirs to move.
+  if (!data?.length) return { error: "not yours" };
+  return {};
+}
+
 export async function updateParty(
   supabase: SupabaseClient, partyId: string, p: Party,
 ): Promise<{ error?: string }> {

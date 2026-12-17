@@ -109,6 +109,30 @@ export function liveViews(
 
 export const seatKey = (party: number, character: number) => `${party}:${character}`;
 
+/**
+ * The claims whose broadcast is over: Twitch no longer has it on air, or what
+ * it has on air from that channel is a later broadcast. Deleting one is what
+ * writes "ended" into the room's chat (v357), so it has to be sure.
+ *
+ * Not in its first minutes: a claim is only made once Twitch has just said the
+ * stream is live, and an answer cached a moment longer than the claim would
+ * otherwise end a stream the instant it was announced. In another game is still
+ * on air: the static waiting for its healer in Just Chatting has not stopped.
+ */
+export function endedClaims<C extends StreamClaim & { claimed_at: string }>(
+  claims: readonly C[],
+  streams: readonly TwitchStream[],
+  now = Date.now(),
+  settle = 3 * 60_000,
+): C[] {
+  const byId = new Map(streams.map((s) => [s.user_id, s]));
+  return claims.filter((c) => {
+    if (!(now - Date.parse(c.claimed_at) >= settle)) return false;
+    const s = byId.get(c.twitch_id);
+    return !s || s.type !== "live" || !sameBroadcast(c.broadcast_at, s.started_at);
+  });
+}
+
 /** A party the streamer has a confirmed seat in, as the asking route reads it. */
 export interface SeatedParty {
   id: number;

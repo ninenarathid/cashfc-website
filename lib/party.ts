@@ -1229,6 +1229,20 @@ export interface Party {
   cover?: string;
   /** The lead's word that this party will be streamed (v356): "มีไลฟ์" on the board until it is. */
   willStream?: boolean;
+  /** Its members going on air here and coming off, oldest first (v357): lines in its chat. */
+  streamLog?: StreamLine[];
+}
+
+/** One member going on air in a room, or coming off (v357's party_stream_log). */
+export interface StreamLine {
+  id: number;
+  characterId: number;
+  /** The seat's name when it happened. */
+  name: string;
+  kind: "on" | "off";
+  at: string;
+  /** Twitch's start of that broadcast, for how long it ran. */
+  broadcastAt: string;
 }
 
 /** The fights a group progresses together, which are the ones a static is for. */
