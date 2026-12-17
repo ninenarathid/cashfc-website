@@ -91804,7 +91804,7 @@
     "state": "learning",
     "pct": 50.28,
     "phase": 3,
-    "pulls": 108,
+    "pulls": 82,
     "last": "2026-12-10",
     "last_ts": 1796920107
    }
@@ -102199,7 +102199,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 101,
+    "name": "Vamp Fatale",
+    "kind": "savage",
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 2,
+    "last": "2026-12-16",
+    "last_ts": 1797432098
+   }
+  ]
  },
  "24755039": {
   "current": {
@@ -104350,7 +104363,7 @@
     "expansion": "Dawntrail",
     "encounter_id": 1079,
     "name": "Futures Rewritten",
-    "best": 62,
+    "best": 61,
     "kills": 7,
     "job": "Monk",
     "cleared": true
