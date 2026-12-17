@@ -938,6 +938,16 @@ export async function setNextSession(
   return {};
 }
 
+/**
+ * Whether the stored start is still this one: read just before telling the
+ * room, so a lead and an admin moving it at the same moment cannot leave the
+ * newest message saying a time the listing no longer has.
+ */
+export async function nextSessionIs(supabase: SupabaseClient, partyId: string, startsAt: string): Promise<boolean> {
+  const { data } = await supabase.from("party_posts").select("starts_at").eq("id", Number(partyId)).maybeSingle();
+  return !!data && Date.parse(String(data.starts_at)) === Date.parse(startsAt);
+}
+
 export async function updateParty(
   supabase: SupabaseClient, partyId: string, p: Party,
 ): Promise<{ error?: string }> {

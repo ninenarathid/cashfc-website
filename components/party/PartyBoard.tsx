@@ -30,7 +30,7 @@ import {
   kickMember,
   moveMember,
   setOwnSeat,
-  updateParty, setNextSession,
+  updateParty, setNextSession, nextSessionIs,
   recentSetups,
   coversReady, streamReady,
   setPartyCover,
@@ -573,15 +573,22 @@ function PartyDetail(
                         if (!supabase || !userId) return t("live.err.other");
                         const r = await setNextSession(supabase, party.id, at);
                         if (r.error) return t("live.err.other");
+                        let said: string | null = null;
                         if (announce && me) {
-                          const text = t("static.announceText", { when: `${fmtDay(at)} · ${fmtTime(at)}` });
-                          await addComment(supabase, userId, party.id, {
-                            characterId: me.id, name: me.name, avatar: me.avatar,
-                            text, images: [], mentionsAll: true,
-                          });
+                          if (!await nextSessionIs(supabase, party.id, at)) {
+                            // Somebody else moved it meanwhile: theirs stands, and nothing is said.
+                            said = t("static.movedMeanwhile");
+                          } else {
+                            const text = t("static.announceText", { when: `${fmtDay(at)} · ${fmtTime(at)}` });
+                            const c = await addComment(supabase, userId, party.id, {
+                              characterId: me.id, name: me.name, avatar: me.avatar,
+                              text, images: [], mentionsAll: true,
+                            });
+                            if ("error" in c) said = t("static.announceFail");
+                          }
                         }
                         await refresh();
-                        return null;
+                        return said;
                       }} />
         )}
 

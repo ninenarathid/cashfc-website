@@ -69,6 +69,9 @@ export function StreamNote({ line, view, phone, onWatch }: {
   const on = line.kind === "on";
   const name = line.name || t("live.someone");
   const ran = Math.max(1, Math.round((Date.parse(line.at) - Date.parse(line.broadcastAt)) / 60_000));
+  // Past Twitch's 48 hours the end was only noticed late (nobody on the site
+  // to see it): how long it ran is not known, so it is not said.
+  const known = ran <= 48 * 60;
   const len = ran >= 60
     ? t("live.lenHM", { h: Math.floor(ran / 60), m: ran % 60 })
     : t("live.lenM", { m: ran });
@@ -93,7 +96,7 @@ export function StreamNote({ line, view, phone, onWatch }: {
           <span className={`relative size-2 rounded-full ${on ? "bg-chili" : "bg-muted"}`} />
         </span>
         <span className={`min-w-0 font-data text-read ${on ? "text-ink" : "text-muted"}`}>
-          {on ? t("live.chatOn", { name }) : t("live.chatOff", { name, len })}
+          {on ? t("live.chatOn", { name }) : known ? t("live.chatOff", { name, len }) : t("live.chatOffBare", { name })}
           <span className="text-muted"> · {fmtTime(line.at)}</span>
         </span>
         {watch}

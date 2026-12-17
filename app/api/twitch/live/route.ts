@@ -32,10 +32,10 @@ export async function GET() {
   const db = publicDb();
   if (!db) return Response.json(NOTHING, { headers: CACHE });
 
-  const since = new Date(Date.now() - 2 * 86_400_000).toISOString();
+  // Every claim there is: one a streaming member at most, so a few dozen.
   const { data: rows, error: unread } = await db.from("party_streams")
     .select("user_id, party_id, character_id, twitch_id, broadcast_at, claimed_at")
-    .gte("broadcast_at", since).limit(500);
+    .order("broadcast_at", { ascending: false }).limit(500);
   if (unread) {
     // Only a missing table (before v356) is "off": the pages stop asking for
     // the rest of their life on that. Anything else — a timeout, a hiccup —
@@ -47,22 +47,28 @@ export async function GET() {
   }
   if (!rows?.length) return Response.json(NOTHING, { headers: CACHE });
   type Row = StreamClaim & { user_id: string; claimed_at: string };
-  const all = rows as Row[];
+  // Twitch ends a broadcast at 48 hours: a claim about one that started
+  // before that is over, whether or not anybody was here to see it stop.
+  const since = Date.now() - 2 * 86_400_000;
+  const all = (rows as Row[]).filter((c) => Date.parse(c.broadcast_at) >= since);
+  const stale = (rows as Row[]).filter((c) => !(Date.parse(c.broadcast_at) >= since));
   // Every claimed channel, the closed rooms' too: one of them stopping is
   // still the end of that room's stream.
-  const streams = await liveStreams([...new Set(all.map((c) => c.twitch_id))]);
+  const streams = all.length ? await liveStreams([...new Set(all.map((c) => c.twitch_id))]) : [];
   if (!streams) {
     // Twitch did not answer: say so briefly, so the next minute asks again.
     return Response.json(NOTHING,
       { headers: { "Cache-Control": "public, max-age=10, s-maxage=15" } });
   }
-  const over = endedClaims(all, streams);
+  const over = [...endedClaims(all, streams), ...stale];
   const admin = over.length ? serviceDb() : null;
   if (admin) {
-    // By the broadcast as well as the member, so a claim made a moment ago
-    // about a new broadcast is not the one cleared.
+    // Only the row exactly as it was read. A claim made again while Twitch
+    // was being asked — another room, or the same broadcast said again — has
+    // a new claimed_at, and is not the one this run saw end.
     await Promise.all(over.map((c) => admin.from("party_streams").delete()
-      .eq("user_id", c.user_id).eq("broadcast_at", c.broadcast_at)));
+      .eq("user_id", c.user_id).eq("party_id", c.party_id)
+      .eq("broadcast_at", c.broadcast_at).eq("claimed_at", c.claimed_at)));
   }
   const gone = new Set(over.map((c) => c.user_id));
 
