@@ -8,6 +8,7 @@ import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 import Modal from "@/components/ui/Modal";
 import Skeleton from "@/components/ui/Skeleton";
+import { streamsOf, useOnAir } from "@/components/party/onAir";
 import {
   CATEGORIES, CATEGORY_LABEL, DEFAULT_SOURCE, EXPANSIONS, GUIDE_COLUMNS, LIMITS, SHELF_LABEL, isCategory, isSlug, kindLabel, shelfKindOf, slugify,
   type Category, type ShelfKind, type DutyOption, type GuideRow,
@@ -34,6 +35,9 @@ export default function GuideShelf({ duties = [] }: { duties?: DutyOption[] }) {
   const [rows, setRows] = useState<GuideRow[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [making, setMaking] = useState(false);
+  // Who is streaming which fight (v356), for the LIVE mark on its card. The
+  // shared copy the Party finder tab's dot already keeps, at its pace.
+  const onAir = useOnAir(180_000);
 
   const load = useCallback(async () => {
     const sb = createClient();
@@ -103,7 +107,8 @@ export default function GuideShelf({ duties = [] }: { duties?: DutyOption[] }) {
                     .filter((g) => g.expansion === x)
                     .sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name))
                     .map((g) => (
-                      <GuideCard key={g.id} g={g} art={duties.find((d) => d.key === g.content_key)} />
+                      <GuideCard key={g.id} g={g} art={duties.find((d) => d.key === g.content_key)}
+                                 live={streamsOf(onAir, g.content_key).length} />
                     ))}
                 </div>
               </div>
@@ -124,7 +129,7 @@ export default function GuideShelf({ duties = [] }: { duties?: DutyOption[] }) {
  * party finder's window draws it. A guide with no fight tied to it gets its
  * type's colour instead.
  */
-function GuideCard({ g, art }: { g: GuideRow; art?: DutyOption }) {
+function GuideCard({ g, art, live = 0 }: { g: GuideRow; art?: DutyOption; live?: number }) {
   const { t } = useLang();
   return (
     <Link href={`/guides/${g.slug}`}
@@ -139,6 +144,15 @@ function GuideCard({ g, art }: { g: GuideRow; art?: DutyOption }) {
           // page (and the tab bar with it) off the screen.
           className="group relative flex aspect-[1128/360] min-h-[120px] w-full min-w-0 items-end overflow-hidden rounded-xl border border-line bg-cover no-underline transition-[border-color,transform] duration-150 hover:border-accent active:scale-[.99] site-dark:border-transparent">
       <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/5" />
+      {/* Somebody is streaming this fight: the guide has their streams at the top. */}
+      {live > 0 && (
+        <span title={t("live.shelf", { n: live })}
+              className="absolute left-2.5 top-2.5 z-[1] inline-flex items-center gap-1 rounded bg-chili px-1.5 py-px font-data text-ui font-bold text-white">
+          <span aria-hidden className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" />
+          LIVE {live}
+          <span className="sr-only">{t("live.shelf", { n: live })}</span>
+        </span>
+      )}
       {!g.published && (
         <span className="absolute right-2.5 top-2.5 rounded-full border border-chili/70 bg-black/60 px-2 py-0.5 text-label text-white">
           {t("guide.draftTag")}

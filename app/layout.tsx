@@ -1,4 +1,4 @@
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Mitr, Noto_Sans_Thai_Looped, Bai_Jamjuree } from "next/font/google";
 import Script from "next/script";
@@ -6,6 +6,7 @@ import "./globals.css";
 import Nav from "@/components/Nav";
 import CommandPalette from "@/components/CommandPalette";
 import ToastHost from "@/components/ui/Toast";
+import TwitchAsk from "@/components/TwitchAsk";
 import RareDevTools from "@/components/RareDevTools";
 import PopotoWarmup from "@/components/ui/PopotoWarmup";
 import TownDock from "@/components/town/TownDock";
@@ -112,6 +113,9 @@ export default function RootLayout({
           {/* Outside the page's own column, because it is pinned to the window
               rather than to anything on the page. */}
           <ToastHost />
+          {/* A streamer's "is it this party?", on whichever page they are on.
+              In Suspense because it reads the address (which room is open). */}
+          <Suspense fallback={null}><TwitchAsk /></Suspense>
           {/* Local-only: the testRarePotato() console command. Renders nothing
               on the deployed site. */}
           <RareDevTools />

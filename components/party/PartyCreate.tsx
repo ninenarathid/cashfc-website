@@ -218,6 +218,12 @@ function FlexEditor(
 
 interface CreateProps {
     content: ContentDef[];
+    /**
+     * Whether the lead may say the party will be streamed (v356): the site has
+     * a Twitch app and the database has the column. Without it the box is not
+     * drawn, and an edit keeps whatever the party already said.
+     */
+    canStream?: boolean;
     people: PersonOption[];
     /** The creator, who takes the first seat they choose. */
     me: PersonOption;
@@ -324,7 +330,7 @@ export default function PartyCreate(props: CreateProps) {
 
 function PartyForm(
   { content, people, me, userId, busy = false, suggest, labels, mine = [],
-    onAdd, editing, again, setups = [], onAgain, startWith }: CreateProps & {
+    onAdd, editing, again, setups = [], onAgain, startWith, canStream = false }: CreateProps & {
     onAgain: (p: Party) => void;
   },
 ) {
@@ -404,6 +410,8 @@ function PartyForm(
    * than inherited from last week.
    */
   const [isStatic, setIsStatic] = useState(!!editing?.isStatic);
+  /** Whether the lead says it will be streamed. Kept when copied, like the rest of the setting. */
+  const [willStream, setWillStream] = useState(!!seed?.willStream);
   /** Asked before a new static goes up. */
   const [askStatic, setAskStatic] = useState(false);
   const [floating, setFloating] = useState<Floater[]>(editing?.floating ?? []);
@@ -729,10 +737,12 @@ function PartyForm(
     ownerCharacterId: me.id,
     seats, closed, rules, oneOfEachJob: oneEach, floating,
     isStatic: isStatic && canBeStatic(chosen?.kind),
+    willStream: canStream ? willStream : !!seed?.willStream,
     createdAt: new Date().toISOString(),
   }), [contentKey, note, useShape, start, minutes, unit, me.id, seats, closed,
        rules, oneEach, floating, body, progress, safeLoot, spot, maps,
-       roulettes, useUnit, minutes, chosen?.kind, isStatic, cover]);
+       roulettes, useUnit, minutes, chosen?.kind, isStatic, cover,
+       canStream, willStream, seed?.willStream]);
 
   const mySeat = Object.entries(seats).find(([, v]) => v.characterId === me.id)?.[0];
   const iAmFloating = floating.some((f) => f.characterId === me.id);
@@ -1086,6 +1096,28 @@ function PartyForm(
           <span className="flex flex-col gap-0.5">
             <span className="text-title font-medium text-ink">{t("pf.staticLabel")}</span>
             <span className="text-read text-muted">{t("pf.staticWhy")}</span>
+          </span>
+        </label>
+      )}
+
+      {/*
+        * Will it be streamed (v356, his word 2026-12-17). Asked of the lead
+        * here because they know when they put it up, and the board can then
+        * tell everybody before anybody is on air. Any fight: people stream
+        * a hunt train too.
+        */}
+      {canStream && (
+        <label className={`flex cursor-pointer items-start gap-2.5 rounded-lg border px-3 py-2 transition-colors ${
+          willStream ? "border-chili/60 bg-chili/10" : "border-line bg-bg/40 hover:border-muted"}`}>
+          <input type="checkbox" checked={willStream}
+                 onChange={(e) => setWillStream(e.target.checked)}
+                 className="mt-1" />
+          <span className="flex flex-col gap-0.5">
+            <span className="flex items-center gap-2 text-title font-medium text-ink">
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-chili" />
+              {t("live.planLabel")}
+            </span>
+            <span className="text-read text-muted">{t("live.planWhy")}</span>
           </span>
         </label>
       )}

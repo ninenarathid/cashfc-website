@@ -20,6 +20,7 @@ import RoleText from "@/components/guides/RoleText";
 import GuideTalk from "@/components/guides/GuideTalk";
 import { GuideCheatsheet, GuideMacro } from "@/components/guides/GuideExtras";
 import GuideTimeline from "@/components/guides/GuideTimeline";
+import GuideLive from "@/components/guides/GuideLive";
 import BossSprite from "@/components/guides/BossSprite";
 import { toast } from "@/components/ui/Toast";
 import type { PersonOption } from "@/lib/people";
@@ -244,6 +245,9 @@ export default function GuideScreen(
         )}
         </div>
       </div>
+
+      {/* Members streaming this fight right now (v356), one tap from watching. */}
+      {!editing && <GuideLive contentKey={guide.content_key} />}
 
       {/* The guide's pages in one row, and on a phase's page its mechanics in
           a line that docks to the bottom of the screen once scrolled past

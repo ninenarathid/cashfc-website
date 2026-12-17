@@ -9,7 +9,7 @@ import type {
 } from "@/lib/party";
 import type { DutyArt } from "@/lib/duty";
 import {
-  KIND_COLOR, KIND_ICON, KIND_ORDER, ROLE_COLOR, ROLE_LABEL,
+  KIND_COLOR, KIND_ICON, KIND_ORDER, ROLE_LABEL,
   LOOT_LABEL, PROGRESS_LABEL, catalogue, dayKey, endsAt, fmtDay,
   fmtTime, hasBody, lengthIsEstimate, lootText, mapsText,
   clashFor,
@@ -32,7 +32,7 @@ import {
   setOwnSeat,
   updateParty,
   recentSetups,
-  coversReady,
+  coversReady, streamReady,
   setPartyCover,
   type Setup,
 } from "@/lib/party-db";
@@ -46,12 +46,12 @@ import {
   headSay, kindSay, lengthSay, lootLine, whenFull, whyEstimate,
 } from "@/lib/party-i18n";
 import PartySeats, { NeedLine, SeatLive, seatState } from "@/components/party/PartySeats";
-import PartyLive, { LivePill, useLiveViews } from "@/components/party/PartyLive";
+import PartyLive, { LivePill, PlannedPill } from "@/components/party/PartyLive";
+import { useOnAir } from "@/components/party/onAir";
 import type { LiveView } from "@/lib/party-stream";
 import { OneEachMark, jobFits } from "@/components/party/JobRule";
 import TagIcon from "@/components/TagIcon";
 import PartyIcon from "@/components/party/PartyIcon";
-import { jobRoleGroup } from "@/components/JobIcon";
 import { fmtDateTime } from "@/lib/dates";
 import WantList from "@/components/party/WantList";
 import type { Want } from "@/lib/wants";
@@ -112,6 +112,7 @@ import GuideLink from "@/components/guides/GuideLink";
 const INVITED = "\u0000invited";
 const MINE = "\u0000mine";
 const ASKED = "\u0000asked";
+const ON_AIR = "\u0000onair";
 const STATIC = "\u0000static";
 
 type Sort = "soon" | "new" | "open";
@@ -1309,27 +1310,25 @@ export default function PartyBoard(
   const now = useNow(parties);
 
   /*
-   * Who is streaming (v356), for the LIVE mark on a row and the player in the
-   * room. Asked about every party that could be on now: anything not closed
-   * that starts within the hour or has started — not only those inside their
-   * planned hours, because an evening that runs long is still being streamed
-   * — and statics, whose start is only their first session. The board holds
-   * twelve hours back, so that is as far as "has started" reaches.
-   *
-   * The same list for everybody looking, whatever they filter, so the answer
-   * is one cached copy for the whole board. Forty at most (the route's cap),
-   * the parties nearest now first and statics after them.
+   * Who is streaming (v356), for the LIVE mark on a row, the rooms on air at
+   * the top of the board and the player in the room. One answer for the whole
+   * site, shared with the red dot on the tab (components/party/onAir), asked
+   * every minute while the board is open.
    */
-  const liveIds = useMemo(() => {
-    const gap = (p: Party) => Math.abs(new Date(p.startsAt).getTime() - now);
-    return parties
-      .filter((p) => !p.endedAt
-        && (p.isStatic || new Date(p.startsAt).getTime() <= now + 3_600_000))
-      .sort((a, b) => Number(!!a.isStatic) - Number(!!b.isStatic) || gap(a) - gap(b))
-      .slice(0, 40)
-      .map((p) => p.id);
-  }, [parties, now]);
-  const onAir = useLiveViews(liveIds);
+  const onAir = useOnAir(60_000);
+  const isLive = useCallback(
+    (p: Party) => !!onAir.parties[p.id]?.length, [onAir.parties]);
+  /** The rooms on air that this board has, for the chip's count. */
+  const liveCount = useMemo(
+    () => parties.filter((p) => !p.endedAt && onAir.parties[p.id]?.length).length,
+    [parties, onAir.parties]);
+  /*
+   * "Live now", the chip in the place the role chip had (his word,
+   * 2026-12-17). Let go by itself when the site turns out to have no Twitch,
+   * so it can never keep a list empty that nobody can see a way to undo.
+   */
+  const [liveOnly, setLiveOnly] = useState(false);
+  useEffect(() => { if (liveOnly && !onAir.on) setLiveOnly(false); }, [liveOnly, onAir.on]);
 
   /**
    * Where this reader stands with a party — which of the three it is.
@@ -1396,19 +1395,6 @@ export default function PartyBoard(
    * Only for the lead: everybody else in a party is carried on the party
    * itself, and a lead who never took a seat is not.
    */
-  /**
-   * The role this reader is likeliest to want a seat for.
-   *
-   * Off their own logs — see PersonOption.job — flattened from the game's six
-   * roles to the three a party has seats for. Absent for anybody without a
-   * parse, which is most of the roster, and everything here treats that as
-   * "we do not know" rather than guessing DPS at them.
-   */
-  const myRole = useMemo((): SlotRole | null => {
-    const g = jobRoleGroup(me?.job);
-    return g === "Tanks" ? "tank" : g === "Healers" ? "healer"
-      : g === "DPS" ? "dps" : null;
-  }, [me?.job]);
 
   const leadName = useMemo(
     () => new Map(people.map((x) => [x.id, x.name])), [people]);
@@ -1466,8 +1452,10 @@ export default function PartyBoard(
 
       // Finished is out of the way by default and one setting away. Everything
       // else on this board is about an evening somebody can still be part of.
-      const over = partyStatus(p, now) === "done";
+      // Unless somebody is still streaming it: an evening that ran long is on.
+      const over = partyStatus(p, now) === "done" && !isLive(p);
       if (over !== (adv.status === "done")) return false;
+      if (liveOnly && !isLive(p)) return false;
 
       if (!matches(p)) return false;
 
@@ -1499,7 +1487,7 @@ export default function PartyBoard(
     });
 
     return out;
-  }, [parties, adv, me, now, pinned, myHours, matches]);
+  }, [parties, adv, me, now, pinned, myHours, matches, isLive, liveOnly]);
 
   const anyProgress = useMemo(() => base.some((p) => p.progress), [base]);
   const anyLoot = useMemo(() => base.some((p) => p.loot), [base]);
@@ -1582,12 +1570,28 @@ export default function PartyBoard(
       .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
     [parties, matches]);
 
+  /*
+   * The rooms on air, at the very top of the board (his word, 2026-12-17).
+   *
+   * Statics as well as tonight's parties: a static streaming its prog is the
+   * room most people will come here to watch, and at the foot of the board it
+   * would be the last thing anybody found. Out of their usual place while
+   * they are on, so no room is listed twice. Most watched first.
+   */
+  const onAirRooms = useMemo(() => {
+    const views = (p: Party) => (onAir.parties[p.id] ?? []).reduce((n, v) => n + v.viewers, 0);
+    return [...shown.filter(isLive), ...statics.filter((p) => !p.endedAt && isLive(p))]
+      .sort((a, b) => views(b) - views(a));
+  }, [shown, statics, isLive, onAir.parties]);
+  const offAirStatics = useMemo(() => statics.filter((p) => !isLive(p)), [statics, isLive]);
+
   const sections = useMemo(() => {
     const invited: Party[] = [];
     const mine: Party[] = [];
     const asked: Party[] = [];
     const rest: Party[] = [];
     for (const p of shown) {
+      if (isLive(p)) continue;
       const where = standing(p);
       (where === "invited" ? invited
         : where === "in" ? mine
@@ -1608,12 +1612,13 @@ export default function PartyBoard(
     // cannot move without the reader, and everything else will still be there
     // once they have answered.
     return [
+      ...(onAirRooms.length ? [[ON_AIR, onAirRooms]] : []),
       ...(invited.length ? [[INVITED, invited]] : []),
       ...(mine.length ? [[MINE, mine]] : []),
       ...(asked.length ? [[ASKED, asked]] : []),
       ...days,
     ] as [string, Party[]][];
-  }, [shown, standing]);
+  }, [shown, standing, isLive, onAirRooms]);
 
   /*
    * A filter for something nothing on the board has is a control that can only
@@ -1743,7 +1748,11 @@ export default function PartyBoard(
                   the name and its own shorthand breaks the name in
                   half. */}
               {p.isStatic ? <StaticTag /> : <StatusPill status={partyStatus(p, now)} />}
-              {onAir.parties[p.id]?.length ? <LivePill n={onAir.parties[p.id].length} /> : null}
+              {onAir.parties[p.id]?.length ? <LivePill n={onAir.parties[p.id].length} />
+                // A static is never "done" by its clock: its start is only its first night.
+                : p.willStream && onAir.on && !p.endedAt
+                    && (p.isStatic || partyStatus(p, now) !== "done") ? <PlannedPill />
+                : null}
               {p.outcome === "success" && <SuccessTag />}
             </span>
 
@@ -1968,6 +1977,7 @@ export default function PartyBoard(
         */}
       {(writing || amending) && me && userId && (
         <PartyCreate content={content} people={people} me={me} userId={userId}
+                     canStream={onAir.on && streamReady()}
                      busy={saving} suggest={suggest} labels={labels}
                      mine={me ? parties.filter((x) => placeOf(x, me.id)) : []}
                      editing={amending ?? undefined}
@@ -2048,33 +2058,24 @@ export default function PartyBoard(
         {listedKinds.map(kindButton)}
 
         {/*
-          * The one filter the reader never has to be asked for.
-          *
-          * What somebody plays is on their own logs and does not change
-          * between visits, so picking "Healer" out of a select box inside a
-          * collapsed panel is a thing they would do every single time they
-          * opened the page. It is a press, beside the chips they already
-          * press, and it says which role it means so it cannot be mistaken
-          * for a filter that happened to be left on.
-          *
-          * Offered, never applied. A board that quietly hides two thirds of
-          * itself on arrival is a board with no parties on it as far as
-          * anybody can tell, and the panel that would explain why is shut.
+          * Live now (v356), in the place the role chip had (his word,
+          * 2026-12-17: a viewer looking for something to watch is one press
+          * from it). Only while something is on air, or while it is pressed:
+          * a chip that can only empty the list is no chip, and one that went
+          * away while pressed would leave a list emptied with no way back.
           */}
-        {myRole && (
-          <button onClick={() => setAdv((v) => ({
-                    ...v, role: v.role === myRole ? "" : myRole,
-                  }))}
-                  style={adv.role === myRole
-                    ? { borderColor: ROLE_COLOR[myRole], color: ROLE_COLOR[myRole],
-                        background: `color-mix(in srgb, ${ROLE_COLOR[myRole]} 12%, transparent)` }
-                    : undefined}
-                  className={`flex items-center gap-1.5 rounded-full border px-3 py-1 text-lead transition-colors ${
-                    adv.role === myRole ? ""
-                      : "border-line text-muted hover:border-muted hover:text-ink"}`}>
-            <span style={{ background: ROLE_COLOR[myRole] }}
-                  className="size-2 shrink-0 rounded-full" />
-            {t("pf.wantsMyRole", { role: ROLE_LABEL[myRole] })}
+        {onAir.on && (liveCount > 0 || liveOnly) && (
+          <button type="button" aria-pressed={liveOnly}
+                  onClick={() => setLiveOnly((v) => !v)}
+                  className={`flex min-h-11 items-center gap-1.5 rounded-lg border px-3 py-1 text-read transition-colors sm:min-h-9 ${
+                    liveOnly ? "border-chili bg-chili/15 text-ink"
+                      : "border-line text-muted hover:bg-card hover:text-ink site-dark:border-transparent site-dark:bg-surface site-dark:hover:bg-card"}`}>
+            <span aria-hidden className="relative inline-flex size-2 shrink-0">
+              <span className="absolute inset-0 animate-ping rounded-full bg-chili/60 motion-reduce:hidden" />
+              <span className="relative size-2 rounded-full bg-chili" />
+            </span>
+            {t("live.filter")}
+            <small className="ml-1 font-data text-meta tabular-nums">{liveCount}</small>
           </button>
         )}
         {otherKinds.length > 0 && (!loading || kinds.size > 0) && (
@@ -2269,10 +2270,18 @@ export default function PartyBoard(
       {sections.map(([key, list]) => (
         <section key={key} className="flex flex-col gap-2">
           <h2 className={`font-data text-ui uppercase tracking-[0.14em] ${
-            key === INVITED ? "text-gold"
+            key === ON_AIR ? "flex items-center gap-2 text-ink"
+            : key === INVITED ? "text-gold"
             : key === MINE ? "text-accent"
             : key === ASKED ? "text-jade" : "text-muted"}`}>
-            {key === INVITED ? t("party.invitedHeading", { n: list.length })
+            {key === ON_AIR && (
+              <span aria-hidden className="relative inline-flex size-2 shrink-0">
+                <span className="absolute inset-0 animate-ping rounded-full bg-chili/60 motion-reduce:hidden" />
+                <span className="relative size-2 rounded-full bg-chili" />
+              </span>
+            )}
+            {key === ON_AIR ? t("live.heading", { n: list.length })
+              : key === INVITED ? t("party.invitedHeading", { n: list.length })
               : key === MINE ? t("party.mineHeading", { n: list.length })
               : key === ASKED ? t("party.askedHeading", { n: list.length })
               : fmtDay(list[0].startsAt)}
@@ -2290,15 +2299,20 @@ export default function PartyBoard(
         * so the place to look for one — and to put one up — is known before
         * there is anything in it.
         */}
-      {!loading && (
+      {/* Not while only what is on air is asked for: those statics are at the top. */}
+      {!loading && !liveOnly && (
         // An id, so the Discord statics message's button lands here (v333).
         <section id="statics" className="mt-4 flex scroll-mt-20 flex-col gap-2 border-t border-line pt-5">
           <h2 className="font-display text-[20px] font-semibold text-ink">
             {t("pf.staticHeading")}
           </h2>
-          {statics.length
-            ? statics.map((p) => row(p))
-            : (
+          {offAirStatics.length
+            ? offAirStatics.map((p) => row(p))
+            // Every open static is on air: they are at the top, and saying
+            // "no statics" here would be telling the reader something untrue.
+            : statics.length ? (
+              <p className="text-read text-muted">{t("live.staticsAbove")}</p>
+            ) : (
               <p className="rounded-xl border border-dashed border-line px-4 py-6 text-center text-lead text-muted">
                 {t("pf.staticNone")}
               </p>

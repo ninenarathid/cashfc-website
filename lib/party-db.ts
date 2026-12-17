@@ -57,6 +57,7 @@ interface PostRow {
   is_static?: boolean | null;
   /** v332. Absent likewise. */
   cover?: string | null;
+  will_stream?: boolean | null;
 }
 
 interface MemberRow {
@@ -121,9 +122,16 @@ let knowsStatic = true;
  * duty's banner, which is what it did before.
  */
 let knowsCover = true;
+/** Whether v356's will_stream is there: the same ladder, one rung higher. */
+let knowsStream = true;
 async function readPosts<R>(
   run: (cols: string) => PromiseLike<{ data: R | null; error: { message: string } | null }>,
 ): Promise<{ data: R | null; error: { message: string } | null }> {
+  if (knowsStream && knowsCover && knowsOutcome && knowsStatic) {
+    const r = await run(`${POST_COLS}, outcome, is_static, cover, will_stream`);
+    if (!r.error || !/will_stream/.test(r.error.message)) return r;
+    knowsStream = false;
+  }
   if (knowsCover && knowsOutcome && knowsStatic) {
     const r = await run(`${POST_COLS}, outcome, is_static, cover`);
     if (!r.error || !/cover/.test(r.error.message)) return r;
@@ -581,6 +589,7 @@ function partyOf(p: PostRow, who: Roster): Party {
       ? p.outcome : null,
     isStatic: !!p.is_static,
     ...(isCoverPath(p.cover) ? { cover: p.cover } : {}),
+    ...(p.will_stream ? { willStream: true } : {}),
   });
 }
 
@@ -726,6 +735,7 @@ export async function createParty(
     body: p.body ?? [],
     // Only where the database has the column (v332). See knowsCover.
     ...(knowsCover ? { cover: isCoverPath(p.cover) ? p.cover : null } : {}),
+    ...(knowsStream ? { will_stream: !!p.willStream } : {}),
   }).select("id").single();
   if (error || !data) return { error: error?.message ?? "no row" };
 
@@ -904,6 +914,7 @@ export async function updateParty(
     roulettes: p.roulettes?.length ? p.roulettes : null,
     body: p.body ?? [],
     ...(knowsCover ? { cover: isCoverPath(p.cover) ? p.cover : null } : {}),
+    ...(knowsStream ? { will_stream: !!p.willStream } : {}),
   }).eq("id", Number(partyId));
   return error ? { error: error.message } : {};
 }
@@ -1582,6 +1593,8 @@ export async function loadCoverChoices(
  * the database would then not take.
  */
 export const coversReady = (): boolean => knowsCover;
+/** Whether a party can say it will be streamed: v356 has run. */
+export const streamReady = (): boolean => knowsStream;
 
 /**
  * Change only the picture of a party already up.

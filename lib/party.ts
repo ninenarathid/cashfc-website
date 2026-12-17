@@ -1227,6 +1227,8 @@ export interface Party {
    * the duty's banner, as before. See lib/party-cover.ts.
    */
   cover?: string;
+  /** The lead's word that this party will be streamed (v356): "มีไลฟ์" on the board until it is. */
+  willStream?: boolean;
 }
 
 /** The fights a group progresses together, which are the ones a static is for. */

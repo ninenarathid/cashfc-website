@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  isFfxiv, liveViews, partyIds, playerUrl, safeNext, sameBroadcast, seatKey, thumbAt,
-  type StreamClaim, type TwitchStream,
+  isFfxiv, liveViews, partiesToAsk, playerUrl, safeNext, sameBroadcast, seatKey, thumbAt,
+  type SeatedParty, type StreamClaim, type TwitchStream,
 } from "./party-stream";
 
 const stream = (over: Partial<TwitchStream> = {}): TwitchStream => ({
@@ -70,15 +70,34 @@ describe("liveViews", () => {
   });
 });
 
-describe("partyIds", () => {
-  it("sorts, dedupes and drops what is not an id", () => {
-    expect(partyIds("12,3,abc,3,-4, 7 ")).toEqual([3, 7, 12]);
+describe("partiesToAsk", () => {
+  const NOW = Date.parse("2026-12-17T13:00:00Z");
+  const at = (h: number) => new Date(NOW + h * 3_600_000).toISOString();
+  const p = (id: number, h: number, over: Partial<SeatedParty> = {}): SeatedParty =>
+    ({ id, starts_at: at(h), is_static: false, ended_at: null, deleted_at: null, ...over });
+
+  it("asks about a party under way or about to start, not last week's or next week's", () => {
+    const got = partiesToAsk([p(1, -2), p(2, 0.5), p(3, -24 * 7), p(4, 24 * 3), p(5, -13)], NOW);
+    expect(got.map((x) => x.id)).toEqual([2, 1]);
   });
-  it("stops at forty", () => {
-    expect(partyIds(Array.from({ length: 60 }, (_, i) => i + 1).join(","))).toHaveLength(40);
+  it("asks about a static whenever its first night was, after the evening's parties", () => {
+    const got = partiesToAsk([p(9, -24 * 30, { is_static: true }), p(1, -1)], NOW);
+    expect(got.map((x) => x.id)).toEqual([1, 9]);
   });
-  it("is empty for nothing", () => {
-    expect(partyIds(null)).toEqual([]);
+  it("leaves out what ended or was taken down", () => {
+    const got = partiesToAsk([
+      p(1, 0, { ended_at: at(-0.5) }), p(2, 0, { deleted_at: at(-0.5) }),
+      p(3, -24, { is_static: true, ended_at: at(-1) }),
+    ], NOW);
+    expect(got).toEqual([]);
+  });
+  it("asks first about a party whose lead said it will be streamed", () => {
+    const got = partiesToAsk([p(1, 0), p(2, -2, { will_stream: true })], NOW);
+    expect(got.map((x) => x.id)).toEqual([2, 1]);
+  });
+  it("offers three at most", () => {
+    const got = partiesToAsk([p(1, 0), p(2, -1), p(3, 0.5), p(4, -3), p(5, -100, { is_static: true })], NOW);
+    expect(got.map((x) => x.id)).toEqual([1, 3, 2]);
   });
 });
 

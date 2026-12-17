@@ -109,18 +109,44 @@ export function liveViews(
 
 export const seatKey = (party: number, character: number) => `${party}:${character}`;
 
+/** A party the streamer has a confirmed seat in, as the asking route reads it. */
+export interface SeatedParty {
+  id: number;
+  starts_at: string;
+  is_static: boolean | null;
+  ended_at: string | null;
+  deleted_at: string | null;
+  /** The lead said it will be streamed (v357): the likeliest answer, so asked about first. */
+  will_stream?: boolean | null;
+}
+
+const HOUR = 3_600_000;
+
 /**
- * The party ids a URL asked about: whole numbers, no repeats, sorted so the
- * same set is the same address (and the same cached answer), forty at most.
+ * Which of a streamer's parties the site asks "is it this one?" about.
+ *
+ * The owner, 2026-12-17: the question reaches them wherever they are on the
+ * site, so it has to guess well which rooms it could be. A static is any
+ * evening until it is closed. An ordinary party is the one about to start or
+ * under way: from an hour before its start to twelve hours after, which covers
+ * a raid night that ran long and leaves out last week's. Statics after the
+ * evening's parties; within each, one whose lead said it will be streamed
+ * first, then the nearest start. Three at most, because a question with eight
+ * answers is a form.
  */
-export function partyIds(raw: string | null | undefined): number[] {
-  const ids = new Set<number>();
-  for (const bit of (raw ?? "").split(",")) {
-    if (!/^\d{1,12}$/.test(bit.trim())) continue;
-    ids.add(Number(bit.trim()));
-    if (ids.size >= 40) break;
-  }
-  return [...ids].sort((a, b) => a - b);
+export function partiesToAsk<P extends SeatedParty>(rows: readonly P[], now = Date.now()): P[] {
+  const gap = (p: P) => Math.abs(Date.parse(p.starts_at) - now);
+  return rows
+    .filter((p) => !p.ended_at && !p.deleted_at)
+    .filter((p) => {
+      if (p.is_static) return true;
+      const start = Date.parse(p.starts_at);
+      return start <= now + HOUR && start >= now - 12 * HOUR;
+    })
+    .sort((a, b) => Number(!!a.is_static) - Number(!!b.is_static)
+      || Number(!!b.will_stream) - Number(!!a.will_stream)
+      || gap(a) - gap(b))
+    .slice(0, 3);
 }
 
 /**

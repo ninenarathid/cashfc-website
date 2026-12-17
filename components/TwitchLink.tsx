@@ -59,6 +59,8 @@ export interface TwitchMe {
   display?: string;
   live?: { startedAt: string; ffxiv: boolean; viewers: number; title: string } | null;
   claim?: { party: number; here: boolean; current: boolean } | null;
+  /** With ?ask=1, while on air and not yet said which: the parties it could be, by name. */
+  ask?: { id: number; name: string; isStatic: boolean }[];
 }
 
 /** The profile's section: link once, see which channel, take it back. */

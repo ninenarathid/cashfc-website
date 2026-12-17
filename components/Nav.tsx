@@ -16,6 +16,7 @@ import { GALLERY_PUBLIC_KEY } from "@/lib/gallery";
 import { useAdmin } from "@/lib/admin";
 import NotificationBell from "@/components/NotificationBell";
 import { NAV_ICON, MoreIcon } from "@/components/ui/NavIcons";
+import { useOnAir } from "@/components/party/onAir";
 
 type Tab = {
   href: string;
@@ -61,18 +62,21 @@ const MARKET_TAB: Tab = { href: "/market", label: "nav.market" };
 const PARTY_TAB: Tab = { href: "/party", label: "nav.party", short: "nav.partyShort" };
 
 /**
- * A green dot: something is happening behind this tab right now.
+ * A dot: something is happening behind this tab right now.
  *
- * Green because on this site it has only ever meant good news, and a ping
- * rather than a number because there is nothing to count — the point is that
- * a contest is on. Said in words for a screen reader, and held still for
- * anybody who has asked for less motion.
+ * Green for a contest, because on this site green has only ever meant good
+ * news. Red for somebody streaming a party (v356), because red is what "on
+ * air" looks like everywhere else, Twitch and YouTube included. A ping rather
+ * than a number: the point is that it is on. Said in words for a screen
+ * reader, and held still for anybody who has asked for less motion.
  */
-function LiveDot({ label }: { label: string }) {
+function LiveDot({ label, tone = "jade" }: { label: string; tone?: "jade" | "chili" }) {
+  const fill = tone === "chili" ? "bg-chili" : "bg-jade";
+  const ring = tone === "chili" ? "bg-chili/60" : "bg-jade/60";
   return (
     <span className="relative inline-flex size-2 shrink-0" title={label}>
-      <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-jade/60 motion-reduce:hidden" />
-      <span aria-hidden className="relative size-2 rounded-full bg-jade" />
+      <span aria-hidden className={`absolute inset-0 animate-ping rounded-full ${ring} motion-reduce:hidden`} />
+      <span aria-hidden className={`relative size-2 rounded-full ${fill}`} />
       <span className="sr-only">{label}</span>
     </span>
   );
@@ -151,7 +155,22 @@ export default function Nav() {
       setContestLive(!!c && !c.announced_at && Date.parse(c.vote_closes_at) > Date.now());
     })();
   }, []);
-  const dotOn = (tab: Tab) => contestLive && tab.href === GALLERY_TAB.href;
+  /*
+   * Whether anybody is streaming a party, for the red dot on its tab.
+   *
+   * Every three minutes from any page, and from the one shared copy the board
+   * uses (components/party/onAir): the dot on its own is worth very little
+   * traffic, and a page that has the board open asks every minute anyway.
+   */
+  const onAir = useOnAir(180_000);
+  const liveRooms = Object.keys(onAir.parties).length;
+
+  const dot = (tab: Tab) =>
+    contestLive && tab.href === GALLERY_TAB.href
+      ? <LiveDot label={t("nav.contestLive")} />
+    : liveRooms > 0 && tab.href === PARTY_TAB.href
+      ? <LiveDot tone="chili" label={t("nav.partyLive", { n: liveRooms })} />
+    : null;
 
   /*
    * Whether anything has scrolled under the header yet.
@@ -275,7 +294,7 @@ export default function Nav() {
       >
         {Icon && <Icon className="relative shrink-0" size={sheet ? 20 : 16} active={active} />}
         <span className={`relative ${markOnly ? "max-lg:sr-only" : ""}`}>{t(tab.label)}</span>
-        {dotOn(tab) && <LiveDot label={t("nav.contestLive")} />}
+        {dot(tab)}
         {active && !sheet && (
           <motion.span
             layoutId="nav-caret"
@@ -322,10 +341,8 @@ export default function Nav() {
           />
         )}
         {Icon && <Icon className="relative" size={21} active={active} />}
-        {dotOn(tab) && (
-          <span className="absolute left-1/2 top-2 ml-2.5">
-            <LiveDot label={t("nav.contestLive")} />
-          </span>
+        {dot(tab) && (
+          <span className="absolute left-1/2 top-2 ml-2.5">{dot(tab)}</span>
         )}
         {/* font-data, not the body face: the body one is looped Thai and at 10px
             the loops fill in and the word turns to a smudge. Bai Jamjuree has no

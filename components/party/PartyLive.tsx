@@ -25,66 +25,22 @@ import {
 import { channelUrl, playerUrl, type LiveView } from "@/lib/party-stream";
 import { TWITCH_BUTTON, connectHref, useTwitchBack, type TwitchMe } from "@/components/TwitchLink";
 
-/* ── What the board knows ───────────────────────────────────────────────── */
-
-export interface LiveState {
-  /** False until the site has a Twitch app: then nothing here is drawn at all. */
-  on: boolean;
-  parties: Record<string, LiveView[]>;
-}
-
-const NONE: LiveState = { on: false, parties: {} };
+/* ── Small pieces ───────────────────────────────────────────────────────── */
 
 /**
- * Which of these parties have somebody on air, asked once a minute.
- *
- * The ids go up sorted, so everybody looking at the same board asks the same
- * address and the CDN answers all but one of them (see api/twitch/live).
- * Not while the tab is hidden: a board left open in the background all
- * evening is the person who is not watching it.
+ * "Will be live": the lead said so (v357) and nobody is on air yet. Outlined
+ * where LivePill is filled, so the two never read as the same thing.
  */
-export function useLiveViews(ids: readonly string[]): LiveState & { again: () => void } {
-  const key = useMemo(
-    () => [...new Set(ids)].filter((x) => /^\d+$/.test(x))
-      .sort((a, b) => Number(a) - Number(b)).slice(0, 40).join(","),
-    [ids]);
-  const [state, setState] = useState<LiveState>(NONE);
-  const [nonce, setNonce] = useState(0);
-
-  useEffect(() => {
-    if (!key) { setState((s) => (s.on ? { on: true, parties: {} } : s)); return; }
-    let gone = false;
-    let last = 0;
-    const ask = async (fresh = false) => {
-      if (document.visibilityState === "hidden") return;
-      last = Date.now();
-      try {
-        // A fresh copy only right after this browser changed something; the
-        // shared minute-old one is right for everybody else.
-        const r = await fetch(`/api/twitch/live?p=${key}${fresh ? `&fresh=${last}` : ""}`);
-        if (!r.ok || gone) return;
-        const body = await r.json() as LiveState;
-        if (!gone) setState({ on: !!body.on, parties: body.parties ?? {} });
-      } catch { /* keep what was there: a dropped minute is not worth a message */ }
-    };
-    void ask(nonce > 0);
-    const tick = window.setInterval(() => void ask(), 60_000);
-    const back = () => {
-      if (document.visibilityState === "visible" && Date.now() - last > 60_000) void ask();
-    };
-    document.addEventListener("visibilitychange", back);
-    return () => {
-      gone = true;
-      window.clearInterval(tick);
-      document.removeEventListener("visibilitychange", back);
-    };
-  }, [key, nonce]);
-
-  const again = useCallback(() => setNonce((n) => n + 1), []);
-  return { ...state, again };
+export function PlannedPill() {
+  const { t } = useLang();
+  return (
+    <span title={t("live.plannedTip")}
+          className="inline-flex items-center gap-1 rounded border border-chili/60 px-1.5 py-px font-data text-ui font-semibold text-ink">
+      <span aria-hidden className="size-1.5 rounded-full bg-chili" />
+      {t("live.planned")}
+    </span>
+  );
 }
-
-/* ── Small pieces ───────────────────────────────────────────────────────── */
 
 export function LivePill({ n, className = "" }: { n?: number; className?: string }) {
   const { t } = useLang();
@@ -564,7 +520,20 @@ export default function PartyLive({
   const me = seated && supabase && userId
     ? <MeCard party={party} supabase={supabase} userId={userId} onChanged={onChanged} />
     : null;
-  if (!views.length) return me;
+  // Nobody on air yet. If the lead said it will be streamed (v357), say so
+  // here, where the stream will appear: the room is where to come back to.
+  if (!views.length) {
+    if (!party.willStream) return me;
+    return (
+      <>
+        <p className="flex items-center gap-2 rounded-xl border border-chili/35 bg-chili/[0.06] px-3 py-2.5 text-read text-ink">
+          <span aria-hidden className="size-2 shrink-0 rounded-full bg-chili" />
+          {t("live.plannedRoom")}
+        </p>
+        {me}
+      </>
+    );
+  }
 
   if (phone) {
     return (
