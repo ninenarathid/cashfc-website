@@ -1,6 +1,27 @@
 {
  "events": [
   {
+   "date": "2026-12-17",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "level_100",
+   "id": 57387464,
+   "name": "Kanao Rin",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-17",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
    "date": "2026-12-16",
    "type": "rare_up",
    "id": 30864049,
@@ -1378,27 +1399,6 @@
    "id": 60172376,
    "name": "Snowball Kun",
    "text": "is now a Legendary Gold Saucer collector ✨"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "rare_up",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "earned Masterstroke IV — only 0.4% of players have it, and 99 more"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 29881709,
-   "name": "Y'uki No",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-11-29",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Black Mage!"
   }
  ]
 }

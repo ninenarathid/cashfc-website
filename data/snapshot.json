@@ -377,7 +377,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 93,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -392,7 +392,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-17"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -5739,7 +5739,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5760,7 +5760,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-16"
+  "chg": "2026-12-17"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6039,7 +6039,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -6060,7 +6060,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-15"
+  "chg": "2026-12-17"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6357,7 +6357,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 94,
+  "level": 40,
   "cc": [
    false,
    false,
@@ -6370,7 +6370,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-17"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -6886,7 +6886,7 @@
   "mounts": 11,
   "minions": 20,
   "rare": null,
-  "level": 93,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6899,7 +6899,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-16"
+  "chg": "2026-12-17"
  },
  "24114157": {
   "name": "Kapi Nampla",
@@ -6908,7 +6908,7 @@
   "mounts": 48,
   "minions": 177,
   "rare": null,
-  "level": 25,
+  "level": 26,
   "cc": [
    false,
    false,
@@ -6921,7 +6921,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-16"
+  "chg": "2026-12-17"
  },
  "47218599": {
   "name": "Kawa Lynn",
@@ -8350,7 +8350,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 20,
-  "level": 83,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -8384,7 +8384,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-16"
+  "chg": "2026-12-17"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8663,7 +8663,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 92,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8676,7 +8676,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-16"
+  "chg": "2026-12-17"
  },
  "62390948": {
   "name": "Elso Ignis",
