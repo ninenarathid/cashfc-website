@@ -21,6 +21,8 @@ const SPOTS = {
   museumDoor: [105, 18], museumStairs: [106, 22], museumFoot: [108, 26], busstop: [78, 73], busstopWest: [10, 45], casinoStep: [17, 106], concertCorner: [-5, 72],
   // (cashcity_v2, 2026-11-24: the boulders the editor stood where they are drawn, the bushes and the hydrant it nudged)
   boulders: [32, 63], parkBushes: [75, 73], hydrant: [89, 40],
+  // (cashcity-xmas, 2026-12-18: the Christmas market where the rides stood: its tree, its stalls north and west, its gates)
+  xmasTree: [97, 53], xmasNorth: [98, 40], xmasWest: [95, 47], xmasGate: [99, 59],
 };
 const SIZES = { desktop: { width: 1280, height: 860 }, phone: { width: 384, height: 730 }, small: { width: 360, height: 640 } };
 for (const label of (process.env.SIZES ?? "desktop,phone").split(",")) {

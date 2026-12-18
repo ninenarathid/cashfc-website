@@ -27,7 +27,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { REPO, exportReader, sharp, spriteWriter, toIso } from "./editor-export.mjs";
-import { litLayer, panes } from "./lit-panes.mjs";
+import { litLayer, panes, warmSpots } from "./lit-panes.mjs";
 
 const arg = (name, fallback) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : fallback; };
 const SRC = arg("--src", "E:/NinenineProject/fcnext/.claude/skills/fc-cash-town/scripts/pixel/work/cashcity");
@@ -561,6 +561,9 @@ for (const [name, t] of Object.entries(map.ground_textures)) {
  * ground before it.
  */
 const UNLIT = /^(terrain|farm_gate|create_street_table_and_chair|scooter_game_asset|create_pixel_art_hay_and_pitchfork|cute_potato_park_fountain_asset|aquamonument|nineninemonument|create_isometric_pixel_art_ferris|dining_table|kitchen_bench|create_pixel_art_reception_table)/;
+// (the Christmas market's pictures, cashcity-xmas 2026-12-18: only what is painted lit, their lantern glass and fairy
+// lights, a checked tablecloth being no row of windows; their glows are their lanterns' and fires', LIGHTS below)
+const WARM_ONLY = /^xmas_/;
 const lit = {}, glows = {};
 let litPanes = 0;
 const litOf = new Map();
@@ -570,7 +573,7 @@ for (let n = 0; n < objects.length; n++) {
   const sp = sprites[o[1]];
   if (!litOf.has(o[1])) {
     const { data, info } = await sharp(path.join(OUT, sp.src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    const found = panes(data, info.width, info.height);
+    const found = panes(data, info.width, info.height, WARM_ONLY.test(name));
     let file = null;
     if (found.length) {
       const buf = await sharp(litLayer(data, info.width, info.height, found), { raw: { width: info.width, height: info.height, channels: 4 } }).webp({ lossless: true, effort: 6 }).toBuffer();
@@ -582,7 +585,7 @@ for (let n = 0; n < objects.length; n++) {
     litOf.set(o[1], { file, found, W: info.width, H: info.height });
   }
   const { found, W, H } = litOf.get(o[1]);
-  if (!found.length) continue;
+  if (!found.length || WARM_ONLY.test(name)) continue;
   // (its largest windows, in isometric pixels: where its light is; [x, y, size 1–3, low on the building 1/0])
   glows[n] = [...found].sort((a, b) => b.area - a.area).slice(0, 10).map((w) => {
     const cx = (w.x0 + w.x1 + 1) / 2, cy = (w.y0 + w.y1 + 1) / 2;
@@ -590,6 +593,30 @@ for (let n = 0; n < objects.length; n++) {
   });
 }
 console.log(`lit at night: ${Object.keys(lit).length} buildings' pictures, ${litPanes} windows`);
+
+/**
+ * The lanterns and fires drawn in a picture glow at night too, as town2's (build-town2's LIGHTS): the Christmas market
+ * of the owner's cashcity-xmas (2026-12-18), its lamp strings' two lanterns, the fire barrels, the stalls' lanterns, the
+ * tables' lamps, the sleigh's, the tree's star. [name, how many of its brightest warm spots, how big a glow 1–3, low on
+ * the ground 1/0 (its light thrown on the ground before it)], each spot a glow like a window's: [x, y, size, low].
+ */
+const LIGHTS = [[/^xmas_lamp/, 2, 3, 0], [/^xmas_firebarrel/, 1, 3, 1], [/^xmas_stall/, 3, 2, 0], [/^xmas_tableset/, 1, 1, 1], [/^xmas_santa_cart/, 2, 2, 0], [/^xmas_tree/, 1, 2, 0]];
+let lightSpots = 0;
+const spotsOf = new Map();
+for (let n = 0; n < objects.length; n++) {
+  const o = objects[n], light = LIGHTS.find(([re]) => re.test(names[o[0]]));
+  if (!light) continue;
+  const sp = sprites[o[1]];
+  if (!spotsOf.has(o[1])) {
+    const { data, info } = await sharp(path.join(OUT, sp.src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    spotsOf.set(o[1], { W: info.width, spots: warmSpots(data, info.width, info.height, light[1]) });
+  }
+  const { W, spots } = spotsOf.get(o[1]);
+  if (!spots.length) continue;
+  glows[n] = (glows[n] ?? []).concat(spots.map(([x, y]) => [r2(o[2] + (o[5] ? W - x : x) * o[4]), r2(o[3] + y * o[4]), light[2], light[3]]));
+  lightSpots += spots.length;
+}
+console.log(`lanterns and fires lit at night: ${lightSpots}`);
 
 /* ── written ─────────────────────────────────────────────────────────────────────────────────────────────────────── */
 

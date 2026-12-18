@@ -66,9 +66,13 @@ function tryRule(data, W, H, P, rule) {
 
 const RULES = [{ dark: 0.62, cool: true }, { dark: 0.72, cool: true }, { dark: 0.8, cool: true }, { dark: 0.88, cool: true }, { dark: 0.72, cool: false }, { dark: 0.8, cool: false }];
 
-/** A picture's windows: [{ px: pixel indexes, x0, y0, x1, y1, area }]. */
-export function panes(data, W, H) {
+/**
+ * A picture's windows: [{ px: pixel indexes, x0, y0, x1, y1, area }]. `warmOnly`: only what the artist painted lit (a
+ * market stall's lanterns, a lamp's glass), for a picture whose dark repeating patches are no windows (a checked cloth).
+ */
+export function panes(data, W, H, warmOnly = false) {
   const P = prepare(data, W, H);
+  if (warmOnly) return tryRule(data, W, H, P, { warm: true });
   let solid = 0;
   for (let i = 0; i < W * H; i++) solid += P.A[i];
   let best = [], bestArea = 0;
@@ -78,6 +82,25 @@ export function panes(data, W, H) {
     if (area > bestArea) { best = got; bestArea = area; }
   }
   return [...best, ...tryRule(data, W, H, P, { warm: true })];
+}
+
+/**
+ * A picture's lanterns and fires: its warm bright spots (lantern glass lit, a fire's mouth, a star), largest first,
+ * [x, y, pixels], at least `least` pixels each (build-town2's warmSpots, for the city's pictures as written).
+ */
+export function warmSpots(data, W, H, n, least = 4) {
+  const hit = new Uint8Array(W * H), seen = new Uint8Array(W * H), out = [];
+  for (let i = 0; i < W * H; i++) { const r = data[i * 4], g = data[i * 4 + 1], b = data[i * 4 + 2]; if (data[i * 4 + 3] > 200 && r > 225 && g > 140 && b < 170 && r - b > 90) hit[i] = 1; }
+  for (let i = 0; i < W * H; i++) {
+    if (!hit[i] || seen[i]) continue;
+    const st = [i]; let sx = 0, sy = 0, c = 0; seen[i] = 1;
+    while (st.length) {
+      const j = st.pop(), x = j % W, y = (j / W) | 0; sx += x; sy += y; c++;
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const X = x + dx, Y = y + dy, k = Y * W + X; if (X >= 0 && Y >= 0 && X < W && Y < H && hit[k] && !seen[k]) { seen[k] = 1; st.push(k); } }
+    }
+    if (c >= least) out.push([Math.round(sx / c), Math.round(sy / c), c]);
+  }
+  return out.sort((a, b) => b[2] - a[2]).slice(0, n);
 }
 
 /** The lit layer: the picture's pane pixels in a warm light, each keeping its shading; the rest clear. */

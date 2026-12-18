@@ -37,7 +37,7 @@ const STILL = /lamp|street|post|sign|board|bench|chair|fence|stall|vending/;
 /** What throws no shadow of its own: what lies flat (the picnic mat, the tulips' drift, the shells, the dock's boards, the rings), and the ground's pictures. */
 const NO_SHADOW = /^(terrain|game_ring|dock_2)$|^picnic_mat|^long_drift_of_many_mixed_colour_tulips|starfish_and_seashell/;
 /** Of what is drawn wide, what light passes through or round (a wheel, a shelter, tables, a gate, a statue): its own picture throws its shadow, not a block. */
-const SEE_THROUGH = /ferris|carousel|fountain|farm_gate|table_and_chair|scooter|monument|busstop|hay_and_pitchfork/;
+const SEE_THROUGH = /ferris|carousel|fountain|farm_gate|table_and_chair|scooter|monument|busstop|hay_and_pitchfork|xmas_gate|xmas_lamp|xmas_tableset|xmas_santa_cart|xmas_tree/;
 const LIFTS = MAP.lifts as unknown as Record<string, number>;
 /** The city's own trees and bushes that stand in the woods about it. */
 const WOOD_TREES = /^(japanese_cedar_tree|camphor_tree|japanese_zelkova_tree|japanese_maple_tree|ginkgo_tree)/;
