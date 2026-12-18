@@ -6,7 +6,7 @@
   "mounts": 61,
   "minions": 227,
   "rare": null,
-  "level": 96,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -27,7 +27,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-10"
+  "chg": "2026-12-18"
  },
  "15308846": {
   "name": "Aqua Eleison",
@@ -3752,7 +3752,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 58,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -3855,7 +3855,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-16"
+  "chg": "2026-12-18"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -3864,7 +3864,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 46,
+  "level": 53,
   "cc": [
    false,
    false,
@@ -3885,7 +3885,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-17"
+  "chg": "2026-12-18"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -5387,7 +5387,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 100,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -5742,7 +5742,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 97,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5763,7 +5763,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-17"
+  "chg": "2026-12-18"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -8687,7 +8687,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 86,
+  "level": 87,
   "cc": [
    false,
    false,
@@ -8703,7 +8703,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-15"
+  "chg": "2026-12-18"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9212,7 +9212,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 93,
+  "level": 100,
   "cc": [
    false,
    false,

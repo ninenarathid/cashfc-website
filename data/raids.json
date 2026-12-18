@@ -99936,7 +99936,13 @@
     "best": 5,
     "kills": 3,
     "job": "Sage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Sage": {
+      "kills": 3,
+      "best": 5
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",

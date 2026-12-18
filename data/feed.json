@@ -3,6 +3,34 @@
   {
    "date": "2026-12-18",
    "type": "level_100",
+   "id": 24228478,
+   "name": "Pyrozus Helison",
+   "text": "reached level 100 on Red Mage!"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "level_100",
    "id": 8286372,
    "name": "Aloha Banana",
    "text": "reached level 100 on Summoner!"
@@ -1371,34 +1399,6 @@
    "id": 60172376,
    "name": "Snowball Kun",
    "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 44970350,
-   "name": "Allen Crist",
-   "text": "earned I Collected That V — only 4.6% of players have it"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "earned The Strife Aquatic"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 6173187,
-   "name": "Motochita Muses",
-   "text": "earned A Wolf in Green Tights II"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 29998658,
-   "name": "Shippei Astana",
-   "text": "earned Clare Obscurum: Bardiche Obscurum"
   }
  ]
 }
