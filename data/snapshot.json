@@ -5387,7 +5387,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5411,7 +5411,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-14"
+  "chg": "2026-12-18"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -7763,6 +7763,7 @@
    "Doomtrain",
    "Enuo",
    "Guardian Arkveld",
+   "Necron",
    "Queen Eternal",
    "Valigarmanda",
    "Zelenia",
@@ -9211,7 +9212,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -9240,13 +9241,14 @@
   "tiers": {},
   "jobs": {},
   "ex": [
+   "Necron",
    "Queen Eternal",
    "Valigarmanda",
    "Zelenia",
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-16"
+  "chg": "2026-12-18"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -11896,7 +11898,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 100,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -12006,7 +12008,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-17"
+  "chg": "2026-12-18"
  },
  "15785511": {
   "name": "Eric Luminous",

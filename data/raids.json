@@ -36292,8 +36292,12 @@
     "cleared": true,
     "job_kills": {
      "Reaper": {
-      "kills": 53,
+      "kills": 54,
       "best": 80
+     },
+     "Samurai": {
+      "kills": 1,
+      "best": 4
      }
     }
    },
@@ -70542,6 +70546,17 @@
     "zone": "Trials II (Extreme)",
     "zone_id": 67,
     "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 59,
+    "kills": 3,
+    "job": "WhiteMage",
+    "cleared": true
+   },
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
     "encounter_id": 1080,
     "name": "Zelenia",
     "best": 73,
@@ -72786,10 +72801,10 @@
     "job_kills": {
      "Machinist": {
       "kills": 4,
-      "best": 58
+      "best": 57
      },
      "RedMage": {
-      "kills": 3,
+      "kills": 5,
       "best": 44
      }
     }
@@ -88032,6 +88047,10 @@
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
+     "Paladin": {
+      "kills": 3,
+      "best": 34
+     },
      "DarkKnight": {
       "kills": 11,
       "best": 9
@@ -88090,8 +88109,8 @@
       "best": 3
      },
      "Sage": {
-      "kills": 1,
-      "best": 3
+      "kills": 3,
+      "best": 4
      }
     }
    },
@@ -88222,7 +88241,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 7,
-    "kills": 4,
+    "kills": 7,
     "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
@@ -98141,7 +98160,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 48,
-    "kills": 19,
+    "kills": 22,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -99908,6 +99927,17 @@
   },
   "ultimates": [],
   "extremes": [
+   {
+    "zone": "Trials II (Extreme)",
+    "zone_id": 67,
+    "expansion": "Dawntrail",
+    "encounter_id": 1081,
+    "name": "Necron",
+    "best": 5,
+    "kills": 3,
+    "job": "Sage",
+    "cleared": true
+   },
    {
     "zone": "Trials II (Extreme)",
     "zone_id": 67,

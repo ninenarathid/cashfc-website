@@ -1,6 +1,27 @@
 {
  "events": [
   {
+   "date": "2026-12-18",
+   "type": "level_100",
+   "id": 8286372,
+   "name": "Aloha Banana",
+   "text": "reached level 100 on Summoner!"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "ex_clear",
+   "id": 37061370,
+   "name": "Peonies Dunieres",
+   "text": "cleared Necron (Extreme)"
+  },
+  {
+   "date": "2026-12-18",
+   "type": "ex_clear",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "cleared Necron (Extreme)"
+  },
+  {
    "date": "2026-12-17",
    "type": "parse_up",
    "id": 60852230,
@@ -1378,27 +1399,6 @@
    "id": 29998658,
    "name": "Shippei Astana",
    "text": "earned Clare Obscurum: Bardiche Obscurum"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 22425670,
-   "name": "Shizuna-pan Misurugi",
-   "text": "earned Splendid: Crystalline Saw"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned The Customer Is Always Right: Margrat VI"
-  },
-  {
-   "date": "2026-12-01",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on White Mage!"
   }
  ]
 }
