@@ -2226,8 +2226,9 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
     if (w.snow <= 0.01 || reducedRef.current) { snow.current.stop(); return; }
     const day = skyNow(), lift = CITY && placeRef.current === "town" ? 0.3 : 0;
     const tint = winterTint(day.tint, w.winter, w.snow).map((c) => c + (255 - c) * lift);
+    // (in the hour's own colour, and thinner by night: a veil of the night's light, not a grey wash over the dark)
     if (w.snow > 0.25) {
-      ctx.fillStyle = `rgba(${tint.map((c) => Math.round(c * 0.6 + 100)).join(",")},${(0.12 * (w.snow - 0.25)).toFixed(3)})`;
+      ctx.fillStyle = `rgba(${tint.map((c) => Math.round(c)).join(",")},${(0.12 * (w.snow - 0.25) * (1 - 0.6 * day.lamps)).toFixed(3)})`;
       ctx.fillRect(0, 0, cw, ch);
     }
     const rgb = tint.map((c) => Math.round(c + (255 - c) * 0.62)).join(",");
