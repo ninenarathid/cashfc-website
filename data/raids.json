@@ -91811,7 +91811,7 @@
     "state": "learning",
     "pct": 50.28,
     "phase": 3,
-    "pulls": 82,
+    "pulls": 52,
     "last": "2026-12-10",
     "last_ts": 1796920107
    }
@@ -92628,7 +92628,7 @@
     "state": "learning",
     "pct": 20.9,
     "phase": 4,
-    "pulls": 148,
+    "pulls": 118,
     "last": "2026-12-15",
     "last_ts": 1797352577
    }
@@ -94052,8 +94052,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 46,
-    "kills": 44,
+    "best": 52,
+    "kills": 46,
     "job": "DarkKnight",
     "cleared": true
    },
@@ -95264,7 +95264,7 @@
     "state": "learning",
     "pct": 20.9,
     "phase": 4,
-    "pulls": 149,
+    "pulls": 119,
     "last": "2026-12-15",
     "last_ts": 1797352577
    }
