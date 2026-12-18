@@ -1865,7 +1865,7 @@
   "mounts": 162,
   "minions": 239,
   "rare": 56,
-  "level": 100,
+  "level": 92,
   "cc": [
    true,
    true,
@@ -1950,7 +1950,7 @@
    "The Epic of Alexander",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-11"
+  "chg": "2026-12-18"
  },
  "47540663": {
   "name": "Edel Meither",
@@ -3752,7 +3752,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 66,
-  "level": 100,
+  "level": 97,
   "cc": [
    true,
    true,
@@ -3864,7 +3864,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 53,
+  "level": 55,
   "cc": [
    false,
    false,
@@ -4199,6 +4199,7 @@
    2756,
    2800,
    2803,
+   2810,
    2811,
    2941,
    2942,
@@ -4226,7 +4227,6 @@
    3547,
    3714,
    3820,
-   3964,
    4045
   ],
   "tiers": {
@@ -5387,7 +5387,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8687,7 +8687,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 87,
+  "level": 88,
   "cc": [
    false,
    false,
