@@ -96,7 +96,7 @@ import { CANVAS as KRATHONG_CANVAS, MAP_SCALE as KRATHONG_SCALE, drawKrathong } 
  * database asks its own admin flag whatever this says) */
 const LK_ADMIN_IN_DEV = process.env.NODE_ENV !== "production" && typeof location !== "undefined" && new URLSearchParams(location.search).has("lkAdmin");
 import { FLAME as KRATHONG_FLAME, drawHall as drawFestivalHall, drawRiver as drawKrathongRiver, drawStall as drawFestivalStall, type FestivalDraw } from "./festival-map";
-import { PHASE_NAME, isOpen as festivalOpen, openPhases, stageOf as festivalStage, windowOf as festivalWindow } from "@/lib/town/festivals";
+import { PHASE_NAME, hallUp, isOpen as festivalOpen, openPhases, stageOf as festivalStage, windowOf as festivalWindow } from "@/lib/town/festivals";
 import TownTalk, { type TalkAs, type TalkChoice } from "./TownTalk";
 import type { TradeSummary, TradeView } from "./TownTrade";
 import type { SmithView } from "./TownSmith";
@@ -3611,7 +3611,7 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
         light: (x, y, reach, rgb, strong = 1, flat = 1) => { if (toolLights.current.length < 220) toolLights.current.push({ x, y, rgb, reach, flat, strong }); },
         after: (draw) => { if (festAfter.current.length < 300) festAfter.current.push(draw); } };
       if (stage === "on" || stage === "coming") stallBox.current = drawFestivalStall(fd);
-      if (fl.awards?.length && festivalOpen(festivalWindow(lk, "results"), wall)) hallBox.current = drawFestivalHall(fd, fl.awards);
+      if (fl.awards?.length && hallUp(lk, wall)) hallBox.current = drawFestivalHall(fd, fl.awards);
       if (fl.river.length) drawKrathongRiver(fd, fl.river);
     }
     // Road works closing the north path, a popoto waving its flag there (the east path's are finished: it leads to the farm).

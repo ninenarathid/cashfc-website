@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Keeper } from "@/lib/town/keeper";
-import { LOY_KRATHONG_2026, isOpen, riverOn, stageOf, windowOf, type Festival } from "@/lib/town/festivals";
+import { LOY_KRATHONG_2026, hallUp, isOpen, riverOn, stageOf, windowOf, type Festival } from "@/lib/town/festivals";
 import type { AwardView, RiverKrathong } from "@/lib/town/krathong";
 
 export interface FestivalLive {
@@ -13,7 +13,7 @@ export interface FestivalLive {
 
 /**
  * The festival calendar for the board and what the map draws of Loy Krathong: the stall while its edition is on,
- * the floated krathongs while the float is open (read every 45 s), the hall once the results are out (every 10 min).
+ * the floated krathongs while the float is open (read every 45 s), the hall while it stands (`hallUp`: every 10 min).
  * A database before v336 says nothing; the calendar is then empty and nothing is drawn.
  */
 export function useFestival(keeper: Keeper | null, game: boolean) {
@@ -36,7 +36,7 @@ export function useFestival(keeper: Keeper | null, game: boolean) {
   }, []);
   const readAwards = useCallback(async () => {
     const f = live.current.f, keeper = keeperRef.current;
-    if (!keeper || !f || !isOpen(windowOf(f, "results"), Date.now())) return;
+    if (!keeper || !f || !hallUp(f, Date.now())) return;
     const s = await keeper.krathong(f.id);
     if (s) live.current.awards = s.awards;
   }, []);

@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { ITEMS, type ItemId } from "./items";
 import { COLORS, COLOR_SLOTS, KT_CODE, PARTS, PART, START, awardsOf, bestPay, catalogJson, check, cleanName, colorOf, costOf, designCode, designFromCode, familiesOf, partsOf, shortOf, shuffledFor, type AwardView, type Design, type Pick } from "./krathong";
 import { hallPedestals } from "@/components/town/festival-map";
-import { LOY_KRATHONG_2026 as LK, calendarOrder, isOpen, nextWindow, stageOf, untilText, whenText, windowOf } from "./festivals";
+import { LOY_KRATHONG_2026 as LK, calendarOrder, hallUp, isOpen, nextWindow, stageOf, untilText, whenText, windowOf } from "./festivals";
 
 describe("the krathong's parts", () => {
   it("pays only with things the town has", () => {
@@ -119,6 +119,13 @@ describe("the calendar", () => {
     expect(isOpen(windowOf(LK, "float"), t("2026-11-25T21:59:00Z"))).toBe(true);
     expect(isOpen(windowOf(LK, "results"), t("2027-01-01T00:00:00Z"))).toBe(true);
     expect(stageOf(LK, t("2026-11-25T22:00:00Z"))).toBe("after");
+    // (the hall stands with the results, until a window of its own takes it down: the owner, 2026-12-18)
+    expect(hallUp(LK, t("2026-11-25T13:59:00Z"))).toBe(false);
+    expect(hallUp(LK, t("2027-01-01T00:00:00Z"))).toBe(true);
+    const down = { ...LK, windows: [...LK.windows, { kind: "hall" as const, from: windowOf(LK, "results")!.from, until: "2026-12-18T10:00:00Z", th: "", en: "" }] };
+    expect(hallUp(down, t("2026-12-18T09:59:00Z"))).toBe(true);
+    expect(hallUp(down, t("2026-12-18T10:00:00Z"))).toBe(false);
+    expect(isOpen(windowOf(down, "results"), t("2027-01-01T00:00:00Z"))).toBe(true);
     expect(nextWindow(LK, t("2026-11-23T05:00:00Z"))?.kind).toBe("make");
     expect(nextWindow(LK, t("2026-11-23T12:00:00Z"))?.kind).toBe("float");
   });

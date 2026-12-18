@@ -12,7 +12,7 @@ import type { Line } from "./talk";
  * Pure: nothing here reads a clock; `now` is always handed in.
  */
 
-export type WindowKind = "announce" | "make" | "vote" | "float" | "results" | "auction" | "dawn";
+export type WindowKind = "announce" | "make" | "vote" | "float" | "results" | "auction" | "dawn" | "hall";
 
 export interface FestivalWindow {
   kind: WindowKind;
@@ -46,6 +46,14 @@ export function isOpen(w: FestivalWindow | undefined, now: number): boolean {
 }
 
 export const windowOf = (f: Festival, kind: WindowKind) => f.windows.find((w) => w.kind === kind);
+
+/**
+ * Whether the hall of the year's krathongs stands on the map: while the edition's `hall` window is open, or, when it
+ * has none, while its results are (they stay until the next edition). The hall has a window of its own so that it can
+ * be taken down without closing the results, which the stall's results tab and the calendar still show (the owner,
+ * 2026-12-18, "เอาซุ้มกระทงออกได้แล้ว": the hall came down for the winter that day).
+ */
+export const hallUp = (f: Festival, now: number) => isOpen(windowOf(f, "hall") ?? windowOf(f, "results"), now);
 
 /**
  * The floated krathongs stay on the water a week after the float closes (v343's `rules.river_days`, 7: the owner,
