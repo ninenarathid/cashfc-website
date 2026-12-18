@@ -44,6 +44,8 @@ import { PACE, keepFps, keptFps, nap, paceOf, paced, wokenFor, type Fps } from "
 import { canvasDpr } from "@/lib/town/rendering";
 import { SaidLayer } from "@/lib/town/said-layer";
 import { PUDDLE_SIZES, RING_MS, Rain, ageOf, drawPicture, puddleRing, puddleRingsFor, puddlesFor, ringsFor, type Pictures } from "@/lib/town/rain";
+import { Snow } from "@/lib/town/snow";
+import { coldAt, snowAt, winterAt, winterTint } from "@/lib/town/season";
 import { keepLimitedMinimal, keepMotion, keptLimitedMinimal, keptMotion } from "@/lib/town/motion";
 import { SHOP as STALL_RULES } from "@/lib/town/shop";
 import { SIGN, decodeSign, inReach, type Sign } from "@/lib/town/sign";
@@ -789,12 +791,17 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
   const forcedPopoto = useRef<Activity | undefined>(undefined);
   /** `next dev` only: ?townCarving=0 puts the carved pumpkins away as out of their season, =1 brings them out. */
   const forcedCarving = useRef<boolean | null>(null);
+  /** `next dev` only: ?townWinter=0 or 1 (or between) says how wintry it is, whatever the date; ?townSnow=0.8 how hard it snows. */
+  const forcedWinter = useRef<number | null>(null), forcedSnow = useRef<number | null>(null);
   useEffect(() => {
     if (process.env.NODE_ENV === "production") return;
     const q = new URLSearchParams(location.search);
     const h = Number(q.get("townHour"));
     if (Number.isFinite(h) && q.has("townHour")) forcedHour.current = h;
     if (q.has("townCarving")) forcedCarving.current = q.get("townCarving") !== "0";
+    const wi = Number(q.get("townWinter")), sn = Number(q.get("townSnow"));
+    if (q.has("townWinter") && Number.isFinite(wi)) forcedWinter.current = Math.max(0, Math.min(1, wi));
+    if (q.has("townSnow") && Number.isFinite(sn)) forcedSnow.current = Math.max(0, Math.min(1, sn));
     const p = q.get("townPopoto");
     if (p && ["rush", "lunch", "football", "badminton", "tired"].includes(p)) forcedPopoto.current = p as Activity;
   }, []);
@@ -848,6 +855,8 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
   const gust = useRef({ at: -1e9, next: 0, strength: 0 });
   /** Rain in the air: its streaks on sheets drawn once and laid over the screen each frame (lib/town/rain). */
   const rain = useRef(new Rain());
+  /** The winter's snow (lib/town/snow), falling over everything outdoors while it is in season (lib/town/season). */
+  const snow = useRef(new Snow());
   /** Rain landing: a ring on the ground at a tile, and when it began. */
   const splashes = useRef<Array<{ x: number; y: number; at: number }>>([]);
   /** What the rain leaves on the ground, as small pictures made for the zoom the map is at: the rings where it lands, the puddles, the rings in them. */
@@ -1734,7 +1743,7 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
         if (fin) {
           try {
             const c = cam.current, clock = new Date(Date.now() + 7 * 3600_000);
-            fin.render(canvas, { cx: c.cx, cy: c.cy, s: c.s, cw: c.cw, ch: c.ch, dpr: c.dpr, min: hdMinute.current ?? clock.getUTCHours() * 60 + clock.getUTCMinutes() }, { indoors: underRoof(placeRef.current) || (T2 && placeRef.current === "town" && roofRef.current < 0.5), still: reducedRef.current, sunless: placeRef.current === "cave" || airDrawn, town: T2 && placeRef.current === "town", clouds: false, rain: underRoof(placeRef.current) || placeRef.current === "cave" ? 0 : effects.current?.rain ?? 0, wetAt: (placeRef.current === "town" && T2 ? hdTowns.current.town : placeRef.current === "farm" && F2 ? hdTowns.current.farm : null)?.wetAt });
+            fin.render(canvas, { cx: c.cx, cy: c.cy, s: c.s, cw: c.cw, ch: c.ch, dpr: c.dpr, min: hdMinute.current ?? clock.getUTCHours() * 60 + clock.getUTCMinutes() }, { indoors: underRoof(placeRef.current) || (T2 && placeRef.current === "town" && roofRef.current < 0.5), still: reducedRef.current, sunless: placeRef.current === "cave" || airDrawn, town: T2 && placeRef.current === "town", winter: winterNow().winter, clouds: false, rain: underRoof(placeRef.current) || placeRef.current === "cave" ? 0 : effects.current?.rain ?? 0, wetAt: (placeRef.current === "town" && T2 ? hdTowns.current.town : placeRef.current === "farm" && F2 ? hdTowns.current.farm : null)?.wetAt });
           } catch (e) { dropFinish("it failed", e); }
         }
         if (st) {
@@ -1935,7 +1944,8 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
       things.push({ depth: b.flying ? 1e6 : b.pos.x + b.pos.y - 0.11, draw: () => scenery.drawProp(ctx, name, c.x, c.y, s * 0.5, dpr, 0, !b.right) });
     }
     // (with a net in the hand, the butterflies about are only the ones that can be caught: lib/town/insects)
-    if (sunny && !(gameRef.current && handRef.current === "bugNet")) for (let i = 0; i < BUTTERFLIES; i++) {
+    // (none in the depth of winter: the ones that can be caught are the insects' own, lib/town/insects, and are as they were)
+    if (sunny && winterNow().winter < 0.5 && !(gameRef.current && handRef.current === "bugNet")) for (let i = 0; i < BUTTERFLIES; i++) {
       const f = butterflyAt(i, wall);
       if (!f) continue;
       const g = project(f.pos), c = { x: g.x, y: g.y - f.height * s };
@@ -2081,7 +2091,9 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
       // that also stir the leaves lying on the ground (not the trees: they sway gently as before, the owner, 2026-10-02).
       const scenery = sceneryRef.current, dpr = window.devicePixelRatio || 1, v = cam.current;
       const L = leaves.current, G = gust.current;
-      if (!scenery?.has("lf1") || e.leaves <= 0.01) { L.length = 0; G.strength = 0; }
+      // (in winter a leaf or two still goes by, a quarter of the autumn's: lib/town/season)
+      const leafy = e.leaves * (1 - 0.75 * winterNow().winter);
+      if (!scenery?.has("lf1") || leafy <= 0.01) { L.length = 0; G.strength = 0; }
       else {
         const world = (sx: number, sy: number) => { const iso = toIsoPoint(v, sx, sy, cw, ch); return tileUnder(iso.x, iso.y); };
         // how much of the town is in view, against a 1280×800 window at the starting zoom: the leaves are in the
@@ -2093,7 +2105,7 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
         if (now >= G.next) {
           G.at = now;
           G.next = now + (6000 + Math.random() * 9000) * (1.25 - 0.55 * e.wind);
-          for (let k = Math.round((4 + Math.random() * 5) * area * e.leaves); k > 0 && L.length < LEAVES_MOST; k--) L.push(blown("gust", false));
+          for (let k = Math.round((4 + Math.random() * 5) * area * leafy); k > 0 && L.length < LEAVES_MOST; k--) L.push(blown("gust", false));
         }
         const ga = now - G.at;
         G.strength = ga < 500 ? ga / 500 : Math.max(0, 1 - (ga - 500) / 3000);
@@ -2120,8 +2132,9 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
         }
         // how many, for the size of the view and how windy it is (a gust's own come on top and are not replaced);
         // a tree lets a leaf or two go at a time, never a heap (the owner, 2026-10-02: "ใบไม้กองรวมกันแบบนี้")
-        const wantFall = Math.min(Math.round((3 + 7 * e.leaves) * area), Math.round(crowns.length * 1.5));
-        const wantWind = Math.round((2 + 4 * e.leaves) * area);
+        const wk = 1 - 0.75 * winterNow().winter;
+        const wantFall = Math.min(Math.round((3 + 7 * leafy) * area * wk), Math.round(crowns.length * 1.5));
+        const wantWind = Math.round((2 + 4 * leafy) * area * wk);
         let fall = 0, wind = 0;
         for (const l of L) { if (l.kind === "fall") fall++; else if (l.kind === "wind") wind++; }
         const first = L.length === 0;
@@ -2184,6 +2197,43 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
       rain.current.stop(); splashes.current.length = 0; leaves.current.length = 0;
     }
     ctx.restore();
+  }
+
+  /**
+   * The winter now (lib/town/season; the owner, 2026-12-18, "ช่วยทำ บรรยากาศ ฤดูหนาวให้ทั้งเกม"): how wintry, how hard it
+   * snows and how plainly breath shows, where I am. None under a roof or a room's ceiling, nor under the ground; where it
+   * really rains (the weather is Bangkok's own) the snow waits. A look only: nothing of the game is changed by it.
+   */
+  function winterNow(): { winter: number; snow: number; cold: number } {
+    const here = placeRef.current;
+    if (here === "cave" || underRoof(here) || (T2 && here === "town" && roofRef.current < 0.5)) return { winter: 0, snow: 0, cold: 0 };
+    // (with `?townHour`, the season's clock is today at that hour, so that the hour looked at snows as it would)
+    const clock = forcedHour.current === null ? Date.now() : (() => { const d = new Date(Date.now() + 7 * 3_600_000); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - 7 * 3_600_000 + forcedHour.current * 3_600_000; })();
+    const winter = forcedWinter.current ?? winterAt(clock);
+    if (winter <= 0) return { winter: 0, snow: 0, cold: 0 };
+    const rainNow = effects.current?.rain ?? 0;
+    const falls = forcedSnow.current !== null ? forcedSnow.current * winter : snowAt(clock, winter);
+    return { winter, snow: falls * Math.max(0, 1 - rainNow * 4), cold: coldAt(clock, winter) };
+  }
+
+  /**
+   * The snow, over the town after the hour's light is laid (so that a flake at night is as pale as the lamps and the
+   * snow make it, not as dark as the ground under it), under the names and what is said. A faint white over everything
+   * while it falls thick, the air full of it. It stands still for somebody who turned the town's motion off.
+   */
+  function drawSnow(ctx: CanvasRenderingContext2D, cw: number, ch: number, now: number, dt: number) {
+    const w = winterNow();
+    if (w.snow <= 0.01 || reducedRef.current) { snow.current.stop(); return; }
+    const day = skyNow(), lift = CITY && placeRef.current === "town" ? 0.3 : 0;
+    const tint = winterTint(day.tint, w.winter, w.snow).map((c) => c + (255 - c) * lift);
+    if (w.snow > 0.25) {
+      ctx.fillStyle = `rgba(${tint.map((c) => Math.round(c * 0.6 + 100)).join(",")},${(0.12 * (w.snow - 0.25)).toFixed(3)})`;
+      ctx.fillRect(0, 0, cw, ch);
+    }
+    const rgb = tint.map((c) => Math.round(c + (255 - c) * 0.62)).join(",");
+    // (laid from where the town's corner is on the screen: it falls in the town, and goes by with it as the camera follows)
+    const corner = toScreen(cam.current, { x: 0, y: 0 }, cw, ch);
+    snow.current.draw(ctx, cw, ch, cam.current.dpr, cam.current.s, Math.min(dt, 0.1), now / 1000, w.snow, effects.current?.wind ?? 0.3, rgb, corner.x, corner.y);
   }
 
   /** The hour's light, under what the weather makes of it: heavy rain is as dark as night, the lamps lit. */
@@ -2292,6 +2342,62 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
    * The rings on the ground at the gates (lib/town/decor), each under its gateway: the picture, and a few motes of
    * its light going up from it by the clock.
    */
+  /**
+   * Frost on a winter's dawn (the owner's winter, 2026-12-18; lib/town/season): the grass glitters, here and there a
+   * point of ice catching the light, twinkling and going out, from before dawn until the sun is well up (03:00 coming,
+   * 05:00 to 07:30 all of it, gone by 09:30). Drawn on the ground, under whoever and whatever stands on it; the points
+   * are the tiles' own (the same on every screen), only on grass and the farm's and the wood's ground.
+   */
+  const frostSpots = useRef<{ key: string; spots: Array<[number, number, number]> }>({ key: "", spots: [] });
+  function drawFrost(ctx: CanvasRenderingContext2D, now: number) {
+    const w = winterNow();
+    if (w.winter <= 0 || reducedRef.current) return;
+    const m = forcedHour.current !== null ? forcedHour.current * 60 : ((Date.now() + 7 * 3_600_000) % 86_400_000) / 60_000;
+    const frost = w.winter * (m < 180 || m >= 570 ? 0 : m < 300 ? (m - 180) / 120 : m < 450 ? 1 : 1 - (m - 450) / 120);
+    if (frost < 0.03) return;
+    const v = cam.current, { cw, ch } = v;
+    // the tiles in view (and a little beyond, for what stands on them from below the screen)
+    const corners = [[0, 0], [cw, 0], [0, ch + 80], [cw, ch + 80]].map(([sx, sy]) => { const iso = toIsoPoint(v, sx, sy, cw, ch); return tileUnder(iso.x, iso.y); });
+    const x0 = Math.floor(Math.min(...corners.map((c) => c.x))), x1 = Math.ceil(Math.max(...corners.map((c) => c.x)));
+    const y0 = Math.floor(Math.min(...corners.map((c) => c.y))), y1 = Math.ceil(Math.max(...corners.map((c) => c.y)));
+    const key = `${placeRef.current}|${x0},${y0},${x1},${y1}`;
+    if (frostSpots.current.key !== key) {
+      const spots: Array<[number, number, number]> = [];
+      for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+        const g = groundAt(x, y);
+        if (g !== "grass" && g !== "field" && g !== "wood") continue;
+        for (let k = 0; k < 2; k++) {
+          let h = Math.imul(x * 73856093 ^ y * 19349663 ^ (k + 1) * 83492791, 0x9e3779b1);
+          h = (Math.imul(h ^ (h >>> 15), 0x85ebca6b) >>> 0) / 4294967296;
+          if (h < 0.5) spots.push([x + ((h * 977) % 1), y + ((h * 7919) % 1), h]);
+        }
+      }
+      frostSpots.current = { key, spots };
+    }
+    const s = v.s, u = Math.max(1, Math.round(s)), t = now / 1000;
+    ctx.save();
+    for (const [x, y, h] of frostSpots.current.spots) {
+      // each twinkles on its own beat: bright for a moment now and then, a faint point otherwise
+      const tw = Math.sin(t * (1.1 + h * 2.3) + h * 61);
+      // (most of the time a point is not seen at all: only as it catches the light)
+      if (tw < 0.35) continue;
+      const c = project({ x, y });
+      if (c.x < -8 || c.y < -8 || c.x > cw + 8 || c.y > ch + 8) continue;
+      const px = Math.round(c.x), py = Math.round(c.y);
+      if (tw > 0.82) {
+        ctx.globalAlpha = frost * Math.min(1, (tw - 0.82) / 0.12);
+        ctx.fillStyle = "rgb(250,253,255)";
+        ctx.fillRect(px - u, py, 3 * u, u);
+        ctx.fillRect(px, py - u, u, 3 * u);
+      } else {
+        ctx.globalAlpha = frost * 0.5 * Math.min(1, (tw - 0.35) / 0.2);
+        ctx.fillStyle = "rgb(226,238,250)";
+        ctx.fillRect(px, py, u, u);
+      }
+    }
+    ctx.restore();
+  }
+
   function drawRings(ctx: CanvasRenderingContext2D, scenery: SceneryKit, dpr: number, now: number) {
     const s = cam.current.s, dot = Math.max(1, Math.round(2 * s));
     for (const g of GATES) {
@@ -2337,11 +2443,21 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
       ctx.save();
       city.shine(ctx, warm);
       ctx.globalCompositeOperation = "lighter";
-      for (const [x, y, n, low] of city.glowsSeen()) {
+      for (const [x, y, n, low, fire] of city.glowsSeen()) {
         const c = toScreen(cam0, { x, y }, cam0.cw, cam0.ch);
         if (c.x < -120 || c.y < -120 || c.x > cam0.cw + 120 || c.y > cam0.ch + 160) continue;
         glowAt(ctx, c.x, c.y, (9 + 5 * n) * s, "255,196,120", 0.3 * lamps * warm);
         if (low) glowAt(ctx, c.x, c.y + (16 + 6 * n) * s, (36 + 14 * n) * s, "255,168,88", 0.2 * lamps * warm, 0.42);
+        // a fire's sparks, rising on its heat and going out (the Christmas market's barrels; the owner's winter, 2026-12-18)
+        if (fire && !still) {
+          const u = Math.max(1, Math.round(s)), wind = (effects.current?.wind ?? 0.3) * 12;
+          for (let i = 0; i < 8; i++) {
+            const life = 1.1 + (i % 3) * 0.4, age = ((now / 1000 + i * 0.59 + x * 0.013) % life) / life;
+            const sx = c.x + (Math.sin(i * 12.9898 + x) * 6 + Math.sin(age * 7 + i * 2.1) * 3 + wind * age) * s, sy = c.y - (2 + 48 * age) * s;
+            ctx.fillStyle = `rgba(255,${Math.round(214 - 100 * age)},${Math.round(130 - 90 * age)},${((1 - age) ** 1.3 * 0.95 * Math.min(1, lamps * 1.6)).toFixed(3)})`;
+            ctx.fillRect(Math.round(sx), Math.round(sy), u, u);
+          }
+        }
       }
       ctx.restore();
     }
@@ -2465,7 +2581,9 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
     const day = skyNow();
     // (the city's night less dark: lit windows, lamps and the glow of a town about one; the owner, 2026-11-24, "ให้ดูไม่มืดเกินไป")
     const lift = CITY && placeRef.current === "town" ? 0.3 : 0;
-    const [r, g, b] = day.tint.map((c) => Math.round(c + (255 - c) * lift));
+    // (in winter the hour's colour is a winter's: cooler, and greyer while it snows: lib/town/season)
+    const cold = winterNow();
+    const [r, g, b] = winterTint(day.tint, cold.winter, cold.snow).map((c) => Math.round(c + (255 - c) * lift));
     // ── the lamp relay ── (where a lit lamp is in sight the hour's dark is laid by the lamps' own hand, lifted in each
     // lamp's ring: TownLamps' `dark`. With none in sight it says no, and the dark is laid here as it always was)
     if ((r < 255 || g < 255 || b < 255) && !lampsHooks.current?.dark(ctx, cw, ch, [r, g, b] as typeof day.tint)) {
@@ -2952,6 +3070,8 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
     if (casinoArt && seenCasino) casinoArt.drawFloor(ctx, iso2, v.s);
     // A ring of light on the ground at each gate, under its gateway and whoever walks onto it.
     if (scenery) drawRings(ctx, scenery, dpr, now);
+    // (a winter's dawn: the grass glittering with frost, on the ground under everything that stands)
+    drawFrost(ctx, now);
     /** Whether carved pumpkins are out (lib/town/decor), by the calendar or as `next dev` was asked. */
     const carvingNow = forcedCarving.current ?? carving(Date.now());
 
@@ -3735,6 +3855,7 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
     // sky's colour, then the lamps' light.
     drawWeather(ctx, cw, ch, now, dt);
     drawDaylight(ctx, cw, ch, now);
+    drawSnow(ctx, cw, ch, now, dt);
     // ── to come ── (the preview's own lights, after the sky has had its say)
     if (more && moreFrame) more.lights(moreFrame);
     for (const sign of signs) sign();
@@ -4365,6 +4486,39 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
   }
 
   /** Which way somebody faces: the way they walk; after standing a while, towards you; with a rod out, towards their float. */
+  /**
+   * Breath in the cold (the owner's winter, 2026-12-18): from somebody's mouth, every few seconds standing and twice as
+   * often walking, a small cloud that swells, rises and drifts the way they face, and is gone in a second. Each on their
+   * own beat, as their blinks are. Facing away, it shows at the side of the head, fainter. `h` is their height on the
+   * screen (lower sitting), `p` their feet, `mouth` where their picture says the mouth is from the feet (null facing away).
+   */
+  function breathe(ctx: CanvasRenderingContext2D, id: string, p: Vec, h: number, face: { view: View; mirror: boolean }, moving: boolean, now: number, mouth: Vec | null) {
+    const cold = winterNow().cold;
+    if (cold < 0.05) return;
+    const k = cam.current.s, seed = seedOf(id) % 1000;
+    const every = moving ? 1.4 : 2.8, life = moving ? 0.95 : 1.7;
+    const age = ((now / 1000 + seed * 0.0137) % every) / life;
+    if (age >= 1) return;
+    const side = face.mirror ? -1 : 1, front = face.view === "front";
+    // the mouth, as the picture has it; facing away, beside the head on the side faced
+    const mx = mouth ? p.x + mouth.x + side * k : p.x + side * h * 0.24, my = mouth ? p.y + mouth.y : p.y - h * 0.62;
+    const wind = (effects.current?.wind ?? 0.3) * 4;
+    const x = mx + side * (3 + 10 * age) * k + wind * age * k, y = my - (1 + 8 * age) * k - (front ? 0 : 2 * k);
+    const a = cold * (front ? 0.8 : 0.5) * Math.min(1, age / 0.12) * (1 - age);
+    if (a < 0.02) return;
+    ctx.save();
+    ctx.fillStyle = "rgb(246,249,255)";
+    const r = (2 + 5.5 * age) * k;
+    // (three soft lobes, the front one leading: a puff, not a ball)
+    for (const [dx, dy, rr, aa] of [[0, 0, 1, 1], [-side * 0.9, 0.35, 0.72, 0.8], [side * 0.8, -0.3, 0.6, 0.7]] as const) {
+      ctx.globalAlpha = a * aa;
+      ctx.beginPath();
+      ctx.arc(x + dx * r, y + dy * r, r * rr, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
   function facingOf(a: Avatar, isMe: boolean, now: number): { view: View; mirror: boolean } {
     if (isMe && wardrobeOpenRef.current) return TURNS[((turn.current % TURNS.length) + TURNS.length) % TURNS.length];
     // ── the pasture ── (behind a cloud ram's rider: facing the way the rider faces)
@@ -4705,6 +4859,8 @@ export default function Town({ me, testTopic, cap = ROOM_CAP, mapAddon }: { me: 
       }
     }
     ctx.restore();
+    // In the cold, their breath (lib/town/season): a small cloud from the mouth now and then, more often walking.
+    if (!reducedRef.current && !afloat) breathe(ctx, a.info.id, p, h, face, moving, now, kit?.mouthOf(look, face.view, face.mirror, k, sitting(a) || perched) ?? null);
 
     boxes.push({ id: a.info.id, x0: p.x - h * 0.38, y0: top, x1: p.x + h * 0.38, y1: foot.y + 22 });
     const name = isMe ? `${a.info.name} (${words.current.you})` : a.info.name;

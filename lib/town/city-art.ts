@@ -91,7 +91,7 @@ interface Thing {
   rings?: Array<[number, number, string]>;
   wall?: [number, number, string];
   strips?: number[];
-  /** Where its largest windows are, in isometric pixels: [x, y, size 1–3, low on it 1/0] (pixel/build-city.mjs's `glows`). */
+  /** Where its largest windows are, in isometric pixels: [x, y, size 1–3, low on it 1/0, a fire 1 (sparks rise from it)] (pixel/build-city.mjs's `glows`). */
   glows?: number[][];
 }
 interface Sprite { src: string; w: number; h: number; img: HTMLImageElement | null; ready: boolean; seen: number; lit?: { src: string; img: HTMLImageElement | null; ready: boolean } }

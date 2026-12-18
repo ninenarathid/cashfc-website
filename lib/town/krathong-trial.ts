@@ -31,7 +31,9 @@ export function trialPhase(): string | null {
 
 /** The edition as the trial sees it: the real one, or its windows moved around now for a stage. */
 export function trialFestival(now: number, phase = trialPhase()): Festival {
-  const f = LOY_KRATHONG_2026;
+  // (the hall came down 2026-12-18, as the database's row says since: a `hall` window closed that day; the stages
+  // below lay out their own windows, the hall standing with their results)
+  const f: Festival = { ...LOY_KRATHONG_2026, windows: [...LOY_KRATHONG_2026.windows, { ...windowOf(LOY_KRATHONG_2026, "results")!, kind: "hall", until: "2026-12-18T10:06:00.451Z", th: "หอกระทงดีเด่น", en: "Hall of the year's krathongs" }] };
   const at = (ms: number) => new Date(now + ms).toISOString();
   const win = (kind: string, from: number, until: number | null) => ({ ...windowOf(f, kind as never)!, from: at(from), until: until === null ? null : at(until) });
   switch (phase) {

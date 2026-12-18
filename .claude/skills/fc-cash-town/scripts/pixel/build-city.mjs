@@ -600,7 +600,8 @@ console.log(`lit at night: ${Object.keys(lit).length} buildings' pictures, ${lit
  * tables' lamps, the sleigh's, the tree's star. [name, how many of its brightest warm spots, how big a glow 1–3, low on
  * the ground 1/0 (its light thrown on the ground before it)], each spot a glow like a window's: [x, y, size, low].
  */
-const LIGHTS = [[/^xmas_lamp/, 2, 3, 0], [/^xmas_firebarrel/, 1, 3, 1], [/^xmas_stall/, 3, 2, 0], [/^xmas_tableset/, 1, 1, 1], [/^xmas_santa_cart/, 2, 2, 0], [/^xmas_tree/, 1, 2, 0]];
+// ([picture, how many spots, size, low, a fire: sparks rise from it in the town, 2026-12-18])
+const LIGHTS = [[/^xmas_lamp/, 2, 3, 0], [/^xmas_firebarrel/, 1, 3, 1, 1], [/^xmas_stall/, 3, 2, 0], [/^xmas_tableset/, 1, 1, 1], [/^xmas_santa_cart/, 2, 2, 0], [/^xmas_tree/, 1, 2, 0]];
 let lightSpots = 0;
 const spotsOf = new Map();
 for (let n = 0; n < objects.length; n++) {
@@ -613,7 +614,7 @@ for (let n = 0; n < objects.length; n++) {
   }
   const { W, spots } = spotsOf.get(o[1]);
   if (!spots.length) continue;
-  glows[n] = (glows[n] ?? []).concat(spots.map(([x, y]) => [r2(o[2] + (o[5] ? W - x : x) * o[4]), r2(o[3] + y * o[4]), light[2], light[3]]));
+  glows[n] = (glows[n] ?? []).concat(spots.map(([x, y]) => [r2(o[2] + (o[5] ? W - x : x) * o[4]), r2(o[3] + y * o[4]), light[2], light[3], ...(light[4] ? [1] : [])]));
   lightSpots += spots.length;
 }
 console.log(`lanterns and fires lit at night: ${lightSpots}`);

@@ -12,7 +12,7 @@ import type { LiveView, Quality } from "./engine";
 import { NOISE, makeAir, makePost } from "./fx";
 import { MAPS } from "./maps";
 
-export interface Finish { /** Wait until the graphics card has done all that was asked of it (for measuring). */ sync(): void; /** The canvas it is drawn on. */ canvas: HTMLCanvasElement; render(src: HTMLCanvasElement, v: LiveView, more: { indoors: boolean; still: boolean; /** Under the ground (the cave), or where the 3D town draws the air itself behind what stands (./engine's `renderAir`): nothing in the air here. */ sunless?: boolean; /** The editor's town: petals in its air. */ town?: boolean; /** False where the live town lays its own clouds' shadows by its weather. */ clouds?: boolean; /** How hard it rains (the live town's weather), 0 to 1. */ rain?: number; /** Where the map is water (tiles), for the mist that lies on it. */ wetAt?: (x: number, y: number) => boolean }): void; dispose(): void }
+export interface Finish { /** Wait until the graphics card has done all that was asked of it (for measuring). */ sync(): void; /** The canvas it is drawn on. */ canvas: HTMLCanvasElement; render(src: HTMLCanvasElement, v: LiveView, more: { indoors: boolean; still: boolean; /** Under the ground (the cave), or where the 3D town draws the air itself behind what stands (./engine's `renderAir`): nothing in the air here. */ sunless?: boolean; /** The editor's town: petals in its air. */ town?: boolean; /** How wintry it is (lib/town/season), 0 to 1: no petals and no fireflies in its air then. */ winter?: number; /** False where the live town lays its own clouds' shadows by its weather. */ clouds?: boolean; /** How hard it rains (the live town's weather), 0 to 1. */ rain?: number; /** Where the map is water (tiles), for the mist that lies on it. */ wetAt?: (x: number, y: number) => boolean }): void; dispose(): void }
 
 /** The hours (./engine's SKIES, the same four): the colour over the picture, [colour's strength, corners, glow, motes, fireflies, mist, sun shafts, clouds], how far the lamps are lit, the sun's stand and colour. */
 interface Hour { grade: number[]; air: number[]; lamps: number; sun: number[]; col: number }
@@ -129,7 +129,7 @@ void main() {
       if (!more.still) cloudMat.uniforms.hdTime.value = sec;
       cloudMat.uniforms.hdCloud.value = airNow[7];
       air.update(dt, sec, eye, half, v.cw / v.ch, {
-        motes: airNow[3] * 0.5 * out * (1 - wet), flies: airNow[4] * out * (1 - wet), mist: wetNow ? Math.max(airNow[5], wet * 0.5) * out : 0, rays: airNow[6] * 0.6 * out * (1 - wet), rain: wet, dry: null, dim: lamps, petals: more.town ? (1 - lamps) * 0.4 : 0, smoke: more.town ? 1 : 0,
+        motes: airNow[3] * 0.5 * out * (1 - wet), flies: airNow[4] * out * (1 - wet) * (1 - (more.winter ?? 0)), mist: wetNow ? Math.max(airNow[5], wet * 0.5) * out : 0, rays: airNow[6] * 0.6 * out * (1 - wet), rain: wet, dry: null, dim: lamps, petals: more.town ? (1 - lamps) * 0.4 * (1 - (more.winter ?? 0)) : 0, smoke: more.town ? 1 : 0,
         sunX: sunDir.dot(right), sunY: sunDir.dot(up), sun: sunCol,
       });
       post.render();
