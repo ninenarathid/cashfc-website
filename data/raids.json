@@ -91828,9 +91828,9 @@
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 50.28,
+    "pct": 51.98,
     "phase": 3,
-    "pulls": 52,
+    "pulls": 25,
     "last": "2026-12-10",
     "last_ts": 1796920107
    }
@@ -92013,6 +92013,17 @@
       "best": 66
      }
     }
+   },
+   {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 26,
+    "kills": 1,
+    "job": "Sage",
+    "cleared": true
    },
    {
     "zone": "Dragonsong's Reprise",
@@ -92644,12 +92655,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 118,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 119,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },
@@ -95050,6 +95061,17 @@
    },
    {
     "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 41,
+    "kills": 1,
+    "job": "Ninja",
+    "cleared": true
+   },
+   {
+    "zone": "Ultimates (Legacy)",
     "zone_id": 43,
     "expansion": "Endwalker",
     "encounter_id": 1062,
@@ -95280,12 +95302,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 119,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 120,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },
@@ -102282,20 +102304,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 101,
-    "name": "Vamp Fatale",
-    "kind": "savage",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 2,
-    "last": "2026-12-16",
-    "last_ts": 1797432098
-   }
-  ]
+  "_status": "ok"
  },
  "24755039": {
   "current": {
