@@ -49397,7 +49397,7 @@
     "state": "learning",
     "pct": 46.77,
     "phase": 3,
-    "pulls": 133,
+    "pulls": 89,
     "last": "2026-12-17",
     "last_ts": 1797523283
    }
@@ -70573,7 +70573,13 @@
     "best": 59,
     "kills": 3,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "WhiteMage": {
+      "kills": 3,
+      "best": 59
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
@@ -80247,6 +80253,17 @@
       "best": 70
      }
     }
+   },
+   {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 72,
+    "kills": 1,
+    "job": "WhiteMage",
+    "cleared": true
    }
   ],
   "extremes": [
@@ -80389,12 +80406,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 118,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 119,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },

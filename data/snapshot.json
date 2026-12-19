@@ -5010,7 +5010,7 @@
  "42976317": {
   "name": "Zeadz Stellar",
   "parse": 98,
-  "ult": 1,
+  "ult": 2,
   "mounts": 60,
   "minions": 131,
   "rare": 44,
@@ -5082,9 +5082,10 @@
    "Zoraal Ja"
   ],
   "ults": [
-   "The Epic of Alexander"
+   "The Epic of Alexander",
+   "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-14"
+  "chg": "2026-12-19"
  },
  "24123541": {
   "name": "Zeren Dragonia",
@@ -8686,7 +8687,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 96,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -8708,7 +8709,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 88,
+  "level": 89,
   "cc": [
    false,
    false,
@@ -8724,7 +8725,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-18"
+  "chg": "2026-12-19"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -11919,7 +11920,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 98,
+  "level": 96,
   "cc": [
    false,
    false,

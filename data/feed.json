@@ -3,6 +3,13 @@
   {
    "date": "2026-12-19",
    "type": "ult_clear",
+   "id": 42976317,
+   "name": "Zeadz Stellar",
+   "text": "cleared The Unending Coil of Bahamut 🏆"
+  },
+  {
+   "date": "2026-12-19",
+   "type": "ult_clear",
    "id": 47221226,
    "name": "Destiny Marjory",
    "text": "cleared The Unending Coil of Bahamut 🏆"
@@ -1392,13 +1399,6 @@
    "id": 36183541,
    "name": "Nagi Amano",
    "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 42019777,
-   "name": "Peace Violet",
-   "text": "reached level 100 on Machinist!"
   }
  ]
 }
