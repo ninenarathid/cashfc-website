@@ -3864,7 +3864,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 55,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -3885,7 +3885,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-18"
+  "chg": "2026-12-19"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -6042,7 +6042,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 98,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -6063,7 +6063,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-17"
+  "chg": "2026-12-19"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -7801,7 +7801,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -7814,7 +7814,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-17"
+  "chg": "2026-12-19"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -11898,7 +11898,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 98,
+  "level": 97,
   "cc": [
    false,
    false,
