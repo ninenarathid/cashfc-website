@@ -5742,7 +5742,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -5763,7 +5763,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-18"
+  "chg": "2026-12-19"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -8665,7 +8665,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -8678,7 +8678,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-17"
+  "chg": "2026-12-19"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -11898,7 +11898,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 96,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -12008,7 +12008,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-18"
+  "chg": "2026-12-19"
  },
  "15785511": {
   "name": "Eric Luminous",
