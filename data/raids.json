@@ -86828,7 +86828,13 @@
     "best": 27,
     "kills": 3,
     "job": "Bard",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Bard": {
+      "kills": 3,
+      "best": 27
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
