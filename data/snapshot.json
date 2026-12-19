@@ -1758,7 +1758,7 @@
  "47221226": {
   "name": "Destiny Marjory",
   "parse": 99,
-  "ult": 5,
+  "ult": 6,
   "mounts": 84,
   "minions": 105,
   "rare": 60,
@@ -1854,14 +1854,15 @@
    "Dragonsong's Reprise",
    "Futures Rewritten",
    "The Epic of Alexander",
+   "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-11"
+  "chg": "2026-12-19"
  },
  "39199441": {
   "name": "Dodoco Chocodoco",
   "parse": 92,
-  "ult": 3,
+  "ult": 4,
   "mounts": 162,
   "minions": 239,
   "rare": 56,
@@ -1948,9 +1949,10 @@
   "ults": [
    "Dragonsong's Reprise",
    "The Epic of Alexander",
+   "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-18"
+  "chg": "2026-12-19"
  },
  "47540663": {
   "name": "Edel Meither",
@@ -2118,7 +2120,7 @@
  "50821570": {
   "name": "Haruki Mizumoto",
   "parse": 89,
-  "ult": 1,
+  "ult": 2,
   "mounts": 19,
   "minions": 100,
   "rare": 24,
@@ -2169,9 +2171,10 @@
    "Zoraal Ja"
   ],
   "ults": [
-   "The Epic of Alexander"
+   "The Epic of Alexander",
+   "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-02"
+  "chg": "2026-12-19"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -2503,7 +2506,7 @@
  "31902843": {
   "name": "Lapista Scholares",
   "parse": 100,
-  "ult": 6,
+  "ult": 7,
   "mounts": 113,
   "minions": 177,
   "rare": 19,
@@ -2556,6 +2559,7 @@
    "Zoraal Ja"
   ],
   "ults": [
+   "Dancing Mad",
    "Dragonsong's Reprise",
    "Futures Rewritten",
    "The Epic of Alexander",
@@ -2563,7 +2567,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-08"
+  "chg": "2026-12-19"
  },
  "30864049": {
   "name": "Lay Stardust",

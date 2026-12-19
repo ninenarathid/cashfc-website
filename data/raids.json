@@ -9472,11 +9472,11 @@
     "name": "Dancing Mad",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 82.62,
+    "pct": 73.34,
     "phase": 5,
-    "pulls": 69,
-    "last": "2026-12-15",
-    "last_ts": 1797353997
+    "pulls": 78,
+    "last": "2026-12-19",
+    "last_ts": 1797699389
    }
   ]
  },
@@ -33219,6 +33219,17 @@
     }
    },
    {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 12,
+    "kills": 1,
+    "job": "Paladin",
+    "cleared": true
+   },
+   {
     "zone": "Dragonsong's Reprise",
     "zone_id": 45,
     "expansion": "Endwalker",
@@ -53961,6 +53972,17 @@
   },
   "ultimates": [
    {
+    "zone": "Dancing Mad",
+    "zone_id": 76,
+    "expansion": "Dawntrail",
+    "encounter_id": 1085,
+    "name": "Dancing Mad",
+    "best": 56,
+    "kills": 2,
+    "job": "DarkKnight",
+    "cleared": true
+   },
+   {
     "zone": "Futures Rewritten",
     "zone_id": 65,
     "expansion": "Dawntrail",
@@ -74101,6 +74123,17 @@
   },
   "ultimates": [
    {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 3,
+    "kills": 1,
+    "job": "Dragoon",
+    "cleared": true
+   },
+   {
     "zone": "Dragonsong's Reprise",
     "zone_id": 45,
     "expansion": "Endwalker",
@@ -74522,12 +74555,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 117,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 118,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },
@@ -83226,6 +83259,17 @@
     }
    },
    {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 32,
+    "kills": 1,
+    "job": "Summoner",
+    "cleared": true
+   },
+   {
     "zone": "Dragonsong's Reprise",
     "zone_id": 45,
     "expansion": "Endwalker",
@@ -83716,12 +83760,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 117,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 118,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },
@@ -85524,6 +85568,17 @@
       "best": 23
      }
     }
+   },
+   {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 55,
+    "kills": 1,
+    "job": "Machinist",
+    "cleared": true
    }
   ],
   "extremes": [
@@ -85649,12 +85704,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 20.9,
-    "phase": 4,
-    "pulls": 42,
-    "last": "2026-12-15",
-    "last_ts": 1797352577
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 28,
+    "last": "2026-12-18",
+    "last_ts": 1797611759
    }
   ]
  },
@@ -99917,7 +99972,20 @@
     }
    }
   ],
-  "legacy": []
+  "legacy": [],
+  "progress": [
+   {
+    "encounter_id": 105,
+    "name": "Lindwurm II",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 76.43,
+    "phase": 0,
+    "pulls": 6,
+    "last": "2026-12-18",
+    "last_ts": 1797595210
+   }
+  ]
  },
  "62507897": {
   "_status": "none",
