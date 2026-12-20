@@ -1866,7 +1866,7 @@
   "mounts": 162,
   "minions": 239,
   "rare": 56,
-  "level": 92,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -1952,7 +1952,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "47540663": {
   "name": "Edel Meither",
@@ -3898,7 +3898,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 58,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -3919,7 +3919,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -5795,7 +5795,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 82,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5816,7 +5816,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6095,7 +6095,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6116,7 +6116,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -7823,7 +7823,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 98,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -7836,7 +7836,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8709,7 +8709,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 38,
+  "level": 46,
   "cc": [
    false,
    false,
@@ -9177,7 +9177,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 2,
-  "level": 83,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9196,7 +9196,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "29389419": {
   "name": "Osilit Bloodhood",

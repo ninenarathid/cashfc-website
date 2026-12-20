@@ -3,6 +3,41 @@
   {
    "date": "2026-12-20",
    "type": "level_100",
+   "id": 39199441,
+   "name": "Dodoco Chocodoco",
+   "text": "reached level 100 on Dragoon!"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Ninja!"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
    "id": 44409962,
    "name": "Elynn Faenys",
    "text": "reached level 100 on Dragoon!"
@@ -1364,41 +1399,6 @@
    "id": 28579232,
    "name": "Dessiny Valkyrie",
    "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 50821570,
-   "name": "Haruki Mizumoto",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 42948817,
-   "name": "Karuma Amamiya",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 17473430,
-   "name": "Bigon Truesilver",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "reached level 100 on Reaper!"
   }
  ]
 }
