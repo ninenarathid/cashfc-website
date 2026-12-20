@@ -102151,8 +102151,8 @@
     "cleared": true,
     "job_kills": {
      "BlackMage": {
-      "kills": 1,
-      "best": 51
+      "kills": 7,
+      "best": 58
      },
      "Summoner": {
       "kills": 3,
@@ -103544,7 +103544,25 @@
       "best": 76,
       "median": 59,
       "kills": 16,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 11,
+        "best": 76
+       },
+       "Machinist": {
+        "kills": 2,
+        "best": 51
+       },
+       "WhiteMage": {
+        "kills": 2,
+        "best": 38
+       },
+       "Sage": {
+        "kills": 1,
+        "best": 19
+       }
+      }
      },
      {
       "label": "P6S",
@@ -103553,7 +103571,13 @@
       "best": 81,
       "median": 52,
       "kills": 13,
-      "job": "Dancer"
+      "job": "Dancer",
+      "job_kills": {
+       "Dancer": {
+        "kills": 13,
+        "best": 81
+       }
+      }
      },
      {
       "label": "P7S",
@@ -103562,7 +103586,21 @@
       "best": 68,
       "median": 52,
       "kills": 12,
-      "job": "Machinist"
+      "job": "Machinist",
+      "job_kills": {
+       "Machinist": {
+        "kills": 2,
+        "best": 68
+       },
+       "Dancer": {
+        "kills": 7,
+        "best": 67
+       },
+       "Summoner": {
+        "kills": 3,
+        "best": 37
+       }
+      }
      },
      {
       "label": "P8S",
@@ -103571,7 +103609,21 @@
       "best": 73,
       "median": 46,
       "kills": 16,
-      "job": "Machinist"
+      "job": "Machinist",
+      "job_kills": {
+       "Machinist": {
+        "kills": 13,
+        "best": 73
+       },
+       "Summoner": {
+        "kills": 2,
+        "best": 35
+       },
+       "Dancer": {
+        "kills": 1,
+        "best": 9
+       }
+      }
      },
      {
       "label": null,
@@ -103580,7 +103632,13 @@
       "best": 60,
       "median": 45,
       "kills": 2,
-      "job": "Machinist"
+      "job": "Machinist",
+      "job_kills": {
+       "Machinist": {
+        "kills": 2,
+        "best": 60
+       }
+      }
      }
     ]
    },
@@ -103668,7 +103726,21 @@
       "best": 83,
       "median": 50,
       "kills": 17,
-      "job": "WhiteMage"
+      "job": "WhiteMage",
+      "job_kills": {
+       "Dancer": {
+        "kills": 3,
+        "best": 62
+       },
+       "WhiteMage": {
+        "kills": 13,
+        "best": 83
+       },
+       "Astrologian": {
+        "kills": 1,
+        "best": 8
+       }
+      }
      },
      {
       "label": "E6S",
@@ -103677,7 +103749,21 @@
       "best": 76,
       "median": 54,
       "kills": 22,
-      "job": "WhiteMage"
+      "job": "WhiteMage",
+      "job_kills": {
+       "Dancer": {
+        "kills": 1,
+        "best": 37
+       },
+       "WhiteMage": {
+        "kills": 16,
+        "best": 76
+       },
+       "Astrologian": {
+        "kills": 5,
+        "best": 49
+       }
+      }
      },
      {
       "label": "E8S",
@@ -103686,7 +103772,13 @@
       "best": 75,
       "median": 70,
       "kills": 2,
-      "job": "WhiteMage"
+      "job": "WhiteMage",
+      "job_kills": {
+       "WhiteMage": {
+        "kills": 2,
+        "best": 75
+       }
+      }
      }
     ]
    }
