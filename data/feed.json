@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 44409962,
+   "name": "Elynn Faenys",
+   "text": "reached level 100 on Dragoon!"
+  },
+  {
    "date": "2026-12-19",
    "type": "ult_clear",
    "id": 42976317,
@@ -1392,13 +1399,6 @@
    "id": 36130968,
    "name": "Chu Celestial",
    "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 36183541,
-   "name": "Nagi Amano",
-   "text": "reached level 100 on Samurai!"
   }
  ]
 }
