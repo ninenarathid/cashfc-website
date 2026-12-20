@@ -35,7 +35,7 @@
   "ult": 5,
   "mounts": 292,
   "minions": 489,
-  "rare": 511,
+  "rare": 510,
   "level": 100,
   "cc": [
    true,
@@ -174,7 +174,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "3968346": {
   "name": "Panuz Chocobunny",
@@ -400,7 +400,7 @@
   "ult": 0,
   "mounts": 135,
   "minions": 302,
-  "rare": 242,
+  "rare": 241,
   "level": 100,
   "cc": [
    false,
@@ -527,7 +527,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "24186600": {
   "name": "Dumb Bunny",
@@ -633,7 +633,7 @@
   "ult": 2,
   "mounts": 178,
   "minions": 290,
-  "rare": 198,
+  "rare": 196,
   "level": 100,
   "cc": [
    true,
@@ -671,12 +671,12 @@
    3736,
    3758,
    3760,
-   3761,
    3762,
    3763,
    3765,
    3766,
    3767,
+   3768,
    3770,
    3771,
    3778,
@@ -767,7 +767,7 @@
    "Dancing Mad",
    "Futures Rewritten"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "38041221": {
   "name": "Kori Kona",
@@ -967,7 +967,7 @@
   "ult": 0,
   "mounts": 264,
   "minions": 487,
-  "rare": 403,
+  "rare": 401,
   "level": 100,
   "cc": [
    false,
@@ -1098,7 +1098,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "29511615": {
   "name": "Whitefang Dimmoon",
@@ -1248,7 +1248,7 @@
   "ult": 0,
   "mounts": 139,
   "minions": 378,
-  "rare": 233,
+  "rare": 231,
   "level": 100,
   "cc": [
    false,
@@ -1372,7 +1372,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "19827594": {
   "name": "Aylufa Regolith",
@@ -1502,7 +1502,7 @@
   "ult": 4,
   "mounts": 157,
   "minions": 188,
-  "rare": 41,
+  "rare": 40,
   "level": 100,
   "cc": [
    true,
@@ -1541,7 +1541,6 @@
    3470,
    3471,
    3472,
-   3473,
    3577,
    3616,
    3617,
@@ -1577,7 +1576,7 @@
    "Futures Rewritten",
    "The Epic of Alexander"
   ],
-  "chg": "2026-10-08"
+  "chg": "2026-12-20"
  },
  "36261473": {
   "name": "Cheryl Klenovich",
@@ -2575,7 +2574,7 @@
   "ult": 7,
   "mounts": 205,
   "minions": 254,
-  "rare": 211,
+  "rare": 210,
   "level": 100,
   "cc": [
    true,
@@ -2720,7 +2719,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "34509521": {
   "name": "Liliya Quintilis",
@@ -2728,7 +2727,7 @@
   "ult": 6,
   "mounts": 197,
   "minions": 416,
-  "rare": 157,
+  "rare": 156,
   "level": 100,
   "cc": [
    true,
@@ -2868,7 +2867,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "60852230": {
   "name": "Lucien Rhul",
@@ -2906,7 +2905,7 @@
   "ult": 0,
   "mounts": 175,
   "minions": 357,
-  "rare": 144,
+  "rare": 142,
   "level": 100,
   "cc": [
    true,
@@ -3036,7 +3035,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "22461237": {
   "name": "Metatron Vtretikh",
@@ -3044,7 +3043,7 @@
   "ult": 4,
   "mounts": 164,
   "minions": 287,
-  "rare": 140,
+  "rare": 139,
   "level": 100,
   "cc": [
    true,
@@ -3176,7 +3175,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-14"
+  "chg": "2026-12-20"
  },
  "5294880": {
   "name": "Mithra Muses",
@@ -3675,7 +3674,7 @@
   "ult": 5,
   "mounts": 76,
   "minions": 137,
-  "rare": 61,
+  "rare": 60,
   "level": 100,
   "cc": [
    true,
@@ -3740,7 +3739,6 @@
    3616,
    3617,
    3630,
-   3782,
    3805,
    3823,
    3868,
@@ -3777,7 +3775,7 @@
    "The Omega Protocol",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-08"
+  "chg": "2026-12-20"
  },
  "9444020": {
   "name": "Non Elemental",
@@ -3785,8 +3783,8 @@
   "ult": 6,
   "mounts": 70,
   "minions": 149,
-  "rare": 66,
-  "level": 100,
+  "rare": 65,
+  "level": 98,
   "cc": [
    true,
    true,
@@ -3817,7 +3815,6 @@
    3348,
    3349,
    3350,
-   3473,
    3532,
    3577,
    3616,
@@ -3889,7 +3886,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -3898,7 +3895,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 100,
+  "level": 59,
   "cc": [
    false,
    false,
@@ -4152,7 +4149,7 @@
   "ult": 0,
   "mounts": 177,
   "minions": 418,
-  "rare": 435,
+  "rare": 433,
   "level": 100,
   "cc": [
    false,
@@ -4275,7 +4272,7 @@
    "Zelenia"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "43864764": {
   "name": "Shinonome Kamemaru",
@@ -4283,7 +4280,7 @@
   "ult": 3,
   "mounts": 265,
   "minions": 338,
-  "rare": 525,
+  "rare": 524,
   "level": 100,
   "cc": null,
   "rare_ids": [
@@ -4404,7 +4401,7 @@
    "The Omega Protocol",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "29998658": {
   "name": "Shippei Astana",
@@ -4412,7 +4409,7 @@
   "ult": 7,
   "mounts": 204,
   "minions": 387,
-  "rare": 267,
+  "rare": 266,
   "level": 100,
   "cc": [
    true,
@@ -4470,7 +4467,6 @@
    3770,
    3771,
    3832,
-   3842,
    3844,
    3845,
    3846,
@@ -4484,6 +4480,7 @@
    3868,
    3869,
    3870,
+   3879,
    3881,
    3885,
    3886,
@@ -4555,7 +4552,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "22425670": {
   "name": "Shizuna-pan Misurugi",
@@ -4563,7 +4560,7 @@
   "ult": 0,
   "mounts": 103,
   "minions": 274,
-  "rare": 113,
+  "rare": 111,
   "level": 100,
   "cc": [
    true,
@@ -4696,7 +4693,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "11603711": {
   "name": "Takamina Aamin",
@@ -4874,7 +4871,7 @@
   "ult": 0,
   "mounts": 206,
   "minions": 416,
-  "rare": 277,
+  "rare": 276,
   "level": 100,
   "cc": [
    false,
@@ -4927,6 +4924,7 @@
    3778,
    3784,
    3817,
+   3844,
    3845,
    3846,
    3847,
@@ -4959,7 +4957,6 @@
    3936,
    3937,
    3938,
-   3939,
    3941,
    3949,
    3950,
@@ -5005,7 +5002,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "42976317": {
   "name": "Zeadz Stellar",
@@ -5013,7 +5010,7 @@
   "ult": 2,
   "mounts": 60,
   "minions": 131,
-  "rare": 44,
+  "rare": 43,
   "level": 100,
   "cc": [
    true,
@@ -5034,7 +5031,6 @@
    3768,
    3769,
    3772,
-   3782,
    3805,
    3832,
    3849,
@@ -5085,7 +5081,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "24123541": {
   "name": "Zeren Dragonia",
@@ -5761,7 +5757,7 @@
   "ult": 0,
   "mounts": 36,
   "minions": 63,
-  "rare": 10,
+  "rare": 9,
   "level": 100,
   "cc": [
    false,
@@ -5777,7 +5773,6 @@
    3650,
    3754,
    3764,
-   3782,
    3784,
    3805,
    3844
@@ -5786,7 +5781,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-27"
+  "chg": "2026-12-20"
  },
  "17473430": {
   "name": "Bigon Truesilver",
@@ -5963,7 +5958,7 @@
   "ult": 0,
   "mounts": 175,
   "minions": 358,
-  "rare": 151,
+  "rare": 150,
   "level": 100,
   "cc": [
    false,
@@ -6019,6 +6014,7 @@
    3476,
    3532,
    3534,
+   3649,
    3717,
    3720,
    3726,
@@ -6033,7 +6029,6 @@
    3796,
    3797,
    3798,
-   3799,
    3800,
    3801,
    3802,
@@ -6086,7 +6081,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "34546216": {
   "name": "Dekkapi Kung",
@@ -6095,7 +6090,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -6576,7 +6571,7 @@
   "ult": 1,
   "mounts": 100,
   "minions": 289,
-  "rare": 92,
+  "rare": 91,
   "level": 90,
   "cc": [
    false,
@@ -6656,7 +6651,6 @@
    3369,
    3370,
    3371,
-   3473,
    3474,
    3478,
    3598,
@@ -6694,7 +6688,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -7097,7 +7091,7 @@
   "mounts": 57,
   "minions": 194,
   "rare": null,
-  "level": 91,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -7110,7 +7104,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-21"
+  "chg": "2026-12-20"
  },
  "29918255": {
   "name": "Lyndanisse Vymmaith",
@@ -7118,7 +7112,7 @@
   "ult": 0,
   "mounts": 198,
   "minions": 420,
-  "rare": 257,
+  "rare": 256,
   "level": 100,
   "cc": [
    false,
@@ -7246,7 +7240,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "46243891": {
   "name": "Marin Elysium",
@@ -7254,7 +7248,7 @@
   "ult": 0,
   "mounts": 70,
   "minions": 104,
-  "rare": 54,
+  "rare": 53,
   "level": 89,
   "cc": [
    false,
@@ -7281,7 +7275,6 @@
    3761,
    3763,
    3764,
-   3782,
    3784,
    3805,
    3823,
@@ -7329,7 +7322,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-11"
+  "chg": "2026-12-20"
  },
  "51044792": {
   "name": "Miijinz Inferne",
@@ -7638,7 +7631,7 @@
   "mounts": 55,
   "minions": 177,
   "rare": null,
-  "level": 100,
+  "level": 65,
   "cc": [
    false,
    false,
@@ -7654,7 +7647,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-11-04"
+  "chg": "2026-12-20"
  },
  "37061370": {
   "name": "Peonies Dunieres",
@@ -7662,7 +7655,7 @@
   "ult": 0,
   "mounts": 131,
   "minions": 271,
-  "rare": 108,
+  "rare": 107,
   "level": 100,
   "cc": [
    false,
@@ -7792,7 +7785,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "43116127": {
   "name": "Piyo Stellar",
@@ -8601,7 +8594,7 @@
   "ult": 0,
   "mounts": 30,
   "minions": 89,
-  "rare": 8,
+  "rare": 7,
   "level": 100,
   "cc": [
    false,
@@ -8612,7 +8605,6 @@
   ],
   "rare_ids": [
    3752,
-   3782,
    3784,
    3842,
    3943,
@@ -8624,7 +8616,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-14"
+  "chg": "2026-12-20"
  },
  "34874723": {
   "name": "Allen Fliegen",
@@ -8709,7 +8701,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 46,
+  "level": 88,
   "cc": [
    false,
    false,
@@ -8965,7 +8957,7 @@
   "ult": 2,
   "mounts": 154,
   "minions": 254,
-  "rare": 136,
+  "rare": 134,
   "level": 100,
   "cc": [
    true,
@@ -9097,7 +9089,7 @@
    "Dancing Mad",
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "61758559": {
   "name": "Lree Thai",
@@ -9128,7 +9120,7 @@
   "mounts": 4,
   "minions": 7,
   "rare": null,
-  "level": 96,
+  "level": 45,
   "cc": [
    false,
    false,
@@ -9141,7 +9133,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-08"
+  "chg": "2026-12-20"
  },
  "44085912": {
   "name": "Mayu Ferguson",
@@ -9300,7 +9292,7 @@
   "ult": 0,
   "mounts": 131,
   "minions": 322,
-  "rare": 104,
+  "rare": 103,
   "level": 100,
   "cc": [
    false,
@@ -9420,7 +9412,7 @@
    "Queen Eternal"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-20"
  },
  "31685121": {
   "name": "Squid Girls",
@@ -11920,7 +11912,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 97,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -13832,7 +13824,7 @@
   "ult": 0,
   "mounts": 47,
   "minions": 240,
-  "rare": 35,
+  "rare": 34,
   "level": 100,
   "cc": [
    false,
@@ -13873,7 +13865,6 @@
    3467,
    3468,
    3470,
-   3473,
    3474,
    3475,
    3476
@@ -13882,7 +13873,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-23"
+  "chg": "2026-12-20"
  },
  "31685046": {
   "name": "Lipwan Superior",
@@ -14945,7 +14936,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 93,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -14958,7 +14949,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-29"
+  "chg": "2026-12-20"
  },
  "30421228": {
   "name": "Natsuki Tri",
@@ -15117,7 +15108,7 @@
   "ult": 1,
   "mounts": 67,
   "minions": 98,
-  "rare": 9,
+  "rare": 8,
   "level": 100,
   "cc": [
    false,
@@ -15134,8 +15125,7 @@
    2864,
    2866,
    2991,
-   3341,
-   3473
+   3341
   ],
   "tiers": {},
   "jobs": {
@@ -15152,7 +15142,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-09-25"
+  "chg": "2026-12-20"
  },
  "39001402": {
   "name": "Nes Brio",
@@ -15182,7 +15172,7 @@
   "ult": 0,
   "mounts": 21,
   "minions": 65,
-  "rare": 1,
+  "rare": 0,
   "level": 100,
   "cc": [
    false,
@@ -15191,14 +15181,12 @@
    false,
    false
   ],
-  "rare_ids": [
-   3473
-  ],
+  "rare_ids": [],
   "tiers": {},
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-25"
+  "chg": "2026-12-20"
  },
  "43707810": {
   "name": "New Skills",
@@ -15821,7 +15809,7 @@
   "ult": 0,
   "mounts": 54,
   "minions": 73,
-  "rare": 16,
+  "rare": 15,
   "level": 100,
   "cc": [
    false,
@@ -15845,7 +15833,6 @@
    3646,
    3647,
    3759,
-   3782,
    3784
   ],
   "tiers": {
@@ -15854,7 +15841,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-14"
+  "chg": "2026-12-20"
  },
  "17468497": {
   "name": "Pheonix Down",
@@ -17489,7 +17476,7 @@
   "mounts": 45,
   "minions": 62,
   "rare": null,
-  "level": 87,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -17502,7 +17489,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-09-09"
+  "chg": "2026-12-20"
  },
  "23921786": {
   "name": "Vinera Fennes",

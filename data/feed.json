@@ -2,6 +2,41 @@
  "events": [
   {
    "date": "2026-12-20",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned Phantom of the Umbra: Flat Brush Umbrae"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned R&D: Raising Hyperhammer"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Clare Obscurum: Guillotine Obscurum"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "rare_up",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "earned The Might Phantastick: Arquebus Penumbrae"
+  },
+  {
+   "date": "2026-12-20",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-20",
    "type": "level_100",
    "id": 39199441,
    "name": "Dodoco Chocodoco",
@@ -1364,41 +1399,6 @@
    "id": 42021700,
    "name": "Josuke Mizumoto",
    "text": "earned The Might Phantastick: Guillotine Penumbrae"
-  },
-  {
-   "date": "2026-12-03",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned Phantom of the Umbra: Codex Umbrae"
-  },
-  {
-   "date": "2026-12-03",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-12-03",
-   "type": "level_100",
-   "id": 49929911,
-   "name": "Sun Prism",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-12-03",
-   "type": "level_100",
-   "id": 32373387,
-   "name": "Mewwr Wewr",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-02",
-   "type": "level_100",
-   "id": 28579232,
-   "name": "Dessiny Valkyrie",
-   "text": "reached level 100 on Paladin!"
   }
  ]
 }
