@@ -91459,6 +91459,17 @@
     }
    },
    {
+    "zone": "Ultimates (Legacy)",
+    "zone_id": 59,
+    "expansion": "Dawntrail",
+    "encounter_id": 1073,
+    "name": "The Unending Coil of Bahamut",
+    "best": 67,
+    "kills": 1,
+    "job": "Warrior",
+    "cleared": true
+   },
+   {
     "zone": "Dragonsong's Reprise",
     "zone_id": 45,
     "expansion": "Endwalker",
@@ -91892,12 +91903,12 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "kind": "ultimate",
-    "state": "learning",
-    "pct": 51.98,
-    "phase": 3,
-    "pulls": 25,
-    "last": "2026-12-10",
-    "last_ts": 1796920107
+    "state": "cleared",
+    "pct": null,
+    "phase": 0,
+    "pulls": 16,
+    "last": "2026-12-20",
+    "last_ts": 1797782827
    }
   ]
  },
@@ -92085,8 +92096,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 26,
-    "kills": 1,
+    "best": 78,
+    "kills": 2,
     "job": "Sage",
     "cleared": true
    },
@@ -92714,20 +92725,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 119,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "45513833": {
   "_status": "none",
@@ -94209,7 +94207,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 79.8,
+    "phase": 2,
+    "pulls": 38,
+    "last": "2026-12-20",
+    "last_ts": 1797794203
+   }
+  ]
  },
  "43284378": {
   "current": {
@@ -95130,8 +95141,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 41,
-    "kills": 1,
+    "best": 52,
+    "kills": 2,
     "job": "Ninja",
     "cleared": true
    },
@@ -95361,20 +95372,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 120,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "39752663": {
   "current": {
@@ -104978,7 +104976,7 @@
     "state": "learning",
     "pct": 54.56,
     "phase": 5,
-    "pulls": 23,
+    "pulls": 11,
     "last": "2026-12-15",
     "last_ts": 1797348011
    }
