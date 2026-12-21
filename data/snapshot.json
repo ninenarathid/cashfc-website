@@ -6090,7 +6090,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 90,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -6111,7 +6111,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-20"
+  "chg": "2026-12-21"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -8701,7 +8701,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 88,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -8717,7 +8717,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-20"
+  "chg": "2026-12-21"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -9226,7 +9226,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -9262,7 +9262,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-18"
+  "chg": "2026-12-21"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -11912,7 +11912,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 96,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -12022,7 +12022,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-20"
+  "chg": "2026-12-21"
  },
  "15785511": {
   "name": "Eric Luminous",
