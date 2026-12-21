@@ -53967,7 +53967,13 @@
     "best": 56,
     "kills": 2,
     "job": "DarkKnight",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "DarkKnight": {
+      "kills": 2,
+      "best": 56
+     }
+    }
    },
    {
     "zone": "Futures Rewritten",

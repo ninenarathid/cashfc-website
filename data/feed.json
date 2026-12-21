@@ -1,6 +1,83 @@
 {
  "events": [
   {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "earned R&D: Stellar Hatchet"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned An Ode to Armorcraft — only 3.1% of players have it"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned R&D: Hypermallet"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "level_100",
+   "id": 6951533,
+   "name": "Aemond Targaryen",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "earned R&D: Stellar Saw"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "level_100",
+   "id": 24114157,
+   "name": "Kapi Nampla",
+   "text": "reached level 100 on Bard!"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Critical Analysis II"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "rare_up",
+   "id": 37061370,
+   "name": "Peonies Dunieres",
+   "text": "earned A Node off My Back"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "level_100",
+   "id": 61489984,
+   "name": "Poly Umami",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
+   "date": "2026-12-21",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
    "date": "2026-12-20",
    "type": "rare_up",
    "id": 29152036,
@@ -1322,83 +1399,6 @@
    "id": 36365452,
    "name": "Unagi Nagi",
    "text": "is now a Expert Ninja"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 24186600,
-   "name": "Dumb Bunny",
-   "text": "reached level 100 on Sage!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 34546216,
-   "name": "Dekkapi Kung",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "rare_up",
-   "id": 15308846,
-   "name": "Aqua Eleison",
-   "text": "earned An Eye for Detail: Carpenter IV — only 2.7% of players have it"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 36130968,
-   "name": "Chu Celestial",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "rare_up",
-   "id": 44133352,
-   "name": "Seville Beoulve",
-   "text": "earned Skyward Needle II — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 58202955,
-   "name": "Trevas Aka",
-   "text": "reached level 100 on Armorer!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 49929911,
-   "name": "Sun Prism",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 34546216,
-   "name": "Dekkapi Kung",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Scholar!"
-  },
-  {
-   "date": "2026-12-04",
-   "type": "level_100",
-   "id": 28679815,
-   "name": "Kazumi Masa",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-12-03",
-   "type": "rare_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "earned The Might Phantastick: Guillotine Penumbrae"
   }
  ]
 }
