@@ -52804,7 +52804,8 @@
     "expansion": "Endwalker",
     "encounters": [
      {
-      "label": "P4S-1",
+      "label": "P4S",
+      "encounter_id": 81,
       "name": "Hesperos",
       "best": 8,
       "median": 8,
@@ -52812,7 +52813,8 @@
       "job": "Scholar"
      },
      {
-      "label": "P4S-2",
+      "label": null,
+      "encounter_id": 82,
       "name": "Hesperos II",
       "best": 8,
       "median": 8,
