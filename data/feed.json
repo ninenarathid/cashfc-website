@@ -3,6 +3,41 @@
   {
    "date": "2026-12-22",
    "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned Wild Child V"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "level_100",
+   "id": 58202955,
+   "name": "Trevas Aka",
+   "text": "reached level 100 on Astrologian!"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "rare_up",
+   "id": 38488824,
+   "name": "Daffodil Amary",
+   "text": "earned R&D: Stellar Frypan"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "rare_up",
+   "id": 28002758,
+   "name": "Kyon Okami",
+   "text": "earned Fanning the Flames III"
+  },
+  {
+   "date": "2026-12-22",
+   "type": "level_100",
    "id": 34546216,
    "name": "Dekkapi Kung",
    "text": "reached level 100 on Ninja!"
@@ -1364,41 +1399,6 @@
    "id": 57419573,
    "name": "A'kane Dorothy",
    "text": "reached level 100 on Blacksmith!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 8286372,
-   "name": "Aloha Banana",
-   "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 29339718,
-   "name": "Gabriel Winford",
-   "text": "reached level 100 on Alchemist!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
   }
  ]
 }

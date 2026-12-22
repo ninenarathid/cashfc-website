@@ -347,7 +347,7 @@
   "mounts": 143,
   "minions": 287,
   "rare": null,
-  "level": 91,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -368,7 +368,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-13"
+  "chg": "2026-12-22"
  },
  "57885671": {
   "name": "Aisu Kazimira",
@@ -3784,7 +3784,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 64,
-  "level": 98,
+  "level": 99,
   "cc": [
    true,
    true,
@@ -3885,7 +3885,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-21"
+  "chg": "2026-12-22"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -3894,7 +3894,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 63,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -4479,7 +4479,6 @@
    3869,
    3870,
    3879,
-   3880,
    3881,
    3885,
    3886,
@@ -4515,6 +4514,7 @@
    4014,
    4017,
    4022,
+   4027,
    4069,
    4071
   ],
@@ -4801,7 +4801,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 73,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -4827,7 +4827,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-06"
+  "chg": "2026-12-22"
  },
  "26298391": {
   "name": "Yozora Luna",
@@ -5235,7 +5235,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -5248,7 +5248,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-21"
+  "chg": "2026-12-22"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -5457,6 +5457,42 @@
   ],
   "ults": [],
   "chg": "2026-12-19"
+ },
+ "24770177": {
+  "name": "Alteria Ferron",
+  "parse": 14,
+  "ult": 1,
+  "mounts": 135,
+  "minions": 321,
+  "rare": 11,
+  "level": 92,
+  "cc": [
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "rare_ids": [
+   944,
+   1087,
+   1124,
+   1581,
+   2661,
+   2765,
+   2770,
+   2772,
+   2859,
+   2861,
+   3047
+  ],
+  "tiers": {},
+  "jobs": {},
+  "ex": [],
+  "ults": [
+   "Dragonsong's Reprise"
+  ],
+  "chg": "2026-12-22"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -6018,13 +6054,13 @@
    3735,
    3736,
    3763,
-   3792,
    3793,
    3794,
    3795,
    3796,
    3797,
    3798,
+   3799,
    3800,
    3801,
    3802,
@@ -8361,7 +8397,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 86,
+  "level": 87,
   "cc": [
    false,
    false,
@@ -8394,7 +8430,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-21"
+  "chg": "2026-12-22"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8961,6 +8997,7 @@
    147,
    177,
    201,
+   564,
    576,
    577,
    1319,
@@ -9011,7 +9048,6 @@
    3757,
    3759,
    3760,
-   3792,
    3793,
    3794,
    3795,
@@ -9159,7 +9195,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 1,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -9177,7 +9213,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-21"
+  "chg": "2026-12-22"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -10098,42 +10134,6 @@
   "ex": [],
   "ults": [],
   "chg": "2026-08-29"
- },
- "24770177": {
-  "name": "Alteria Ferron",
-  "parse": 14,
-  "ult": 1,
-  "mounts": 135,
-  "minions": 321,
-  "rare": 11,
-  "level": 100,
-  "cc": [
-   false,
-   false,
-   false,
-   false,
-   false
-  ],
-  "rare_ids": [
-   944,
-   1087,
-   1124,
-   1581,
-   2661,
-   2765,
-   2770,
-   2772,
-   2859,
-   2861,
-   3047
-  ],
-  "tiers": {},
-  "jobs": {},
-  "ex": [],
-  "ults": [
-   "Dragonsong's Reprise"
-  ],
-  "chg": "2026-12-16"
  },
  "50267765": {
   "name": "Alternative Zero",
@@ -11901,7 +11901,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 97,
+  "level": 98,
   "cc": [
    false,
    false,

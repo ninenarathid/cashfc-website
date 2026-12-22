@@ -2613,7 +2613,7 @@
  },
  "pipeline": {
   "legacy_cursor": 1,
-  "zone_cursor": 3,
+  "zone_cursor": 4,
   "fflogs_cycle": [
    "11603711",
    "11950156",
@@ -2623,28 +2623,41 @@
    "13533056",
    "13860363",
    "14476396",
+   "14538982",
    "14959902",
    "15308846",
    "15543487",
+   "15785511",
+   "15895457",
    "15912826",
    "15932791",
+   "16034463",
    "1607774",
+   "16168981",
    "16192933",
    "1623780",
+   "16397778",
+   "1643244",
    "17473430",
    "18538032",
+   "18578874",
+   "18659677",
    "19827594",
    "20400811",
    "21388050",
    "21620195",
+   "21899488",
    "22164254",
    "22425670",
    "22461237",
    "22767255",
+   "24103365",
+   "24104450",
    "24114157",
    "24123541",
    "24150396",
    "24186600",
+   "24211446",
    "24228478",
    "24770177",
    "24991794",
@@ -2655,6 +2668,7 @@
    "26298391",
    "26699926",
    "26844665",
+   "27213488",
    "28002758",
    "28120733",
    "28213199",
@@ -2670,57 +2684,94 @@
    "29325838",
    "29339718",
    "29389419",
+   "29479627",
    "29511615",
    "2957360",
    "29585811",
+   "29612903",
+   "29734643",
+   "29782062",
    "29795820",
+   "29863848",
    "29907674",
    "29918255",
+   "29918399",
    "29918404",
+   "29944592",
    "29991345",
    "29998658",
+   "30053876",
+   "30172592",
    "30176379",
+   "30293847",
+   "30426712",
+   "30559609",
    "30596644",
    "30667251",
+   "30863840",
    "30864049",
    "30943571",
    "31001697",
    "31001781",
+   "31010962",
    "31155521",
    "31236337",
    "31334257",
+   "31471584",
+   "31519555",
    "31592995",
    "31628293",
    "31685121",
+   "31737067",
    "31764639",
+   "31802544",
    "31806535",
+   "31806958",
    "31831003",
    "31899766",
    "31902843",
+   "32046284",
+   "32147626",
+   "32147756",
    "3256238",
    "32857279",
    "33387937",
+   "33604767",
    "33608576",
    "33807451",
+   "33859953",
+   "33954541",
+   "34086580",
    "34357286",
    "34376591",
    "34434658",
    "34505698",
    "34509521",
+   "34511319",
+   "34522644",
    "34522645",
    "34546216",
    "34790386",
    "34873931",
    "34874723",
+   "35096411",
    "35158574",
+   "35250799",
    "35634484",
    "35863297",
    "36130968",
+   "36159286",
+   "36168487",
    "36183378",
    "36183541",
+   "36228998",
    "36248712",
+   "36260815",
    "36261473",
+   "36320452",
    "36365452",
+   "36609029",
+   "36855080",
    "37056222",
    "37061370",
    "37648492",
@@ -2728,6 +2779,7 @@
    "38018463",
    "38041221",
    "38152072",
+   "38276690",
    "38335568",
    "38405490",
    "38488824",
@@ -2738,9 +2790,12 @@
    "39199441",
    "3968346",
    "39959181",
+   "4026627",
    "40389196",
    "40394823",
    "40809430",
+   "40910522",
+   "40990512",
    "41059127",
    "42019777",
    "42021700",
@@ -2756,9 +2811,11 @@
    "43116127",
    "43335087",
    "43374218",
+   "43423269",
    "43864764",
    "44085912",
    "44133352",
+   "44143115",
    "44409962",
    "44475864",
    "44926008",
@@ -2768,34 +2825,50 @@
    "45194317",
    "45513833",
    "45938803",
+   "46055730",
    "46243891",
+   "46485530",
+   "46625326",
    "46739693",
    "47218599",
    "47221226",
+   "47337818",
    "47494518",
    "47525984",
    "47540663",
    "47548993",
+   "47645809",
+   "47658617",
    "49053650",
    "49929911",
+   "50103049",
+   "50120275",
    "50267765",
    "5034519",
    "50821570",
    "51044792",
    "51060767",
+   "512253",
+   "52866044",
    "5294880",
    "5297796",
    "53933347",
+   "54318245",
    "5435582",
    "54419512",
+   "55476354",
    "56108574",
    "5644067",
+   "5720080",
    "57375278",
    "57387464",
    "57419573",
    "57519259",
    "57885671",
+   "57967682",
+   "58160672",
    "58199536",
+   "58199756",
    "58202955",
    "60172376",
    "60211788",
@@ -2824,21 +2897,23 @@
    "8286372",
    "8713004",
    "8836061",
+   "8999658",
+   "9155192",
    "9444020"
   ],
-  "collect_at": 1797876975.3054414,
-  "lala_at": 1797877793.60109,
+  "collect_at": 1797968576.1111805,
+  "lala_at": 1797969422.581385,
   "collect_v": 7,
   "bucket_max": {
-   "goldsaucer": 171.11,
-   "explorer": 308.31,
-   "relic": 550.09,
-   "gatherer": 733.38,
-   "crafter": 866.96,
-   "seasonal": 276.98,
+   "goldsaucer": 168.73,
+   "explorer": 307.81,
+   "relic": 549.53,
+   "gatherer": 733.32,
+   "crafter": 867.04,
+   "seasonal": 275.05,
    "pvp": 388.18,
    "treasure": 356.57,
-   "oldtimer": 844.31
+   "oldtimer": 847.64
   },
   "bucket_max_v": 2,
   "ult_swept": [
@@ -3369,6 +3444,7 @@
    "9444020"
   ],
   "job_detail_cycle": [
+   "10837088",
    "11603711",
    "11950156",
    "12003402",
@@ -3383,12 +3459,14 @@
    "16397778",
    "1643244",
    "17473430",
+   "17723972",
    "18489055",
    "18578874",
    "19827594",
    "20014912",
    "20400811",
    "21620195",
+   "22164216",
    "22425670",
    "22461237",
    "22767255",
@@ -3399,16 +3477,21 @@
    "24186600",
    "24211446",
    "24228478",
+   "24313144",
    "24747734",
    "24770177",
    "25506828",
+   "25541816",
    "25620101",
    "26268800",
    "26298391",
+   "26433344",
    "26699926",
    "26844665",
+   "27302476",
    "27412308",
    "28002758",
+   "28011817",
    "28012936",
    "28120733",
    "28127069",
@@ -3424,17 +3507,21 @@
    "29325838",
    "29339718",
    "29389419",
+   "29395299",
    "29511615",
    "29542040",
    "29659200",
+   "29901287",
    "29918255",
    "29918399",
    "29918404",
    "29998658",
    "30333493",
+   "30421228",
    "30559609",
    "30559981",
    "30667251",
+   "30714243",
    "30864049",
    "31001697",
    "31001781",
@@ -3445,7 +3532,9 @@
    "31519555",
    "31592995",
    "31628293",
+   "31632996",
    "31655994",
+   "31745191",
    "31806958",
    "31831003",
    "31902843",
@@ -3453,10 +3542,15 @@
    "32046284",
    "32147626",
    "32147756",
+   "32150308",
    "3256238",
+   "32793260",
    "33272037",
    "33387937",
+   "33487130",
+   "33766568",
    "34155014",
+   "34184163",
    "34434658",
    "34507717",
    "34509521",
@@ -3465,16 +3559,20 @@
    "34522644",
    "34522645",
    "34546216",
+   "34611224",
    "34790386",
    "34874723",
    "35158574",
    "35634484",
    "36090951",
    "36130968",
+   "36149590",
+   "36151779",
    "36159286",
    "36168487",
    "36183378",
    "36183541",
+   "36225854",
    "36228998",
    "36248712",
    "36261473",
@@ -3485,6 +3583,8 @@
    "37143017",
    "37648492",
    "37731936",
+   "37815847",
+   "37911500",
    "38152072",
    "38405490",
    "38488824",
@@ -3495,9 +3595,11 @@
    "39199441",
    "3968346",
    "39959181",
+   "39961214",
    "40160371",
    "40389196",
    "40394823",
+   "40624820",
    "40652404",
    "42019777",
    "42021700",
@@ -3507,7 +3609,9 @@
    "42948817",
    "42976317",
    "43423269",
+   "43481858",
    "44085912",
+   "44141004",
    "44926008",
    "44970350",
    "4505633",
@@ -3518,9 +3622,12 @@
    "47218599",
    "47221226",
    "47337818",
+   "47401423",
    "47525984",
    "47540663",
    "47548993",
+   "47715909",
+   "48010347",
    "48527875",
    "49053650",
    "49929911",
@@ -3529,16 +3636,22 @@
    "50821570",
    "51060767",
    "512253",
+   "51922514",
    "5294880",
+   "53019673",
    "5435582",
    "5644067",
    "5720080",
    "57419573",
    "57519259",
    "5761905",
+   "5762434",
+   "57711304",
    "58199536",
    "58199756",
    "58202955",
+   "58314431",
+   "58455997",
    "58508421",
    "58725327",
    "60172376",
@@ -3550,6 +3663,8 @@
    "61489984",
    "6173187",
    "6951533",
+   "8113158",
+   "8234305",
    "8286372",
    "8999658",
    "9444020"
@@ -3561,105 +3676,105 @@
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1797876975.8516552
+   "at": 1797968576.632683
   },
   "15308846": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Hand of Creation",
-   "at": 1797876977.777023
+   "at": 1797968578.5910869
   },
   "3968346": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Sky Pirate",
-   "at": 1797876979.637732
+   "at": 1797968580.5850465
   },
   "14959902": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Lightbringer",
-   "at": 1797876981.6154075
+   "at": 1797968582.4793591
   },
   "28789661": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Garo",
-   "at": 1797876983.5453675
+   "at": 1797968584.3581052
   },
   "31628293": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1797876985.5124862
+   "at": 1797968586.23809
   },
   "57885671": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Icebreaker",
-   "at": 1797876987.4588354
+   "at": 1797968588.0896173
   },
   "58199536": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The White",
-   "at": 1797876989.3044772
+   "at": 1797968589.9886038
   },
   "24186600": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1797876991.2037187
+   "at": 1797968591.9880779
   },
   "29152036": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Moonwalker",
-   "at": 1797876993.1720138
+   "at": 1797968593.8813374
   },
   "38041221": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Khloe's Best Friend",
-   "at": 1797876995.1247323
+   "at": 1797968595.76793
   },
   "35634484": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1797876997.1531305
+   "at": 1797968597.60632
   },
   "22767255": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Red",
-   "at": 1797876999.1238892
+   "at": 1797968599.750596
   },
   "29511615": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Female",
    "title": "The Fae-touched",
-   "at": 1797877002.746416
+   "at": 1797968603.334464
   },
   "31236337": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Force of Nature",
-   "at": 1797877004.5892909
+   "at": 1797968605.3381238
   },
   "13533056": {
    "race": "Au Ra",
@@ -3673,35 +3788,35 @@
    "clan": "Midlander",
    "gender": "Male",
    "title": "Starlighter",
-   "at": 1797877008.4250941
+   "at": 1797968609.119951
   },
   "19827594": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The Hand of Mercy",
-   "at": 1797877010.2798557
+   "at": 1797968611.0221379
   },
   "45938803": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Ijin Traveler",
-   "at": 1797877012.3112717
+   "at": 1797968612.9484391
   },
   "36248712": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Heavens' Legend",
-   "at": 1797877014.293833
+   "at": 1797968615.050751
   },
   "26699926": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Sweet Dreamer",
-   "at": 1797877016.1482258
+   "at": 1797968616.8668876
   },
   "32147756": {
    "race": "Lalafell",
@@ -3715,35 +3830,35 @@
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Distant Stargazer",
-   "at": 1797877017.9973433
+   "at": 1797968618.7310243
   },
   "36130968": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Monster Hunter",
-   "at": 1797877019.9925606
+   "at": 1797968620.5334706
   },
   "28579232": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Genesis of Legends",
-   "at": 1797877021.8701067
+   "at": 1797968622.4638896
   },
   "47221226": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Cruel Legend",
-   "at": 1797877023.8525472
+   "at": 1797968624.5695286
   },
   "39199441": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Practically Pelupelu",
-   "at": 1797877025.679654
+   "at": 1797968626.5343542
   },
   "40389196": {
    "race": "Hyur",
@@ -3757,35 +3872,35 @@
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Myth Breaker",
-   "at": 1797877027.5739298
+   "at": 1797968628.5255148
   },
   "28950119": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Trailblazer",
-   "at": 1797877029.441366
+   "at": 1797968630.3120346
   },
   "28120733": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1797877031.3818965
+   "at": 1797968632.167599
   },
   "12478532": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Echo of a Fallen Star",
-   "at": 1797877033.3155847
+   "at": 1797968634.020524
   },
   "50821570": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Perfect Legend",
-   "at": 1797877035.3064692
+   "at": 1797968635.8930054
   },
   "42349146": {
    "race": "Au Ra",
@@ -3799,98 +3914,98 @@
    "clan": "Hellsguard",
    "gender": "Male",
    "title": "The Meat Shield",
-   "at": 1797877037.51773
+   "at": 1797968637.7996345
   },
   "42948817": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": "Far-wanderer",
-   "at": 1797877041.334674
+   "at": 1797968641.5656722
   },
   "57375278": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1797877043.178363
+   "at": 1797968643.5674376
   },
   "25506828": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Genesis of Legends",
-   "at": 1797877045.1219127
+   "at": 1797968645.5264006
   },
   "38808156": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "The Necromancer",
-   "at": 1797877046.9885812
+   "at": 1797968647.4940128
   },
   "31902843": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Cruel Legend",
-   "at": 1797877048.8146222
+   "at": 1797968649.3512917
   },
   "30864049": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Cruel Legend",
-   "at": 1797877050.6956444
+   "at": 1797968651.208176
   },
   "34509521": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The Seventh Dawn",
-   "at": 1797877053.0773606
+   "at": 1797968653.1348495
   },
   "37056222": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Queen Bean",
-   "at": 1797877056.7473946
+   "at": 1797968656.869668
   },
   "22461237": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": "Doom of the Deep",
-   "at": 1797877058.712517
+   "at": 1797968658.6984828
   },
   "5294880": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Gentlewoman",
-   "at": 1797877060.6104214
+   "at": 1797968660.5561676
   },
   "5435582": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Genesis of Legends",
-   "at": 1797877062.4482777
+   "at": 1797968662.4838564
   },
   "26268800": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1797877064.3919458
+   "at": 1797968664.3925283
   },
   "6173187": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Shark Hunter",
-   "at": 1797877066.4062912
+   "at": 1797968666.221086
   },
   "51922514": {
    "race": "Lalafell",
@@ -3904,63 +4019,63 @@
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Fae-touched",
-   "at": 1797877068.2873595
+   "at": 1797968668.1221867
   },
   "21620195": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Phantom Salvation",
-   "at": 1797877070.1241832
+   "at": 1797968670.0401826
   },
   "5644067": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Alpha Legend",
-   "at": 1797877072.4496052
+   "at": 1797968671.9396167
   },
   "9444020": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Alpha Legend",
-   "at": 1797877074.3704433
+   "at": 1797968673.7961895
   },
   "22425670": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1797877091.411854
+   "at": 1797968690.4361563
   },
   "15912826": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Enlightened",
-   "at": 1797877078.1662848
+   "at": 1797968677.4667244
   },
   "11950156": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1797877080.0276024
+   "at": 1797968679.2726192
   },
   "30667251": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Male",
    "title": "The Professional",
-   "at": 1797877081.8704503
+   "at": 1797968681.1842418
   },
   "29325838": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Cruel Legend",
-   "at": 1797877083.9294748
+   "at": 1797968683.0726604
   },
   "58455997": {
    "race": "Lalafell",
@@ -3974,21 +4089,21 @@
    "clan": "Raen",
    "gender": "Female",
    "title": "Makai Red Mage",
-   "at": 1797877085.7760623
+   "at": 1797968684.9094539
   },
   "43864764": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Decisive Blow",
-   "at": 1797877087.6234457
+   "at": 1797968686.7321434
   },
   "29998658": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Male",
    "title": "Trailblazer",
-   "at": 1797877089.456868
+   "at": 1797968688.5533104
   },
   "44141004": {
    "race": "Hyur",
@@ -4009,112 +4124,112 @@
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Featherfall's Finest Weaver",
-   "at": 1797877093.3274379
+   "at": 1797968692.3749528
   },
   "58202955": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Barista at the End of the Universe",
-   "at": 1797877095.160144
+   "at": 1797968694.2992587
   },
   "26298391": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1797877097.035482
+   "at": 1797968696.1399748
   },
   "29918404": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1797877098.9211695
+   "at": 1797968697.9466023
   },
   "42976317": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Zhloe's Friend",
-   "at": 1797877100.8014984
+   "at": 1797968699.8122206
   },
   "24123541": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1797877102.718477
+   "at": 1797968701.6740203
   },
   "12058921": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Kyubi Tamer",
-   "at": 1797877104.580235
+   "at": 1797968703.6116319
   },
   "38335568": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1797877106.4420176
+   "at": 1797968705.5001526
   },
   "6951533": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1797877110.4594734
+   "at": 1797968709.2715166
   },
   "38802422": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1797877112.3522696
+   "at": 1797968711.2221265
   },
   "56108574": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Red",
-   "at": 1797877114.2589512
+   "at": 1797968713.0957692
   },
   "8836061": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Gambler",
-   "at": 1797877116.0989738
+   "at": 1797968714.9355795
   },
   "8286372": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1797877118.0332785
+   "at": 1797968716.9046698
   },
   "29090821": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Annihilator",
-   "at": 1797877119.8889866
+   "at": 1797968718.7173288
   },
   "34434658": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Ultimate Legend",
-   "at": 1797877121.9633543
+   "at": 1797968720.5768902
   },
   "14476396": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Z",
-   "at": 1797877123.9203794
+   "at": 1797968722.464726
   },
   "29339718": {
    "race": "Miqo'te",
@@ -4289,7 +4404,7 @@
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Perfect Legend",
-   "at": 1797877039.412922
+   "at": 1797968639.7519429
   },
   "24114157": {
    "race": "Lalafell",
@@ -4324,7 +4439,7 @@
    "clan": "Wildwood",
    "gender": "Male",
    "title": "The White Wraith",
-   "at": 1797877054.9064434
+   "at": 1797968654.9490392
   },
   "35854535": {
    "race": "Viera",
@@ -4548,7 +4663,7 @@
    "clan": "Xaela",
    "gender": "Female",
    "title": "Postmaster",
-   "at": 1797877125.8119898
+   "at": 1797968724.2729642
   },
   "54419512": {
    "race": "Miqo'te",
@@ -4632,7 +4747,7 @@
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1797877108.3902123
+   "at": 1797968707.401736
   },
   "5034519": {
    "race": "Miqo'te",
@@ -4856,7 +4971,7 @@
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1797877127.7220066
+   "at": 1797968726.1412117
   },
   "30863840": {
    "race": "Lalafell",
@@ -6879,7 +6994,7 @@
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1797877006.474718
+   "at": 1797968607.3121
   },
   "29853808": {
    "race": "Lalafell",
@@ -7152,7 +7267,7 @@
    "clan": "Midlander",
    "gender": "Female",
    "title": "Prelude in Violet",
-   "at": 1797877076.203528
+   "at": 1797968675.6569116
   },
   "62507897": {
    "race": "Hyur",
@@ -7238,7 +7353,7 @@
    "minions": 476,
    "achievements": 0,
    "achv_private": true,
-   "mount_rank": "53",
+   "mount_rank": "54",
    "minion_rank": "119",
    "achv_rank": null,
    "race": "Lalafell",
@@ -7391,8 +7506,8 @@
    "minions": 257,
    "achievements": 0,
    "achv_private": true,
-   "mount_rank": "1001",
-   "minion_rank": "2851",
+   "mount_rank": "1002",
+   "minion_rank": "2852",
    "achv_rank": null,
    "race": null,
    "tribe": null,
@@ -8037,8 +8152,8 @@
    "minions": 192,
    "achievements": 0,
    "achv_private": true,
-   "mount_rank": "2529",
-   "minion_rank": "4397",
+   "mount_rank": "2533",
+   "minion_rank": "4401",
    "achv_rank": null,
    "race": "Lalafell",
    "tribe": "Dunesfolk",
@@ -8584,7 +8699,7 @@
     "The Epic of Alexander",
     "The Unending Coil of Bahamut"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -8699,12 +8814,12 @@
     "crafter": {
      "n": 146,
      "min": 1.1,
-     "score": 501.9
+     "score": 501.93
     },
     "gatherer": {
      "n": 74,
      "min": 1.0,
-     "score": 223.06
+     "score": 222.97
     },
     "pvp": {
      "n": 25,
@@ -8714,12 +8829,12 @@
     "goldsaucer": {
      "n": 18,
      "min": 0.9,
-     "score": 60.96
+     "score": 60.95
     },
     "seasonal": {
      "n": 4,
      "min": 8.2,
-     "score": 4.73
+     "score": 4.75
     },
     "treasure": {
      "n": 5,
@@ -8729,12 +8844,12 @@
     "relic": {
      "n": 105,
      "min": 2.5,
-     "score": 161.11
+     "score": 160.92
     },
     "explorer": {
      "n": 31,
      "min": 1.7,
-     "score": 71.99
+     "score": 71.96
     }
    },
    "rare_mounts": [
@@ -8742,10 +8857,10 @@
     412,
     83,
     379,
-    420,
     216,
     362,
     395,
+    420,
     273,
     359,
     408,
@@ -8773,12 +8888,12 @@
     585,
     396,
     562,
-    540,
     541,
     542,
     164,
-    586,
+    540,
     452,
+    586,
     114,
     581,
     564,
@@ -8802,7 +8917,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -8865,8 +8980,8 @@
     2043,
     1473,
     2286,
-    2637,
     3047,
+    2637,
     2444
    ],
    "achv_buckets": {
@@ -9082,9 +9197,9 @@
     578,
     585,
     562,
-    540,
     541,
     542,
+    540,
     586,
     581,
     564,
@@ -9126,7 +9241,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3dc9125badc78221a0e8e18b371b696d_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788779415",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -9157,11 +9272,11 @@
     3269,
     3539,
     3680,
-    4008,
     2650,
     2652,
     3267,
     3268,
+    4008,
     1199,
     2649,
     2651,
@@ -9199,13 +9314,13 @@
     3955,
     2524,
     2566,
-    3968,
     4022,
     1756,
     2352,
     2565,
     2756,
     3967,
+    3968,
     2500,
     2503,
     2506,
@@ -9241,7 +9356,7 @@
     "crafter": {
      "n": 60,
      "min": 1.5,
-     "score": 222.13
+     "score": 222.16
     },
     "pvp": {
      "n": 56,
@@ -9261,7 +9376,7 @@
     "relic": {
      "n": 155,
      "min": 1.4,
-     "score": 295.72
+     "score": 295.3
     },
     "gatherer": {
      "n": 16,
@@ -9271,7 +9386,7 @@
     "explorer": {
      "n": 30,
      "min": 0.3,
-     "score": 123.93
+     "score": 123.43
     }
    },
    "rare_mounts": [
@@ -9306,11 +9421,11 @@
     562,
     465,
     477,
-    540,
     541,
     542,
-    586,
+    540,
     295,
+    586,
     564,
     566,
     483,
@@ -9349,7 +9464,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -9421,9 +9536,9 @@
     1320,
     2779,
     2864,
+    2522,
     2784,
     1717,
-    2522,
     2777,
     1704,
     2764,
@@ -9464,7 +9579,7 @@
     "crafter": {
      "n": 15,
      "min": 3.5,
-     "score": 23.99
+     "score": 24.0
     },
     "seasonal": {
      "n": 3,
@@ -9509,7 +9624,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -9556,7 +9671,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3d2407d7f87f553f69f479a3834e7591_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1732919271",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -9617,7 +9732,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -9681,7 +9796,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -9743,7 +9858,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/b9b6001d2b753084e83bb5ffe6db506c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1791433017",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -9773,10 +9888,10 @@
     3963,
     4000,
     3962,
-    3965,
     3216,
     3960,
     3964,
+    3965,
     1201,
     935,
     3958,
@@ -9790,15 +9905,15 @@
     3956,
     1563,
     1459,
-    3949,
     3966,
+    3949,
     3784,
     3852,
     3856,
     3850,
     3853,
-    3938,
     3855,
+    3938,
     3857,
     3858,
     3851,
@@ -9816,9 +9931,9 @@
     3832,
     3999,
     3849,
-    4014,
     3766,
     3859,
+    4014,
     3760,
     3763,
     4074,
@@ -9832,9 +9947,9 @@
     2094,
     3884,
     1439,
-    3767,
     3843,
     2054,
+    3767,
     3768,
     3877,
     3761,
@@ -9868,7 +9983,7 @@
     "relic": {
      "n": 65,
      "min": 2.5,
-     "score": 121.63
+     "score": 121.38
     },
     "gatherer": {
      "n": 1,
@@ -9883,7 +9998,7 @@
     "explorer": {
      "n": 16,
      "min": 2.2,
-     "score": 29.8
+     "score": 29.76
     },
     "crafter": {
      "n": 1,
@@ -9893,8 +10008,8 @@
    },
    "rare_mounts": [
     428,
-    420,
     395,
+    420,
     444,
     403,
     432,
@@ -9926,7 +10041,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -10101,7 +10216,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -10152,9 +10267,9 @@
     274,
     876,
     1633,
-    3921,
     1585,
     1938,
+    3921,
     877,
     1934,
     272,
@@ -10226,7 +10341,7 @@
     "seasonal": {
      "n": 17,
      "min": 3.4,
-     "score": 28.09
+     "score": 28.11
     },
     "treasure": {
      "n": 6,
@@ -10250,8 +10365,8 @@
     },
     "relic": {
      "n": 14,
-     "min": 4.9,
-     "score": 20.19
+     "min": 5.0,
+     "score": 20.15
     }
    },
    "rare_mounts": [],
@@ -10270,7 +10385,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f28cff515c92ec7b0b57239b0594e705_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1793954586",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -10358,7 +10473,7 @@
     "relic": {
      "n": 13,
      "min": 2.8,
-     "score": 24.16
+     "score": 24.14
     },
     "explorer": {
      "n": 16,
@@ -10373,7 +10488,7 @@
     "goldsaucer": {
      "n": 2,
      "min": 4.1,
-     "score": 3.68
+     "score": 3.66
     }
    },
    "rare_mounts": [
@@ -10398,7 +10513,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6ce984d46d9d1bf6284f767a5985281f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1765032874",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -10412,16 +10527,16 @@
     2882,
     3674,
     2675,
-    3258,
     2682,
+    3258,
     2930,
     3720,
     3723,
     3469,
     3667,
     1335,
-    3758,
     3757,
+    3758,
     3363,
     3368,
     3762,
@@ -10443,16 +10558,16 @@
     3801,
     3470,
     3761,
-    3643,
     3476,
+    3643,
     3644,
     3735,
     3755,
     3764,
-    3800,
     2886,
     3306,
     3772,
+    3800,
     3311,
     3372,
     3677,
@@ -10473,16 +10588,16 @@
     3642,
     3798,
     1333,
-    3646,
     3793,
+    3646,
     3759,
-    3792,
     3799,
     1320,
     2885,
     3475,
     3649,
     3652,
+    3792,
     3315,
     3616,
     3651,
@@ -10522,13 +10637,13 @@
     },
     "relic": {
      "n": 71,
-     "min": 5.2,
-     "score": 97.22
+     "min": 5.3,
+     "score": 97.11
     },
     "gatherer": {
      "n": 3,
-     "min": 3.2,
-     "score": 5.84
+     "min": 3.3,
+     "score": 5.75
     }
    },
    "rare_mounts": [],
@@ -10561,7 +10676,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d8a0ed94d93290089d93b481ec490f76_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1797347812",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -10676,7 +10791,7 @@
     "crafter": {
      "n": 96,
      "min": 1.5,
-     "score": 285.49
+     "score": 285.51
     },
     "gatherer": {
      "n": 16,
@@ -10696,12 +10811,12 @@
     "goldsaucer": {
      "n": 22,
      "min": 1.1,
-     "score": 62.14
+     "score": 62.13
     },
     "relic": {
      "n": 122,
      "min": 1.4,
-     "score": 186.54
+     "score": 186.47
     },
     "explorer": {
      "n": 7,
@@ -10740,7 +10855,7 @@
     "The Omega Protocol",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -10855,7 +10970,7 @@
     "relic": {
      "n": 200,
      "min": 1.9,
-     "score": 334.78
+     "score": 334.67
     },
     "pvp": {
      "n": 55,
@@ -10875,17 +10990,17 @@
     "gatherer": {
      "n": 38,
      "min": 1.0,
-     "score": 157.35
+     "score": 157.25
     },
     "explorer": {
      "n": 49,
      "min": 0.2,
-     "score": 342.66
+     "score": 342.64
     },
     "crafter": {
      "n": 87,
      "min": 0.9,
-     "score": 355.78
+     "score": 355.81
     }
    },
    "rare_mounts": [
@@ -10914,8 +11029,8 @@
     585,
     108,
     396,
-    586,
     452,
+    586,
     503,
     417,
     121,
@@ -10945,7 +11060,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -10987,9 +11102,9 @@
     3847,
     3848,
     3924,
-    3949,
     3966,
     2991,
+    3949,
     3923,
     4071,
     3339,
@@ -11008,24 +11123,24 @@
     2213,
     3850,
     3916,
-    3938,
     3338,
     3869,
     3917,
     3919,
+    3938,
     3920,
-    3921,
     3915,
+    3921,
     1583,
     3348,
     3851,
     3914,
     3049,
-    3758,
     3845,
     3887,
     3937,
     3757,
+    3758,
     3862,
     4004,
     3736,
@@ -11046,21 +11161,21 @@
     2092,
     3756,
     3881,
-    4014,
     2865,
     3766,
     3859,
+    4014,
     3074,
     3760,
     3763,
     3879,
-    3880
+    4027
    ],
    "achv_buckets": {
     "relic": {
      "n": 149,
      "min": 2.3,
-     "score": 232.1
+     "score": 231.87
     },
     "pvp": {
      "n": 16,
@@ -11070,7 +11185,7 @@
     "explorer": {
      "n": 32,
      "min": 0.8,
-     "score": 94.15
+     "score": 94.13
     },
     "crafter": {
      "n": 8,
@@ -11090,7 +11205,7 @@
     "goldsaucer": {
      "n": 2,
      "min": 4.1,
-     "score": 3.68
+     "score": 3.66
     }
    },
    "rare_mounts": [
@@ -11118,7 +11233,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f4e3bdfe96f220aed972927474bf792f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1777728935",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11144,10 +11259,10 @@
     3472,
     3881,
     3879,
-    3880,
     1463,
     3802,
     3823,
+    3880,
     3882,
     1468,
     3883,
@@ -11167,8 +11282,8 @@
     3797,
     3798,
     3793,
-    3792,
     3799,
+    3792,
     1933,
     572,
     1458,
@@ -11186,10 +11301,10 @@
     2043,
     3640,
     3699,
-    2637,
     2870,
     3693,
     1031,
+    2637,
     3694,
     3696,
     3741,
@@ -11210,7 +11325,7 @@
     "relic": {
      "n": 37,
      "min": 4.0,
-     "score": 52.11
+     "score": 52.05
     },
     "crafter": {
      "n": 7,
@@ -11240,7 +11355,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2c720b66754800ca6fa7ef80130c8a86_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788898115",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11254,8 +11369,8 @@
     4005,
     1339,
     3680,
-    4008,
     1604,
+    4008,
     3529,
     1227,
     1077,
@@ -11272,8 +11387,8 @@
     3957,
     4000,
     3962,
-    3965,
     3964,
+    3965,
     935,
     1475,
     3952,
@@ -11293,8 +11408,8 @@
     3847,
     3848,
     3924,
-    3949,
     2991,
+    3949,
     3555,
     3923,
     3667,
@@ -11315,22 +11430,21 @@
     3850,
     3853,
     3916,
-    3938,
     3855,
     3917,
     3919,
+    3938,
     3857,
     3920,
-    3921,
     3778,
     3858,
     3915,
+    3921,
     752,
     2559,
     3851,
     3914,
     2387,
-    3758,
     3845,
     3887,
     3937,
@@ -11338,6 +11452,7 @@
     1474,
     3600,
     3757,
+    3758,
     3854,
     3862,
     4004,
@@ -11370,7 +11485,7 @@
     "relic": {
      "n": 140,
      "min": 2.3,
-     "score": 237.23
+     "score": 236.88
     },
     "gatherer": {
      "n": 7,
@@ -11380,7 +11495,7 @@
     "explorer": {
      "n": 30,
      "min": 0.6,
-     "score": 96.4
+     "score": 95.91
     },
     "goldsaucer": {
      "n": 1,
@@ -11437,7 +11552,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -11567,7 +11682,7 @@
     "seasonal": {
      "n": 10,
      "min": 6.9,
-     "score": 12.25
+     "score": 12.27
     },
     "explorer": {
      "n": 8,
@@ -11597,7 +11712,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -11645,7 +11760,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -11702,9 +11817,9 @@
     3793,
     2281,
     2790,
-    3792,
     3799,
     1320,
+    3792,
     3172,
     3314,
     572,
@@ -11756,7 +11871,7 @@
     "relic": {
      "n": 64,
      "min": 4.0,
-     "score": 87.5
+     "score": 87.49
     }
    },
    "rare_mounts": [],
@@ -11771,7 +11886,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/0340f34a708ad44df16184ba378ceaa4_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788417607",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11861,7 +11976,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -11905,10 +12020,10 @@
     4002,
     1444,
     2043,
-    2637,
     3047,
     3341,
     4024,
+    2637,
     3824,
     4029,
     2444
@@ -11951,7 +12066,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/1ca364eba596951d9ee115a598810501_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416372",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -11986,7 +12101,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/39deab8bac4b2a23c0e5dd0c80154f99_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1749238345",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12044,7 +12159,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/87dbd30585808fc1e07bb71baf6de7e1_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1789985938",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -12096,7 +12211,7 @@
     "The Omega Protocol",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12258,7 +12373,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3d9b441ad00a49892f80ef85e6fb589b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1789756808",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -12270,8 +12385,8 @@
    "rare_ids": [
     3684,
     4005,
-    4008,
     2007,
+    4008,
     4018,
     4015,
     3817,
@@ -12282,16 +12397,16 @@
     4007,
     4017,
     3705,
-    3949,
     3966,
+    3949,
     2224,
     3555,
     3784,
     3950,
     3702,
     3683,
-    3938,
     3855,
+    3938,
     3778,
     3915,
     4034,
@@ -12305,8 +12420,8 @@
     4006,
     3999,
     3935,
-    4014,
     3859,
+    4014,
     4027,
     4074,
     3823,
@@ -12340,9 +12455,9 @@
     3793,
     3113,
     3759,
-    3792,
     3990,
     1369,
+    3792,
     2784,
     3616,
     3651,
@@ -12378,7 +12493,7 @@
     "relic": {
      "n": 39,
      "min": 2.9,
-     "score": 63.55
+     "score": 63.47
     },
     "gatherer": {
      "n": 3,
@@ -12398,7 +12513,7 @@
     "explorer": {
      "n": 21,
      "min": 0.6,
-     "score": 75.4
+     "score": 74.9
     }
    },
    "rare_mounts": [
@@ -12430,7 +12545,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/930ea37f90bbe277dc0530864ef33dbf_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1701594430",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -12495,7 +12610,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -12576,7 +12691,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ac7dc32e221d492b58e750f21ba4d6c3_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788418553",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12616,7 +12731,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8f17aa186b22e25118b38c79132b48ae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1778600107",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "2.0",
     "done_name": "Leaving Limsa Lominsa",
@@ -12679,7 +12794,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a11139bf5f4316dc13b69b56e28b1efc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703129642",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -12750,7 +12865,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -12845,7 +12960,7 @@
     "crafter": {
      "n": 37,
      "min": 1.0,
-     "score": 97.14
+     "score": 97.16
     },
     "goldsaucer": {
      "n": 4,
@@ -12918,7 +13033,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7663d112cd640b3742b69dcae9ffaef8_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703865848",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -12978,7 +13093,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18e6c7bc63ee5dd425013a5f12c7666a_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1704031274",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -13069,7 +13184,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a48e439fdb4d1991f727cf526fa6ea5c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788787122",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -13145,7 +13260,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f7410b6dfe82577726d12ffa13933a6c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1793712069",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "4.0",
     "done_name": "The Measure of His Reach",
@@ -13220,7 +13335,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/b4bef559b5012b3fa3c6be99688d23dc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703389003",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -13250,7 +13365,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -13311,8 +13426,8 @@
     1490,
     576,
     564,
-    4070,
     1681,
+    4070,
     2859,
     1993,
     2351,
@@ -13320,8 +13435,8 @@
     1393,
     1491,
     1597,
-    4025,
     1626,
+    4025,
     2103,
     1716,
     4030,
@@ -13333,10 +13448,10 @@
     1596,
     1675,
     1613,
-    4029,
     1192,
     1916,
     2997,
+    4029,
     2030,
     2444
    ],
@@ -13344,7 +13459,7 @@
     "seasonal": {
      "n": 19,
      "min": 4.2,
-     "score": 28.85
+     "score": 28.87
     },
     "treasure": {
      "n": 7,
@@ -13354,7 +13469,7 @@
     "goldsaucer": {
      "n": 4,
      "min": 2.6,
-     "score": 9.32
+     "score": 9.3
     },
     "explorer": {
      "n": 7,
@@ -13388,7 +13503,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8b9e09d031bf30a8f0bb8739cc435a0f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416340",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -13409,7 +13524,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/60822ca9387221b2624115fb247e1b72_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1716470189",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -13472,7 +13587,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/0c4844de389cacdf864bbc34add04daa_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788563753",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -13507,7 +13622,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3e60e109d718755ac3f503d6dee9c348_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1744478373",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -13608,7 +13723,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6dd404c36e4859dff8175166a0c643ae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1736399680",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -13657,7 +13772,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/56717a9302e7f2d12879619cc44c79dc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1701599820",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -13765,7 +13880,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -13844,7 +13959,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/9dd47d5004832f478f876dcb039f7029_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1704038000",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -13917,7 +14032,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -14061,7 +14176,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -14093,9 +14208,9 @@
     1614,
     963,
     2633,
-    2637,
     3047,
     1675,
+    2637,
     1613,
     2077
    ],
@@ -14183,7 +14298,7 @@
     "The Omega Protocol",
     "The Unending Coil of Bahamut"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14237,8 +14352,8 @@
     1333,
     2281,
     2052,
-    3616,
     2522,
+    3616,
     1993,
     2283,
     3805,
@@ -14301,7 +14416,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/1ed1b03b9af8dadf730da149667674f5_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1791428935",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14360,8 +14475,8 @@
     3650,
     3673,
     2775,
-    2637,
     4024,
+    2637,
     3645,
     4029
    ],
@@ -14374,7 +14489,7 @@
     "relic": {
      "n": 20,
      "min": 2.8,
-     "score": 35.32
+     "score": 35.28
     },
     "explorer": {
      "n": 1,
@@ -14417,7 +14532,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14455,8 +14570,8 @@
     3823,
     3843,
     3898,
-    3643,
     3630,
+    3643,
     3755,
     3764,
     3772,
@@ -14497,7 +14612,7 @@
     "relic": {
      "n": 35,
      "min": 2.3,
-     "score": 60.99
+     "score": 60.95
     },
     "explorer": {
      "n": 3,
@@ -14511,8 +14626,8 @@
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.1,
-     "score": 1.24
+     "min": 8.2,
+     "score": 1.22
     }
    },
    "rare_mounts": [
@@ -14534,7 +14649,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f7afd8bb4508eec2fe6757b021a41b60_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787750835",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14572,8 +14687,8 @@
     3760,
     3763,
     3765,
-    3767,
     1353,
+    3767,
     1302,
     1853,
     2034,
@@ -14603,8 +14718,8 @@
     3752,
     3769,
     3653,
-    3753,
     1626,
+    3753,
     2033,
     3647,
     3658,
@@ -14628,12 +14743,12 @@
     "seasonal": {
      "n": 10,
      "min": 4.2,
-     "score": 16.73
+     "score": 16.75
     },
     "relic": {
      "n": 30,
      "min": 3.1,
-     "score": 41.89
+     "score": 41.86
     }
    },
    "rare_mounts": [
@@ -14695,7 +14810,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/bc199f5e21a698e6949869bdab10c508_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788417154",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -14724,7 +14839,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d6d18fea85944c4b807aa6d90e56a3dd_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796970525",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -14738,10 +14853,10 @@
     3690,
     3791,
     3901,
-    4073,
     4058,
     4059,
     4060,
+    4073,
     4057,
     3737,
     3739,
@@ -14788,20 +14903,20 @@
     3954,
     3955,
     1315,
-    3968,
     3959,
     3967,
+    3968,
     4036,
     3714,
     3953,
     3957,
     3963,
     3962,
-    3965,
     4045,
     226,
     3960,
     3964,
+    3965,
     3708,
     3711,
     2940,
@@ -14823,8 +14938,8 @@
     3847,
     3848,
     3924,
-    3949,
     3966,
+    3949,
     3469,
     3923,
     4071,
@@ -14849,7 +14964,7 @@
     "relic": {
      "n": 124,
      "min": 2.3,
-     "score": 236.74
+     "score": 236.2
     },
     "seasonal": {
      "n": 1,
@@ -14863,8 +14978,8 @@
     },
     "goldsaucer": {
      "n": 4,
-     "min": 0.6,
-     "score": 31.46
+     "min": 0.7,
+     "score": 29.06
     }
    },
    "rare_mounts": [
@@ -14915,7 +15030,7 @@
    "ult_achv": [
     "Futures Rewritten"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14932,8 +15047,8 @@
     3963,
     4000,
     3962,
-    3965,
     3964,
+    3965,
     2543,
     3958,
     3969,
@@ -14945,11 +15060,11 @@
     2476,
     3848,
     3924,
-    3949,
     3966,
     2156,
     2472,
     2475,
+    3949,
     3923,
     2473,
     3667,
@@ -14966,24 +15081,24 @@
     2545,
     3850,
     3853,
-    3938,
     2474,
     2542,
     3855,
     3869,
+    3938,
     2095,
     2463,
     3857,
-    3921,
     1938,
     3778,
     3858,
+    3921,
     1934,
     2471,
     3851,
-    3758,
     3887,
     3937,
+    3758,
     3854,
     3862,
     4004,
@@ -15004,25 +15119,25 @@
     3849,
     3935,
     3881,
-    4014,
     3766,
     3859,
+    4014,
     3760,
     3763,
     3879,
-    3880,
     4074,
     3802,
     3823,
     3842,
+    3880,
     3882,
     3765,
     3883,
     3878,
     3884,
-    3767,
     3843,
     3898,
+    3767,
     3768,
     3801
    ],
@@ -15039,8 +15154,8 @@
     },
     "relic": {
      "n": 117,
-     "min": 2.4,
-     "score": 193.69
+     "min": 2.5,
+     "score": 193.17
     },
     "gatherer": {
      "n": 7,
@@ -15050,7 +15165,7 @@
     "explorer": {
      "n": 20,
      "min": 2.8,
-     "score": 33.96
+     "score": 33.94
     },
     "treasure": {
      "n": 5,
@@ -15109,7 +15224,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15200,7 +15315,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/19bfd54db5888e69b8341514580cbb70_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790596247",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -15244,8 +15359,8 @@
     3556,
     3680,
     3715,
-    4008,
     3730,
+    4008,
     3706,
     3709,
     3712,
@@ -15268,14 +15383,14 @@
     4000,
     3259,
     3962,
-    3965,
     3960,
+    3965,
     3708,
     3711,
     2940,
-    3258,
     3717,
     3257,
+    3258,
     3969,
     3961,
     4007,
@@ -15292,8 +15407,8 @@
     3705,
     3847,
     3924,
-    3949,
     3966,
+    3949,
     3469,
     3555,
     3923,
@@ -15325,12 +15440,12 @@
     "gatherer": {
      "n": 30,
      "min": 0.4,
-     "score": 161.06
+     "score": 160.97
     },
     "relic": {
      "n": 90,
      "min": 2.3,
-     "score": 160.48
+     "score": 160.2
     },
     "treasure": {
      "n": 7,
@@ -15340,7 +15455,7 @@
     "explorer": {
      "n": 24,
      "min": 0.6,
-     "score": 83.95
+     "score": 83.46
     }
    },
    "rare_mounts": [
@@ -15395,9 +15510,9 @@
    ],
    "rare_minions": [
     585,
-    540,
     541,
     542,
+    540,
     586,
     566,
     387,
@@ -15434,7 +15549,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15486,7 +15601,7 @@
     "Futures Rewritten",
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -15636,7 +15751,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15695,8 +15810,8 @@
     1124,
     3998,
     4002,
-    2637,
     4024,
+    2637,
     3645,
     3824,
     2444,
@@ -15717,7 +15832,7 @@
     "explorer": {
      "n": 7,
      "min": 1.4,
-     "score": 17.25
+     "score": 17.23
     }
    },
    "rare_mounts": [
@@ -15741,7 +15856,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -15862,7 +15977,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -16010,9 +16125,9 @@
    ],
    "rare_minions": [
     537,
-    540,
     541,
     542,
+    540,
     552,
     551,
     584
@@ -16042,7 +16157,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/dc29e74dd4627633c44becf5714a17b6_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416447",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -16058,8 +16173,8 @@
     4007,
     3683,
     3853,
-    3938,
     3855,
+    3938,
     3851,
     3937,
     4004,
@@ -16085,8 +16200,8 @@
     },
     "explorer": {
      "n": 10,
-     "min": 1.4,
-     "score": 23.02
+     "min": 1.5,
+     "score": 22.55
     }
    },
    "rare_mounts": [
@@ -16152,7 +16267,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/5e473ebb30b60b798355664ba794d153_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794920296",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -16187,8 +16302,8 @@
     2393,
     3847,
     3848,
-    3949,
     3966,
+    3949,
     4071,
     3852,
     3860,
@@ -16202,10 +16317,10 @@
     4034,
     3851,
     2387,
-    3758,
     3845,
     3937,
     3757,
+    3758,
     3862,
     4004,
     4006,
@@ -16217,17 +16332,17 @@
     3999,
     3849,
     3756,
-    4014,
     1448,
     3766,
     3859,
+    4014,
     4027,
     4074,
     3823,
     3842,
     2388,
-    3767,
     3843,
+    3767,
     3761,
     3643,
     3644,
@@ -16272,12 +16387,12 @@
     "relic": {
      "n": 57,
      "min": 2.3,
-     "score": 117.96
+     "score": 117.82
     },
     "explorer": {
      "n": 17,
      "min": 0.4,
-     "score": 75.29
+     "score": 74.8
     },
     "seasonal": {
      "n": 1,
@@ -16287,7 +16402,7 @@
     "goldsaucer": {
      "n": 3,
      "min": 0.9,
-     "score": 14.79
+     "score": 14.77
     }
    },
    "rare_mounts": [
@@ -16360,7 +16475,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -16406,11 +16521,11 @@
     3471,
     3349,
     2932,
-    3938,
     2474,
     2542,
     3338,
     3869,
+    3938,
     1329,
     2095,
     2153,
@@ -16444,9 +16559,9 @@
     2727,
     3369,
     3472,
-    4014,
     2865,
     3859,
+    4014,
     3074,
     4027,
     1463,
@@ -16490,7 +16605,7 @@
     "relic": {
      "n": 87,
      "min": 2.5,
-     "score": 130.78
+     "score": 130.77
     },
     "treasure": {
      "n": 4,
@@ -16500,7 +16615,7 @@
     "explorer": {
      "n": 26,
      "min": 1.4,
-     "score": 59.83
+     "score": 59.81
     }
    },
    "rare_mounts": [
@@ -16541,7 +16656,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -16612,10 +16727,10 @@
     3369,
     3472,
     3756,
-    4014,
     767,
     3766,
     3859,
+    4014,
     3074,
     1463,
     3823,
@@ -16628,10 +16743,10 @@
     3470,
     3155,
     3310,
-    3643,
     1319,
     2933,
     3630,
+    3643,
     147,
     761,
     3306,
@@ -16656,7 +16771,7 @@
     "crafter": {
      "n": 21,
      "min": 3.5,
-     "score": 36.3
+     "score": 36.31
     },
     "pvp": {
      "n": 2,
@@ -16666,12 +16781,12 @@
     "relic": {
      "n": 70,
      "min": 3.9,
-     "score": 107.49
+     "score": 107.48
     },
     "explorer": {
      "n": 18,
      "min": 0.9,
-     "score": 47.5
+     "score": 47.48
     },
     "gatherer": {
      "n": 1,
@@ -16694,9 +16809,9 @@
    "rare_minions": [
     578,
     585,
-    540,
     541,
     542,
+    540,
     564,
     566,
     565,
@@ -16725,7 +16840,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -16818,7 +16933,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -16844,9 +16959,9 @@
     3349,
     3869,
     3348,
-    3758,
     3937,
     3757,
+    3758,
     4004,
     4006,
     812,
@@ -16864,8 +16979,8 @@
     2054,
     2869,
     3155,
-    3643,
     3630,
+    3643,
     3644,
     3755,
     3772,
@@ -16878,8 +16993,8 @@
     3657,
     3754,
     3811,
-    3646,
     3113,
+    3646,
     3178,
     3649,
     3616,
@@ -16898,9 +17013,9 @@
     3998,
     4002,
     3640,
-    2637,
     3243,
     556,
+    2637,
     3741,
     3824,
     2444,
@@ -16915,12 +17030,12 @@
     "explorer": {
      "n": 20,
      "min": 0.9,
-     "score": 50.16
+     "score": 50.13
     },
     "relic": {
      "n": 31,
      "min": 3.0,
-     "score": 48.82
+     "score": 48.75
     },
     "treasure": {
      "n": 2,
@@ -16997,7 +17112,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17019,9 +17134,9 @@
     3253,
     3617,
     3349,
-    3938,
     3855,
     3869,
+    3938,
     3858,
     3348,
     3937,
@@ -17122,7 +17237,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17332,7 +17447,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a8df6ab092e4c1be1685c9049b7ff5ff_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788418154",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17394,7 +17509,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17415,8 +17530,8 @@
     3862,
     3832,
     3849,
-    4014,
     3859,
+    4014,
     4027,
     3768,
     4031,
@@ -17455,8 +17570,8 @@
     },
     "relic": {
      "n": 15,
-     "min": 2.9,
-     "score": 27.85
+     "min": 3.0,
+     "score": 27.73
     },
     "seasonal": {
      "n": 1,
@@ -17465,13 +17580,13 @@
     },
     "explorer": {
      "n": 4,
-     "min": 5.9,
-     "score": 5.29
+     "min": 6.0,
+     "score": 5.27
     },
     "goldsaucer": {
      "n": 2,
      "min": 4.1,
-     "score": 3.68
+     "score": 3.66
     }
    },
    "rare_mounts": [
@@ -17551,7 +17666,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/25d2613da13295bdb3c2aabe908b812e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788022055",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -17618,7 +17733,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6c87700c515bd9621ba07abc8c3badc9_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787751776",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17708,7 +17823,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/42f42fd37c584833ba761dbb8fccb35c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790466592",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17745,8 +17860,8 @@
     1588,
     3950,
     3683,
-    3938,
     3869,
+    3938,
     2095,
     3857,
     3845,
@@ -17763,9 +17878,9 @@
     4014,
     4074,
     1581,
-    3767,
     3843,
     3898,
+    3767,
     3630,
     3644,
     3755,
@@ -17779,9 +17894,9 @@
     3759,
     2885,
     3653,
+    1626,
     3753,
     1562,
-    1626,
     3805,
     3641,
     2671,
@@ -17801,17 +17916,17 @@
     "relic": {
      "n": 28,
      "min": 2.8,
-     "score": 53.37
+     "score": 53.34
     },
     "seasonal": {
      "n": 1,
-     "min": 8.6,
-     "score": 1.16
+     "min": 8.5,
+     "score": 1.18
     },
     "explorer": {
      "n": 26,
      "min": 0.8,
-     "score": 75.77
+     "score": 75.75
     }
    },
    "rare_mounts": [
@@ -17836,7 +17951,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6d9e3f70133de9016ea094a3a43422d4_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753796",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17902,7 +18017,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8b3874b3495247a0d04cfff075481ca1_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752497",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17934,9 +18049,9 @@
     3917,
     3919,
     3920,
-    3921,
     3366,
     3915,
+    3921,
     1917,
     3364,
     3914,
@@ -17961,13 +18076,13 @@
     3472,
     3534,
     3881,
-    4014,
     3859,
+    4014,
     3763,
     3879,
-    3880,
     4074,
     3802,
+    3880,
     3882,
     3309,
     3883,
@@ -17987,10 +18102,10 @@
     2933,
     3476,
     3735,
-    3800,
     694,
     939,
     3306,
+    3800,
     4003,
     2868,
     3311,
@@ -18011,7 +18126,7 @@
     3312,
     3798,
     3793,
-    3792
+    3799
    ],
    "achv_buckets": {
     "pvp": {
@@ -18027,12 +18142,12 @@
     "relic": {
      "n": 87,
      "min": 3.9,
-     "score": 130.73
+     "score": 130.63
     },
     "explorer": {
      "n": 12,
      "min": 2.0,
-     "score": 22.66
+     "score": 22.63
     },
     "crafter": {
      "n": 14,
@@ -18080,7 +18195,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/910426c38442447d0653ae92d2da3a71_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753650",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -18133,7 +18248,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e958e294dda8461009c3cc9afad7bd88_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416114",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18143,8 +18258,8 @@
     "expansion": "7.0"
    },
    "rare_ids": [
-    3968,
     3967,
+    3968,
     4000,
     4007,
     4017,
@@ -18159,8 +18274,8 @@
     3771,
     3999,
     3935,
-    4014,
     3859,
+    4014,
     4003,
     3677,
     3656,
@@ -18173,13 +18288,13 @@
    "achv_buckets": {
     "relic": {
      "n": 11,
-     "min": 2.4,
-     "score": 24.61
+     "min": 2.5,
+     "score": 24.44
     },
     "explorer": {
      "n": 12,
      "min": 2.8,
-     "score": 22.65
+     "score": 22.62
     }
    },
    "rare_mounts": [
@@ -18271,7 +18386,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e09aa30945afb320f326d8205c9a893e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416683",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.1",
     "done_name": "Black and White",
@@ -18483,7 +18598,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/16ffcd6df461e6e2ff138ac3cff57039_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416844",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18532,7 +18647,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7b5c1502b7f130f73fb0880f2bcc9430_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790052304",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18544,24 +18659,24 @@
    "rare_ids": [
     4009,
     1339,
-    4008,
     940,
+    4008,
     4018,
     3936,
     4044,
     3954,
     3817,
-    3968,
     3959,
     3967,
+    3968,
     3953,
     3957,
     3963,
     4000,
     3962,
-    3965,
     4045,
     3964,
+    3965,
     1201,
     935,
     3717,
@@ -18583,8 +18698,8 @@
     3847,
     3848,
     3924,
-    3949,
     3966,
+    3949,
     3555,
     3923,
     3601,
@@ -18600,29 +18715,29 @@
     3918,
     3850,
     3916,
-    3938,
     3855,
     3917,
     3919,
+    3938,
     2095,
     3857,
     3920,
-    3921,
     3778,
     3858,
     3915,
+    3921,
     4034,
     2559,
     3851,
     3914,
     2759,
-    3758,
     3845,
     3887,
     3937,
     1474,
     3600,
     3757,
+    3758,
     3854,
     3862,
     4004,
@@ -18657,7 +18772,7 @@
     "relic": {
      "n": 138,
      "min": 2.3,
-     "score": 244.39
+     "score": 243.84
     },
     "gatherer": {
      "n": 8,
@@ -18667,7 +18782,7 @@
     "explorer": {
      "n": 22,
      "min": 0.4,
-     "score": 70.17
+     "score": 69.68
     },
     "treasure": {
      "n": 7,
@@ -18732,7 +18847,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/75bbc832c72af70bcb5ce16e6f1804ec_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416415",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -18800,7 +18915,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/20521876a6fdb2e53eaba078b8435fbd_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787751683",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -19193,7 +19308,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/86dc66b29f2b751848c2947cb5e876d0_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795663018",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19246,8 +19361,8 @@
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.1,
-     "score": 1.24
+     "min": 8.2,
+     "score": 1.22
     }
    },
    "rare_mounts": [],
@@ -19286,7 +19401,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19332,7 +19447,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/609df477c4312dfbe11758a996c7900f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790728905",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -19356,8 +19471,8 @@
     3895,
     3341,
     4024,
-    4029,
-    3317
+    3317,
+    4029
    ],
    "achv_buckets": {
     "pvp": {
@@ -19368,7 +19483,7 @@
     "seasonal": {
      "n": 2,
      "min": 8.2,
-     "score": 2.38
+     "score": 2.4
     },
     "explorer": {
      "n": 1,
@@ -19402,7 +19517,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c270197a35577868ee1a22d4e96323ad_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416446",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -19482,7 +19597,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ed53d3f6e131b03c708cdc930772de80_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790207413",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19580,7 +19695,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/66b7c787f878e673e98d1bd39791c67e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1797666282",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19591,8 +19706,8 @@
    },
    "rare_ids": [
     3946,
-    3968,
     3967,
+    3968,
     3969,
     3966,
     3860,
@@ -19609,8 +19724,8 @@
     3767,
     3877,
     3925,
-    3800,
     3772,
+    3800,
     3796,
     3656,
     3794,
@@ -19619,8 +19734,8 @@
     3797,
     3798,
     3793,
-    3792,
     3799,
+    3792,
     3769,
     4070,
     3701,
@@ -19636,8 +19751,8 @@
    "achv_buckets": {
     "relic": {
      "n": 37,
-     "min": 2.4,
-     "score": 61.67
+     "min": 2.5,
+     "score": 61.45
     },
     "crafter": {
      "n": 2,
@@ -19646,13 +19761,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 1.1,
-     "score": 9.09
+     "min": 1.4,
+     "score": 7.14
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.1,
-     "score": 1.24
+     "min": 8.2,
+     "score": 1.22
     }
    },
    "rare_mounts": [
@@ -20055,7 +20170,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f3fb8840b377d8bcddf2d81bfeeb1fd9_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752713",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.1",
     "done_name": "Black and White",
@@ -20698,7 +20813,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8e67dea75567ad4cd9bef747af1b77d8_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795582002",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -20891,7 +21006,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/de6b91dec987e0812f07c75718a4285f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755205",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -21042,7 +21157,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18612c4e2e3549912194b2b4ee33d619_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753897",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "4.5",
     "done_name": "Swan Song",
@@ -21126,7 +21241,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/578f8e6890ae70f80f4367a2a5738e53_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753854",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -21444,7 +21559,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -21477,8 +21592,8 @@
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.1,
-     "score": 1.24
+     "min": 8.2,
+     "score": 1.22
     }
    },
    "rare_mounts": [
@@ -21499,7 +21614,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/932bad7c0c2115522eaae3d1b8143d1b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753730",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -21590,7 +21705,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e39993c216d738e46ac956ef8a6cffb2_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753766",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -21639,7 +21754,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a4adc54e9c800c0fe169a728567d0d08_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753602",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -21822,7 +21937,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c0c7c416e3167bce67eb169d89545869_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754805",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -21922,7 +22037,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18f4375049bf126c72270428ebe46c5e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754030",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -21973,7 +22088,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2bb5cbe5ce3cd8d6d2d91fdb94df1d6d_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754621",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -22350,7 +22465,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/4af03ca7db92184417e6f1cb56099a1c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752618",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -22419,7 +22534,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/9e6201a2d0aac9960d0d8f8c0e24babc_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753721",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -22564,7 +22679,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -22619,7 +22734,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/018660522ea2d1ca799090f72d76985b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752524",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -22772,7 +22887,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6c6d206b51be86e6f52f61f62041caae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755309",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -22827,7 +22942,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2ba80d30167b738c23c907f3f9114c2e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755332",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -22907,7 +23022,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/13c06ca572d2fd64138ec35532a04f0f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754592",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -22976,7 +23091,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -23139,7 +23254,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/58571ff1b07d10cfa2a728b107d382f5_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753052",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -23184,7 +23299,7 @@
     "relic": {
      "n": 8,
      "min": 5.0,
-     "score": 10.06
+     "score": 10.04
     },
     "treasure": {
      "n": 1,
@@ -23449,7 +23564,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/cbf42b07c96c7ae36db1aa08db8c6601_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790122569",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23502,7 +23617,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d37ab6da6b55b12fa2b107f59774315b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753046",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23551,7 +23666,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ad9a89a9030602f90553d384943f34ec_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755568",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -23895,7 +24010,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/dbb36bf852b84d9d891926486e0b2931_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755308",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -24110,7 +24225,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/057ce0c62db68d391690fd93e2065a33_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754756",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -24473,7 +24588,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2f357d100cc10c159ed82f84d6618864_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790258868",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -25346,7 +25461,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7226f322b81eecd7e5a9526c559d172f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788912423",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -26176,7 +26291,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e68a60d64607ae6ea723c974837faa18_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790121841",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -26213,7 +26328,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2f51fdaa4e542a947148fb445074d044_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1792918772",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -26272,7 +26387,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2abe7b74dbb40b57291dd3b679f87896_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795664044",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -26395,7 +26510,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8404d328bc2bf85d469f55d7d4d77706_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794097594",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -26437,7 +26552,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/44b60100a20d4f572973fe74fe6ef8ee_72c48f093f2278ac3243962d3eb6a8d7fl0_640x873.jpg?1708706157",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -26538,7 +26653,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c49cae679152e097c5a9adcd3f86a079_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795312347",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -26584,7 +26699,7 @@
     "goldsaucer": {
      "n": 2,
      "min": 4.1,
-     "score": 3.68
+     "score": 3.66
     }
    },
    "rare_mounts": [
@@ -26662,7 +26777,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/88dd1c2443e6af199cc4bed27d55429f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794792857",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -26683,8 +26798,8 @@
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.1,
-     "score": 1.24
+     "min": 8.2,
+     "score": 1.22
     }
    },
    "rare_mounts": [],
@@ -26737,7 +26852,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -26785,8 +26900,8 @@
     3917,
     3919,
     3920,
-    3921,
     3915,
+    3921,
     1330,
     1917,
     3348,
@@ -26807,9 +26922,9 @@
     3881,
     3760,
     3879,
-    3880,
     3802,
     3823,
+    3880,
     3882,
     3883,
     3878,
@@ -26821,13 +26936,13 @@
     3925,
     3470,
     3155,
-    3643,
     1319,
     3476,
     3630,
+    3643,
     3735,
-    3800,
     147,
+    3800,
     3979,
     4003,
     3532,
@@ -26841,18 +26956,18 @@
     2939,
     3798,
     576,
-    3646,
     3793,
+    3646,
     3759,
-    3792,
     3799,
-    3990
+    3990,
+    564
    ],
    "achv_buckets": {
     "crafter": {
      "n": 29,
      "min": 1.6,
-     "score": 76.25
+     "score": 76.28
     },
     "gatherer": {
      "n": 6,
@@ -26867,7 +26982,7 @@
     "relic": {
      "n": 56,
      "min": 2.8,
-     "score": 92.88
+     "score": 92.7
     },
     "treasure": {
      "n": 7,
@@ -26934,7 +27049,7 @@
     "Futures Rewritten",
     "The Omega Protocol"
    ],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -26960,9 +27075,9 @@
     3187,
     3958,
     2716,
-    3949,
     2125,
     2644,
+    3949,
     3077,
     4071,
     3667,
@@ -27015,15 +27130,15 @@
     3890,
     3412,
     3577,
-    3646,
     3113,
+    3646,
     3759,
     918,
     2864,
     3651,
     3752,
-    4070,
     1717,
+    4070,
     1704,
     3945,
     3753,
@@ -27054,7 +27169,7 @@
     "relic": {
      "n": 34,
      "min": 2.8,
-     "score": 58.18
+     "score": 58.11
     },
     "treasure": {
      "n": 5,
@@ -27079,7 +27194,7 @@
     "goldsaucer": {
      "n": 2,
      "min": 4.1,
-     "score": 3.68
+     "score": 3.66
     }
    },
    "rare_mounts": [
@@ -28611,7 +28726,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/4c2162f5a20f09009b762d06c4f7479a_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795918510",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-21",
+   "achv_seen_at": "2026-12-22",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -28624,8 +28739,8 @@
     4073,
     4072,
     3963,
-    3965,
     3960,
+    3965,
     3010,
     3952,
     3958,
@@ -28643,10 +28758,10 @@
     3919,
     569,
     3920,
-    3921,
     3778,
     3858,
     3915,
+    3921,
     4034,
     3851,
     3914,
@@ -28661,8 +28776,8 @@
     3766,
     3763,
     3879,
-    3880,
     4074,
+    3880,
     3882,
     1581,
     3883,
@@ -28690,11 +28805,11 @@
     3798,
     3793,
     3759,
-    3792,
     3799,
     3990,
     3649,
     3652,
+    3792,
     4070,
     3945,
     3989,
@@ -28726,7 +28841,7 @@
     "relic": {
      "n": 63,
      "min": 2.8,
-     "score": 108.67
+     "score": 108.47
     },
     "explorer": {
      "n": 6,
@@ -28755,8 +28870,8 @@
     },
     "goldsaucer": {
      "n": 4,
-     "min": 0.6,
-     "score": 31.46
+     "min": 0.7,
+     "score": 29.06
     }
    },
    "rare_mounts": [
