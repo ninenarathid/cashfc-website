@@ -8670,7 +8670,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8683,7 +8683,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-20"
+  "chg": "2026-12-22"
  },
  "62390948": {
   "name": "Elso Ignis",

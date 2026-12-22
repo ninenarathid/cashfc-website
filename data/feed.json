@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-12-22",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
    "date": "2026-12-21",
    "type": "rare_up",
    "id": 29152036,
@@ -1392,13 +1399,6 @@
    "id": 36365452,
    "name": "Unagi Nagi",
    "text": "is now a Expert Reaper"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "job_up",
-   "id": 36365452,
-   "name": "Unagi Nagi",
-   "text": "is now a Expert Ninja"
   }
  ]
 }
