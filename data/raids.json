@@ -80001,6 +80001,7 @@
     "encounters": [
      {
       "label": "P9S",
+      "encounter_id": 88,
       "name": "Kokytos",
       "best": 50,
       "median": 15,
@@ -80009,6 +80010,7 @@
      },
      {
       "label": "P10S",
+      "encounter_id": 89,
       "name": "Pandaemonium",
       "best": 62,
       "median": 7,
@@ -80017,6 +80019,7 @@
      },
      {
       "label": "P11S",
+      "encounter_id": 90,
       "name": "Themis",
       "best": 26,
       "median": 11,
@@ -80024,7 +80027,8 @@
       "job": "Summoner"
      },
      {
-      "label": "P12S-1",
+      "label": "P12S",
+      "encounter_id": 91,
       "name": "Athena",
       "best": 14,
       "median": 13,
@@ -98271,7 +98275,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 103,
+    "name": "The Tyrant",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 25.51,
+    "phase": 0,
+    "pulls": 12,
+    "last": "2026-12-19",
+    "last_ts": 1797697654
+   }
+  ]
  },
  "21388050": {
   "current": {
@@ -101253,6 +101270,58 @@
         "best": 88
        }
       }
+     }
+    ]
+   },
+   {
+    "zone": "Anabaseios",
+    "zone_id": 54,
+    "expansion": "Endwalker",
+    "encounters": [
+     {
+      "label": "P9S",
+      "encounter_id": 88,
+      "name": "Kokytos",
+      "best": 96,
+      "median": 82,
+      "kills": 8,
+      "job": "Samurai"
+     },
+     {
+      "label": "P10S",
+      "encounter_id": 89,
+      "name": "Pandaemonium",
+      "best": 93,
+      "median": 75,
+      "kills": 10,
+      "job": "Samurai"
+     },
+     {
+      "label": "P11S",
+      "encounter_id": 90,
+      "name": "Themis",
+      "best": 98,
+      "median": 81,
+      "kills": 10,
+      "job": "Samurai"
+     },
+     {
+      "label": "P12S",
+      "encounter_id": 91,
+      "name": "Athena",
+      "best": 80,
+      "median": 17,
+      "kills": 11,
+      "job": "Samurai"
+     },
+     {
+      "label": null,
+      "encounter_id": 92,
+      "name": "Pallas Athena",
+      "best": 58,
+      "median": 31,
+      "kills": 6,
+      "job": "Samurai"
      }
     ]
    },
