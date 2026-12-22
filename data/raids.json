@@ -92066,7 +92066,13 @@
     "best": 78,
     "kills": 2,
     "job": "Sage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Sage": {
+      "kills": 2,
+      "best": 78
+     }
+    }
    },
    {
     "zone": "Dragonsong's Reprise",
