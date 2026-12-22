@@ -9472,11 +9472,11 @@
     "name": "Dancing Mad",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 73.34,
+    "pct": 52.2,
     "phase": 5,
-    "pulls": 78,
-    "last": "2026-12-19",
-    "last_ts": 1797699389
+    "pulls": 94,
+    "last": "2026-12-20",
+    "last_ts": 1797784250
    }
   ]
  },
@@ -33224,8 +33224,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 12,
-    "kills": 1,
+    "best": 13,
+    "kills": 2,
     "job": "Paladin",
     "cleared": true
    },
@@ -74127,8 +74127,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 3,
-    "kills": 1,
+    "best": 21,
+    "kills": 2,
     "job": "Dragoon",
     "cleared": true
    },
@@ -74548,20 +74548,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 118,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "39458429": {
   "current": {
@@ -80253,8 +80240,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 72,
-    "kills": 1,
+    "best": 91,
+    "kills": 2,
     "job": "WhiteMage",
     "cleared": true
    }
@@ -83274,8 +83261,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 32,
-    "kills": 1,
+    "best": 86,
+    "kills": 2,
     "job": "Summoner",
     "cleared": true
    },
@@ -83764,20 +83751,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 118,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "47337818": {
   "current": {
@@ -85586,7 +85560,7 @@
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
     "best": 55,
-    "kills": 1,
+    "kills": 2,
     "job": "Machinist",
     "cleared": true
    }
@@ -85708,20 +85682,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 28,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "51044792": {
   "current": {
@@ -99993,20 +99954,7 @@
     }
    }
   ],
-  "legacy": [],
-  "progress": [
-   {
-    "encounter_id": 105,
-    "name": "Lindwurm II",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 76.43,
-    "phase": 0,
-    "pulls": 6,
-    "last": "2026-12-18",
-    "last_ts": 1797595210
-   }
-  ]
+  "legacy": []
  },
  "62507897": {
   "_status": "none",
