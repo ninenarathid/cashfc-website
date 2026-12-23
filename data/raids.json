@@ -80261,7 +80261,13 @@
     "best": 91,
     "kills": 2,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "WhiteMage": {
+      "kills": 2,
+      "best": 91
+     }
+    }
    }
   ],
   "extremes": [

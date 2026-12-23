@@ -2123,7 +2123,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 60,
+  "level": 62,
   "cc": [
    true,
    true,
@@ -2173,7 +2173,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-21"
+  "chg": "2026-12-23"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -3894,7 +3894,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 100,
+  "level": 63,
   "cc": [
    false,
    false,
@@ -3915,7 +3915,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -5235,7 +5235,7 @@
   "mounts": 119,
   "minions": 243,
   "rare": null,
-  "level": 77,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -5248,7 +5248,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "38802422": {
   "name": "Aimday Yeji",
@@ -6122,7 +6122,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -6143,7 +6143,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -8706,7 +8706,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 41,
   "cc": [
    false,
    false,
@@ -8719,7 +8719,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "62390948": {
   "name": "Elso Ignis",
