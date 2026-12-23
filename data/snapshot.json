@@ -1624,7 +1624,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 100,
+  "level": 21,
   "cc": [
    true,
    true,
@@ -1650,7 +1650,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-09"
+  "chg": "2026-12-23"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2123,7 +2123,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 66,
+  "level": 70,
   "cc": [
    true,
    true,
@@ -3894,7 +3894,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 100,
+  "level": 63,
   "cc": [
    false,
    false,
@@ -4801,7 +4801,7 @@
   "mounts": 22,
   "minions": 65,
   "rare": 6,
-  "level": 100,
+  "level": 84,
   "cc": [
    true,
    true,
@@ -4827,7 +4827,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "26298391": {
   "name": "Yozora Luna",
@@ -11901,7 +11901,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 79,
-  "level": 98,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -12011,7 +12011,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-22"
+  "chg": "2026-12-23"
  },
  "15785511": {
   "name": "Eric Luminous",

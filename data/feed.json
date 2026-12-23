@@ -2,6 +2,13 @@
  "events": [
   {
    "date": "2026-12-23",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
+   "date": "2026-12-23",
    "type": "rare_up",
    "id": 44970350,
    "name": "Allen Crist",
@@ -1392,13 +1399,6 @@
    "id": 44970350,
    "name": "Allen Crist",
    "text": "earned Clare Obscurum: Longpole Obscurum — only 4.6% of players have it"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "rare_up",
-   "id": 30864049,
-   "name": "Lay Stardust",
-   "text": "earned Cruising at the Savage Apex I"
   }
  ]
 }
