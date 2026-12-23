@@ -2,6 +2,34 @@
  "events": [
   {
    "date": "2026-12-23",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned Clare Obscurum: Longpole Obscurum — only 4.8% of players have it"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned A Beautiful Day in the Neighborhood"
+  },
+  {
+   "date": "2026-12-23",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Witness to the Stars"
+  },
+  {
+   "date": "2026-12-23",
    "type": "level_100",
    "id": 8286372,
    "name": "Aloha Banana",
@@ -1371,34 +1399,6 @@
    "id": 30864049,
    "name": "Lay Stardust",
    "text": "earned Cruising at the Savage Apex I"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "rare_up",
-   "id": 44133352,
-   "name": "Seville Beoulve",
-   "text": "earned With Saw in Hand IV — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "rare_up",
-   "id": 42976317,
-   "name": "Zeadz Stellar",
-   "text": "earned On the Wing — only 1.5% of players have it, and 4 more"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 29090821,
-   "name": "Amber Levana",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "level_100",
-   "id": 47218599,
-   "name": "Kawa Lynn",
-   "text": "reached level 100 on Black Mage!"
   }
  ]
 }
