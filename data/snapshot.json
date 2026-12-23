@@ -5432,7 +5432,7 @@
   "mounts": 199,
   "minions": 462,
   "rare": null,
-  "level": 50,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5456,7 +5456,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-19"
+  "chg": "2026-12-23"
  },
  "24770177": {
   "name": "Alteria Ferron",

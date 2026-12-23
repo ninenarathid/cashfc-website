@@ -33227,7 +33227,13 @@
     "best": 13,
     "kills": 2,
     "job": "Paladin",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Paladin": {
+      "kills": 2,
+      "best": 13
+     }
+    }
    },
    {
     "zone": "Dragonsong's Reprise",
@@ -74132,7 +74138,13 @@
     "best": 21,
     "kills": 2,
     "job": "Dragoon",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Dragoon": {
+      "kills": 2,
+      "best": 21
+     }
+    }
    },
    {
     "zone": "Dragonsong's Reprise",
@@ -83270,7 +83282,13 @@
     "best": 86,
     "kills": 2,
     "job": "Summoner",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Summoner": {
+      "kills": 2,
+      "best": 86
+     }
+    }
    },
    {
     "zone": "Dragonsong's Reprise",
@@ -85568,7 +85586,13 @@
     "best": 55,
     "kills": 2,
     "job": "Machinist",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Machinist": {
+      "kills": 2,
+      "best": 55
+     }
+    }
    }
   ],
   "extremes": [

@@ -5,7 +5,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "ChronicleRecords",
-   "seen": "2026-12-16",
+   "seen": "2026-12-23",
    "mounts": 191,
    "minions": 371,
    "rare_achv": 301,
@@ -2176,7 +2176,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-12-16",
+   "seen": "2026-12-23",
    "tags": [
     "casual"
    ],
@@ -2217,7 +2217,7 @@
    "world": "Garuda",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-12-16",
+   "seen": "2026-12-23",
    "mounts": 40,
    "minions": 80,
    "rare_achv": 0,
@@ -3771,7 +3771,7 @@
    "world": "Gungnir",
    "dc": "Elemental",
    "fc": "chii's pochette",
-   "seen": "2026-12-16",
+   "seen": "2026-12-23",
    "mounts": 110,
    "minions": 227,
    "rare_achv": null,
@@ -3866,6 +3866,6 @@
    "stats_seen": "2026-12-22"
   }
  },
- "generated_at": "2026-12-22T23:03:52Z",
+ "generated_at": "2026-12-23T00:42:19Z",
  "count": 34
 }
