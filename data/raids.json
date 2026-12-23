@@ -95144,7 +95144,7 @@
     "expansion": "Dawntrail",
     "encounter_id": 1073,
     "name": "The Unending Coil of Bahamut",
-    "best": 52,
+    "best": 53,
     "kills": 2,
     "job": "Ninja",
     "cleared": true
@@ -105034,6 +105034,17 @@
     "pulls": 11,
     "last": "2026-12-15",
     "last_ts": 1797348011
+   },
+   {
+    "encounter_id": 101,
+    "name": "Vamp Fatale",
+    "kind": "savage",
+    "state": "learning",
+    "pct": 83.59,
+    "phase": 0,
+    "pulls": 2,
+    "last": "2026-12-22",
+    "last_ts": 1797947697
    }
   ]
  },
@@ -105459,6 +105470,19 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 16.48,
+    "phase": 2,
+    "pulls": 49,
+    "last": "2026-12-22",
+    "last_ts": 1797949756
+   }
+  ]
  }
 }
