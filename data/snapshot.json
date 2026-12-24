@@ -2123,7 +2123,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 72,
+  "level": 79,
   "cc": [
    true,
    true,
@@ -3894,7 +3894,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 63,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -3915,7 +3915,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-23"
+  "chg": "2026-12-24"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -6603,7 +6603,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 91,
-  "level": 90,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6719,7 +6719,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-20"
+  "chg": "2026-12-24"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -9195,7 +9195,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 1,
-  "level": 86,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -9213,7 +9213,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-23"
+  "chg": "2026-12-24"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9251,7 +9251,7 @@
   "mounts": 101,
   "minions": 207,
   "rare": 16,
-  "level": 100,
+  "level": 43,
   "cc": [
    false,
    false,
@@ -9287,7 +9287,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-21"
+  "chg": "2026-12-24"
  },
  "21388050": {
   "name": "Riizerk Ciel",
@@ -14925,7 +14925,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 94,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -14938,7 +14938,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-20"
+  "chg": "2026-12-24"
  },
  "30421228": {
   "name": "Natsuki Tri",

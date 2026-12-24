@@ -1,6 +1,27 @@
 {
  "events": [
   {
+   "date": "2026-12-24",
+   "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-24",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on Culinarian!"
+  },
+  {
+   "date": "2026-12-24",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
    "date": "2026-12-23",
    "type": "level_100",
    "id": 1643244,
@@ -1378,27 +1399,6 @@
    "id": 60972300,
    "name": "Mizuki Sekine",
    "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-06",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Goldsmith!"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned No Longer Limp — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-12-05",
-   "type": "rare_up",
-   "id": 44970350,
-   "name": "Allen Crist",
-   "text": "earned Clare Obscurum: Longpole Obscurum — only 4.6% of players have it"
   }
  ]
 }

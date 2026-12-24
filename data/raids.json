@@ -98357,20 +98357,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 25.51,
-    "phase": 0,
-    "pulls": 12,
-    "last": "2026-12-19",
-    "last_ts": 1797697654
-   }
-  ]
+  "_status": "ok"
  },
  "21388050": {
   "current": {
@@ -98532,20 +98519,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 31.29,
-    "phase": 0,
-    "pulls": 6,
-    "last": "2026-12-19",
-    "last_ts": 1797679207
-   }
-  ]
+  "_status": "ok"
  },
  "49053650": {
   "current": {
