@@ -2,6 +2,13 @@
  "events": [
   {
    "date": "2026-12-25",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on White Mage!"
+  },
+  {
+   "date": "2026-12-25",
    "type": "rare_up",
    "id": 29152036,
    "name": "Fluffy Tinytail",
@@ -1392,13 +1399,6 @@
    "id": 29339718,
    "name": "Gabriel Winford",
    "text": "reached level 100 on Scholar!"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Summoner!"
   }
  ]
 }

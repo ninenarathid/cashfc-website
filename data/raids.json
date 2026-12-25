@@ -9487,7 +9487,7 @@
     "state": "learning",
     "pct": 52.2,
     "phase": 5,
-    "pulls": 62,
+    "pulls": 48,
     "last": "2026-12-20",
     "last_ts": 1797784250
    }
@@ -53986,7 +53986,7 @@
     "encounter_id": 1085,
     "name": "Dancing Mad",
     "best": 56,
-    "kills": 2,
+    "kills": 3,
     "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
@@ -88254,7 +88254,7 @@
     "state": "learning",
     "pct": 24.59,
     "phase": 0,
-    "pulls": 6,
+    "pulls": 3,
     "last": "2026-12-23",
     "last_ts": 1798039158
    }
