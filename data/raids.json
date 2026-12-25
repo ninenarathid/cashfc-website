@@ -105550,11 +105550,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 16.48,
-    "phase": 2,
-    "pulls": 49,
-    "last": "2026-12-22",
-    "last_ts": 1797949756
+    "pct": 66.63,
+    "phase": 3,
+    "pulls": 87,
+    "last": "2026-12-24",
+    "last_ts": 1798122766
    }
   ]
  }
