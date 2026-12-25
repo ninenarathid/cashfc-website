@@ -3,6 +3,13 @@
   {
    "date": "2026-12-25",
    "type": "level_100",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-25",
+   "type": "level_100",
    "id": 1643244,
    "name": "Epicenter Eorzea",
    "text": "reached level 100 on Warrior!"
@@ -1392,13 +1399,6 @@
    "id": 44133352,
    "name": "Seville Beoulve",
    "text": "earned Skyward Needle II — only 3.0% of players have it"
-  },
-  {
-   "date": "2026-12-06",
-   "type": "rare_up",
-   "id": 38488824,
-   "name": "Daffodil Amary",
-   "text": "earned The Might Phantastick: Arquebus Penumbrae"
   }
  ]
 }
