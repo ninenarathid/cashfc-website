@@ -3881,7 +3881,7 @@
   "mounts": 30,
   "minions": 66,
   "rare": null,
-  "level": 64,
+  "level": 67,
   "cc": [
    false,
    false,
@@ -3902,7 +3902,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-24"
+  "chg": "2026-12-25"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -11899,7 +11899,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 78,
-  "level": 98,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -12008,7 +12008,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-24"
+  "chg": "2026-12-25"
  },
  "15785511": {
   "name": "Eric Luminous",

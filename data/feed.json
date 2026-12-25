@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-12-25",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
    "date": "2026-12-24",
    "type": "rare_up",
    "id": 29152036,
@@ -1392,13 +1399,6 @@
    "id": 38488824,
    "name": "Daffodil Amary",
    "text": "earned The Might Phantastick: Arquebus Penumbrae"
-  },
-  {
-   "date": "2026-12-06",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on White Mage!"
   }
  ]
 }
