@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 90,
+  "level": 92,
   "cc": [
    true,
    true,
@@ -2165,7 +2165,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-25"
+  "chg": "2026-12-26"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -11903,7 +11903,7 @@
   "mounts": 146,
   "minions": 353,
   "rare": 78,
-  "level": 100,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -12012,7 +12012,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-25"
+  "chg": "2026-12-26"
  },
  "15785511": {
   "name": "Eric Luminous",

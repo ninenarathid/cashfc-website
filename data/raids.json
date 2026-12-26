@@ -7905,7 +7905,7 @@
     "state": "learning",
     "pct": 31.3,
     "phase": 0,
-    "pulls": 7,
+    "pulls": 14,
     "last": "2026-12-23",
     "last_ts": 1798009115
    }
@@ -49401,9 +49401,9 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 46.77,
+    "pct": 56.45,
     "phase": 3,
-    "pulls": 61,
+    "pulls": 39,
     "last": "2026-12-17",
     "last_ts": 1797523283
    }

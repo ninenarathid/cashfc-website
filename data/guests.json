@@ -1440,7 +1440,7 @@
    "world": "Typhon",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-12-19",
+   "seen": "2026-12-26",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -1516,7 +1516,7 @@
    "world": "Typhon",
    "dc": "Elemental",
    "fc": "YORDLE",
-   "seen": "2026-12-19",
+   "seen": "2026-12-26",
    "mounts": 110,
    "minions": 234,
    "rare_achv": 157,
@@ -1599,7 +1599,7 @@
    "world": "Typhon",
    "dc": "Elemental",
    "fc": "YORDLE",
-   "seen": "2026-12-19",
+   "seen": "2026-12-26",
    "mounts": 123,
    "minions": 323,
    "rare_achv": 91,
@@ -3445,7 +3445,7 @@
    "world": "Kujata",
    "dc": "Elemental",
    "fc": "U I AAA U I AAAA U I",
-   "seen": "2026-12-19",
+   "seen": "2026-12-26",
    "mounts": 147,
    "minions": 293,
    "rare_achv": 125,
@@ -3591,7 +3591,7 @@
    "world": "Kujata",
    "dc": "Elemental",
    "fc": "Regium Cerestis",
-   "seen": "2026-12-19",
+   "seen": "2026-12-26",
    "mounts": 131,
    "minions": 318,
    "rare_achv": 222,
@@ -3899,6 +3899,6 @@
    "stats_seen": "2026-12-25"
   }
  },
- "generated_at": "2026-12-25T22:48:46Z",
+ "generated_at": "2026-12-26T00:29:11Z",
  "count": 34
 }
