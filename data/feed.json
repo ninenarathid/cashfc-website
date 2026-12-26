@@ -3,6 +3,13 @@
   {
    "date": "2026-12-26",
    "type": "level_100",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "level_100",
    "id": 50821570,
    "name": "Haruki Mizumoto",
    "text": "reached level 100 on Machinist!"
@@ -1392,13 +1399,6 @@
    "id": 36624109,
    "name": "Tamazon Kitsu",
    "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "rare_up",
-   "id": 29152036,
-   "name": "Fluffy Tinytail",
-   "text": "earned Phantom of the Umbra: War Scythe Umbrae"
   }
  ]
 }
