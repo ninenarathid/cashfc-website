@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 84,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -2866,7 +2866,7 @@
   "mounts": 30,
   "minions": 58,
   "rare": 0,
-  "level": 100,
+  "level": 82,
   "cc": [
    false,
    false,
@@ -2887,7 +2887,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-17"
+  "chg": "2026-12-26"
  },
  "37056222": {
   "name": "Lucine Nokomis",
@@ -3772,7 +3772,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 63,
-  "level": 100,
+  "level": 99,
   "cc": [
    true,
    true,
@@ -5106,7 +5106,7 @@
   "mounts": 125,
   "minions": 274,
   "rare": null,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -5119,7 +5119,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-08"
+  "chg": "2026-12-26"
  },
  "38335568": {
   "name": "Vivienne Yhisa",
@@ -6427,7 +6427,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 55,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -7265,7 +7265,7 @@
   "mounts": 70,
   "minions": 104,
   "rare": 53,
-  "level": 89,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7338,7 +7338,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-20"
+  "chg": "2026-12-26"
  },
  "51044792": {
   "name": "Miijinz Inferne",
@@ -7832,7 +7832,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7845,7 +7845,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-23"
+  "chg": "2026-12-26"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8382,7 +8382,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 93,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -8524,7 +8524,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 13,
-  "level": 100,
+  "level": 80,
   "cc": [
    true,
    true,
@@ -8559,7 +8559,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-24"
+  "chg": "2026-12-26"
  },
  "15932791": {
   "name": "Yuziris Andra'nov",
@@ -14510,7 +14510,7 @@
   "mounts": 35,
   "minions": 106,
   "rare": null,
-  "level": 63,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -14523,7 +14523,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-30"
+  "chg": "2026-12-26"
  },
  "34474329": {
   "name": "Mirea Mimlemel",
