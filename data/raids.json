@@ -94273,11 +94273,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 79.8,
+    "pct": 77.99,
     "phase": 2,
-    "pulls": 38,
-    "last": "2026-12-20",
-    "last_ts": 1797794203
+    "pulls": 36,
+    "last": "2026-12-25",
+    "last_ts": 1798212182
    }
   ]
  },
@@ -105097,17 +105097,6 @@
   "legacy": [],
   "_status": "ok",
   "progress": [
-   {
-    "encounter_id": 1074,
-    "name": "The Weapon's Refrain",
-    "kind": "ultimate",
-    "state": "learning",
-    "pct": 54.56,
-    "phase": 5,
-    "pulls": 11,
-    "last": "2026-12-15",
-    "last_ts": 1797348011
-   },
    {
     "encounter_id": 101,
     "name": "Vamp Fatale",
