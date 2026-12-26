@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 92,
+  "level": 97,
   "cc": [
    true,
    true,
@@ -5455,7 +5455,7 @@
   "mounts": 135,
   "minions": 321,
   "rare": 11,
-  "level": 100,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -5482,7 +5482,7 @@
   "ults": [
    "Dragonsong's Reprise"
   ],
-  "chg": "2026-12-25"
+  "chg": "2026-12-26"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -6427,7 +6427,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 100,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -6440,7 +6440,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-24"
+  "chg": "2026-12-26"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
