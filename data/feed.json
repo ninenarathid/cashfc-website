@@ -1,6 +1,55 @@
 {
  "events": [
   {
+   "date": "2026-12-26",
+   "type": "rare_up",
+   "id": 58199536,
+   "name": "Areeya Lovekin",
+   "text": "earned An Eye for Detail: Armorer III — only 4.4% of players have it"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned No Longer Limp — only 3.1% of players have it"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "rare_up",
+   "id": 30864049,
+   "name": "Lay Stardust",
+   "text": "earned Cruising at the Savage Apex I"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned R&D: Stellar Fishing Rod"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Fit for a Queen: Blade's Serenity"
+  },
+  {
+   "date": "2026-12-26",
+   "type": "level_100",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "reached level 100 on Dark Knight!"
+  },
+  {
    "date": "2026-12-25",
    "type": "level_100",
    "id": 29339718,
@@ -1350,55 +1399,6 @@
    "id": 36130968,
    "name": "Chu Celestial",
    "text": "reached level 100 on Ninja!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "rare_up",
-   "id": 42021700,
-   "name": "Josuke Mizumoto",
-   "text": "earned A Beast in the Hand II"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "rare_up",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "earned An Eye for Detail: Culinarian IV"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "level_100",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "reached level 100 on Miner!"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "level_100",
-   "id": 9444020,
-   "name": "Non Elemental",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "level_100",
-   "id": 44409962,
-   "name": "Elynn Faenys",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-08",
-   "type": "level_100",
-   "id": 29339718,
-   "name": "Gabriel Winford",
-   "text": "reached level 100 on Scholar!"
   }
  ]
 }
