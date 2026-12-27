@@ -1,6 +1,20 @@
 {
  "events": [
   {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Dancer!"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 44409962,
+   "name": "Elynn Faenys",
+   "text": "reached level 100 on Bard!"
+  },
+  {
    "date": "2026-12-26",
    "type": "level_100",
    "id": 60852230,
@@ -1385,20 +1399,6 @@
    "id": 60972300,
    "name": "Mizuki Sekine",
    "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 36624109,
-   "name": "Tamazon Kitsu",
-   "text": "reached level 100 on Viper!"
   }
  ]
 }
