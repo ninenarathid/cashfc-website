@@ -2,6 +2,62 @@
  "events": [
   {
    "date": "2026-12-27",
+   "type": "rare_up",
+   "id": 15308846,
+   "name": "Aqua Eleison",
+   "text": "earned Skyward Smithy III — only 2.7% of players have it"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "rare_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "earned Pilgrim's Progress V"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Phantom of the Umbra: Codex Umbrae"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 12058921,
+   "name": "Heidi Fox",
+   "text": "reached level 100 on Viper!"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Critical Analysis II"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 42845691,
+   "name": "Yuukizuz Akino",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "rare_up",
+   "id": 60172376,
+   "name": "Snowball Kun",
+   "text": "earned Just One More Spin II"
+  },
+  {
+   "date": "2026-12-27",
    "type": "level_100",
    "id": 17473430,
    "name": "Bigon Truesilver",
@@ -1343,62 +1399,6 @@
    "id": 38488824,
    "name": "Daffodil Amary",
    "text": "earned R&D: Stellar Frypan"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "rare_up",
-   "id": 37061370,
-   "name": "Peonies Dunieres",
-   "text": "earned A Node off My Back"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "level_100",
-   "id": 1643244,
-   "name": "Epicenter Eorzea",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 9444020,
-   "name": "Non Elemental",
-   "text": "reached level 100 on Samurai!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 38488824,
-   "name": "Daffodil Amary",
-   "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 34546216,
-   "name": "Dekkapi Kung",
-   "text": "reached level 100 on Astrologian!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 29339718,
-   "name": "Gabriel Winford",
-   "text": "reached level 100 on Culinarian!"
-  },
-  {
-   "date": "2026-12-09",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
   }
  ]
 }

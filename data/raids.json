@@ -9485,11 +9485,11 @@
     "name": "Dancing Mad",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 52.2,
+    "pct": 42.78,
     "phase": 5,
-    "pulls": 48,
-    "last": "2026-12-20",
-    "last_ts": 1797784250
+    "pulls": 66,
+    "last": "2026-12-26",
+    "last_ts": 1798304549
    }
   ]
  },
@@ -78482,7 +78482,7 @@
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 92,
-    "kills": 57,
+    "kills": 59,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78752,20 +78752,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 103,
-    "name": "The Tyrant",
-    "kind": "savage",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 16,
-    "last": "2026-12-22",
-    "last_ts": 1797949286
-   }
-  ]
+  "_status": "ok"
  },
  "42053180": {
   "current": {
@@ -80441,20 +80428,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 119,
-    "last": "2026-12-18",
-    "last_ts": 1797611759
-   }
-  ]
+  "_status": "ok"
  },
  "43037186": {
   "current": {
@@ -88122,9 +88096,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
-    "best": 12,
-    "kills": 26,
-    "job": "Paladin",
+    "best": 45,
+    "kills": 28,
+    "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
      "DarkKnight": {
@@ -88245,20 +88219,7 @@
     }
    }
   ],
-  "legacy": [],
-  "progress": [
-   {
-    "encounter_id": 102,
-    "name": "Red Hot and Deep Blue",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 24.59,
-    "phase": 0,
-    "pulls": 3,
-    "last": "2026-12-23",
-    "last_ts": 1798039158
-   }
-  ]
+  "legacy": []
  },
  "60854619": {
   "_status": "none",
@@ -100042,7 +100003,7 @@
     "state": "learning",
     "pct": 24.59,
     "phase": 0,
-    "pulls": 6,
+    "pulls": 3,
     "last": "2026-12-23",
     "last_ts": 1798039158
    }

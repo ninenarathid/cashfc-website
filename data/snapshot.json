@@ -63,7 +63,7 @@
    2010,
    2180,
    2352,
-   2500,
+   2494,
    2503,
    2506,
    2515,
@@ -377,7 +377,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 96,
+  "level": 97,
   "cc": [
    false,
    false,
@@ -392,7 +392,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-23"
+  "chg": "2026-12-27"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 100,
+  "level": 80,
   "cc": [
    true,
    true,
@@ -2165,7 +2165,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -2220,6 +2220,7 @@
    3805,
    3811,
    3823,
+   3824,
    3832,
    3842,
    3843,
@@ -2272,7 +2273,6 @@
    4014,
    4017,
    4018,
-   4024,
    4025,
    4026,
    4027,
@@ -3772,7 +3772,7 @@
   "mounts": 70,
   "minions": 149,
   "rare": 63,
-  "level": 99,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -3872,7 +3872,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "42019777": {
   "name": "Peace Violet",
@@ -4906,6 +4906,7 @@
    3757,
    3758,
    3762,
+   3770,
    3778,
    3784,
    3817,
@@ -4941,7 +4942,6 @@
    3936,
    3937,
    3938,
-   3939,
    3941,
    3949,
    3950,
@@ -5106,7 +5106,7 @@
   "mounts": 125,
   "minions": 274,
   "rare": null,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5119,7 +5119,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "38335568": {
   "name": "Vivienne Yhisa",
@@ -5152,7 +5152,7 @@
   "mounts": 25,
   "minions": 88,
   "rare": 46,
-  "level": 100,
+  "level": 31,
   "cc": [
    false,
    false,
@@ -5216,7 +5216,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2026-12-25"
+  "chg": "2026-12-27"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -6112,7 +6112,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 100,
+  "level": 23,
   "cc": [
    false,
    false,
@@ -6133,7 +6133,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-25"
+  "chg": "2026-12-27"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6591,7 +6591,7 @@
   "mounts": 100,
   "minions": 289,
   "rare": 89,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -6705,7 +6705,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "60619924": {
   "name": "Gotnogod Soluna",
@@ -7203,7 +7203,6 @@
    3922,
    3923,
    3924,
-   3935,
    3936,
    3937,
    3938,
@@ -7225,6 +7224,7 @@
    3968,
    3969,
    3991,
+   3999,
    4000,
    4004,
    4006,
@@ -7647,7 +7647,7 @@
   "mounts": 55,
   "minions": 177,
   "rare": null,
-  "level": 65,
+  "level": 68,
   "cc": [
    false,
    false,
@@ -7663,7 +7663,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-20"
+  "chg": "2026-12-27"
  },
  "37061370": {
   "name": "Peonies Dunieres",
@@ -8382,7 +8382,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 94,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -8415,7 +8415,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8524,7 +8524,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 13,
-  "level": 80,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -8559,7 +8559,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "15932791": {
   "name": "Yuziris Andra'nov",
@@ -9354,10 +9354,10 @@
    3693,
    3694,
    3695,
-   3696,
    3700,
    3705,
    3735,
+   3741,
    3755,
    3759,
    3761,
@@ -10418,7 +10418,7 @@
   "mounts": 48,
   "minions": 99,
   "rare": null,
-  "level": 90,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -10431,7 +10431,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-30"
+  "chg": "2026-12-27"
  },
  "15895457": {
   "name": "Arik Ageas",
@@ -13409,7 +13409,7 @@
   "mounts": 26,
   "minions": 58,
   "rare": null,
-  "level": 93,
+  "level": 90,
   "cc": [
    false,
    false,
@@ -13422,7 +13422,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-08-30"
+  "chg": "2026-12-27"
  },
  "50417039": {
   "name": "King's Tarotto",
@@ -14510,7 +14510,7 @@
   "mounts": 35,
   "minions": 106,
   "rare": null,
-  "level": 90,
+  "level": 49,
   "cc": [
    false,
    false,
@@ -14523,7 +14523,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-26"
+  "chg": "2026-12-27"
  },
  "34474329": {
   "name": "Mirea Mimlemel",
