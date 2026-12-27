@@ -78506,6 +78506,10 @@
       "kills": 21,
       "best": 92
      },
+     "Gunbreaker": {
+      "kills": 8,
+      "best": 84
+     },
      "Warrior": {
       "kills": 12,
       "best": 83
@@ -78513,10 +78517,6 @@
      "DarkKnight": {
       "kills": 6,
       "best": 71
-     },
-     "Gunbreaker": {
-      "kills": 6,
-      "best": 64
      }
     }
    },

@@ -2,6 +2,13 @@
  "events": [
   {
    "date": "2026-12-27",
+   "type": "job_up",
+   "id": 42021700,
+   "name": "Josuke Mizumoto",
+   "text": "is now a Legendary Gunbreaker"
+  },
+  {
+   "date": "2026-12-27",
    "type": "level_100",
    "id": 57419573,
    "name": "A'kane Dorothy",
@@ -1392,13 +1399,6 @@
    "id": 42021700,
    "name": "Josuke Mizumoto",
    "text": "earned Bound by Hope"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "rare_up",
-   "id": 30864049,
-   "name": "Lay Stardust",
-   "text": "earned Occult Enlightenment II"
   }
  ]
 }

@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 89,
+  "level": 90,
   "cc": [
    true,
    true,
@@ -2290,7 +2290,7 @@
   },
   "jobs": {
    "Paladin": "legendary",
-   "Gunbreaker": "master",
+   "Gunbreaker": "legendary",
    "Warrior": "master"
   },
   "ex": [
