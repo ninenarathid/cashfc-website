@@ -2,6 +2,20 @@
  "events": [
   {
    "date": "2026-12-27",
+   "type": "level_100",
+   "id": 57419573,
+   "name": "A'kane Dorothy",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-27",
+   "type": "level_100",
+   "id": 29339718,
+   "name": "Gabriel Winford",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2026-12-27",
    "type": "rare_up",
    "id": 15308846,
    "name": "Aqua Eleison",
@@ -1385,20 +1399,6 @@
    "id": 30864049,
    "name": "Lay Stardust",
    "text": "earned Occult Enlightenment II"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned Clare Obscurum: Guillotine Obscurum"
-  },
-  {
-   "date": "2026-12-10",
-   "type": "rare_up",
-   "id": 38488824,
-   "name": "Daffodil Amary",
-   "text": "earned R&D: Stellar Frypan"
   }
  ]
 }
