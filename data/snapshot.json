@@ -2115,7 +2115,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 90,
+  "level": 99,
   "cc": [
    true,
    true,
@@ -2165,7 +2165,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-27"
+  "chg": "2026-12-28"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -7647,7 +7647,7 @@
   "mounts": 55,
   "minions": 177,
   "rare": null,
-  "level": 68,
+  "level": 69,
   "cc": [
    false,
    false,
@@ -7663,7 +7663,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-27"
+  "chg": "2026-12-28"
  },
  "37061370": {
   "name": "Peonies Dunieres",
@@ -10418,7 +10418,7 @@
   "mounts": 48,
   "minions": 99,
   "rare": null,
-  "level": 86,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -10431,7 +10431,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-27"
+  "chg": "2026-12-28"
  },
  "15895457": {
   "name": "Arik Ageas",
