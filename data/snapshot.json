@@ -7805,7 +7805,7 @@
   "mounts": 29,
   "minions": 121,
   "rare": null,
-  "level": 58,
+  "level": 70,
   "cc": [
    false,
    false,
@@ -7818,7 +7818,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-10-04"
+  "chg": "2026-12-29"
  },
  "44475864": {
   "name": "Porokon Savant",
@@ -14915,7 +14915,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 94,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -14928,7 +14928,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "30421228": {
   "name": "Natsuki Tri",
