@@ -2114,7 +2114,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 100,
+  "level": 91,
   "cc": [
    true,
    true,
@@ -2164,7 +2164,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -5149,7 +5149,7 @@
   "mounts": 25,
   "minions": 88,
   "rare": 46,
-  "level": 48,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5213,7 +5213,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -5452,7 +5452,7 @@
   "mounts": 135,
   "minions": 321,
   "rare": 11,
-  "level": 97,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5479,7 +5479,7 @@
   "ults": [
    "Dragonsong's Reprise"
   ],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "29090821": {
   "name": "Amber Levana",
@@ -6109,7 +6109,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 36,
+  "level": 40,
   "cc": [
    false,
    false,
@@ -6130,7 +6130,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -8377,7 +8377,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 95,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -8410,7 +8410,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-27"
+  "chg": "2026-12-29"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8704,7 +8704,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 90,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -8720,7 +8720,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
@@ -14915,7 +14915,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 94,
+  "level": 92,
   "cc": [
    false,
    false,

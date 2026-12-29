@@ -1,6 +1,20 @@
 {
  "events": [
   {
+   "date": "2026-12-29",
+   "type": "level_100",
+   "id": 57419573,
+   "name": "A'kane Dorothy",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "level_100",
+   "id": 24770177,
+   "name": "Alteria Ferron",
+   "text": "reached level 100 on Dragoon!"
+  },
+  {
    "date": "2026-12-28",
    "type": "rare_up",
    "id": 58199536,
@@ -1385,20 +1399,6 @@
    "id": 30864049,
    "name": "Lay Stardust",
    "text": "earned Crucible Checkmate I"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "grade_up",
-   "id": 37056222,
-   "name": "Lucine Nokomis",
-   "text": "is now a Master Gold Saucer collector ✨"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "level_100",
-   "id": 8286372,
-   "name": "Aloha Banana",
-   "text": "reached level 100 on Summoner!"
   }
  ]
 }
