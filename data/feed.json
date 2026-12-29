@@ -2,6 +2,83 @@
  "events": [
   {
    "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned Cut Above the Rest: Revolver Occultum — only 3.1% of players have it"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "earned R&D: Raising Hammer of Stars — only 4.8% of players have it"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "parse_up",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "set a new best parse: 98 on Valigarmanda as Viper"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "ex_clear",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "cleared Valigarmanda (Extreme)"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "job_up",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "is now a Expert Viper"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "level_100",
+   "id": 50821570,
+   "name": "Haruki Mizumoto",
+   "text": "reached level 100 on Monk!"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 34509521,
+   "name": "Liliya Quintilis",
+   "text": "earned The Might Phantastick: Star Globe Penumbrae"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "ex_clear",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "cleared Doomtrain (Extreme)"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 44133352,
+   "name": "Seville Beoulve",
+   "text": "earned An Ode to Clothcraft — only 3.0% of players have it"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 57419573,
+   "name": "A'kane Dorothy",
+   "text": "earned R&D: Mallet of Stars — only 4.8% of players have it"
+  },
+  {
+   "date": "2026-12-29",
+   "type": "rare_up",
+   "id": 29918255,
+   "name": "Lyndanisse Vymmaith",
+   "text": "earned Witness to the Stars"
+  },
+  {
+   "date": "2026-12-29",
    "type": "level_100",
    "id": 57419573,
    "name": "A'kane Dorothy",
@@ -1322,83 +1399,6 @@
    "id": 37061370,
    "name": "Peonies Dunieres",
    "text": "earned I Hope Mentor Will Notice Me II"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "parse_up",
-   "id": 34874723,
-   "name": "Allen Fliegen",
-   "text": "set a new best parse: 54 on Necron as Samurai"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "ex_clear",
-   "id": 34874723,
-   "name": "Allen Fliegen",
-   "text": "cleared Necron (Extreme)"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "ex_clear",
-   "id": 57519259,
-   "name": "Kertia Cruz",
-   "text": "cleared Necron (Extreme)"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "level_100",
-   "id": 17473430,
-   "name": "Bigon Truesilver",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "level_100",
-   "id": 32857279,
-   "name": "Harp Abel",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "level_100",
-   "id": 34546216,
-   "name": "Dekkapi Kung",
-   "text": "reached level 100 on Ninja!"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "level_100",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "rare_up",
-   "id": 29152036,
-   "name": "Fluffy Tinytail",
-   "text": "earned R&D: Hypersaw"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "level_100",
-   "id": 47221226,
-   "name": "Destiny Marjory",
-   "text": "reached level 100 on Summoner!"
-  },
-  {
-   "date": "2026-12-11",
-   "type": "rare_up",
-   "id": 30864049,
-   "name": "Lay Stardust",
-   "text": "earned Crucible Checkmate I"
   }
  ]
 }

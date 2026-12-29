@@ -377,7 +377,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 97,
+  "level": 99,
   "cc": [
    false,
    false,
@@ -392,7 +392,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-27"
+  "chg": "2026-12-29"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -1056,7 +1056,6 @@
    3680,
    3686,
    3687,
-   3708,
    3785,
    3812,
    3820,
@@ -1067,6 +1066,7 @@
    3954,
    3955,
    3957,
+   3960,
    3967,
    3968,
    3997,
@@ -1316,7 +1316,6 @@
    3846,
    3847,
    3853,
-   3855,
    3902,
    3903,
    3904,
@@ -1329,6 +1328,7 @@
    3911,
    3912,
    3913,
+   3916,
    3918,
    3922,
    3923,
@@ -1615,7 +1615,7 @@
  },
  "36130968": {
   "name": "Chu Celestial",
-  "parse": 91,
+  "parse": 98,
   "ult": 1,
   "mounts": 33,
   "minions": 99,
@@ -1633,6 +1633,7 @@
   "jobs": {
    "BlackMage": "master",
    "RedMage": "master",
+   "Viper": "expert",
    "Samurai": "expert"
   },
   "ex": [
@@ -1640,13 +1641,14 @@
    "Enuo",
    "Necron",
    "Queen Eternal",
+   "Valigarmanda",
    "Zelenia",
    "Zoraal Ja"
   ],
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-24"
+  "chg": "2026-12-29"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2114,7 +2116,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 91,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -2788,6 +2790,7 @@
    3643,
    3648,
    3656,
+   3657,
    3668,
    3674,
    3756,
@@ -2799,7 +2802,6 @@
    3771,
    3772,
    3794,
-   3795,
    3796,
    3811,
    3818,
@@ -3893,6 +3895,7 @@
    "Machinist": "expert"
   },
   "ex": [
+   "Doomtrain",
    "Enuo",
    "Necron",
    "Queen Eternal",
@@ -4215,6 +4218,7 @@
    2803,
    2810,
    2811,
+   2812,
    2941,
    2942,
    2943,
@@ -4240,8 +4244,7 @@
    3539,
    3547,
    3714,
-   3820,
-   4045
+   3820
   ],
   "tiers": {
    "gatherer": "expert",
@@ -5146,9 +5149,9 @@
   "name": "A'kane Dorothy",
   "parse": 45,
   "ult": 0,
-  "mounts": 25,
+  "mounts": 27,
   "minions": 88,
-  "rare": 46,
+  "rare": 47,
   "level": 100,
   "cc": [
    false,
@@ -5196,6 +5199,7 @@
    3884,
    3885,
    3915,
+   3917,
    3925,
    3946,
    3949,
@@ -5558,7 +5562,7 @@
   "mounts": 63,
   "minions": 144,
   "rare": 13,
-  "level": 86,
+  "level": 89,
   "cc": [
    false,
    false,
@@ -5587,7 +5591,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "14476396": {
   "name": "Arawn A'nnwn",
@@ -5809,7 +5813,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -5830,7 +5834,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-27"
+  "chg": "2026-12-29"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6109,7 +6113,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 40,
+  "level": 45,
   "cc": [
    false,
    false,
@@ -6423,7 +6427,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 96,
+  "level": 60,
   "cc": [
    false,
    false,
@@ -6436,7 +6440,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -7199,6 +7203,7 @@
    3922,
    3923,
    3924,
+   3935,
    3936,
    3937,
    3938,
@@ -7220,7 +7225,6 @@
    3968,
    3969,
    3991,
-   3999,
    4000,
    4004,
    4006,
@@ -7261,7 +7265,7 @@
   "mounts": 70,
   "minions": 104,
   "rare": 52,
-  "level": 100,
+  "level": 77,
   "cc": [
    false,
    false,
@@ -7333,7 +7337,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "51044792": {
   "name": "Miijinz Inferne",
@@ -7827,7 +7831,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 100,
+  "level": 64,
   "cc": [
    false,
    false,
@@ -7840,7 +7844,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-26"
+  "chg": "2026-12-29"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8519,7 +8523,7 @@
   "mounts": 81,
   "minions": 158,
   "rare": 12,
-  "level": 100,
+  "level": 60,
   "cc": [
    true,
    true,
@@ -8553,7 +8557,7 @@
   "ults": [
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "15932791": {
   "name": "Yuziris Andra'nov",
@@ -8704,7 +8708,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 79,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -8978,7 +8982,7 @@
   "mounts": 154,
   "minions": 254,
   "rare": 132,
-  "level": 100,
+  "level": 80,
   "cc": [
    true,
    true,
@@ -9109,7 +9113,7 @@
    "Dancing Mad",
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-24"
+  "chg": "2026-12-29"
  },
  "61758559": {
   "name": "Lree Thai",
@@ -9189,7 +9193,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 1,
-  "level": 100,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -9207,7 +9211,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-24"
+  "chg": "2026-12-29"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -10410,7 +10414,7 @@
   "mounts": 48,
   "minions": 99,
   "rare": null,
-  "level": 81,
+  "level": 84,
   "cc": [
    false,
    false,
@@ -10423,7 +10427,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "15895457": {
   "name": "Arik Ageas",
@@ -13400,7 +13404,7 @@
   "mounts": 26,
   "minions": 58,
   "rare": null,
-  "level": 92,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -13413,7 +13417,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-28"
+  "chg": "2026-12-29"
  },
  "50417039": {
   "name": "King's Tarotto",
@@ -14501,7 +14505,7 @@
   "mounts": 35,
   "minions": 106,
   "rare": null,
-  "level": 90,
+  "level": 7,
   "cc": [
    false,
    false,
@@ -14514,7 +14518,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-27"
+  "chg": "2026-12-29"
  },
  "34474329": {
   "name": "Mirea Mimlemel",
@@ -14915,7 +14919,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 92,
+  "level": 94,
   "cc": [
    false,
    false,

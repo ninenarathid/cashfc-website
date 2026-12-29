@@ -9487,9 +9487,9 @@
     "state": "learning",
     "pct": 42.78,
     "phase": 5,
-    "pulls": 66,
-    "last": "2026-12-26",
-    "last_ts": 1798304549
+    "pulls": 46,
+    "last": "2026-12-27",
+    "last_ts": 1798391573
    }
   ]
  },
@@ -10235,7 +10235,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 66,
-    "kills": 27,
+    "kills": 34,
     "job": "Sage",
     "cleared": true,
     "job_kills": {
@@ -10453,7 +10453,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 71,
-    "kills": 15,
+    "kills": 19,
     "job": "Monk",
     "cleared": true,
     "job_kills": {
@@ -10478,7 +10478,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 66,
-    "kills": 6,
+    "kills": 8,
     "job": "Sage",
     "cleared": true,
     "job_kills": {
@@ -28370,7 +28370,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 91,
-    "kills": 21,
+    "kills": 28,
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
@@ -29770,7 +29770,20 @@
     ]
    }
   ],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1079,
+    "name": "Futures Rewritten",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 41.84,
+    "phase": 4,
+    "pulls": 17,
+    "last": "2026-12-28",
+    "last_ts": 1798473869
+   }
+  ]
  },
  "26433344": {
   "current": {
@@ -46354,7 +46367,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 82,
-    "kills": 4,
+    "kills": 5,
     "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
@@ -64813,7 +64826,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 89,
-    "kills": 21,
+    "kills": 28,
     "job": "RedMage",
     "cleared": true,
     "job_kills": {
@@ -64939,10 +64952,21 @@
     "zone": "Trials I (Extreme)",
     "zone_id": 58,
     "expansion": "Dawntrail",
+    "encounter_id": 1071,
+    "name": "Valigarmanda",
+    "best": 98,
+    "kills": 4,
+    "job": "Viper",
+    "cleared": true
+   },
+   {
+    "zone": "Trials I (Extreme)",
+    "zone_id": 58,
+    "expansion": "Dawntrail",
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 84,
-    "kills": 3,
+    "kills": 4,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -78453,7 +78477,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 95,
-    "kills": 44,
+    "kills": 51,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -78646,9 +78670,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 93,
-    "kills": 46,
-    "job": "Paladin",
+    "best": 95,
+    "kills": 50,
+    "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
      "Dragoon": {
@@ -78712,7 +78736,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 92,
-    "kills": 22,
+    "kills": 24,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -85624,7 +85648,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 74,
-    "kills": 10,
+    "kills": 17,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -85721,7 +85745,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 80,
-    "kills": 4,
+    "kills": 5,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -86860,9 +86884,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1083,
     "name": "Doomtrain",
-    "best": 20,
-    "kills": 4,
-    "job": "Pictomancer",
+    "best": 27,
+    "kills": 11,
+    "job": "Machinist",
     "cleared": true,
     "job_kills": {
      "Pictomancer": {
@@ -86937,7 +86961,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 63,
-    "kills": 25,
+    "kills": 29,
     "job": "Summoner",
     "cleared": true,
     "job_kills": {
@@ -86974,7 +86998,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 62,
-    "kills": 11,
+    "kills": 13,
     "job": "Pictomancer",
     "cleared": true,
     "job_kills": {
@@ -88080,7 +88104,7 @@
     "encounter_id": 1083,
     "name": "Doomtrain",
     "best": 8,
-    "kills": 7,
+    "kills": 14,
     "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
@@ -88175,7 +88199,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 68,
-    "kills": 47,
+    "kills": 51,
     "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
@@ -88204,7 +88228,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 61,
-    "kills": 17,
+    "kills": 19,
     "job": "Paladin",
     "cleared": true,
     "job_kills": {
@@ -99916,6 +99940,17 @@
     "zone": "Trials III (Extreme)",
     "zone_id": 72,
     "expansion": "Dawntrail",
+    "encounter_id": 1083,
+    "name": "Doomtrain",
+    "best": 28,
+    "kills": 7,
+    "job": "Warrior",
+    "cleared": true
+   },
+   {
+    "zone": "Trials III (Extreme)",
+    "zone_id": 72,
+    "expansion": "Dawntrail",
     "encounter_id": 1084,
     "name": "Enuo",
     "best": 61,
@@ -99970,7 +100005,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 91,
-    "kills": 8,
+    "kills": 12,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -99987,7 +100022,7 @@
     "encounter_id": 1072,
     "name": "Zoraal Ja",
     "best": 93,
-    "kills": 2,
+    "kills": 4,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -100005,11 +100040,11 @@
     "name": "Red Hot and Deep Blue",
     "kind": "savage",
     "state": "learning",
-    "pct": 24.59,
+    "pct": 1.9,
     "phase": 0,
-    "pulls": 3,
-    "last": "2026-12-23",
-    "last_ts": 1798039158
+    "pulls": 4,
+    "last": "2026-12-27",
+    "last_ts": 1798376065
    }
   ]
  },
