@@ -10255,16 +10255,20 @@
       "kills": 1,
       "best": 7
      },
+     "WhiteMage": {
+      "kills": 5,
+      "best": 37
+     },
      "Sage": {
       "kills": 10,
       "best": 66
      },
-     "WhiteMage": {
-      "kills": 1,
-      "best": 34
+     "Scholar": {
+      "kills": 2,
+      "best": 33
      },
      "Astrologian": {
-      "kills": 1,
+      "kills": 2,
       "best": 11
      }
     }
@@ -10465,6 +10469,14 @@
       "kills": 2,
       "best": 21
      },
+     "Bard": {
+      "kills": 3,
+      "best": 42
+     },
+     "BlackMage": {
+      "kills": 1,
+      "best": 19
+     },
      "Sage": {
       "kills": 7,
       "best": 71
@@ -10482,6 +10494,14 @@
     "job": "Sage",
     "cleared": true,
     "job_kills": {
+     "Bard": {
+      "kills": 1,
+      "best": 35
+     },
+     "RedMage": {
+      "kills": 1,
+      "best": 22
+     },
      "Sage": {
       "kills": 6,
       "best": 66
@@ -28374,6 +28394,14 @@
     "job": "Samurai",
     "cleared": true,
     "job_kills": {
+     "Pictomancer": {
+      "kills": 3,
+      "best": 83
+     },
+     "BlackMage": {
+      "kills": 4,
+      "best": 82
+     },
      "Samurai": {
       "kills": 16,
       "best": 91
@@ -46371,6 +46399,10 @@
     "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
+     "Viper": {
+      "kills": 1,
+      "best": 20
+     },
      "Gunbreaker": {
       "kills": 2,
       "best": 82
@@ -88540,8 +88572,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 16,
-    "kills": 13,
+    "best": 22,
+    "kills": 17,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -88557,8 +88589,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1072,
     "name": "Zoraal Ja",
-    "best": 22,
-    "kills": 46,
+    "best": 29,
+    "kills": 47,
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
@@ -99975,7 +100007,13 @@
     "best": 28,
     "kills": 7,
     "job": "Warrior",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Warrior": {
+      "kills": 7,
+      "best": 28
+     }
+    }
    },
    {
     "zone": "Trials III (Extreme)",
@@ -100042,6 +100080,10 @@
      "Machinist": {
       "kills": 8,
       "best": 91
+     },
+     "Warrior": {
+      "kills": 4,
+      "best": 30
      }
     }
    },
@@ -100059,6 +100101,10 @@
      "Machinist": {
       "kills": 2,
       "best": 93
+     },
+     "Warrior": {
+      "kills": 2,
+      "best": 43
      }
     }
    }

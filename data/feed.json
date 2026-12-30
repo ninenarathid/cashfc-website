@@ -2,6 +2,20 @@
  "events": [
   {
    "date": "2026-12-30",
+   "type": "level_100",
+   "id": 28002758,
+   "name": "Kyon Okami",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-12-30",
+   "type": "parse_up",
+   "id": 44085912,
+   "name": "Mayu Ferguson",
+   "text": "set a new best parse: 29 on Zoraal Ja as Reaper"
+  },
+  {
+   "date": "2026-12-30",
    "type": "job_up",
    "id": 42021700,
    "name": "Josuke Mizumoto",
@@ -1385,20 +1399,6 @@
    "id": 44133352,
    "name": "Seville Beoulve",
    "text": "is now a Expert Gatherer ✨"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "rare_up",
-   "id": 29998658,
-   "name": "Shippei Astana",
-   "text": "earned A Wolf in White Robes II"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "rare_up",
-   "id": 29918404,
-   "name": "Zarass Gierlos",
-   "text": "earned The Customer Is Always Right: Margrat VI"
   }
  ]
 }

@@ -5153,7 +5153,7 @@
   "mounts": 27,
   "minions": 88,
   "rare": 47,
-  "level": 100,
+  "level": 42,
   "cc": [
    false,
    false,
@@ -5218,7 +5218,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -5563,7 +5563,7 @@
   "mounts": 63,
   "minions": 144,
   "rare": 13,
-  "level": 89,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -5592,7 +5592,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "14476396": {
   "name": "Arawn A'nnwn",
@@ -5814,7 +5814,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -5835,7 +5835,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6114,7 +6114,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 47,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -7810,7 +7810,7 @@
   "mounts": 29,
   "minions": 121,
   "rare": null,
-  "level": 70,
+  "level": 58,
   "cc": [
    false,
    false,
@@ -7823,7 +7823,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "44475864": {
   "name": "Porokon Savant",
@@ -8709,7 +8709,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 80,
+  "level": 81,
   "cc": [
    false,
    false,
@@ -8983,7 +8983,7 @@
   "mounts": 154,
   "minions": 254,
   "rare": 132,
-  "level": 80,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -9114,7 +9114,7 @@
    "Dancing Mad",
    "The Epic of Alexander"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "61758559": {
   "name": "Lree Thai",
@@ -9162,7 +9162,7 @@
  },
  "44085912": {
   "name": "Mayu Ferguson",
-  "parse": 22,
+  "parse": 29,
   "ult": 0,
   "mounts": 114,
   "minions": 254,
@@ -9185,7 +9185,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-10-15"
+  "chg": "2026-12-30"
  },
  "60972300": {
   "name": "Mizuki Sekine",
@@ -9194,7 +9194,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 1,
-  "level": 91,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -9212,7 +9212,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
