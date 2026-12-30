@@ -100922,7 +100922,20 @@
    }
   ],
   "legacy": [],
-  "_status": "ok"
+  "_status": "ok",
+  "progress": [
+   {
+    "encounter_id": 1074,
+    "name": "The Weapon's Refrain",
+    "kind": "ultimate",
+    "state": "learning",
+    "pct": 71.58,
+    "phase": 3,
+    "pulls": 29,
+    "last": "2026-12-29",
+    "last_ts": 1798560184
+   }
+  ]
  },
  "36365452": {
   "current": {
@@ -105539,11 +105552,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 66.63,
+    "pct": 22.05,
     "phase": 3,
-    "pulls": 87,
-    "last": "2026-12-24",
-    "last_ts": 1798122766
+    "pulls": 107,
+    "last": "2026-12-28",
+    "last_ts": 1798468361
    }
   ]
  }
