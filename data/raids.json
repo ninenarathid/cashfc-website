@@ -64834,13 +64834,13 @@
       "kills": 2,
       "best": 80
      },
+     "Viper": {
+      "kills": 9,
+      "best": 82
+     },
      "RedMage": {
       "kills": 2,
       "best": 89
-     },
-     "Viper": {
-      "kills": 2,
-      "best": 52
      },
      "Samurai": {
       "kills": 4,
@@ -64957,7 +64957,13 @@
     "best": 98,
     "kills": 4,
     "job": "Viper",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Viper": {
+      "kills": 4,
+      "best": 98
+     }
+    }
    },
    {
     "zone": "Trials I (Extreme)",
@@ -64977,6 +64983,10 @@
      "Samurai": {
       "kills": 2,
       "best": 62
+     },
+     "Viper": {
+      "kills": 1,
+      "best": 42
      }
     }
    }
@@ -78486,16 +78496,16 @@
       "best": 95
      },
      "Gunbreaker": {
-      "kills": 9,
+      "kills": 11,
       "best": 90
+     },
+     "DarkKnight": {
+      "kills": 7,
+      "best": 83
      },
      "Warrior": {
       "kills": 18,
       "best": 81
-     },
-     "DarkKnight": {
-      "kills": 2,
-      "best": 1
      }
     }
    },
@@ -78699,6 +78709,10 @@
       "kills": 2,
       "best": 51
      },
+     "Gunbreaker": {
+      "kills": 16,
+      "best": 95
+     },
      "Warrior": {
       "kills": 9,
       "best": 93
@@ -78706,10 +78720,6 @@
      "Paladin": {
       "kills": 6,
       "best": 93
-     },
-     "Gunbreaker": {
-      "kills": 12,
-      "best": 88
      },
      "BlackMage": {
       "kills": 1,
@@ -78749,7 +78759,7 @@
       "best": 50
      },
      "Gunbreaker": {
-      "kills": 5,
+      "kills": 7,
       "best": 92
      },
      "Paladin": {
@@ -85653,7 +85663,7 @@
     "cleared": true,
     "job_kills": {
      "Monk": {
-      "kills": 4,
+      "kills": 11,
       "best": 60
      },
      "Machinist": {
@@ -85749,6 +85759,10 @@
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
+     "Monk": {
+      "kills": 1,
+      "best": 74
+     },
      "Machinist": {
       "kills": 4,
       "best": 80
@@ -86889,6 +86903,10 @@
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
+     "Machinist": {
+      "kills": 7,
+      "best": 27
+     },
      "Pictomancer": {
       "kills": 2,
       "best": 20
@@ -86981,6 +86999,10 @@
       "kills": 2,
       "best": 32
      },
+     "Machinist": {
+      "kills": 4,
+      "best": 39
+     },
      "Ninja": {
       "kills": 1,
       "best": 20
@@ -87005,6 +87027,10 @@
      "Pictomancer": {
       "kills": 11,
       "best": 62
+     },
+     "Machinist": {
+      "kills": 2,
+      "best": 42
      }
     }
    }
@@ -88113,8 +88139,8 @@
       "best": 8
      },
      "Sage": {
-      "kills": 1,
-      "best": 0
+      "kills": 8,
+      "best": 1
      }
     }
    },
@@ -88216,8 +88242,8 @@
       "best": 3
      },
      "Sage": {
-      "kills": 3,
-      "best": 4
+      "kills": 7,
+      "best": 8
      }
     }
    },
@@ -88243,6 +88269,10 @@
      "Dragoon": {
       "kills": 4,
       "best": 5
+     },
+     "Sage": {
+      "kills": 2,
+      "best": 2
      }
     }
    }

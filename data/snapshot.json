@@ -2292,7 +2292,8 @@
   "jobs": {
    "Paladin": "legendary",
    "Gunbreaker": "legendary",
-   "Warrior": "master"
+   "Warrior": "master",
+   "DarkKnight": "expert"
   },
   "ex": [
    "Doomtrain",
@@ -6113,7 +6114,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 45,
+  "level": 47,
   "cc": [
    false,
    false,
@@ -6134,7 +6135,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6427,7 +6428,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 60,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6440,7 +6441,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -8708,7 +8709,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 91,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -8724,7 +8725,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2026-12-30"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",
