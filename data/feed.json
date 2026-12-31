@@ -3,6 +3,41 @@
   {
    "date": "2026-12-31",
    "type": "level_100",
+   "id": 50821570,
+   "name": "Haruki Mizumoto",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
+   "id": 9444020,
+   "name": "Non Elemental",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
+   "id": 17473430,
+   "name": "Bigon Truesilver",
+   "text": "reached level 100 on Samurai!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
+   "id": 42845691,
+   "name": "Yuukizuz Akino",
+   "text": "reached level 100 on Pictomancer!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
+   "id": 60972300,
+   "name": "Mizuki Sekine",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
    "id": 62507897,
    "name": "De Viljho",
    "text": "reached level 100 on Reaper!"
@@ -1364,41 +1399,6 @@
    "id": 57387464,
    "name": "Kanao Rin",
    "text": "reached level 100 on Scholar!"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "level_100",
-   "id": 44475864,
-   "name": "Porokon Savant",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "rare_up",
-   "id": 1643244,
-   "name": "Epicenter Eorzea",
-   "text": "earned Dawn of a New S Game I, and 4 more"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "level_100",
-   "id": 24114157,
-   "name": "Kapi Nampla",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "level_100",
-   "id": 29991345,
-   "name": "Transparent Crystal",
-   "text": "reached level 100 on Machinist!"
   }
  ]
 }
