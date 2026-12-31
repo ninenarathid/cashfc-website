@@ -2116,7 +2116,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 100,
+  "level": 95,
   "cc": [
    true,
    true,
@@ -2166,7 +2166,7 @@
    "The Epic of Alexander",
    "The Unending Coil of Bahamut"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-31"
  },
  "42021700": {
   "name": "Josuke Mizumoto",
@@ -6428,7 +6428,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 100,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -6441,7 +6441,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-30"
+  "chg": "2026-12-31"
  },
  "15543487": {
   "name": "Evageline Akmacdowell",
@@ -8687,7 +8687,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 47,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8700,7 +8700,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-30"
+  "chg": "2026-12-31"
  },
  "62390948": {
   "name": "Elso Ignis",
@@ -8709,7 +8709,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 81,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -8725,7 +8725,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-30"
+  "chg": "2026-12-31"
  },
  "49053650": {
   "name": "Eniluna Gelatoneii",

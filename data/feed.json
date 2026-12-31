@@ -1,6 +1,13 @@
 {
  "events": [
   {
+   "date": "2026-12-31",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
    "date": "2026-12-30",
    "type": "rare_up",
    "id": 29152036,
@@ -1392,13 +1399,6 @@
    "id": 29991345,
    "name": "Transparent Crystal",
    "text": "reached level 100 on Machinist!"
-  },
-  {
-   "date": "2026-12-12",
-   "type": "grade_up",
-   "id": 58199536,
-   "name": "Areeya Lovekin",
-   "text": "is now a Master Gold Saucer collector ✨"
   }
  ]
 }
