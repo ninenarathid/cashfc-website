@@ -2613,11 +2613,12 @@
  },
  "pipeline": {
   "legacy_cursor": 1,
-  "zone_cursor": 10,
+  "zone_cursor": 11,
   "fflogs_cycle": [
    "10638899",
    "10807425",
    "10837088",
+   "10926041",
    "11603711",
    "11950156",
    "12003402",
@@ -2699,6 +2700,7 @@
    "26298391",
    "26433344",
    "2656352",
+   "26634125",
    "26699926",
    "26844665",
    "27213488",
@@ -2756,6 +2758,7 @@
    "29853808",
    "29863848",
    "29864090",
+   "29881709",
    "29899571",
    "29901287",
    "29907674",
@@ -2766,6 +2769,7 @@
    "29991345",
    "29998658",
    "30053876",
+   "30088400",
    "30172592",
    "30176379",
    "30253575",
@@ -2774,6 +2778,7 @@
    "30421228",
    "30426712",
    "30472222",
+   "30504149",
    "30559609",
    "30559981",
    "30582341",
@@ -2820,6 +2825,7 @@
    "32027062",
    "32046109",
    "32046284",
+   "32102060",
    "32147626",
    "32147756",
    "32150308",
@@ -2844,6 +2850,7 @@
    "34057749",
    "34086580",
    "34155014",
+   "34172006",
    "34184163",
    "34290087",
    "34357286",
@@ -2871,6 +2878,7 @@
    "35270049",
    "35361599",
    "35361791",
+   "35629716",
    "35634484",
    "35854535",
    "35863038",
@@ -2896,6 +2904,7 @@
    "36261473",
    "36320452",
    "36365452",
+   "36427926",
    "36490427",
    "36609029",
    "36624109",
@@ -2933,6 +2942,7 @@
    "39458429",
    "3968346",
    "39734861",
+   "39850342",
    "39850921",
    "39869488",
    "39907836",
@@ -2944,6 +2954,7 @@
    "40394823",
    "40624820",
    "40652404",
+   "40669284",
    "40809430",
    "40910522",
    "40940579",
@@ -2966,6 +2977,7 @@
    "42646897",
    "42653584",
    "42690618",
+   "42832439",
    "42845691",
    "42948817",
    "42976317",
@@ -2974,6 +2986,7 @@
    "43282900",
    "43335087",
    "43374218",
+   "43412434",
    "43423269",
    "43481858",
    "43707810",
@@ -2985,6 +2998,7 @@
    "44133352",
    "44141004",
    "44143115",
+   "44401264",
    "44409828",
    "44409962",
    "44475864",
@@ -3008,6 +3022,7 @@
    "47221226",
    "47337818",
    "47401423",
+   "47423083",
    "47494518",
    "47525984",
    "47540663",
@@ -3018,6 +3033,7 @@
    "47715909",
    "48010347",
    "48050166",
+   "48152565",
    "48527875",
    "49053650",
    "49712485",
@@ -3099,6 +3115,7 @@
    "62390948",
    "62507897",
    "62539607",
+   "693670",
    "6951533",
    "718420",
    "7283668",
@@ -3111,17 +3128,17 @@
    "9155192",
    "9444020"
   ],
-  "collect_at": 1798669800.338933,
-  "lala_at": 1798670679.9403691,
+  "collect_at": 1798759271.9795918,
+  "lala_at": 1798760883.494184,
   "collect_v": 7,
   "bucket_max": {
-   "goldsaucer": 168.43,
-   "explorer": 305.5,
-   "relic": 544.48,
-   "gatherer": 731.71,
-   "crafter": 861.68,
-   "seasonal": 271.03,
-   "pvp": 387.94,
+   "goldsaucer": 168.37,
+   "explorer": 305.45,
+   "relic": 543.79,
+   "gatherer": 731.68,
+   "crafter": 860.94,
+   "seasonal": 270.83,
+   "pvp": 387.84,
    "treasure": 354.61,
    "oldtimer": 849.03
   },
@@ -3830,6 +3847,7 @@
    "42845691",
    "42948817",
    "42976317",
+   "43412434",
    "43423269",
    "43481858",
    "44085912",
@@ -3902,231 +3920,231 @@
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798669801.401616
+   "at": 1798759272.448863
   },
   "15308846": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Hand of Creation",
-   "at": 1798669803.2635465
+   "at": 1798759274.4560688
   },
   "3968346": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Sky Pirate",
-   "at": 1798669805.0986135
+   "at": 1798759276.2994206
   },
   "14959902": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Lightbringer",
-   "at": 1798669806.9332216
+   "at": 1798759278.2073357
   },
   "28789661": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Garo",
-   "at": 1798669808.7680612
+   "at": 1798759280.0593972
   },
   "31628293": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798669810.66132
+   "at": 1798759281.9211998
   },
   "57885671": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Icebreaker",
-   "at": 1798669812.5300393
+   "at": 1798759284.0205479
   },
   "58199536": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The White",
-   "at": 1798669814.4657228
+   "at": 1798759285.935053
   },
   "24186600": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798669816.3055506
+   "at": 1798759287.9332986
   },
   "29152036": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Moonwalker",
-   "at": 1798669818.2720659
+   "at": 1798759289.7717445
   },
   "38041221": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Khloe's Best Friend",
-   "at": 1798669820.1554549
+   "at": 1798759291.6954424
   },
   "35634484": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798669822.0052342
+   "at": 1798759293.5869226
   },
   "22767255": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Red",
-   "at": 1798669823.9065433
+   "at": 1798759295.4100611
   },
   "29511615": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Female",
    "title": "The Fae-touched",
-   "at": 1798669827.5779924
+   "at": 1798759299.0355186
   },
   "31236337": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Force of Nature",
-   "at": 1798669829.564996
+   "at": 1798759300.964812
   },
   "13533056": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673194.4092247
+   "at": 1798759634.506115
   },
   "44970350": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Starlighter",
-   "at": 1798669833.3678684
+   "at": 1798759304.692123
   },
   "19827594": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The Hand of Mercy",
-   "at": 1798669835.188482
+   "at": 1798759306.6277008
   },
   "45938803": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Ijin Traveler",
-   "at": 1798669837.0705404
+   "at": 1798759308.4771647
   },
   "36248712": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Heavens' Legend",
-   "at": 1798669838.9012403
+   "at": 1798759310.4316242
   },
   "26699926": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Sweet Dreamer",
-   "at": 1798669840.7207303
+   "at": 1798759312.3753102
   },
   "32147756": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Darkest Shadow",
-   "at": 1798673271.0513425
+   "at": 1798759709.4692233
   },
   "36261473": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Distant Stargazer",
-   "at": 1798669842.5695665
+   "at": 1798759314.3271716
   },
   "36130968": {
-   "race": "Au Ra",
-   "clan": "Raen",
+   "race": "Lalafell",
+   "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Monster Hunter",
-   "at": 1798669844.3905158
+   "at": 1798759316.1391184
   },
   "28579232": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Genesis of Legends",
-   "at": 1798669846.2198887
+   "at": 1798759318.0833564
   },
   "47221226": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Cruel Legend",
-   "at": 1798669848.0705624
+   "at": 1798759319.891447
   },
   "39199441": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Practically Pelupelu",
-   "at": 1798669849.9067063
+   "at": 1798759321.7796137
   },
   "40389196": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Guardian Angel",
-   "at": 1798672996.6706986
+   "at": 1798759441.3650484
   },
   "47540663": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Myth Breaker",
-   "at": 1798669851.7600687
+   "at": 1798759323.6046114
   },
   "28950119": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Trailblazer",
-   "at": 1798669853.6212666
+   "at": 1798759325.5675786
   },
   "28120733": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798672975.4793615
+   "at": 1798759327.4236062
   },
   "12478532": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Echo of a Fallen Star",
-   "at": 1798669857.1856449
+   "at": 1798759329.292934
   },
   "50821570": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Perfect Legend",
-   "at": 1798669859.0285602
+   "at": 1798759331.1249833
   },
   "42349146": {
    "race": "Au Ra",
@@ -4140,399 +4158,399 @@
    "clan": "Hellsguard",
    "gender": "Male",
    "title": "The Meat Shield",
-   "at": 1798669860.878532
+   "at": 1798759333.1393902
   },
   "42948817": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Far-wanderer",
-   "at": 1798669864.684439
+   "at": 1798759336.8105092
   },
   "57375278": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798669866.5377185
+   "at": 1798759338.643248
   },
   "25506828": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Genesis of Legends",
-   "at": 1798669868.3722796
+   "at": 1798759340.4742815
   },
   "38808156": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "The Necromancer",
-   "at": 1798669870.2037635
+   "at": 1798759342.4573653
   },
   "31902843": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Sweet Dreamer",
-   "at": 1798669872.1813164
+   "at": 1798759344.3070009
   },
   "30864049": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Cruel Legend",
-   "at": 1798669874.0148966
+   "at": 1798759346.1292357
   },
   "34509521": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The Seventh Dawn",
-   "at": 1798669875.8971276
+   "at": 1798759348.1903024
   },
   "37056222": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Hand of Mercy",
-   "at": 1798669879.6254482
+   "at": 1798759351.8740776
   },
   "22461237": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": "Doom of the Deep",
-   "at": 1798669881.4732168
+   "at": 1798759353.6937037
   },
   "5294880": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Gentlewoman",
-   "at": 1798669883.3292675
+   "at": 1798759355.5212066
   },
   "5435582": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Ultimate Legend",
-   "at": 1798669885.1867044
+   "at": 1798759357.3717785
   },
   "26268800": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798669887.0494657
+   "at": 1798759359.273432
   },
   "6173187": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Shark Hunter",
-   "at": 1798669888.9085226
+   "at": 1798759361.130589
   },
   "51922514": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673552.3321106
+   "at": 1798759983.1935027
   },
   "36183541": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Fae-touched",
-   "at": 1798669890.769316
+   "at": 1798759363.060815
   },
   "21620195": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Phantom Salvation",
-   "at": 1798669892.5878844
+   "at": 1798759365.002655
   },
   "5644067": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Alpha Legend",
-   "at": 1798669894.7233267
+   "at": 1798759366.9368775
   },
   "9444020": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Alpha Legend",
-   "at": 1798669896.5928383
+   "at": 1798759368.7879179
   },
   "22425670": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798669913.7913723
+   "at": 1798759385.7567286
   },
   "15912826": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Enlightened",
-   "at": 1798669900.2755685
+   "at": 1798759372.5531735
   },
   "11950156": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798669902.2202096
+   "at": 1798759374.4250693
   },
   "30667251": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Male",
    "title": "The Professional",
-   "at": 1798669904.0529118
+   "at": 1798759376.225065
   },
   "29325838": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Cruel Legend",
-   "at": 1798669906.2255342
+   "at": 1798759378.135114
   },
   "58455997": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673680.0477962
+   "at": 1798760107.7167497
   },
   "44133352": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Makai Red Mage",
-   "at": 1798669908.10746
+   "at": 1798759380.11068
   },
   "43864764": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Decisive Blow",
-   "at": 1798669910.054916
+   "at": 1798759382.0137725
   },
   "29998658": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Male",
    "title": "Trailblazer",
-   "at": 1798669911.9369519
+   "at": 1798759383.841321
   },
   "44141004": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Makai Bard",
-   "at": 1798673706.7345831
+   "at": 1798760134.115076
   },
   "37648492": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The New Sun",
-   "at": 1798673107.958096
+   "at": 1798759550.292329
   },
   "11603711": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Featherfall's Finest Weaver",
-   "at": 1798669915.6948485
+   "at": 1798759387.5917642
   },
   "58202955": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Barista at the End of the Universe",
-   "at": 1798669917.7101405
+   "at": 1798759389.4023137
   },
   "26298391": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798669919.5862486
+   "at": 1798759391.2283258
   },
   "29918404": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798669921.4841046
+   "at": 1798759393.2065542
   },
   "42976317": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Zhloe's Friend",
-   "at": 1798669923.4036942
+   "at": 1798759395.0470233
   },
   "24123541": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1798669925.2970142
+   "at": 1798759396.8712025
   },
   "12058921": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Kyubi Tamer",
-   "at": 1798669927.3805854
+   "at": 1798759398.8475149
   },
   "38335568": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798669929.3725235
+   "at": 1798759400.685028
   },
   "6951533": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798669933.154398
+   "at": 1798759404.4091158
   },
   "38802422": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798669934.9931705
+   "at": 1798759406.2621427
   },
   "56108574": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Red",
-   "at": 1798669936.88107
+   "at": 1798759408.0840645
   },
   "8836061": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Gambler",
-   "at": 1798669938.7093363
+   "at": 1798759409.9200602
   },
   "8286372": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798669940.673747
+   "at": 1798759411.8253014
   },
   "29090821": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Annihilator",
-   "at": 1798669944.3525872
+   "at": 1798759415.4999971
   },
   "34434658": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Ultimate Legend",
-   "at": 1798669946.1712081
+   "at": 1798759417.3664322
   },
   "14476396": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Z",
-   "at": 1798669948.0909555
+   "at": 1798759419.1892152
   },
   "29339718": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Barista at the End of the Universe",
-   "at": 1798673019.6603873
+   "at": 1798759463.9747021
   },
   "13860363": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Kingsglaive",
-   "at": 1798672979.352917
+   "at": 1798759424.7807539
   },
   "42215186": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Echo of a Fallen Star",
-   "at": 1798672981.2747047
+   "at": 1798759426.6355433
   },
   "2957360": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798672985.1251056
+   "at": 1798759430.3089287
   },
   "4026627": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "The Wings of Time",
-   "at": 1798673267.1108103
+   "at": 1798759705.6383996
   },
   "44143115": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673282.6768463
+   "at": 1798759720.6047883
   },
   "34376591": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Storm Stalker",
-   "at": 1798672990.8522012
+   "at": 1798759435.791493
   },
   "38488824": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Of the Longest Hunt",
-   "at": 1798672992.9120474
+   "at": 1798759437.6098127
   },
   "34546216": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798672994.816368
+   "at": 1798759439.4560354
   },
   "30293847": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Monster Hunter",
-   "at": 1798673309.8015156
+   "at": 1798759746.8602312
   },
   "39959181": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Echo of a Fallen Star",
-   "at": 1798673000.4006135
+   "at": 1798759445.285891
   },
   "35601257": {
    "race": "Au Ra",
@@ -4546,63 +4564,63 @@
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673002.4933047
+   "at": 1798759447.1168544
   },
   "42053180": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Genesis of Legends",
-   "at": 1798672988.9574952
+   "at": 1798759433.967693
   },
   "15543487": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Polis Raider",
-   "at": 1798673008.2157567
+   "at": 1798759452.695421
   },
   "16192933": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673010.2930982
+   "at": 1798759454.6438959
   },
   "47494518": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The New Sun",
-   "at": 1798673012.1625242
+   "at": 1798759456.5611045
   },
   "31899766": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673014.0160086
+   "at": 1798759458.4063292
   },
   "31001697": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "Barista at the End of the Universe",
-   "at": 1798673015.8905802
+   "at": 1798759460.264456
   },
   "29585811": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673017.7775536
+   "at": 1798759462.1076105
   },
   "60619924": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "Gambler",
-   "at": 1798673021.5522401
+   "at": 1798759465.9299343
   },
   "39850923": {
    "race": "Viera",
@@ -4616,196 +4634,196 @@
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": null,
-   "at": 1798673029.3933773
+   "at": 1798759473.721568
   },
   "26844665": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Knight of Alexandria",
-   "at": 1798673033.2417076
+   "at": 1798759477.3901548
   },
   "36183378": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Perfect Legend",
-   "at": 1798669862.8281195
+   "at": 1798759334.9718077
   },
   "24114157": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Riftdancer",
-   "at": 1798673039.1572497
+   "at": 1798759483.014821
   },
   "31155521": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Wearer of Many Hats",
-   "at": 1798673042.9820848
+   "at": 1798759486.706705
   },
   "46739693": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673045.0050156
+   "at": 1798759488.565423
   },
   "53933347": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Skysinger",
-   "at": 1798673046.9119866
+   "at": 1798759490.4164195
   },
   "60852230": {
    "race": "Elezen",
    "clan": "Wildwood",
    "gender": "Male",
    "title": "The White Wraith",
-   "at": 1798669877.7640417
+   "at": 1798759350.0420709
   },
   "35854535": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1798673495.7788444
+   "at": 1798759928.7009006
   },
   "33807451": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Male",
    "title": "Barista at the End of the Universe",
-   "at": 1798673048.892702
+   "at": 1798759492.2406373
   },
   "16099244": {
    "race": "Roegadyn",
    "clan": "Hellsguard",
    "gender": "Male",
    "title": "Genesis of Legends",
-   "at": 1798673497.6485577
+   "at": 1798759930.5449686
   },
   "29918255": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Shepherd to the Stars",
-   "at": 1798673050.7528882
+   "at": 1798759494.0822096
   },
   "46243891": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The White Wraith",
-   "at": 1798673052.6057582
+   "at": 1798759495.9160955
   },
   "34790386": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Wyrm Whisperer",
-   "at": 1798673056.5762835
+   "at": 1798759499.7624602
   },
   "38796459": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673058.4251146
+   "at": 1798759501.7370532
   },
   "31592995": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673060.2999926
+   "at": 1798759503.641119
   },
   "42215185": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Tracklayer",
-   "at": 1798673062.2429547
+   "at": 1798759505.4818602
   },
   "30596644": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Z",
-   "at": 1798673067.9953563
+   "at": 1798759510.9968722
   },
   "31831003": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Returned",
-   "at": 1798673069.9276078
+   "at": 1798759512.8538692
   },
   "7283668": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Z",
-   "at": 1798673071.978261
+   "at": 1798759514.8233392
   },
   "8113158": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Z",
-   "at": 1798673607.6606863
+   "at": 1798760037.560151
   },
   "2852829": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Builder of the Realm",
-   "at": 1798673075.7583158
+   "at": 1798759518.51392
   },
   "37061370": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "Partner in Teatime",
-   "at": 1798673077.6967819
+   "at": 1798759520.4254227
   },
   "33387937": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673087.0355835
+   "at": 1798759529.6291993
   },
   "60599300": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673088.8874722
+   "at": 1798759531.525507
   },
   "29907674": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Of the Golden Scales",
-   "at": 1798673090.770544
+   "at": 1798759533.424646
   },
   "35158574": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Perfect Legend",
-   "at": 1798673092.621971
+   "at": 1798759535.2846975
   },
   "8713004": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673104.1511097
+   "at": 1798759546.5888638
   },
   "36363091": {
    "race": "Miqo'te",
@@ -4819,168 +4837,168 @@
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673106.0964885
+   "at": 1798759548.450541
   },
   "30582341": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "The Necromancer",
-   "at": 1798673720.6546652
+   "at": 1798760147.1357405
   },
   "30253575": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673724.3981686
+   "at": 1798760150.9505043
   },
   "36624109": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673730.057125
+   "at": 1798760156.7062182
   },
   "55640987": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673735.6810737
+   "at": 1798760162.23388
   },
   "29991345": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Of the Sixth Sense",
-   "at": 1798673113.7074058
+   "at": 1798759555.8590987
   },
   "33608576": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Z",
-   "at": 1798673117.768006
+   "at": 1798759559.6031034
   },
   "31806535": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Female",
    "title": "Sworn Protector",
-   "at": 1798673119.726677
+   "at": 1798759561.512588
   },
   "42845691": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Moonwalker",
-   "at": 1798673123.6256847
+   "at": 1798759565.231817
   },
   "15932791": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "The Wings of Time",
-   "at": 1798673125.6127157
+   "at": 1798759567.047648
   },
   "60814172": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Postmaster",
-   "at": 1798669949.9035752
+   "at": 1798759421.0216308
   },
   "54419512": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673139.0125406
+   "at": 1798759580.1238215
   },
   "60873337": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Storm Puppy",
-   "at": 1798673031.268776
+   "at": 1798759475.5526671
   },
   "60475540": {
    "race": "Elezen",
    "clan": "Duskwight",
    "gender": "Female",
    "title": null,
-   "at": 1798673146.7152517
+   "at": 1798759587.6424222
   },
   "61758559": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": null,
-   "at": 1798673156.3245983
+   "at": 1798759596.9460053
   },
   "60972300": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Fatewalker",
-   "at": 1798673162.0989711
+   "at": 1798759602.6995933
   },
   "29389419": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Z",
-   "at": 1798673164.0244284
+   "at": 1798759604.5510538
   },
   "60933255": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673638.4913085
+   "at": 1798760067.4099634
   },
   "60854619": {
    "race": "Roegadyn",
    "clan": "Hellsguard",
    "gender": "Male",
    "title": null,
-   "at": 1798673085.1759822
+   "at": 1798759527.7848392
   },
   "61748681": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673647.9273882
+   "at": 1798760077.4340687
   },
   "60211788": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "Shadowbringer",
-   "at": 1798673098.5255861
+   "at": 1798759540.9115272
   },
   "31685121": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Gambler",
-   "at": 1798673171.734147
+   "at": 1798759612.0031662
   },
   "57419573": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798669931.2983105
+   "at": 1798759402.5695646
   },
   "5034519": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673179.289077
+   "at": 1798759619.5546596
   },
   "25504317": {
    "race": "Miqo'te",
@@ -4994,448 +5012,448 @@
    "clan": "Midlander",
    "gender": "Male",
    "title": "Hope's Legacy",
-   "at": 1798673181.1904807
+   "at": 1798759621.418756
   },
   "34505698": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Moonwalker",
-   "at": 1798673183.0762258
+   "at": 1798759623.2889018
   },
   "1623780": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Soul of the Craft",
-   "at": 1798673184.9869113
+   "at": 1798759625.1302907
   },
   "3256238": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Starcaller",
-   "at": 1798673186.8637
+   "at": 1798759626.9488156
   },
   "45150763": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673188.8240619
+   "at": 1798759628.8475387
   },
   "38018463": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "Mahjong Enthusiast",
-   "at": 1798673190.7085695
+   "at": 1798759630.6862547
   },
   "30176379": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673192.5558226
+   "at": 1798759632.6707618
   },
   "35863297": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Gambler",
-   "at": 1798673196.336736
+   "at": 1798759636.344802
   },
   "34873931": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673198.2004046
+   "at": 1798759638.2324975
   },
   "22164254": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673200.055107
+   "at": 1798759640.1608589
   },
   "18538032": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673201.931515
+   "at": 1798759642.0348544
   },
   "42509107": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673203.8250167
+   "at": 1798759643.873307
   },
   "28860700": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Adversary",
-   "at": 1798673205.6922235
+   "at": 1798759645.8414538
   },
   "41059127": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": null,
-   "at": 1798673207.549484
+   "at": 1798759647.749777
   },
   "24770177": {
    "race": "Elezen",
    "clan": "Duskwight",
    "gender": "Female",
    "title": "Amie d'Améliance",
-   "at": 1798669942.5255885
+   "at": 1798759413.6540487
   },
   "50267765": {
    "race": "Elezen",
    "clan": "Wildwood",
    "gender": "Female",
    "title": null,
-   "at": 1798673209.472571
+   "at": 1798759649.6022067
   },
   "28810440": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673211.3935723
+   "at": 1798759651.4599094
   },
   "40809430": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673213.2092166
+   "at": 1798759653.2696142
   },
   "30943571": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673215.0725095
+   "at": 1798759655.1424017
   },
   "28213199": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Female",
    "title": "Flame Stalker",
-   "at": 1798673216.9591877
+   "at": 1798759656.9680753
   },
   "31764639": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Annihilator",
-   "at": 1798673218.9066172
+   "at": 1798759658.8437233
   },
   "4505633": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Archmage",
-   "at": 1798673220.8111825
+   "at": 1798759660.672899
   },
   "20400811": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Philanthropist",
-   "at": 1798673222.7623158
+   "at": 1798759662.484716
   },
   "31334257": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673224.7178502
+   "at": 1798759664.371477
   },
   "15895457": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Flame Stalker",
-   "at": 1798673226.600978
+   "at": 1798759666.1934812
   },
   "36159286": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Stargazer",
-   "at": 1798673228.5282829
+   "at": 1798759668.042524
   },
   "29944592": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673230.3915231
+   "at": 1798759669.8953297
   },
   "512253": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Flamelady",
-   "at": 1798673232.3570108
+   "at": 1798759671.7090583
   },
   "29918399": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1798673234.3431072
+   "at": 1798759673.5123627
   },
   "25620101": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798672977.4135058
+   "at": 1798759422.9034424
   },
   "30863840": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673236.2278569
+   "at": 1798759675.4941306
   },
   "18659677": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673238.1082373
+   "at": 1798759677.3492875
   },
   "34086580": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Kingsglaive",
-   "at": 1798673240.0162437
+   "at": 1798759679.2747061
   },
   "29479627": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Fatewalker",
-   "at": 1798673241.9420283
+   "at": 1798759681.1313477
   },
   "31806958": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Hippo Hero",
-   "at": 1798673243.8500803
+   "at": 1798759682.9964273
   },
   "24211446": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Seeker of Blood",
-   "at": 1798673245.835444
+   "at": 1798759684.8956084
   },
   "32147626": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Fatewalker",
-   "at": 1798673247.7555592
+   "at": 1798759686.8002703
   },
   "27213488": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Lady of the Fetch",
-   "at": 1798673249.624302
+   "at": 1798759688.688014
   },
   "30426712": {
    "race": "Elezen",
    "clan": "Duskwight",
    "gender": "Male",
    "title": null,
-   "at": 1798673251.5582309
+   "at": 1798759690.650782
   },
   "31010962": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Of the Sunless Sea",
-   "at": 1798673253.4774308
+   "at": 1798759692.4961817
   },
   "17473430": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Shadowbringer",
-   "at": 1798672983.1642003
+   "at": 1798759428.481632
   },
   "58199756": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673255.3567946
+   "at": 1798759694.3429024
   },
   "43423269": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Male",
    "title": "Seeker of Skill",
-   "at": 1798673257.2252727
+   "at": 1798759696.2816021
   },
   "47658617": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": null,
-   "at": 1798673259.0748587
+   "at": 1798759698.1517065
   },
   "5720080": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Perfect Legend",
-   "at": 1798673260.959532
+   "at": 1798759700.077191
   },
   "33604767": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Defender of Eorzea",
-   "at": 1798673262.8181355
+   "at": 1798759701.974046
   },
   "21899488": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Returned",
-   "at": 1798673265.1785243
+   "at": 1798759703.803267
   },
   "29734643": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Makai Black Mage",
-   "at": 1798673269.1083193
+   "at": 1798759707.59944
   },
   "33954541": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673272.987351
+   "at": 1798759711.317228
   },
   "14538982": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673274.897951
+   "at": 1798759713.140533
   },
   "38276690": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Pom Friend",
-   "at": 1798673276.7917054
+   "at": 1798759715.0326567
   },
   "36320452": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673278.7077355
+   "at": 1798759716.8719802
   },
   "24104450": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Shepherd to the Stars",
-   "at": 1798673280.7315998
+   "at": 1798759718.7540877
   },
   "24150396": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798672987.014457
+   "at": 1798759432.1274092
   },
   "31471584": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798673284.5568464
+   "at": 1798759722.4274015
   },
   "46485530": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Makai Reaper",
-   "at": 1798673286.5470994
+   "at": 1798759724.302973
   },
   "36609029": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Heart of the Party",
-   "at": 1798673288.4665346
+   "at": 1798759726.22394
   },
   "58160672": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673290.3389733
+   "at": 1798759728.2295148
   },
   "35096411": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673292.244431
+   "at": 1798759730.1991124
   },
   "55476354": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673294.3141294
+   "at": 1798759732.0350058
   },
   "46055730": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673296.228986
+   "at": 1798759733.866909
   },
   "8999658": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Flamelady",
-   "at": 1798673298.1409798
+   "at": 1798759735.7071924
   },
   "16034463": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673300.0048764
+   "at": 1798759737.5802631
   },
   "24103365": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673301.906266
+   "at": 1798759739.4495103
   },
   "34228206": {
    "race": "Hyur",
@@ -5449,833 +5467,833 @@
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Patron of the Fates",
-   "at": 1798673303.862812
+   "at": 1798759741.2807074
   },
   "18578874": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673305.8283179
+   "at": 1798759743.107812
   },
   "31737067": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673307.935477
+   "at": 1798759744.9694073
   },
   "36260815": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Shadow",
-   "at": 1798673311.706842
+   "at": 1798759748.7901728
   },
   "54318245": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673313.5952268
+   "at": 1798759750.650783
   },
   "46625326": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673315.433832
+   "at": 1798759752.552584
   },
   "30172592": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673317.3395047
+   "at": 1798759754.4037669
   },
   "40394823": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Master of the Sea",
-   "at": 1798672998.5192068
+   "at": 1798759443.3412592
   },
   "9155192": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Soldier of Fortune",
-   "at": 1798673319.1943545
+   "at": 1798759756.2922912
   },
   "52866044": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673321.1324618
+   "at": 1798759758.164543
   },
   "35250799": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Khloe's Friend",
-   "at": 1798673323.0329688
+   "at": 1798759760.0435748
   },
   "29612903": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Stormlady",
-   "at": 1798673324.9113352
+   "at": 1798759761.946761
   },
   "34511319": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673326.8948765
+   "at": 1798759763.8774545
   },
   "30053876": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673328.7732344
+   "at": 1798759765.723055
   },
   "36855080": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "Makai Black Mage",
-   "at": 1798673330.6503985
+   "at": 1798759767.5824907
   },
   "34522645": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673004.3861616
+   "at": 1798759448.9624832
   },
   "34522644": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Liberator",
-   "at": 1798673332.637046
+   "at": 1798759769.4290607
   },
   "44409962": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Seeker of Eternity",
-   "at": 1798673006.3488102
+   "at": 1798759450.8770106
   },
   "40910522": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Carrier of the Kettle",
-   "at": 1798673334.5065246
+   "at": 1798759771.255147
   },
   "32046284": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673336.4107716
+   "at": 1798759773.1101458
   },
   "47645809": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673338.400612
+   "at": 1798759774.9471068
   },
   "57967682": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Moonwalker",
-   "at": 1798673340.2686698
+   "at": 1798759776.8713946
   },
   "1643244": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "The Fortunate",
-   "at": 1798673342.235884
+   "at": 1798759778.69053
   },
   "15785511": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Of the Swirling Abyss",
-   "at": 1798673344.165055
+   "at": 1798759780.528801
   },
   "31519555": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Necromancer",
-   "at": 1798673346.0303845
+   "at": 1798759782.360502
   },
   "16397778": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673348.064956
+   "at": 1798759784.1883166
   },
   "50103049": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673349.9528193
+   "at": 1798759786.0014284
   },
   "50120275": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673351.828837
+   "at": 1798759787.8360562
   },
   "31802544": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673353.7853549
+   "at": 1798759789.6822846
   },
   "29782062": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673355.668884
+   "at": 1798759791.573792
   },
   "33859953": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "Hope's Legacy",
-   "at": 1798673357.5491786
+   "at": 1798759793.4112537
   },
   "36228998": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1798673359.519735
+   "at": 1798759795.34805
   },
   "30559609": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Alpha Legend",
-   "at": 1798673361.5063906
+   "at": 1798759797.2308848
   },
   "16168981": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Makai Black Mage",
-   "at": 1798673363.3671224
+   "at": 1798759799.087186
   },
   "47337818": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Howler",
-   "at": 1798673365.3653405
+   "at": 1798759801.0689864
   },
   "29863848": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673369.1107244
+   "at": 1798759804.666837
   },
   "45101386": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673371.0662057
+   "at": 1798759806.6467373
   },
   "36165070": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Bug Girl",
-   "at": 1798673372.891419
+   "at": 1798759808.470276
   },
   "12235132": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673374.763577
+   "at": 1798759810.2993097
   },
   "37696532": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Moonwalker",
-   "at": 1798673376.6299229
+   "at": 1798759812.1393912
   },
   "36183250": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": null,
-   "at": 1798673378.510686
+   "at": 1798759813.9567518
   },
   "29710631": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Sunchaser",
-   "at": 1798673380.3878028
+   "at": 1798759815.9308405
   },
   "51852387": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673382.2507045
+   "at": 1798759817.7691374
   },
   "36090951": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673384.1202946
+   "at": 1798759819.6194322
   },
   "29498103": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Kingsglaive",
-   "at": 1798673385.9952602
+   "at": 1798759821.6105254
   },
   "58725327": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The White Wraith",
-   "at": 1798673387.958467
+   "at": 1798759823.5149872
   },
   "13162369": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Beatus of the Firmament",
-   "at": 1798673389.8294904
+   "at": 1798759825.3918893
   },
   "25661865": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673391.6912358
+   "at": 1798759827.2590804
   },
   "32857279": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673025.5138273
+   "at": 1798759469.7687085
   },
   "16173247": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Fatewalker",
-   "at": 1798673393.600321
+   "at": 1798759829.1603608
   },
   "43335087": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Lightingway",
-   "at": 1798673027.4264803
+   "at": 1798759471.765212
   },
   "30333493": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Endwalker",
-   "at": 1798673395.5076697
+   "at": 1798759831.0006394
   },
   "28163062": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Defender of Eorzea",
-   "at": 1798673397.3765342
+   "at": 1798759832.8734584
   },
   "28931955": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673399.285887
+   "at": 1798759834.7825804
   },
   "33272037": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The Sagacious",
-   "at": 1798673401.1675317
+   "at": 1798759836.8155706
   },
   "27875326": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673403.094441
+   "at": 1798759838.751037
   },
   "39850921": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Skysinger",
-   "at": 1798673404.979132
+   "at": 1798759840.582375
   },
   "2168537": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Unbeliever",
-   "at": 1798673406.8579507
+   "at": 1798759842.509573
   },
   "29542040": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Deck Hoarder",
-   "at": 1798673408.8126905
+   "at": 1798759844.373163
   },
   "44925955": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Unbeliever",
-   "at": 1798673410.6928308
+   "at": 1798759846.2849054
   },
   "58508421": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673412.6025586
+   "at": 1798759848.2698343
   },
   "36001341": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The New Sun",
-   "at": 1798673414.512038
+   "at": 1798759850.126965
   },
   "40652404": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798673416.4216387
+   "at": 1798759851.9735012
   },
   "33966579": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673418.7465208
+   "at": 1798759853.8196483
   },
   "35361599": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "The Postman",
-   "at": 1798673420.6418478
+   "at": 1798759855.724658
   },
   "60692052": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673035.2168558
+   "at": 1798759479.249988
   },
   "23901016": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673422.523523
+   "at": 1798759857.652535
   },
   "28127069": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Hippo Hero",
-   "at": 1798673424.3735337
+   "at": 1798759859.555486
   },
   "35270049": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": null,
-   "at": 1798673426.2427962
+   "at": 1798759861.3965771
   },
   "42277370": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Flame Puppy",
-   "at": 1798673428.1921191
+   "at": 1798759863.3130374
   },
   "34290087": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673430.277058
+   "at": 1798759865.1635268
   },
   "42342468": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": null,
-   "at": 1798673432.142721
+   "at": 1798759867.0887098
   },
   "18278635": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Gentleman",
-   "at": 1798673434.050418
+   "at": 1798759868.91243
   },
   "20014912": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Legend",
-   "at": 1798673435.9501078
+   "at": 1798759870.7650063
   },
   "31012021": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": null,
-   "at": 1798673437.8485367
+   "at": 1798759872.7574322
   },
   "31923628": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Outlander",
-   "at": 1798673439.8922992
+   "at": 1798759874.645704
   },
   "57387464": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673037.1539893
+   "at": 1798759481.1081443
   },
   "43797998": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Gambler",
-   "at": 1798673441.809588
+   "at": 1798759876.4976125
   },
   "34155014": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Blue Blood",
-   "at": 1798673443.6983685
+   "at": 1798759878.4093266
   },
   "47218599": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673041.1178653
+   "at": 1798759484.8676283
   },
   "28679815": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "Trailblazer",
-   "at": 1798673445.6888435
+   "at": 1798759880.3016126
   },
   "12003402": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673447.6205804
+   "at": 1798759882.1465807
   },
   "44081209": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673449.4872901
+   "at": 1798759884.079279
   },
   "46431057": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673451.345308
+   "at": 1798759885.9428718
   },
   "50417039": {
    "race": "Elezen",
    "clan": "Duskwight",
    "gender": "Female",
    "title": "Echo of a Fallen Star",
-   "at": 1798673453.2293036
+   "at": 1798759887.7907515
   },
   "39034125": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Moonwalker",
-   "at": 1798673455.1712053
+   "at": 1798759889.6648898
   },
   "29899571": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": "Stargazer",
-   "at": 1798673457.216719
+   "at": 1798759891.5016315
   },
   "29659200": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Female",
    "title": "The Fortunate",
-   "at": 1798673459.154277
+   "at": 1798759893.345563
   },
   "48527875": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Soboro",
-   "at": 1798673461.0867608
+   "at": 1798759895.318466
   },
   "28012936": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Lightingway",
-   "at": 1798673462.963764
+   "at": 1798759897.1490366
   },
   "37881871": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Unbeliever",
-   "at": 1798673464.9853053
+   "at": 1798759898.9854367
   },
   "27905098": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673466.8478417
+   "at": 1798759900.7906046
   },
   "5761905": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673468.768682
+   "at": 1798759902.6742036
   },
   "42461214": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Garo",
-   "at": 1798673470.6734834
+   "at": 1798759904.5980933
   },
   "34510497": {
    "race": "Elezen",
    "clan": "Wildwood",
    "gender": "Female",
    "title": "Makai Samurai",
-   "at": 1798673472.7575917
+   "at": 1798759906.434099
   },
   "39907836": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": "Ijin Traveler",
-   "at": 1798673474.7548754
+   "at": 1798759908.2564962
   },
   "37409022": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673476.6519659
+   "at": 1798759910.0931597
   },
   "568409": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673478.5370126
+   "at": 1798759911.916522
   },
   "19896720": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673480.533767
+   "at": 1798759913.8205523
   },
   "18489055": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673482.3935666
+   "at": 1798759915.6625688
   },
   "24747734": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Female",
    "title": "Khloe's Friend",
-   "at": 1798673484.3149652
+   "at": 1798759917.5671284
   },
   "31685046": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Goddess of the Hand",
-   "at": 1798673486.215771
+   "at": 1798759919.3992863
   },
   "30645476": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Seeker of Truth",
-   "at": 1798673488.180968
+   "at": 1798759921.2937477
   },
   "24300584": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Gambler",
-   "at": 1798673490.1034331
+   "at": 1798759923.1544871
   },
   "29162543": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673491.9928508
+   "at": 1798759925.01434
   },
   "16172034": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The Red",
-   "at": 1798673493.9056492
+   "at": 1798759926.8405068
   },
   "24690035": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "The Wings of Time",
-   "at": 1798673499.5976455
+   "at": 1798759932.5893352
   },
   "16173017": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Under the Moonlight",
-   "at": 1798673501.481333
+   "at": 1798759934.4357784
   },
   "31211526": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673503.3636909
+   "at": 1798759936.2607386
   },
   "40160371": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Kiba",
-   "at": 1798673505.2319958
+   "at": 1798759938.1448169
   },
   "27412308": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Hiruko Hunter",
-   "at": 1798673507.1943614
+   "at": 1798759939.9911466
   },
   "29764422": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Dungeon Master",
-   "at": 1798673509.2255158
+   "at": 1798759941.9031508
   },
   "30559981": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673511.5462704
+   "at": 1798759943.8709588
   },
   "44031569": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673513.3960693
+   "at": 1798759945.7604258
   },
   "59690047": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Male",
    "title": null,
-   "at": 1798673515.3014512
+   "at": 1798759947.6050189
   },
   "31655994": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Bug Girl",
-   "at": 1798673517.2857819
+   "at": 1798759949.4801288
   },
   "36016570": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673519.3193393
+   "at": 1798759951.2907872
   },
   "32373387": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Queen's Elect",
-   "at": 1798673521.376982
+   "at": 1798759953.1492865
   },
   "28380674": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Deck Hoarder",
-   "at": 1798673523.2799184
+   "at": 1798759954.9976315
   },
   "49891708": {
    "race": "Hyur",
@@ -6289,266 +6307,266 @@
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Shepherd to the Stars",
-   "at": 1798673525.2425146
+   "at": 1798759956.8384323
   },
   "51044792": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Stormlady",
-   "at": 1798673054.5407414
+   "at": 1798759497.736601
   },
   "37143017": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673527.1387234
+   "at": 1798759958.679566
   },
   "34507717": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Echo of a Fallen Star",
-   "at": 1798673529.1724854
+   "at": 1798759960.5026872
   },
   "29151949": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Lightingway",
-   "at": 1798673531.0364935
+   "at": 1798759962.3076692
   },
   "34474329": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Shepherd to the Stars",
-   "at": 1798673532.9245467
+   "at": 1798759964.235771
   },
   "32793260": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "Z",
-   "at": 1798673534.9120123
+   "at": 1798759966.0849297
   },
   "27818479": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Kingsglaive",
-   "at": 1798673536.8493757
+   "at": 1798759967.9618986
   },
   "34184163": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "The Heavens' Legend",
-   "at": 1798673538.9374819
+   "at": 1798759969.7915056
   },
   "32046109": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Makai Sage",
-   "at": 1798673540.9444861
+   "at": 1798759971.684436
   },
   "31225966": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673542.8450842
+   "at": 1798759973.4997864
   },
   "34611224": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798673544.7312338
+   "at": 1798759975.3517227
   },
   "37911500": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Special Advisor",
-   "at": 1798673546.6008756
+   "at": 1798759977.191469
   },
   "30714243": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673548.5743067
+   "at": 1798759979.0462856
   },
   "10807425": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673550.4668632
+   "at": 1798759981.3447256
   },
   "35164241": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Zhloe's Friend",
-   "at": 1798673554.5123622
+   "at": 1798759985.0763824
   },
   "32023977": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Deck Holder",
-   "at": 1798673556.3518193
+   "at": 1798759986.9406955
   },
   "3902073": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Makai Machinist",
-   "at": 1798673064.1858861
+   "at": 1798759507.291253
   },
   "10638899": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673558.2550604
+   "at": 1798759988.96792
   },
   "8234305": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "Endwalker",
-   "at": 1798673560.146843
+   "at": 1798759990.8684914
   },
   "17723972": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Goddess of Magic",
-   "at": 1798673562.0884652
+   "at": 1798759992.709239
   },
   "29128390": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673563.9624748
+   "at": 1798759994.6172833
   },
   "30421228": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673565.9131663
+   "at": 1798759996.509579
   },
   "37815847": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Perfect Legend",
-   "at": 1798673567.881327
+   "at": 1798759998.3769076
   },
   "16385554": {
    "race": "Roegadyn",
    "clan": "Hellsguard",
    "gender": "Male",
    "title": "The Heart of the Party",
-   "at": 1798673569.753576
+   "at": 1798760000.2020953
   },
   "33766568": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Barista at the End of the Universe",
-   "at": 1798673571.6360857
+   "at": 1798760002.0416956
   },
   "33870496": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Muso",
-   "at": 1798673573.4891624
+   "at": 1798760003.8725424
   },
   "32150308": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Dungeon Master",
-   "at": 1798673575.425958
+   "at": 1798760005.7953732
   },
   "36149590": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "The Ultimate Legend",
-   "at": 1798673577.2774754
+   "at": 1798760007.790823
   },
   "39001402": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673579.171442
+   "at": 1798760009.644576
   },
   "27302476": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Hope's Legacy",
-   "at": 1798673581.0336144
+   "at": 1798760011.5841599
   },
   "43707810": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Moneybags",
-   "at": 1798673582.9023392
+   "at": 1798760013.4483988
   },
   "42341300": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Gambler",
-   "at": 1798673584.7666163
+   "at": 1798760015.3198705
   },
   "33931644": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673586.6186855
+   "at": 1798760017.156682
   },
   "49891716": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673588.5659068
+   "at": 1798760018.9841623
   },
   "58314431": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673590.4264493
+   "at": 1798760020.8404088
   },
   "24991794": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Newfound Adventurer",
-   "at": 1798673066.130754
+   "at": 1798759509.161457
   },
   "28011817": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": null,
-   "at": 1798673592.3251271
+   "at": 1798760022.683819
   },
   "30056598": {
    "race": "Lalafell",
@@ -6562,91 +6580,91 @@
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Meat Shield",
-   "at": 1798673073.9152758
+   "at": 1798759516.6575387
   },
   "34057749": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673594.2540572
+   "at": 1798760024.5552793
   },
   "5762434": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673596.193574
+   "at": 1798760026.4081438
   },
   "32223527": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Kiba",
-   "at": 1798673598.1489503
+   "at": 1798760028.2640033
   },
   "27935097": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Male",
    "title": "The Returned",
-   "at": 1798673600.0217724
+   "at": 1798760030.1567216
   },
   "33825599": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Blackblood",
-   "at": 1798673601.9559095
+   "at": 1798760031.9793496
   },
   "31745191": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673603.8494692
+   "at": 1798760033.830616
   },
   "44409828": {
    "race": "Roegadyn",
    "clan": "Hellsguard",
    "gender": "Female",
    "title": "Gentlewoman",
-   "at": 1798673605.6876655
+   "at": 1798760035.6865473
   },
   "42653584": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Male",
    "title": null,
-   "at": 1798673609.5240715
+   "at": 1798760039.4107423
   },
   "26433344": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Makai Sage",
-   "at": 1798673611.3721619
+   "at": 1798760041.261353
   },
   "56143721": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": null,
-   "at": 1798673613.3093019
+   "at": 1798760043.124056
   },
   "24313144": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Gentlewoman",
-   "at": 1798673615.328775
+   "at": 1798760045.020394
   },
   "53019673": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Bug Girl",
-   "at": 1798673617.3043628
+   "at": 1798760046.8981729
   },
   "37065671": {
    "race": "Hyur",
@@ -6660,147 +6678,147 @@
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673619.1534078
+   "at": 1798760048.7341633
   },
   "36162283": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Unbeliever",
-   "at": 1798673621.4385545
+   "at": 1798760050.624215
   },
   "22689957": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Defender of Eorzea",
-   "at": 1798673623.3438833
+   "at": 1798760052.5037627
   },
   "36151779": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "The Ultimate Legend",
-   "at": 1798673625.2105062
+   "at": 1798760054.392109
   },
   "718420": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Makai Reaper",
-   "at": 1798673627.151575
+   "at": 1798760056.208661
   },
   "17468497": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673629.1352003
+   "at": 1798760058.1253364
   },
   "43481858": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The Heart of the Party",
-   "at": 1798673630.9947696
+   "at": 1798760060.00076
   },
   "48010347": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673632.8831992
+   "at": 1798760061.8627717
   },
   "43116127": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Mammeteer",
-   "at": 1798673079.5550387
+   "at": 1798759522.291213
   },
   "57711304": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The White Wraith",
-   "at": 1798673634.7482352
+   "at": 1798760063.6910176
   },
   "25541816": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673636.622277
+   "at": 1798760065.533932
   },
   "60780260": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673083.2104058
+   "at": 1798759525.924526
   },
   "48050166": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673640.3682792
+   "at": 1798760069.5899763
   },
   "31632996": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Sweet Dreamer",
-   "at": 1798673642.2318497
+   "at": 1798760071.4672616
   },
   "2656352": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Elite Cascadier",
-   "at": 1798673644.107182
+   "at": 1798760073.3357534
   },
   "41098683": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673646.004279
+   "at": 1798760075.3448496
   },
   "3908109": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673649.801613
+   "at": 1798760079.3724437
   },
   "27453486": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673651.6648617
+   "at": 1798760081.3980448
   },
   "47401423": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Dragonsong",
-   "at": 1798673653.567938
+   "at": 1798760083.3569026
   },
   "53799276": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673655.445389
+   "at": 1798760085.187717
   },
   "47585776": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Defender of Eorzea",
-   "at": 1798673657.4602726
+   "at": 1798760087.019392
   },
   "22164216": {
    "race": "Lalafell",
@@ -6814,259 +6832,259 @@
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798673661.0241208
+   "at": 1798760088.9579682
   },
   "40624820": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "The Ultimate Legend",
-   "at": 1798673662.9231508
+   "at": 1798760090.7873363
   },
   "29901287": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Stargazer",
-   "at": 1798673664.9402187
+   "at": 1798760092.6377547
   },
   "42646897": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Male",
    "title": "Dan",
-   "at": 1798673666.9004014
+   "at": 1798760094.4733534
   },
   "36225854": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673668.816768
+   "at": 1798760096.3192527
   },
   "30472222": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673670.6686387
+   "at": 1798760098.1609845
   },
   "39961214": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673672.5509646
+   "at": 1798760100.082216
   },
   "35863038": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Fiendslayer",
-   "at": 1798673674.4165924
+   "at": 1798760101.9240644
   },
   "29395299": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673676.299531
+   "at": 1798760103.9562309
   },
   "31710850": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": null,
-   "at": 1798673678.1649725
+   "at": 1798760105.8613148
   },
   "43374218": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Mammeteer",
-   "at": 1798673094.552267
+   "at": 1798759537.1819382
   },
   "42053451": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "The Heart of the Party",
-   "at": 1798673681.9330828
+   "at": 1798760109.6281707
   },
   "37924865": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Makai Scholar",
-   "at": 1798673683.8160028
+   "at": 1798760111.4812074
   },
   "47548993": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "Seeker of Eternity",
-   "at": 1798673096.5237417
+   "at": 1798759539.0353255
   },
   "29864090": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Of the Sunless Sea",
-   "at": 1798673687.6074412
+   "at": 1798760115.0903418
   },
   "40940579": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673689.5406837
+   "at": 1798760116.976854
   },
   "29501278": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Icebreaker",
-   "at": 1798673691.4031167
+   "at": 1798760118.9734654
   },
   "10837088": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "Bolt from the Black",
-   "at": 1798673693.3039815
+   "at": 1798760120.7880983
   },
   "29351667": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673695.149916
+   "at": 1798760122.760242
   },
   "1607774": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673100.3883674
+   "at": 1798759542.8186646
   },
   "44926008": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673102.2729104
+   "at": 1798759544.6885579
   },
   "50131148": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Samurai in a Strange Land",
-   "at": 1798673697.0157638
+   "at": 1798760124.6831262
   },
   "37236539": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Kiba",
-   "at": 1798673698.9202495
+   "at": 1798760126.5284884
   },
   "32027062": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Dragonsong",
-   "at": 1798673700.9753394
+   "at": 1798760128.382757
   },
   "47715909": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Serpentlord",
-   "at": 1798673702.9916
+   "at": 1798760130.3869753
   },
   "53006949": {
    "race": "Roegadyn",
    "clan": "Hellsguard",
    "gender": "Male",
    "title": "Shadowbringer",
-   "at": 1798673704.8317513
+   "at": 1798760132.265915
   },
   "31239994": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673708.6547291
+   "at": 1798760135.974301
   },
   "35361791": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Wings of Time",
-   "at": 1798673710.630503
+   "at": 1798760137.8202941
   },
   "53247027": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673712.487941
+   "at": 1798760139.6648083
   },
   "2801638": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673714.408382
+   "at": 1798760141.505744
   },
   "23767900": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "The Fistful",
-   "at": 1798673716.8162396
+   "at": 1798760143.3518138
   },
   "38971737": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Male",
    "title": null,
-   "at": 1798673718.801281
+   "at": 1798760145.2295723
   },
   "45194317": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673109.8848124
+   "at": 1798759552.1134079
   },
   "42690618": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Fashion Leader",
-   "at": 1798673722.5084274
+   "at": 1798760149.066128
   },
   "36164592": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": "The Legend",
-   "at": 1798673726.269844
+   "at": 1798760152.7785408
   },
   "43282900": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "The Heart of the Party",
-   "at": 1798673728.138425
+   "at": 1798760154.6812427
   },
   "25619696": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673111.7448847
+   "at": 1798759553.943504
   },
   "29992221": {
    "race": "Au Ra",
@@ -7080,189 +7098,189 @@
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Soul of the Harvest",
-   "at": 1798673731.943762
+   "at": 1798760158.5062177
   },
   "39869488": {
    "race": "Viera",
    "clan": "Rava",
    "gender": "Male",
    "title": "Mammeteer",
-   "at": 1798673733.8047147
+   "at": 1798760160.3753102
   },
   "15783222": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Eorzean Ninja Warrior",
-   "at": 1798673737.5928397
+   "at": 1798760164.1112938
   },
   "34524608": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673739.4653566
+   "at": 1798760165.9457397
   },
   "39073020": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673741.360121
+   "at": 1798760167.7905111
   },
   "39458429": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Gigi's Best Friend",
-   "at": 1798673743.2724679
+   "at": 1798760169.7303827
   },
   "37843804": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Zero",
-   "at": 1798673745.2408707
+   "at": 1798760171.6054728
   },
   "51077689": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": "Moonwalker",
-   "at": 1798673747.0912926
+   "at": 1798760173.4822032
   },
   "15296154": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Myth Breaker",
-   "at": 1798673749.1129405
+   "at": 1798760175.3405511
   },
   "31833183": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Fatewalker",
-   "at": 1798673750.991552
+   "at": 1798760177.2299318
   },
   "34357286": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Zero",
-   "at": 1798673115.7308817
+   "at": 1798759557.6946957
   },
   "34597671": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Wolf of Easy Street",
-   "at": 1798673753.0222805
+   "at": 1798760179.1518922
   },
   "41073949": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Liberator",
-   "at": 1798673754.9084558
+   "at": 1798760180.9920216
   },
   "23921786": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Endwalker",
-   "at": 1798673756.8828025
+   "at": 1798760182.813293
   },
   "50416713": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "The Finest Pupil's Ally",
-   "at": 1798673758.8195975
+   "at": 1798760184.7992465
   },
   "36490427": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "The Seventh Dawn",
-   "at": 1798673760.9472206
+   "at": 1798760186.620545
   },
   "28067306": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673762.8102543
+   "at": 1798760188.504904
   },
   "51078504": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673764.6685448
+   "at": 1798760190.520985
   },
   "51359685": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Male",
    "title": null,
-   "at": 1798673766.5425196
+   "at": 1798760192.3589363
   },
   "27293755": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Under the Moonlight",
-   "at": 1798673768.5454295
+   "at": 1798760194.2233505
   },
   "43037186": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798669831.5276484
+   "at": 1798759302.8396957
   },
   "29853808": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673770.4174953
+   "at": 1798760196.0545738
   },
   "49712485": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Garo",
-   "at": 1798673772.5211596
+   "at": 1798760197.8645668
   },
   "30088400": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Female",
    "title": null,
-   "at": 1798673774.4759378
+   "at": 1798760199.8029773
   },
   "36427926": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Makai Reaper",
-   "at": 1798673776.3593159
+   "at": 1798760201.641962
   },
   "26634125": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "Sworn Protector",
-   "at": 1798673778.224722
+   "at": 1798760203.4635718
   },
   "30504149": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673780.2282143
+   "at": 1798760205.2999544
   },
   "36315588": {
    "race": "Au Ra",
@@ -7276,21 +7294,21 @@
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673782.205285
+   "at": 1798760207.1732795
   },
   "51060767": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673121.6725965
+   "at": 1798759563.408283
   },
   "47423083": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": "Fiendslayer",
-   "at": 1798673784.4394512
+   "at": 1798760209.087451
   },
   "38841973": {
    "race": "Lalafell",
@@ -7304,84 +7322,84 @@
    "clan": "Rava",
    "gender": "Female",
    "title": "The Dragonsong",
-   "at": 1798673786.3917594
+   "at": 1798760210.92948
   },
   "42832439": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": "The Sagacious",
-   "at": 1798673788.2813258
+   "at": 1798760212.8505816
   },
   "693670": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Kingsglaive",
-   "at": 1798673790.3564618
+   "at": 1798760214.7067835
   },
   "35629716": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Hippo Hero",
-   "at": 1798673792.239463
+   "at": 1798760216.5958104
   },
   "39850342": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": null,
-   "at": 1798673794.1055706
+   "at": 1798760218.4827895
   },
   "10926041": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "God of War",
-   "at": 1798673796.1000485
+   "at": 1798760220.7416928
   },
   "40669284": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673798.1235986
+   "at": 1798760222.5991466
   },
   "32102060": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Male",
    "title": null,
-   "at": 1798673800.109614
+   "at": 1798760224.4336588
   },
   "34172006": {
    "race": "Hrothgar",
    "clan": "Helions",
    "gender": "Female",
    "title": "Hope's Legacy",
-   "at": 1798673801.9735732
+   "at": 1798760226.2552705
   },
   "44401264": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Female",
    "title": null,
-   "at": 1798673803.9414048
+   "at": 1798760228.129746
   },
   "42146242": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Male",
    "title": "Sleepless in Cyberspace",
-   "at": 1798673127.564298
+   "at": 1798759568.9017618
   },
   "43412434": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Makai White Mage",
-   "at": 1798673805.8247166
+   "at": 1798760229.9463768
   },
   "38152072": {
    "race": "Hyur",
@@ -7395,35 +7413,35 @@
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": null,
-   "at": 1798673173.6883683
+   "at": 1798759613.9775782
   },
   "60994518": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673148.636843
+   "at": 1798759589.5316925
   },
   "44085912": {
    "race": "Miqo'te",
    "clan": "Keeper of the Moon",
    "gender": "Female",
    "title": null,
-   "at": 1798673160.0963235
+   "at": 1798759600.7470646
   },
   "45513833": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Male",
    "title": "Defender of Eorzea",
-   "at": 1798673142.7605836
+   "at": 1798759583.8699703
   },
   "47525984": {
    "race": "Hyur",
    "clan": "Highlander",
    "gender": "Male",
    "title": null,
-   "at": 1798673131.4236016
+   "at": 1798759572.6343699
   },
   "61997211": {
    "race": "Lalafell",
@@ -7437,119 +7455,119 @@
    "clan": "Veena",
    "gender": "Female",
    "title": "Sweet Justice",
-   "at": 1798673023.5377955
+   "at": 1798759467.943171
   },
   "62539607": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": null,
-   "at": 1798673152.5418274
+   "at": 1798759593.2031553
   },
   "60535954": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "The Heart of the Party",
-   "at": 1798673158.2243717
+   "at": 1798759598.774637
   },
   "60429500": {
    "race": "Hrothgar",
    "clan": "The Lost",
    "gender": "Female",
    "title": "Magitype Magister",
-   "at": 1798673144.6841056
+   "at": 1798759585.75927
   },
   "57519259": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": null,
-   "at": 1798673150.6433718
+   "at": 1798759591.377951
   },
   "21388050": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": null,
-   "at": 1798673167.867361
+   "at": 1798759608.2959151
   },
   "34874723": {
    "race": "Au Ra",
    "clan": "Raen",
    "gender": "Female",
    "title": "Sanctuary Seeker",
-   "at": 1798673129.521228
+   "at": 1798759570.8135152
   },
   "49053650": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Female",
    "title": "The Exterminator",
-   "at": 1798673137.0822008
+   "at": 1798759578.2066188
   },
   "42019777": {
    "race": "Hyur",
-   "clan": "Midlander",
-   "gender": "Female",
+   "clan": "Highlander",
+   "gender": "Male",
    "title": "Prelude in Violet",
-   "at": 1798669898.434333
+   "at": 1798759370.716287
   },
   "62507897": {
    "race": "Hyur",
    "clan": "Midlander",
    "gender": "Male",
    "title": "King Bean",
-   "at": 1798673133.3214386
+   "at": 1798759574.4451208
   },
   "61489984": {
    "race": "Lalafell",
    "clan": "Dunesfolk",
    "gender": "Female",
    "title": "Z",
-   "at": 1798673165.955918
+   "at": 1798759606.4390228
   },
   "62390948": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Male",
    "title": "Endwalker",
-   "at": 1798673135.2023516
+   "at": 1798759576.3602123
   },
   "12855286": {
    "race": "Viera",
    "clan": "Veena",
    "gender": "Male",
    "title": "Of the Sunless Sea",
-   "at": 1798673177.4114823
+   "at": 1798759617.6377077
   },
   "38405490": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Fatewalker",
-   "at": 1798673140.8848722
+   "at": 1798759582.0133483
   },
   "28002758": {
    "race": "Miqo'te",
    "clan": "Seeker of the Sun",
    "gender": "Female",
    "title": "Flamelady",
-   "at": 1798673154.475602
+   "at": 1798759595.1297896
   },
   "36365452": {
    "race": "Lalafell",
    "clan": "Plainsfolk",
    "gender": "Male",
    "title": "Cruel Legend",
-   "at": 1798673175.5476806
+   "at": 1798759615.8177345
   },
   "60172376": {
    "race": "Au Ra",
    "clan": "Xaela",
    "gender": "Female",
    "title": "Trailblazer",
-   "at": 1798673169.858609
+   "at": 1798759610.1296492
   }
  },
  "lala": {
@@ -8701,8 +8719,8 @@
    "minions": 83,
    "achievements": 0,
    "achv_private": true,
-   "mount_rank": "7175",
-   "minion_rank": "6910",
+   "mount_rank": "7200",
+   "minion_rank": "6932",
    "achv_rank": null,
    "race": null,
    "tribe": null,
@@ -8925,7 +8943,7 @@
     "The Epic of Alexander",
     "The Unending Coil of Bahamut"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -8998,7 +9016,6 @@
     2534,
     2879,
     3944,
-    4046,
     2525,
     2526,
     2528,
@@ -9007,6 +9024,7 @@
     2803,
     3703,
     4018,
+    4046,
     4047,
     1317,
     2527,
@@ -9045,7 +9063,7 @@
     "gatherer": {
      "n": 74,
      "min": 1.0,
-     "score": 222.62
+     "score": 222.57
     },
     "pvp": {
      "n": 25,
@@ -9055,12 +9073,12 @@
     "goldsaucer": {
      "n": 18,
      "min": 0.9,
-     "score": 60.69
+     "score": 60.63
     },
     "seasonal": {
      "n": 4,
      "min": 8.2,
-     "score": 4.72
+     "score": 4.7
     },
     "treasure": {
      "n": 5,
@@ -9070,12 +9088,12 @@
     "relic": {
      "n": 105,
      "min": 2.6,
-     "score": 159.65
+     "score": 159.4
     },
     "explorer": {
      "n": 31,
      "min": 1.7,
-     "score": 71.45
+     "score": 71.4
     }
    },
    "rare_mounts": [
@@ -9090,11 +9108,11 @@
     273,
     359,
     408,
-    444,
     372,
     403,
     409,
     427,
+    444,
     399,
     432,
     316,
@@ -9122,10 +9140,10 @@
     586,
     114,
     581,
-    564,
     566,
     417,
     483,
+    564,
     592,
     113,
     387
@@ -9143,7 +9161,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -9427,9 +9445,9 @@
     540,
     586,
     581,
-    564,
     566,
     483,
+    564,
     565,
     592,
     387,
@@ -9466,7 +9484,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3dc9125badc78221a0e8e18b371b696d_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788779415",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -9546,7 +9564,6 @@
     4022,
     2503,
     2506,
-    3967,
     3968,
     2494,
     2497,
@@ -9555,6 +9572,7 @@
     2512,
     2992,
     3674,
+    3967,
     2491,
     2996,
     3051,
@@ -9565,11 +9583,11 @@
     1381,
     2394,
     2811,
-    3957,
     2502,
     2505,
     2810,
     2812,
+    3957,
     1201,
     1919,
     2499,
@@ -9586,7 +9604,7 @@
     "pvp": {
      "n": 56,
      "min": 0.1,
-     "score": 385.56
+     "score": 385.45
     },
     "treasure": {
      "n": 31,
@@ -9601,7 +9619,7 @@
     "relic": {
      "n": 155,
      "min": 1.4,
-     "score": 291.47
+     "score": 290.89
     },
     "gatherer": {
      "n": 16,
@@ -9611,7 +9629,7 @@
     "explorer": {
      "n": 30,
      "min": 0.3,
-     "score": 121.12
+     "score": 121.07
     }
    },
    "rare_mounts": [
@@ -9651,9 +9669,9 @@
     540,
     295,
     586,
-    564,
     566,
     483,
+    564,
     565,
     387,
     559,
@@ -9689,7 +9707,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -9745,9 +9763,9 @@
     2783,
     2868,
     1857,
-    2866,
     2873,
     2861,
+    2866,
     1392,
     2780,
     2929,
@@ -9851,7 +9869,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -9897,7 +9915,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3d2407d7f87f553f69f479a3834e7591_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1732919271",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -9958,7 +9976,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -10021,7 +10039,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -10082,7 +10100,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/b9b6001d2b753084e83bb5ffe6db506c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1791433017",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -10109,9 +10127,9 @@
     3405,
     3959,
     4000,
+    3216,
     3957,
     3963,
-    3216,
     1201,
     3960,
     3962,
@@ -10140,9 +10158,9 @@
     3938,
     3857,
     3858,
-    3845,
     3851,
     2387,
+    3845,
     3937,
     945,
     3854,
@@ -10156,15 +10174,15 @@
     3849,
     3999,
     3766,
-    3859,
     4014,
     1198,
     1463,
     3760,
     3763,
     3823,
-    4074,
+    3859,
     3842,
+    4074,
     846,
     2094,
     3765,
@@ -10197,7 +10215,7 @@
     "pvp": {
      "n": 28,
      "min": 0.4,
-     "score": 122.96
+     "score": 122.86
     },
     "goldsaucer": {
      "n": 4,
@@ -10207,7 +10225,7 @@
     "relic": {
      "n": 65,
      "min": 2.6,
-     "score": 118.94
+     "score": 118.66
     },
     "gatherer": {
      "n": 1,
@@ -10222,15 +10240,15 @@
     "explorer": {
      "n": 16,
      "min": 2.2,
-     "score": 29.35
+     "score": 29.31
     }
    },
    "rare_mounts": [
     428,
     395,
     420,
-    444,
     403,
+    444,
     399,
     432,
     435
@@ -10260,7 +10278,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -10319,10 +10337,10 @@
     1938,
     752,
     1307,
-    1330,
     1934,
     2551,
     3348,
+    1330,
     2228,
     2516,
     3631,
@@ -10380,7 +10398,7 @@
     "gatherer": {
      "n": 19,
      "min": 1.8,
-     "score": 41.88
+     "score": 41.83
     },
     "pvp": {
      "n": 10,
@@ -10390,7 +10408,7 @@
     "relic": {
      "n": 20,
      "min": 4.7,
-     "score": 26.16
+     "score": 26.14
     },
     "explorer": {
      "n": 19,
@@ -10435,7 +10453,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -10560,7 +10578,7 @@
     "seasonal": {
      "n": 17,
      "min": 3.4,
-     "score": 28.06
+     "score": 28.04
     },
     "treasure": {
      "n": 6,
@@ -10603,7 +10621,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f28cff515c92ec7b0b57239b0594e705_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1793954586",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -10635,8 +10653,8 @@
     3956,
     1586,
     3950,
-    4071,
     4032,
+    4071,
     3850,
     3938,
     4034,
@@ -10666,13 +10684,13 @@
     3990,
     3616,
     3769,
-    3989,
     3753,
+    3989,
     3805,
-    4070,
-    3945,
     4025,
+    4070,
     2671,
+    3945,
     4030,
     3988,
     944,
@@ -10689,23 +10707,23 @@
     },
     "relic": {
      "n": 13,
-     "min": 2.9,
-     "score": 23.64
+     "min": 3.0,
+     "score": 23.52
     },
     "explorer": {
      "n": 16,
      "min": 2.0,
-     "score": 35.26
+     "score": 35.21
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 2,
-     "min": 4.4,
-     "score": 3.42
+     "min": 4.5,
+     "score": 3.36
     }
    },
    "rare_mounts": [
@@ -10730,7 +10748,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6ce984d46d9d1bf6284f767a5985281f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1765032874",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -10795,12 +10813,12 @@
     3648,
     3656,
     3794,
-    3577,
     3657,
     3754,
     3795,
     3811,
     3312,
+    3577,
     3797,
     3642,
     3793,
@@ -10855,7 +10873,7 @@
     "relic": {
      "n": 71,
      "min": 5.3,
-     "score": 96.36
+     "score": 96.34
     },
     "gatherer": {
      "n": 3,
@@ -10893,7 +10911,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d8a0ed94d93290089d93b481ec490f76_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1797347812",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -11008,7 +11026,7 @@
     "crafter": {
      "n": 96,
      "min": 1.5,
-     "score": 284.49
+     "score": 284.48
     },
     "gatherer": {
      "n": 16,
@@ -11028,12 +11046,12 @@
     "goldsaucer": {
      "n": 22,
      "min": 1.1,
-     "score": 61.85
+     "score": 61.79
     },
     "relic": {
      "n": 122,
      "min": 1.4,
-     "score": 185.16
+     "score": 185.07
     },
     "explorer": {
      "n": 7,
@@ -11042,8 +11060,8 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     }
    },
    "rare_mounts": [
@@ -11072,7 +11090,7 @@
     "The Omega Protocol",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11187,12 +11205,12 @@
     "relic": {
      "n": 200,
      "min": 1.9,
-     "score": 333.18
+     "score": 332.91
     },
     "pvp": {
      "n": 55,
      "min": 0.4,
-     "score": 223.44
+     "score": 223.33
     },
     "treasure": {
      "n": 25,
@@ -11207,12 +11225,12 @@
     "gatherer": {
      "n": 38,
      "min": 1.0,
-     "score": 157.13
+     "score": 157.1
     },
     "explorer": {
      "n": 49,
      "min": 0.2,
-     "score": 340.69
+     "score": 340.64
     },
     "crafter": {
      "n": 86,
@@ -11277,7 +11295,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11326,11 +11344,11 @@
     3726,
     3923,
     3667,
-    3922,
     3162,
     3253,
     3617,
     3702,
+    3922,
     3950,
     4071,
     3349,
@@ -11341,8 +11359,8 @@
     3338,
     3850,
     3916,
-    3917,
     3869,
+    3917,
     3919,
     3920,
     3938,
@@ -11351,48 +11369,48 @@
     1583,
     3348,
     3049,
-    3845,
     3851,
-    3887,
     3914,
     3757,
     3758,
+    3845,
+    3887,
     3937,
     3862,
-    4004,
     3736,
     3886,
+    4004,
     4006,
     3631,
-    3941,
     2862,
     3762,
     3770,
     3844,
-    3885,
     3939,
+    3941,
     2092,
     3771,
     3832,
     3868,
+    3885,
     3999,
     2865,
     3756,
     3881,
     3074,
     3766,
-    3859,
     4014,
     3760,
     3763,
     3823,
+    3859,
     3879
    ],
    "achv_buckets": {
     "relic": {
      "n": 149,
      "min": 2.4,
-     "score": 229.68
+     "score": 229.43
     },
     "pvp": {
      "n": 16,
@@ -11402,7 +11420,7 @@
     "explorer": {
      "n": 32,
      "min": 0.9,
-     "score": 91.96
+     "score": 91.91
     },
     "crafter": {
      "n": 8,
@@ -11416,13 +11434,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 2,
-     "min": 4.4,
-     "score": 3.42
+     "min": 4.5,
+     "score": 3.36
     }
    },
    "rare_mounts": [
@@ -11449,7 +11467,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f4e3bdfe96f220aed972927474bf792f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1777728935",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11511,16 +11529,16 @@
     3700,
     1124,
     3598,
-    3695,
     944,
     1444,
     2043,
+    3695,
     3640,
     2870,
     3693,
     3699,
-    1031,
     2637,
+    1031,
     3694,
     3696,
     3741,
@@ -11541,7 +11559,7 @@
     "relic": {
      "n": 37,
      "min": 4.0,
-     "score": 51.7
+     "score": 51.63
     },
     "crafter": {
      "n": 7,
@@ -11569,7 +11587,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2c720b66754800ca6fa7ef80130c8a86_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788898115",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -11603,8 +11621,8 @@
     3962,
     3964,
     3965,
-    935,
     1475,
+    935,
     2066,
     3952,
     2481,
@@ -11631,10 +11649,10 @@
     3784,
     3852,
     3860,
-    3861,
-    3922,
     1335,
     3702,
+    3861,
+    3922,
     3950,
     2389,
     3683,
@@ -11644,8 +11662,8 @@
     3850,
     3853,
     3916,
-    3917,
     3855,
+    3917,
     3919,
     3920,
     3938,
@@ -11656,29 +11674,29 @@
     2559,
     3778,
     3858,
-    3845,
     3851,
-    3887,
     3914,
     1474,
     2387,
     3600,
     3757,
     3758,
+    3845,
+    3887,
     3937,
     945,
     1337,
     3854,
     3862,
-    4004,
     3736,
     3886,
+    4004,
     4006,
     3361,
-    3941,
     2862,
     3762,
-    3770
+    3770,
+    3844
    ],
    "achv_buckets": {
     "crafter": {
@@ -11689,7 +11707,7 @@
     "pvp": {
      "n": 17,
      "min": 1.8,
-     "score": 34.5
+     "score": 34.41
     },
     "treasure": {
      "n": 9,
@@ -11699,7 +11717,7 @@
     "relic": {
      "n": 140,
      "min": 2.4,
-     "score": 233.57
+     "score": 233.11
     },
     "gatherer": {
      "n": 7,
@@ -11709,7 +11727,7 @@
     "explorer": {
      "n": 30,
      "min": 0.6,
-     "score": 93.74
+     "score": 93.69
     },
     "goldsaucer": {
      "n": 1,
@@ -11765,7 +11783,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -11925,7 +11943,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -11973,7 +11991,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -11990,9 +12008,9 @@
     2284,
     2932,
     2095,
-    3366,
     3478,
     3364,
+    3366,
     3365,
     3367,
     3363,
@@ -12057,16 +12075,16 @@
     3194,
     2661,
     2794,
-    3695,
     2043,
+    3695,
     2286,
     3193,
     3199,
     2633,
     2870,
     3693,
-    3694,
     2662,
+    3694,
     2931,
     3068,
     3317,
@@ -12082,7 +12100,7 @@
     "relic": {
      "n": 64,
      "min": 4.0,
-     "score": 87.27
+     "score": 87.21
     }
    },
    "rare_mounts": [],
@@ -12097,7 +12115,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/0340f34a708ad44df16184ba378ceaa4_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788417607",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -12187,7 +12205,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -12221,8 +12239,8 @@
     1458,
     3769,
     1993,
-    3989,
     3647,
+    3989,
     3650,
     3001,
     3673,
@@ -12250,8 +12268,8 @@
     },
     "explorer": {
      "n": 5,
-     "min": 6.2,
-     "score": 5.87
+     "min": 6.3,
+     "score": 5.85
     }
    },
    "rare_mounts": [
@@ -12275,7 +12293,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/1ca364eba596951d9ee115a598810501_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416372",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -12310,7 +12328,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/39deab8bac4b2a23c0e5dd0c80154f99_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1749238345",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12347,8 +12365,8 @@
     },
     "relic": {
      "n": 3,
-     "min": 9.3,
-     "score": 3.14
+     "min": 9.4,
+     "score": 3.12
     },
     "crafter": {
      "n": 1,
@@ -12368,7 +12386,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/87dbd30585808fc1e07bb71baf6de7e1_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1789985938",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -12419,7 +12437,7 @@
     "The Omega Protocol",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12490,8 +12508,8 @@
     1668,
     1606,
     2083,
-    3577,
     2858,
+    3577,
     1500,
     1333,
     3113,
@@ -12580,7 +12598,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3d9b441ad00a49892f80ef85e6fb589b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1789756808",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -12620,19 +12638,19 @@
     2759,
     3914,
     4034,
-    3937,
     2155,
+    3937,
     3854,
     4004,
     4006,
     3935,
     3999,
-    3859,
     4014,
     3823,
+    3859,
+    3842,
     4027,
     4074,
-    3842,
     2094,
     3765,
     3878,
@@ -12654,10 +12672,10 @@
     2480,
     3467,
     3656,
-    3577,
     3754,
     3811,
     3890,
+    3577,
     3793,
     3798,
     3113,
@@ -12670,10 +12688,10 @@
     3651,
     3752,
     3769,
-    3989,
     1562,
     3654,
     3753,
+    3989,
     4025,
     3650,
     3001,
@@ -12700,7 +12718,7 @@
     "relic": {
      "n": 39,
      "min": 3.1,
-     "score": 62.46
+     "score": 62.48
     },
     "gatherer": {
      "n": 3,
@@ -12720,7 +12738,7 @@
     "explorer": {
      "n": 21,
      "min": 0.6,
-     "score": 72.98
+     "score": 72.93
     }
    },
    "rare_mounts": [
@@ -12751,7 +12769,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/930ea37f90bbe277dc0530864ef33dbf_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1701594430",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -12816,7 +12834,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -12897,7 +12915,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ac7dc32e221d492b58e750f21ba4d6c3_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788418553",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -12937,7 +12955,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8f17aa186b22e25118b38c79132b48ae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1778600107",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "2.0",
     "done_name": "Leaving Limsa Lominsa",
@@ -13000,7 +13018,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a11139bf5f4316dc13b69b56e28b1efc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703129642",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -13071,7 +13089,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -13241,7 +13259,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7663d112cd640b3742b69dcae9ffaef8_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703865848",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -13301,7 +13319,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18e6c7bc63ee5dd425013a5f12c7666a_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1704031274",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -13393,7 +13411,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a48e439fdb4d1991f727cf526fa6ea5c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788787122",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -13469,7 +13487,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f7410b6dfe82577726d12ffa13933a6c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1793712069",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "4.0",
     "done_name": "The Measure of His Reach",
@@ -13544,7 +13562,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/b4bef559b5012b3fa3c6be99688d23dc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1703389003",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -13574,7 +13592,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -13603,8 +13621,8 @@
     875,
     3162,
     3617,
-    4071,
     2389,
+    4071,
     1430,
     876,
     877,
@@ -13620,8 +13638,8 @@
     3074,
     1391,
     1591,
-    4027,
     1468,
+    4027,
     1439,
     1353,
     2084,
@@ -13646,9 +13664,9 @@
     1993,
     2103,
     1716,
-    4070,
     1703,
     4025,
+    4070,
     2995,
     4030,
     1444,
@@ -13676,7 +13694,7 @@
     "goldsaucer": {
      "n": 4,
      "min": 2.6,
-     "score": 9.06
+     "score": 9.0
     },
     "explorer": {
      "n": 7,
@@ -13710,7 +13728,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8b9e09d031bf30a8f0bb8739cc435a0f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416340",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -13731,7 +13749,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/60822ca9387221b2624115fb247e1b72_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1716470189",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -13794,7 +13812,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/0c4844de389cacdf864bbc34add04daa_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788563753",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -13829,7 +13847,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/3e60e109d718755ac3f503d6dee9c348_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1744478373",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -13930,7 +13948,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6dd404c36e4859dff8175166a0c643ae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1736399680",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -13979,7 +13997,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/56717a9302e7f2d12879619cc44c79dc_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1701599820",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -14087,7 +14105,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -14165,7 +14183,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/9dd47d5004832f478f876dcb039f7029_7bb6b1e488f0e4f01c5314d010b60f31fl0_640x873.jpg?1704038000",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -14238,7 +14256,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.5",
     "done_name": "For Others to Follow",
@@ -14381,7 +14399,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -14503,7 +14521,7 @@
     "The Omega Protocol",
     "The Unending Coil of Bahamut"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14621,7 +14639,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/1ed1b03b9af8dadf730da149667674f5_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1791428935",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14736,7 +14754,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -14782,11 +14800,11 @@
     3897,
     3979,
     3656,
-    3577,
     3657,
     3754,
     3890,
     3312,
+    3577,
     3642,
     3646,
     3649,
@@ -14796,9 +14814,9 @@
     3215,
     3753,
     4070,
-    3945,
     3641,
     3650,
+    3945,
     3673,
     3658,
     3640,
@@ -14815,7 +14833,7 @@
     "relic": {
      "n": 35,
      "min": 2.4,
-     "score": 59.87
+     "score": 59.75
     },
     "explorer": {
      "n": 3,
@@ -14824,13 +14842,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.7,
-     "score": 1.15
+     "min": 8.8,
+     "score": 1.14
     }
    },
    "rare_mounts": [
@@ -14852,7 +14870,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f7afd8bb4508eec2fe6757b021a41b60_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787750835",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15013,7 +15031,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/bc199f5e21a698e6949869bdab10c508_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788417154",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -15042,7 +15060,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d6d18fea85944c4b807aa6d90e56a3dd_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1796970525",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -15084,11 +15102,11 @@
     3704,
     3707,
     3725,
-    3902,
     3903,
     3909,
     3911,
     3912,
+    3902,
     3910,
     3715,
     3730,
@@ -15107,10 +15125,10 @@
     3954,
     3955,
     3959,
-    3967,
     3968,
     4036,
     3714,
+    3967,
     3953,
     3957,
     3963,
@@ -15148,16 +15166,16 @@
     3923,
     3852,
     3860,
-    3861,
-    3922,
     758,
-    3702
+    3702,
+    3861,
+    3922
    ],
    "achv_buckets": {
     "crafter": {
      "n": 57,
      "min": 0.3,
-     "score": 406.18
+     "score": 405.54
     },
     "gatherer": {
      "n": 15,
@@ -15167,30 +15185,30 @@
     "relic": {
      "n": 124,
      "min": 2.4,
-     "score": 231.83
+     "score": 231.12
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "explorer": {
      "n": 5,
-     "min": 5.4,
-     "score": 7.17
+     "min": 5.5,
+     "score": 7.14
     },
     "goldsaucer": {
      "n": 4,
      "min": 0.7,
-     "score": 28.82
+     "score": 28.76
     }
    },
    "rare_mounts": [
     385,
     362,
-    444,
     409,
     427,
+    444,
     434,
     421,
     435,
@@ -15207,8 +15225,8 @@
     586,
     114,
     251,
-    590,
     121,
+    590,
     592,
     113,
     310,
@@ -15233,7 +15251,7 @@
    "ult_achv": [
     "Futures Rewritten"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15275,10 +15293,10 @@
     3784,
     3852,
     3860,
-    3861,
-    3922,
     1335,
     3617,
+    3861,
+    3922,
     2292,
     2545,
     3856,
@@ -15299,41 +15317,41 @@
     3778,
     3858,
     3851,
-    3887,
     3758,
+    3887,
     3937,
     1337,
     2713,
     3854,
     3862,
-    4004,
     3736,
     3886,
+    4004,
     4006,
     3631,
     3762,
     3770,
     3844,
-    3885,
     2462,
     3771,
     3868,
+    3885,
     3849,
     3935,
     3999,
     3881,
     3766,
-    3859,
     4014,
     3760,
     3763,
     3823,
+    3859,
     3879,
     3880,
-    4074,
     3802,
     3842,
     3882,
+    4074,
     3765,
     3883,
     3878,
@@ -15358,7 +15376,7 @@
     "relic": {
      "n": 117,
      "min": 2.6,
-     "score": 190.46
+     "score": 190.1
     },
     "gatherer": {
      "n": 7,
@@ -15368,7 +15386,7 @@
     "explorer": {
      "n": 20,
      "min": 2.8,
-     "score": 33.38
+     "score": 33.33
     },
     "treasure": {
      "n": 5,
@@ -15424,7 +15442,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15514,7 +15532,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/19bfd54db5888e69b8341514580cbb70_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790596247",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -15548,13 +15566,13 @@
     3704,
     3707,
     3725,
-    3902,
     3903,
     3909,
     3911,
     3912,
     3971,
     3556,
+    3902,
     3910,
     3680,
     3715,
@@ -15614,8 +15632,8 @@
     3923,
     3256,
     3784,
-    3922,
     3702,
+    3922,
     3950,
     3471,
     3683,
@@ -15634,17 +15652,17 @@
     "crafter": {
      "n": 50,
      "min": 0.9,
-     "score": 289.93
+     "score": 289.29
     },
     "gatherer": {
      "n": 30,
      "min": 0.4,
-     "score": 160.25
+     "score": 160.21
     },
     "relic": {
      "n": 90,
      "min": 2.4,
-     "score": 157.55
+     "score": 157.32
     },
     "treasure": {
      "n": 7,
@@ -15654,7 +15672,7 @@
     "explorer": {
      "n": 24,
      "min": 0.6,
-     "score": 82.59
+     "score": 82.54
     }
    },
    "rare_mounts": [
@@ -15747,7 +15765,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15798,7 +15816,7 @@
     "Futures Rewritten",
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -15946,7 +15964,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -15987,9 +16005,9 @@
     2461,
     3630,
     3979,
-    3577,
     2858,
     3412,
+    3577,
     3113,
     3759,
     3616,
@@ -16050,7 +16068,7 @@
     "The Epic of Alexander",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -16091,8 +16109,8 @@
     4033,
     2480,
     3048,
-    3577,
     2154,
+    3577,
     3642,
     1369,
     2885,
@@ -16169,7 +16187,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -16251,7 +16269,7 @@
     "relic": {
      "n": 26,
      "min": 3.5,
-     "score": 39.52
+     "score": 39.49
     },
     "pvp": {
      "n": 12,
@@ -16347,7 +16365,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/dc29e74dd4627633c44becf5714a17b6_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416447",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -16391,7 +16409,7 @@
     "explorer": {
      "n": 10,
      "min": 1.5,
-     "score": 22.17
+     "score": 22.12
     }
    },
    "rare_mounts": [
@@ -16456,7 +16474,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/5e473ebb30b60b798355664ba794d153_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794920296",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -16503,32 +16521,32 @@
     3856,
     3938,
     3857,
-    3845,
     3851,
     4034,
     2387,
     3757,
     3758,
+    3845,
     3937,
     3862,
     4004,
     4006,
-    3941,
     3762,
     3770,
     3844,
+    3941,
     3832,
     3849,
     3999,
     1448,
     3756,
     3766,
-    3859,
     4014,
     3823,
+    3859,
+    3842,
     4027,
     4074,
-    3842,
     2388,
     3767,
     3843,
@@ -16555,10 +16573,10 @@
     3647,
     3753,
     3805,
-    4070,
-    3945,
     4025,
+    4070,
     3641,
+    3945,
     3658,
     3998,
     2972,
@@ -16576,22 +16594,22 @@
     "relic": {
      "n": 57,
      "min": 2.4,
-     "score": 115.26
+     "score": 114.93
     },
     "explorer": {
      "n": 17,
      "min": 0.4,
-     "score": 72.9
+     "score": 72.85
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 3,
      "min": 0.9,
-     "score": 14.53
+     "score": 14.47
     }
    },
    "rare_mounts": [
@@ -16662,7 +16680,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -16699,10 +16717,10 @@
     2473,
     3667,
     3852,
-    3861,
     1335,
     3162,
     3617,
+    3861,
     2089,
     3471,
     4032,
@@ -16717,19 +16735,19 @@
     2463,
     3869,
     3938,
-    3366,
-    1330,
     1867,
     2471,
     3348,
     3364,
+    3366,
+    1330,
     3365,
     4034,
     1474,
     3367,
     3937,
-    4004,
     3363,
+    4004,
     4006,
     3368,
     3631,
@@ -16748,14 +16766,14 @@
     3999,
     2865,
     3074,
-    3859,
     4014,
     1463,
     3823,
-    4027,
+    3859,
     1468,
     3309,
     3842,
+    4027,
     3307,
     3883,
     3884,
@@ -16782,7 +16800,7 @@
     "gatherer": {
      "n": 6,
      "min": 4.8,
-     "score": 10.55
+     "score": 10.51
     },
     "pvp": {
      "n": 5,
@@ -16792,7 +16810,7 @@
     "relic": {
      "n": 87,
      "min": 2.6,
-     "score": 130.03
+     "score": 129.84
     },
     "treasure": {
      "n": 4,
@@ -16802,7 +16820,7 @@
     "explorer": {
      "n": 26,
      "min": 1.4,
-     "score": 59.12
+     "score": 59.1
     }
    },
    "rare_mounts": [
@@ -16842,7 +16860,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -16876,12 +16894,12 @@
     3339,
     3852,
     3860,
-    3861,
     1335,
     2489,
     3162,
     3253,
     3617,
+    3861,
     3471,
     3349,
     3846,
@@ -16891,9 +16909,9 @@
     2095,
     3855,
     3869,
-    3366,
     3348,
     3364,
+    3366,
     3365,
     3367,
     3757,
@@ -16916,10 +16934,10 @@
     3756,
     3074,
     3766,
-    3859,
     4014,
     1463,
     3823,
+    3859,
     2872,
     3309,
     3307,
@@ -16949,9 +16967,9 @@
     3648,
     3656,
     3794,
-    3577,
     3657,
-    3795
+    3795,
+    3811
    ],
    "achv_buckets": {
     "crafter": {
@@ -16967,7 +16985,7 @@
     "relic": {
      "n": 70,
      "min": 4.0,
-     "score": 106.69
+     "score": 106.53
     },
     "explorer": {
      "n": 18,
@@ -16998,8 +17016,8 @@
     541,
     542,
     540,
-    564,
     566,
+    564,
     565,
     513,
     563,
@@ -17026,7 +17044,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -17119,7 +17137,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17139,8 +17157,8 @@
     3002,
     4017,
     3667,
-    3861,
     3617,
+    3861,
     3349,
     3683,
     3869,
@@ -17160,8 +17178,8 @@
     4014,
     3760,
     3763,
-    4074,
     2872,
+    4074,
     2054,
     2869,
     3155,
@@ -17215,12 +17233,12 @@
     "explorer": {
      "n": 20,
      "min": 0.9,
-     "score": 49.64
+     "score": 49.59
     },
     "relic": {
      "n": 31,
      "min": 3.0,
-     "score": 48.52
+     "score": 48.46
     },
     "treasure": {
      "n": 2,
@@ -17297,7 +17315,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17333,8 +17351,8 @@
     3999,
     3074,
     3823,
-    4074,
     1057,
+    4074,
     3765,
     3898,
     3896,
@@ -17346,10 +17364,10 @@
     3979,
     4003,
     3677,
-    3577,
     3811,
     3890,
     3318,
+    3577,
     576,
     3113,
     564,
@@ -17395,7 +17413,7 @@
     "explorer": {
      "n": 14,
      "min": 3.5,
-     "score": 21.62
+     "score": 21.57
     },
     "treasure": {
      "n": 1,
@@ -17421,7 +17439,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17630,7 +17648,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a8df6ab092e4c1be1685c9049b7ff5ff_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788418154",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -17691,7 +17709,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -17712,8 +17730,8 @@
     3862,
     3832,
     3849,
-    3859,
     4014,
+    3859,
     4027,
     3768,
     4031,
@@ -17727,12 +17745,12 @@
     3616,
     3769,
     560,
-    3989,
     3654,
+    3989,
     3805,
+    4025,
     4070,
     3945,
-    4025,
     4030,
     3658,
     3988,
@@ -17751,12 +17769,12 @@
     "relic": {
      "n": 15,
      "min": 3.1,
-     "score": 27.18
+     "score": 27.15
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "explorer": {
      "n": 4,
@@ -17765,8 +17783,8 @@
     },
     "goldsaucer": {
      "n": 2,
-     "min": 4.4,
-     "score": 3.42
+     "min": 4.5,
+     "score": 3.36
     }
    },
    "rare_mounts": [
@@ -17846,7 +17864,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/25d2613da13295bdb3c2aabe908b812e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788022055",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -17913,7 +17931,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6c87700c515bd9621ba07abc8c3badc9_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787751776",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18003,7 +18021,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/42f42fd37c584833ba761dbb8fccb35c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790466592",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18056,8 +18074,8 @@
     3849,
     3999,
     4014,
-    4074,
     1581,
+    4074,
     3898,
     3767,
     3843,
@@ -18096,7 +18114,7 @@
     "relic": {
      "n": 28,
      "min": 2.8,
-     "score": 52.61
+     "score": 52.58
     },
     "seasonal": {
      "n": 1,
@@ -18106,13 +18124,13 @@
     "explorer": {
      "n": 26,
      "min": 0.9,
-     "score": 73.85
+     "score": 73.8
     }
    },
    "rare_mounts": [
     420,
-    444,
     427,
+    444,
     437,
     435
    ],
@@ -18131,7 +18149,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6d9e3f70133de9016ea094a3a43422d4_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753796",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18195,7 +18213,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8b3874b3495247a0d04cfff075481ca1_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752497",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18227,42 +18245,42 @@
     3917,
     3919,
     3920,
-    3366,
     3915,
     3921,
     1917,
     3364,
+    3366,
     3365,
-    3887,
     3914,
     990,
     1868,
     3367,
+    3887,
     3937,
-    4004,
     3363,
     3736,
     3886,
+    4004,
     4006,
     3368,
     3362,
-    3885,
     3832,
+    3885,
     3369,
     3472,
     3534,
     3935,
     3999,
     3881,
-    3859,
     4014,
     3763,
+    3859,
     3879,
     3880,
-    4074,
     3309,
     3802,
     3882,
+    4074,
     846,
     3307,
     3883,
@@ -18320,12 +18338,12 @@
     "relic": {
      "n": 87,
      "min": 4.0,
-     "score": 129.89
+     "score": 129.62
     },
     "explorer": {
      "n": 12,
      "min": 2.0,
-     "score": 22.27
+     "score": 22.22
     },
     "crafter": {
      "n": 13,
@@ -18371,7 +18389,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/910426c38442447d0653ae92d2da3a71_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753650",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -18424,7 +18442,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e958e294dda8461009c3cc9afad7bd88_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416114",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18434,8 +18452,8 @@
     "expansion": "7.0"
    },
    "rare_ids": [
-    3967,
     3968,
+    3967,
     4000,
     4007,
     4017,
@@ -18450,8 +18468,8 @@
     3771,
     3935,
     3999,
-    3859,
     4014,
+    3859,
     4003,
     3677,
     3656,
@@ -18465,12 +18483,12 @@
     "relic": {
      "n": 11,
      "min": 2.6,
-     "score": 23.87
+     "score": 23.63
     },
     "explorer": {
      "n": 12,
      "min": 2.8,
-     "score": 22.2
+     "score": 22.17
     }
    },
    "rare_mounts": [
@@ -18562,7 +18580,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e09aa30945afb320f326d8205c9a893e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416683",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.1",
     "done_name": "Black and White",
@@ -18775,7 +18793,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/16ffcd6df461e6e2ff138ac3cff57039_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416844",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18824,7 +18842,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7b5c1502b7f130f73fb0880f2bcc9430_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790052304",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -18844,8 +18862,8 @@
     3817,
     3954,
     3959,
-    3967,
     3968,
+    3967,
     3953,
     4000,
     3957,
@@ -18855,8 +18873,8 @@
     3962,
     3964,
     3965,
-    935,
     3717,
+    935,
     2066,
     2481,
     3602,
@@ -18892,9 +18910,9 @@
     3918,
     3850,
     3916,
-    3917,
     2095,
     3855,
+    3917,
     3919,
     3920,
     3938,
@@ -18905,33 +18923,33 @@
     3778,
     3858,
     2759,
-    3845,
     3851,
-    3887,
     3914,
     4034,
     1474,
     3600,
     3757,
     3758,
+    3845,
+    3887,
     3937,
     1337,
     3854,
     3862,
-    4004,
     3736,
     3886,
+    4004,
     4006,
     3361,
-    3941,
     3762,
     3770,
     3844,
-    3885,
     3939,
+    3941,
     1132,
     3771,
     3832,
+    3885,
     3849,
     3935
    ],
@@ -18939,7 +18957,7 @@
     "pvp": {
      "n": 16,
      "min": 1.5,
-     "score": 35.93
+     "score": 35.84
     },
     "crafter": {
      "n": 8,
@@ -18949,7 +18967,7 @@
     "relic": {
      "n": 138,
      "min": 2.4,
-     "score": 240.13
+     "score": 239.4
     },
     "gatherer": {
      "n": 8,
@@ -18959,7 +18977,7 @@
     "explorer": {
      "n": 22,
      "min": 0.4,
-     "score": 69.13
+     "score": 69.08
     },
     "treasure": {
      "n": 7,
@@ -19023,7 +19041,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/75bbc832c72af70bcb5ce16e6f1804ec_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416415",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.2",
     "done_name": "Seekers of Eternity",
@@ -19091,7 +19109,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/20521876a6fdb2e53eaba078b8435fbd_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787751683",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -19483,7 +19501,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/86dc66b29f2b751848c2947cb5e876d0_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795663018",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19526,18 +19544,18 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "explorer": {
      "n": 4,
-     "min": 6.2,
-     "score": 5.11
+     "min": 6.3,
+     "score": 5.09
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.7,
-     "score": 1.15
+     "min": 8.8,
+     "score": 1.14
     }
    },
    "rare_mounts": [],
@@ -19576,7 +19594,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19620,7 +19638,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/609df477c4312dfbe11758a996c7900f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790728905",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -19687,7 +19705,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c270197a35577868ee1a22d4e96323ad_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788416446",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -19720,8 +19738,8 @@
     },
     "explorer": {
      "n": 6,
-     "min": 5.4,
-     "score": 8.86
+     "min": 5.5,
+     "score": 8.83
     }
    },
    "rare_mounts": [
@@ -19767,7 +19785,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ed53d3f6e131b03c708cdc930772de80_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790207413",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19865,7 +19883,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/66b7c787f878e673e98d1bd39791c67e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1798561688",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -19875,8 +19893,8 @@
     "expansion": "7.0"
    },
    "rare_ids": [
-    3967,
     3968,
+    3967,
     3946,
     3969,
     3966,
@@ -19887,10 +19905,10 @@
     3915,
     3862,
     3770,
-    3885,
     3771,
-    3859,
+    3885,
     3823,
+    3859,
     3880,
     3842,
     3878,
@@ -19927,7 +19945,7 @@
     "relic": {
      "n": 42,
      "min": 2.6,
-     "score": 69.54
+     "score": 69.19
     },
     "crafter": {
      "n": 2,
@@ -19936,13 +19954,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 3.2,
-     "score": 3.12
+     "min": 3.4,
+     "score": 2.94
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.7,
-     "score": 1.15
+     "min": 8.8,
+     "score": 1.14
     }
    },
    "rare_mounts": [
@@ -20345,7 +20363,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/f3fb8840b377d8bcddf2d81bfeeb1fd9_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752713",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.1",
     "done_name": "Black and White",
@@ -20988,7 +21006,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8e67dea75567ad4cd9bef747af1b77d8_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795582002",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -21181,7 +21199,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/de6b91dec987e0812f07c75718a4285f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755205",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -21332,7 +21350,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18612c4e2e3549912194b2b4ee33d619_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753897",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "4.5",
     "done_name": "Swan Song",
@@ -21416,7 +21434,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/578f8e6890ae70f80f4367a2a5738e53_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753854",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -21734,7 +21752,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -21751,8 +21769,8 @@
     3651,
     3647,
     4070,
-    3945,
-    3641
+    3641,
+    3945
    ],
    "achv_buckets": {
     "relic": {
@@ -21762,13 +21780,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.7,
-     "score": 1.15
+     "min": 8.8,
+     "score": 1.14
     }
    },
    "rare_mounts": [
@@ -21789,7 +21807,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/932bad7c0c2115522eaae3d1b8143d1b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753730",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.1",
     "done_name": "Crossroads",
@@ -21880,7 +21898,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e39993c216d738e46ac956ef8a6cffb2_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753766",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -21929,7 +21947,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/a4adc54e9c800c0fe169a728567d0d08_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753602",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -22111,7 +22129,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c0c7c416e3167bce67eb169d89545869_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754805",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -22210,7 +22228,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/18f4375049bf126c72270428ebe46c5e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754030",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.4",
     "done_name": "You Win or You Dais",
@@ -22261,7 +22279,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2bb5cbe5ce3cd8d6d2d91fdb94df1d6d_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754621",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.1",
     "done_name": "Newfound Adventure",
@@ -22638,7 +22656,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/4af03ca7db92184417e6f1cb56099a1c_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752618",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.4",
     "done_name": "Into the Mist",
@@ -22707,7 +22725,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/9e6201a2d0aac9960d0d8f8c0e24babc_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753721",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -22852,7 +22870,7 @@
    "ult_achv": [
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -22874,8 +22892,8 @@
    "achv_buckets": {
     "relic": {
      "n": 5,
-     "min": 7.2,
-     "score": 6.28
+     "min": 7.3,
+     "score": 6.26
     },
     "explorer": {
      "n": 1,
@@ -22907,7 +22925,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/018660522ea2d1ca799090f72d76985b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787752524",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -23060,7 +23078,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/6c6d206b51be86e6f52f61f62041caae_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755309",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23115,7 +23133,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2ba80d30167b738c23c907f3f9114c2e_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755332",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.2",
     "done_name": "Into the Light",
@@ -23195,7 +23213,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/13c06ca572d2fd64138ec35532a04f0f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754592",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23264,7 +23282,7 @@
     "The Unending Coil of Bahamut",
     "The Weapon's Refrain"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.3",
     "done_name": "In Memoriam",
@@ -23428,7 +23446,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/58571ff1b07d10cfa2a728b107d382f5_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753052",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -23738,7 +23756,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/cbf42b07c96c7ae36db1aa08db8c6601_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790122569",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23791,7 +23809,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/d37ab6da6b55b12fa2b107f59774315b_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787753046",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -23840,7 +23858,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/ad9a89a9030602f90553d384943f34ec_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755568",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -24183,7 +24201,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/dbb36bf852b84d9d891926486e0b2931_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787755308",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.3",
     "done_name": "Hallowed and Harrowed",
@@ -24398,7 +24416,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/057ce0c62db68d391690fd93e2065a33_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1787754756",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -24763,7 +24781,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2f357d100cc10c159ed82f84d6618864_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790258868",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -25634,7 +25652,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/7226f322b81eecd7e5a9526c559d172f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1788912423",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -26459,7 +26477,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/e68a60d64607ae6ea723c974837faa18_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1790121841",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -26496,7 +26514,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2f51fdaa4e542a947148fb445074d044_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1798100750",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -26509,8 +26527,8 @@
     4073,
     4072,
     2814,
-    3946,
     2807,
+    3946,
     2498,
     2492,
     2507,
@@ -26539,13 +26557,13 @@
     },
     "seasonal": {
      "n": 2,
-     "min": 3.2,
-     "score": 4.26
+     "min": 3.4,
+     "score": 4.06
     },
     "goldsaucer": {
      "n": 4,
      "min": 0.7,
-     "score": 28.82
+     "score": 28.76
     }
    },
    "rare_mounts": [
@@ -26582,7 +26600,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/2abe7b74dbb40b57291dd3b679f87896_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795664044",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.0",
     "done_name": "That Its Chorus Might Ring for All",
@@ -26623,7 +26641,7 @@
     "relic": {
      "n": 8,
      "min": 6.3,
-     "score": 10.2
+     "score": 10.18
     }
    },
    "rare_mounts": [
@@ -26704,7 +26722,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/8404d328bc2bf85d469f55d7d4d77706_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794097594",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "5.55",
     "done_name": "Under the Darkened Moon",
@@ -26745,7 +26763,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/44b60100a20d4f572973fe74fe6ef8ee_72c48f093f2278ac3243962d3eb6a8d7fl0_640x873.jpg?1708706157",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "6.55",
     "done_name": "Tomorrows Unknown",
@@ -26846,7 +26864,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/c49cae679152e097c5a9adcd3f86a079_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795312347",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.0",
     "done_name": "In the Glow of a New Dawn",
@@ -26866,9 +26884,9 @@
     560,
     1716,
     2769,
-    4070,
     1703,
     2765,
+    4070,
     3945,
     1675,
     1613
@@ -26886,13 +26904,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 2,
-     "min": 4.4,
-     "score": 3.42
+     "min": 4.5,
+     "score": 3.36
     }
    },
    "rare_mounts": [
@@ -26970,7 +26988,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/88dd1c2443e6af199cc4bed27d55429f_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1794792857",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "3.56",
     "done_name": "Five Minutes of Fate",
@@ -26986,13 +27004,13 @@
    "achv_buckets": {
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 1,
-     "min": 8.7,
-     "score": 1.15
+     "min": 8.8,
+     "score": 1.14
     }
    },
    "rare_mounts": [],
@@ -27045,7 +27063,7 @@
    "ult_achv": [
     "The Epic of Alexander"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.5",
     "done_name": "Trail to the Heavens",
@@ -27080,36 +27098,36 @@
     577,
     3726,
     3923,
-    3922,
     1335,
     3702,
+    3922,
     141,
     3349,
     2292,
     3918,
     3850,
     3916,
-    3917,
     3869,
+    3917,
     3919,
     3920,
     3915,
     3921,
-    1330,
     1917,
     3348,
-    3887,
+    1330,
     3914,
     2396,
     3757,
+    3887,
     1337,
     3736,
     3886,
     3631,
     201,
     3844,
-    3885,
     3868,
+    3885,
     3534,
     3849,
     3881,
@@ -27165,7 +27183,7 @@
     "gatherer": {
      "n": 6,
      "min": 4.2,
-     "score": 9.89
+     "score": 9.85
     },
     "pvp": {
      "n": 2,
@@ -27174,8 +27192,8 @@
     },
     "relic": {
      "n": 56,
-     "min": 2.9,
-     "score": 91.7
+     "min": 3.0,
+     "score": 91.39
     },
     "treasure": {
      "n": 7,
@@ -27240,7 +27258,7 @@
     "Futures Rewritten",
     "The Omega Protocol"
    ],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -27276,8 +27294,8 @@
     3162,
     3617,
     3950,
-    4071,
     1732,
+    4071,
     3850,
     1633,
     2486,
@@ -27317,10 +27335,10 @@
     3897,
     3979,
     3677,
-    3577,
     3811,
     3890,
     3412,
+    3577,
     3113,
     3646,
     3759,
@@ -27359,8 +27377,8 @@
     },
     "relic": {
      "n": 34,
-     "min": 2.9,
-     "score": 57.2
+     "min": 3.0,
+     "score": 57.08
     },
     "treasure": {
      "n": 5,
@@ -27374,21 +27392,21 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 2,
-     "min": 4.4,
-     "score": 3.42
+     "min": 4.5,
+     "score": 3.36
     }
    },
    "rare_mounts": [
     420,
-    444,
     372,
     403,
     427,
+    444,
     399,
     432
    ],
@@ -28901,7 +28919,7 @@
    "ach_public": true,
    "portrait": "https://img2.finalfantasyxiv.com/f/4c2162f5a20f09009b762d06c4f7479a_7bb6b1e488f0e4f01c5314d010b60f31fl0.jpg?1795918510",
    "ult_achv": [],
-   "achv_seen_at": "2026-12-30",
+   "achv_seen_at": "2026-12-31",
    "msq": {
     "done": "7.56",
     "done_name": "Onward and Upward",
@@ -28929,18 +28947,18 @@
     3918,
     3853,
     3916,
-    3917,
     569,
+    3917,
     3919,
     3920,
     3915,
     3921,
     3778,
     3858,
-    3845,
     3851,
     3914,
     4034,
+    3845,
     3854,
     3941,
     3832,
@@ -28952,9 +28970,9 @@
     3763,
     3879,
     3880,
-    4074,
     1581,
     3882,
+    4074,
     3883,
     3878,
     3884,
@@ -28985,29 +29003,29 @@
     3759,
     3792,
     3990,
-    3989,
     3647,
     3654,
+    3989,
     1716,
-    4070,
     1703,
     2765,
-    3945,
     4025,
+    4070,
     3641,
     3650,
+    3945,
     3700,
     4030,
-    3695,
     3988,
     568,
+    3695,
     3998,
     4002,
     3693,
     556,
     1675,
-    3694,
     1613,
+    3694,
     3645,
     3696,
     3741
@@ -29015,13 +29033,13 @@
    "achv_buckets": {
     "relic": {
      "n": 63,
-     "min": 2.9,
-     "score": 106.99
+     "min": 3.0,
+     "score": 106.79
     },
     "explorer": {
      "n": 6,
      "min": 5.9,
-     "score": 7.95
+     "score": 7.93
     },
     "treasure": {
      "n": 2,
@@ -29040,13 +29058,13 @@
     },
     "seasonal": {
      "n": 1,
-     "min": 8.8,
-     "score": 1.14
+     "min": 8.9,
+     "score": 1.12
     },
     "goldsaucer": {
      "n": 4,
      "min": 0.7,
-     "score": 28.82
+     "score": 28.76
     }
    },
    "rare_mounts": [

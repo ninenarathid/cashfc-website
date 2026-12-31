@@ -6,7 +6,7 @@
   "mounts": 61,
   "minions": 227,
   "rare": null,
-  "level": 100,
+  "level": 80,
   "cc": [
    false,
    false,
@@ -27,7 +27,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-18"
+  "chg": "2026-12-31"
  },
  "15308846": {
   "name": "Aqua Eleison",
@@ -1247,7 +1247,7 @@
   "mounts": 139,
   "minions": 378,
   "rare": 228,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -1620,7 +1620,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 100,
+  "level": 75,
   "cc": [
    true,
    true,
@@ -1648,7 +1648,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-29"
+  "chg": "2026-12-31"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2782,7 +2782,6 @@
    3470,
    3471,
    3472,
-   3577,
    3581,
    3617,
    3630,
@@ -2805,6 +2804,7 @@
    3794,
    3795,
    3796,
+   3811,
    3818,
    3819,
    3823,
@@ -4912,6 +4912,7 @@
    3778,
    3784,
    3817,
+   3844,
    3845,
    3846,
    3847,
@@ -4944,7 +4945,6 @@
    3936,
    3937,
    3938,
-   3941,
    3949,
    3950,
    3951,
@@ -5153,7 +5153,7 @@
   "mounts": 27,
   "minions": 88,
   "rare": 47,
-  "level": 47,
+  "level": 50,
   "cc": [
    false,
    false,
@@ -5866,7 +5866,7 @@
   "mounts": 55,
   "minions": 214,
   "rare": null,
-  "level": 100,
+  "level": 72,
   "cc": [
    false,
    false,
@@ -5885,7 +5885,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-11-16"
+  "chg": "2026-12-31"
  },
  "42053180": {
   "name": "Chu'ny On-duty",
@@ -6428,7 +6428,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 62,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -7832,7 +7832,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 92,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -8687,7 +8687,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 55,
   "cc": [
    false,
    false,

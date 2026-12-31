@@ -3,6 +3,27 @@
   {
    "date": "2026-12-31",
    "type": "level_100",
+   "id": 44970350,
+   "name": "Allen Crist",
+   "text": "reached level 100 on Paladin!"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "rare_up",
+   "id": 34509521,
+   "name": "Liliya Quintilis",
+   "text": "earned Pilgrim's Progress VI"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned Clare Obscurum: Guillotine Obscurum"
+  },
+  {
+   "date": "2026-12-31",
+   "type": "level_100",
    "id": 50821570,
    "name": "Haruki Mizumoto",
    "text": "reached level 100 on Machinist!"
@@ -1378,27 +1399,6 @@
    "id": 60172376,
    "name": "Snowball Kun",
    "text": "earned Just One More Spin II"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 13533056,
-   "name": "Akemi Rei",
-   "text": "earned Tool Order: Skybuilders' Frypan"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "level_100",
-   "id": 44409962,
-   "name": "Elynn Faenys",
-   "text": "reached level 100 on Dragoon!"
-  },
-  {
-   "date": "2026-12-13",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Scholar!"
   }
  ]
 }
