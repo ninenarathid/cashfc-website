@@ -92001,20 +92001,7 @@
     ]
    }
   ],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 1073,
-    "name": "The Unending Coil of Bahamut",
-    "kind": "ultimate",
-    "state": "cleared",
-    "pct": null,
-    "phase": 0,
-    "pulls": 16,
-    "last": "2026-12-20",
-    "last_ts": 1797782827
-   }
-  ]
+  "_status": "ok"
  },
  "48097900": {
   "current": {
@@ -94326,7 +94313,7 @@
     "state": "learning",
     "pct": 77.99,
     "phase": 2,
-    "pulls": 36,
+    "pulls": 18,
     "last": "2026-12-25",
     "last_ts": 1798212182
    }
@@ -104853,8 +104840,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1079,
     "name": "Futures Rewritten",
-    "best": 61,
-    "kills": 8,
+    "best": 83,
+    "kills": 9,
     "job": "Monk",
     "cleared": true
    },
@@ -105628,11 +105615,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 22.05,
-    "phase": 3,
-    "pulls": 107,
-    "last": "2026-12-28",
-    "last_ts": 1798468361
+    "pct": 51.52,
+    "phase": 4,
+    "pulls": 98,
+    "last": "2026-12-29",
+    "last_ts": 1798554670
    }
   ]
  }
