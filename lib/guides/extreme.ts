@@ -1,5 +1,6 @@
 import type { Seat, StepRow } from "./index";
 import index from "./extremeIndex.json";
+import raids from "./raidIndex.json";
 
 export type Spot = [number, number];
 export type Spots = Record<string, Spot>;
@@ -7,6 +8,7 @@ export interface Layer {
   n: number;
   aspect: number;
   spots: Spots;
+  party?: boolean;
 }
 export interface Beat {
   id: number | string;
@@ -31,6 +33,14 @@ export interface Stage extends Beat {
   n: number;
 }
 const keys: Record<string, Record<number, string>> = index;
+const routes: Record<string, Record<number, { mech: string; ids: number[] }>> = raids;
+
+// Some blocks also contain standalone reminders, role charts or other
+// strategies. Keep those original diagrams accessible on their own pages.
+export function hasRaidPlan(slug: string, first: StepRow, step: StepRow) {
+  const route = routes[slug]?.[first.sort];
+  return !!route && route.mech === first.mech && (first === step || route.ids.includes(step.sort));
+}
 
 export function hasExtremePlan(slug: string, first: Pick<StepRow, "sort" | "mech">) {
   return !!first.mech && keys[slug]?.[first.sort] === first.mech;
@@ -114,7 +124,11 @@ export function stages(chapter: Chapter, steps: StepRow[], frames: Beat[], lang:
     const s = steps.find((step) => step.sort === layer.n);
     const name = lang === "en" ? s?.name_en || s?.name : s?.name;
     const title = f.title ? local(f.title, lang) : (name ?? steps[0].mech ?? "");
-    return { ...layer, ...f, title: title.replace(/[①-⑳] *:?[ ]*/g, "").trim() };
+    // The reader has already narrowed alliance spots to the selected party.
+    const spots = layer.party && s ? Object.fromEntries(
+      Object.entries(s.spots).flatMap(([seat, spot]) => spot.at?.length === 1 ? [[seat, spot.at[0]]] : []),
+    ) : f.spots ?? layer.spots;
+    return { ...layer, ...f, spots, title: title.replace(/[①-⑳](?:-\d+)? *:?[ ]*/g, "").trim() };
   });
 }
 

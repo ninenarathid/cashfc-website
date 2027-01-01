@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { guideClips as cues, inLang, pictureUrl, type Ref } from "@/lib/guides";
 import { useLang } from "@/lib/i18n";
+import { twoOrbs } from "@/lib/guides/raidCues";
 import styles from "./GuideReader.module.css";
 
 export interface ReferenceMedia {
@@ -12,6 +13,7 @@ export interface ReferenceMedia {
 const byUrl = new Map((Object.keys(cues) as (keyof typeof cues)[]).map(name=>[cues[name].ref,name]));
 
 export function referenceMedia(ref: Ref, fire: boolean): ReferenceMedia {
+  if (ref.path === twoOrbs.path) return { original: ref.path, by: ref.by, url: ref.url, width: ref.w, height: ref.h };
   const original = pictureUrl(ref.path) ?? "";
   const name = !ref.by || !ref.url ? undefined : ref.url === cues["cyclonic-fire"].ref
     ? fire ? "cyclonic-fire" : "cyclonic-lightning" : byUrl.get(ref.url);

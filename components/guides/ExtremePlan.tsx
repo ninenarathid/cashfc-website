@@ -17,12 +17,13 @@ import {
   type Stage,
 } from "@/lib/guides/extreme";
 import books from "@/lib/guides/extremePlans.json";
+import raids from "@/lib/guides/raidPlans.json";
 import { useLang } from "@/lib/i18n";
 import NavArrow from "@/components/ui/NavArrow";
 import usePlanTime from "./usePlanTime";
 import styles from "./ExtremePlan.module.css";
 
-const chapters = books as unknown as Record<string, Chapter>;
+const chapters = { ...books, ...raids } as unknown as Record<string, Chapter>;
 const seconds = 2.65;
 const speeds = [1, 0.5, 1.5, 2];
 
@@ -50,7 +51,7 @@ export default function ExtremePlan({
   const variants = chapter.lessons[first];
   const rotation = isRotation(slug, first);
   const authority = slug === "ex3-queen-eternal" && first === 31;
-  const choice = pattern ?? chooseBranch(chapter, steps, steps[index]);
+  const choice = useMemo(() => pattern ?? chooseBranch(chapter, steps, steps[index]), [pattern, chapter, steps, index]);
   const [order, setOrder] = useState([0, 1, 2, 3]);
   const [start, setStart] = useState(3);
   const [expanded, setExpanded] = useState(false);

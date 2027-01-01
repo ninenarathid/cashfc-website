@@ -2,8 +2,9 @@
 
 import { useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { hasExtremePlan } from "@/lib/guides/extreme";
+import { hasExtremePlan, hasRaidPlan } from "@/lib/guides/extreme";
 import { defaultOverdraught, readerStep } from "@/lib/guides/extremeCues";
+import { raidStep } from "@/lib/guides/raidCues";
 import GuideTell, { referenceMedia } from "./GuideTell";
 import MovementPlan from "./MovementPlan";
 import NumberDiagram from "./NumberDiagram";
@@ -117,7 +118,7 @@ function Sequence({ steps, guideSteps, seat, anchor, all, onSingle, named, onOpe
   const sharedPattern = extreme ? defaultOverdraught(slug, steps[0].sort) : undefined;
   const [pattern, setPattern] = useState(sharedPattern);
   const [page, setPage] = useState(0);
-  const [still, setStill] = useState(() => !!(example || numbers || extreme) && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [still, setStill] = useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [red, setRed] = useState(at === 3);
   const [reverse, setReverse] = useState(at === 1);
   const box = useRef<HTMLDivElement>(null);
@@ -125,7 +126,7 @@ function Sequence({ steps, guideSteps, seat, anchor, all, onSingle, named, onOpe
   const index = Math.min(at, steps.length - 1);
   const pages = extreme
     ? steps.map(step => readerStep(slug, step, guideSteps, all ? sharedPattern : pattern))
-    : steps;
+    : steps.map(step => raidStep(slug, step, guideSteps));
   const current = pages[index];
   const cyclonic = example === "cyclonic-break";
   const raw = example === "raw-steel-trophy-raw-steel";
@@ -171,7 +172,7 @@ function Sequence({ steps, guideSteps, seat, anchor, all, onSingle, named, onOpe
   function card(step: StepRow, i: number) {
     const animated = !still || !step.picture;
     const numbered = numbers && hasNumberMap(numbers, i);
-    const replay = extreme && (!all || !i);
+    const replay = (extreme || hasRaidPlan(slug, steps[0], steps[i])) && (!all || !i);
     return (
       <StepCard key={replay && animated ? `replay-${page}` : step.id} step={step} seat={seat} onOpen={onOpen} fire={cyclonic && red}
                 keepInstruction={replay}

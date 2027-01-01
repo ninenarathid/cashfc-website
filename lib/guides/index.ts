@@ -2,8 +2,9 @@ import { CRITERION_DUNGEONS } from "@/lib/duties";
 import { SUPABASE_URL } from "@/lib/supabase/config";
 import tells from "./tells.json";
 import extremeTells from "./extremeTells.json";
+import raidTells from "./raidTells.json";
 
-export const guideClips = { ...tells, ...extremeTells };
+export const guideClips = { ...tells, ...extremeTells, ...raidTells };
 
 /**
  * A guide, read by your own spot (v344).
