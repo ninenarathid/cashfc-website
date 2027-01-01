@@ -88450,7 +88450,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 7,
-    "kills": 7,
+    "kills": 16,
     "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
@@ -98342,9 +98342,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 5,
-    "kills": 1,
-    "job": "Sage",
+    "best": 11,
+    "kills": 6,
+    "job": "WhiteMage",
     "cleared": true
    },
    {
@@ -98512,9 +98512,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 54,
-    "kills": 1,
-    "job": "Samurai",
+    "best": 56,
+    "kills": 6,
+    "job": "Viper",
     "cleared": true
    },
    {

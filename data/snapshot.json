@@ -377,7 +377,7 @@
   "mounts": 14,
   "minions": 28,
   "rare": 1,
-  "level": 99,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -392,7 +392,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2027-01-01"
  },
  "58199536": {
   "name": "Areeya Lovekin",
@@ -991,6 +991,7 @@
    1445,
    1446,
    1455,
+   1469,
    1470,
    1471,
    1751,
@@ -1066,7 +1067,6 @@
    3954,
    3955,
    3957,
-   3960,
    3967,
    3968,
    3997,
@@ -1620,7 +1620,7 @@
   "mounts": 33,
   "minions": 99,
   "rare": null,
-  "level": 75,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -1649,7 +1649,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "28579232": {
   "name": "Dessiny Valkyrie",
@@ -2117,7 +2117,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 79,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -3086,6 +3086,7 @@
    1851,
    1853,
    1856,
+   1933,
    1934,
    1938,
    1968,
@@ -3136,7 +3137,6 @@
    3469,
    3470,
    3472,
-   3475,
    3476,
    3477,
    3479,
@@ -3666,7 +3666,7 @@
   "mounts": 76,
   "minions": 137,
   "rare": 59,
-  "level": 95,
+  "level": 100,
   "cc": [
    true,
    true,
@@ -4454,7 +4454,6 @@
    3766,
    3770,
    3771,
-   3823,
    3832,
    3844,
    3845,
@@ -4470,6 +4469,7 @@
    3869,
    3870,
    3879,
+   3880,
    3881,
    3885,
    3886,
@@ -4913,7 +4913,6 @@
    3778,
    3784,
    3817,
-   3844,
    3845,
    3846,
    3847,
@@ -4946,6 +4945,7 @@
    3936,
    3937,
    3938,
+   3939,
    3949,
    3950,
    3951,
@@ -5154,7 +5154,7 @@
   "mounts": 27,
   "minions": 88,
   "rare": 47,
-  "level": 30,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5564,7 +5564,7 @@
   "mounts": 63,
   "minions": 144,
   "rare": 13,
-  "level": 90,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -5593,7 +5593,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "14476396": {
   "name": "Arawn A'nnwn",
@@ -5867,7 +5867,7 @@
   "mounts": 55,
   "minions": 214,
   "rare": null,
-  "level": 72,
+  "level": 86,
   "cc": [
    false,
    false,
@@ -5886,7 +5886,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "42053180": {
   "name": "Chu'ny On-duty",
@@ -7267,7 +7267,7 @@
   "mounts": 70,
   "minions": 104,
   "rare": 52,
-  "level": 77,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -7339,7 +7339,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2027-01-01"
  },
  "51044792": {
   "name": "Miijinz Inferne",
@@ -7833,7 +7833,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 93,
+  "level": 79,
   "cc": [
    false,
    false,
@@ -7846,7 +7846,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "60780260": {
   "name": "Priscilla Deusvult",
@@ -8383,7 +8383,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 96,
+  "level": 98,
   "cc": [
    false,
    false,
@@ -8416,7 +8416,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2027-01-01"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8688,7 +8688,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 100,
+  "level": 56,
   "cc": [
    false,
    false,
@@ -8710,7 +8710,7 @@
   "mounts": 9,
   "minions": 21,
   "rare": 2,
-  "level": 93,
+  "level": 91,
   "cc": [
    false,
    false,
@@ -9024,7 +9024,6 @@
    3468,
    3469,
    3470,
-   3475,
    3476,
    3479,
    3532,
@@ -9048,6 +9047,7 @@
    3736,
    3754,
    3757,
+   3759,
    3760,
    3793,
    3794,
@@ -9195,7 +9195,7 @@
   "mounts": 14,
   "minions": 48,
   "rare": 1,
-  "level": 100,
+  "level": 94,
   "cc": [
    false,
    false,
@@ -9213,7 +9213,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "29389419": {
   "name": "Osilit Bloodhood",
@@ -9853,6 +9853,7 @@
   "rare_ids": [
    328,
    557,
+   568,
    569,
    1320,
    1335,
@@ -9887,7 +9888,6 @@
    2542,
    2545,
    2551,
-   2555,
    2562,
    2563,
    2564,
@@ -11898,9 +11898,9 @@
   "name": "Epicenter Eorzea",
   "parse": 99,
   "ult": 6,
-  "mounts": 146,
-  "minions": 353,
-  "rare": 77,
+  "mounts": 150,
+  "minions": 361,
+  "rare": 88,
   "level": 100,
   "cc": [
    false,
@@ -11974,6 +11974,15 @@
    3529,
    3534,
    3617,
+   3640,
+   3754,
+   3790,
+   3844,
+   3946,
+   3951,
+   3998,
+   4002,
+   4003,
    4024,
    4025,
    4026,
@@ -11983,6 +11992,8 @@
    4033,
    4034,
    4035,
+   4036,
+   4043,
    4045,
    4046,
    4070,
@@ -11990,7 +12001,7 @@
   ],
   "tiers": {
    "goldsaucer": "expert",
-   "seasonal": "expert"
+   "seasonal": "legendary"
   },
   "jobs": {
    "Gunbreaker": "legendary",
@@ -12009,7 +12020,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-28"
+  "chg": "2027-01-01"
  },
  "15785511": {
   "name": "Eric Luminous",
@@ -14507,7 +14518,7 @@
   "mounts": 35,
   "minions": 106,
   "rare": null,
-  "level": 7,
+  "level": 53,
   "cc": [
    false,
    false,
@@ -14520,7 +14531,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2027-01-01"
  },
  "34474329": {
   "name": "Mirea Mimlemel",
@@ -14921,7 +14932,7 @@
   "mounts": 56,
   "minions": 130,
   "rare": null,
-  "level": 94,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -14934,7 +14945,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "30421228": {
   "name": "Natsuki Tri",

@@ -2,6 +2,104 @@
  "events": [
   {
    "date": "2027-01-01",
+   "type": "level_100",
+   "id": 57885671,
+   "name": "Aisu Kazimira",
+   "text": "reached level 100 on Gunbreaker!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 38152072,
+   "name": "Parker Thonhart",
+   "text": "earned A Wolf in White Robes III — only 3.2% of players have it"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "reached level 100 on Machinist!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 50821570,
+   "name": "Haruki Mizumoto",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 22461237,
+   "name": "Metatron Vtretikh",
+   "text": "earned Roll the Dice II"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 5644067,
+   "name": "Ninenine Everdark",
+   "text": "reached level 100 on Scholar!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 29998658,
+   "name": "Shippei Astana",
+   "text": "earned R&D: Hypermallet"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 29918404,
+   "name": "Zarass Gierlos",
+   "text": "earned A Beautiful Day in the Neighborhood"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 57419573,
+   "name": "A'kane Dorothy",
+   "text": "reached level 100 on Sage!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 46243891,
+   "name": "Marin Elysium",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 28002758,
+   "name": "Kyon Okami",
+   "text": "earned Phantom of the Umbra: Twinfangs Umbrae"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 13533056,
+   "name": "Akemi Rei",
+   "text": "earned To Each According to His Need: Maelstrom III"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "grade_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "is now a Legendary Seasonal collector ✨"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "rare_up",
+   "id": 1643244,
+   "name": "Epicenter Eorzea",
+   "text": "earned A Happy Hatsuyume to One and All — only 0.1% of players have it, and 10 more"
+  },
+  {
+   "date": "2027-01-01",
    "type": "job_up",
    "id": 42019777,
    "name": "Peace Violet",
@@ -1301,104 +1399,6 @@
    "id": 29918404,
    "name": "Zarass Gierlos",
    "text": "earned Phantom of the Umbra: Codex Umbrae"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "level_100",
-   "id": 34546216,
-   "name": "Dekkapi Kung",
-   "text": "reached level 100 on Ninja!"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "level_100",
-   "id": 24114157,
-   "name": "Kapi Nampla",
-   "text": "reached level 100 on White Mage!"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "parse_up",
-   "id": 60852230,
-   "name": "Lucien Rhul",
-   "text": "set a new best parse: 61 on Zoraal Ja as Paladin"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "rare_up",
-   "id": 29918255,
-   "name": "Lyndanisse Vymmaith",
-   "text": "earned Clare Obscurum: Twinfangs Obscurum"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Sage!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 9444020,
-   "name": "Non Elemental",
-   "text": "reached level 100 on Black Mage!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 45194317,
-   "name": "Sweet Dango",
-   "text": "reached level 100 on Paladin!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 42845691,
-   "name": "Yuukizuz Akino",
-   "text": "reached level 100 on Pictomancer!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 1643244,
-   "name": "Epicenter Eorzea",
-   "text": "reached level 100 on Warrior!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 57387464,
-   "name": "Kanao Rin",
-   "text": "reached level 100 on Scholar!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "reached level 100 on Viper!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned Bring Your S Game IV — only 3.1% of players have it"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 44970350,
-   "name": "Allen Crist",
-   "text": "earned A Knife to Remember — only 4.6% of players have it"
   }
  ]
 }
