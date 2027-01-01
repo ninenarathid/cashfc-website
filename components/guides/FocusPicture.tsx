@@ -76,7 +76,7 @@ export default function FocusPicture({
           </mask>
         </defs>
         <rect width={W} height={H} fill="rgb(5 7 12)" mask={`url(#m${id})`}
-              className="guide-dim" style={{ opacity: lit ? 0.74 : 0 }} />
+              className="guide-dim" style={{ opacity: lit ? (onPoint ? 0.74 : 0.42) : 0 }} />
         {lit && points.map(([x, y], i) => (
           <g key={i}>
             <circle className="guide-ring" cx={(x / 100) * W} cy={(y / 100) * H} r={r}

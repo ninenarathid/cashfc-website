@@ -21,6 +21,27 @@ export type Seat = (typeof SEATS)[number];
 export const isSeat = (s: unknown): s is Seat =>
   typeof s === "string" && (SEATS as readonly string[]).includes(s);
 
+/** Format only complete lists of assignments. Preserve the author's order and
+ * leave prose, priorities, alternatives and incomplete groups untouched. */
+export function seatAssignments(line: string) {
+  if (!line.includes(" / ")) return null;
+  const start = line.search(/\b(?:MT|ST|H[12]|D[1-4])\b/);
+  if (start < 0) return null;
+  const items = line.slice(start).split(" / ");
+  const pairs = items.length === 4;
+  if (!pairs && items.length !== 8) return null;
+  const seats = new Set<string>();
+  for (const item of items) {
+    const group = pairs ? item.split("·") : [item.slice(0, 2)];
+    if (pairs ? group.length !== 2 : !/^.. [\p{L}\p{M}-]{1,28}$/u.test(item)) return null;
+    for (const seat of group) {
+      if (!isSeat(seat) || seats.has(seat)) return null;
+      seats.add(seat);
+    }
+  }
+  return { label: line.slice(0, start), items, pairs };
+}
+
 /** A party of four, as the criterion dungeons are played: one tank, one healer, two DPS. */
 export const LIGHT_PARTY: readonly Seat[] = ["MT", "H1", "D1", "D2"];
 

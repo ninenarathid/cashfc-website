@@ -1,8 +1,23 @@
 import { describe, expect, it } from "vitest";
 import {
   cleanRefs, cleanRing, cleanSpots, fitPicture, inPhases, isCreditUrl, isPicturePath, isSlug, newPicturePath, plansOf,
-  slugify, stepsUnder, togglePoint, videosOf, withSeat, type StepRow,
+  seatAssignments, slugify, stepsUnder, togglePoint, videosOf, withSeat, type StepRow,
 } from "./index";
+
+describe("reading position and partner lists", () => {
+  const pairs = "MT·D3 / H2·D4 / ST·D2 / H1·D1";
+  const spread = "MT เหนือ / ST ใต้ / H1 ตะวันตก / H2 ตะวันออก / D3 ตะวันตกเฉียงเหนือ / D4 ตะวันออกเฉียงเหนือ / D1 south-west / D2 south-east";
+  it("keeps every assignment in the written order, including the heading", () => {
+    expect(seatAssignments("คู่ตามภาพ: " + pairs)).toEqual({ label: "คู่ตามภาพ: ", items: pairs.split(" / "), pairs: true });
+    expect(seatAssignments(spread)).toEqual({ label: "", items: spread.split(" / "), pairs: false });
+  });
+  it("leaves conditional, partial and ambiguous lines alone", () => {
+    expect(seatAssignments(pairs.replace("ST", "MT"))).toBeNull();
+    expect(seatAssignments(pairs + " when red")).toBeNull();
+    expect(seatAssignments("MT / ST / H1 / H2")).toBeNull();
+    expect(seatAssignments(spread.replace("D2 south-east", "D2 → MT"))).toBeNull();
+  });
+});
 
 describe("two ways to play a mechanic (v350)", () => {
   const s = (id: number, plan: string | null = null, plan_en: string | null = null): StepRow => ({

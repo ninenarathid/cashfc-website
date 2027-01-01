@@ -37,7 +37,7 @@ export interface NavPhase {
  */
 const TAKEN = [
   "rewards", "rewards-body", "talk", "cheatsheet", "cheatsheet-body", "macro", "macro-body",
-  "needs", "needs-body", "unlock", "unlock-body", "guide-steps-end", "site-theme",
+  "needs", "needs-body", "unlock", "unlock-body", "guide-intro", "guide-parts", "guide-steps-end", "site-theme",
 ];
 
 const PHASE = /^\s*P(\d{1,2})\b[\s:.\-–—]*/i;
@@ -106,6 +106,20 @@ export function partOf(nav: NavPhase[], p: string | null): number {
 /** A phase's label on the timeline: its tag, or its name. */
 export function phaseLabel(p: NavPhase, lang: string): string {
   return p.tag ?? inLang(lang, p.name, p.name_en);
+}
+
+/** Keep the phase index from the original guide even when the search skips phases. */
+export function findMechanics(nav: NavPhase[], query: string) {
+  const clean = (s: string) => s.toLowerCase().replace(/['’]/g, "").replace(/[\s-]+/g, "");
+  const words = query.trim().split(/\s+/).map(clean);
+  return nav.map((phase, part) => {
+    const group = [phase.tag, phase.name, phase.name_en].filter(Boolean).join("|");
+    const mechs = phase.mechs.filter(m => {
+      const index = clean([group, m.name, m.name_en].join("|"));
+      return words.every(w => index.includes(w) || (/^#?\d+$/.test(w) && m.n === Number(w.replace("#", ""))));
+    });
+    return { phase, part, mechs };
+  }).filter(group => group.mechs.length);
 }
 
 /**

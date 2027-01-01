@@ -1,12 +1,3 @@
-/* Only the wider column, text and gold highlights are specific to /guides. */
-:global(.site-shell):has(.shelf) { max-width: 70.5rem; }
-
-:global(html:not([data-site-theme="light"])) body:has(.shelf) {
-  --color-ink: #e9edf7;
-  --color-muted: #9daac4;
-  --color-gold: #f2bd45;
-}
-
 .shelf {
   padding-top: 28px;
   padding-bottom: 12px;

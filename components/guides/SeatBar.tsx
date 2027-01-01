@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { SEATS, isParty, isSeat, seatColor, seatIcon, type Party, type Seat } from "@/lib/guides";
+import styles from "./GuideReader.module.css";
 
 const KEY = "cashfc_guide_slot";
 const PARTY_KEY = "cashfc_guide_party";
@@ -64,13 +65,17 @@ export default function SeatBar(
     party?: Party; parties?: readonly Party[] | null; onParty?: (p: Party) => void;
   },
 ) {
+  const { t } = useLang();
   return (
-    <div className="-mx-4 border-y border-line bg-bg/60 px-2 py-2 sm:mx-0 sm:rounded-xl sm:border sm:px-3">
-      {parties && party && onParty && (
-        <PartyRow party={party} parties={parties} onParty={onParty} className="mx-auto mb-1.5 max-w-xl sm:mb-2" />
-      )}
-      <SeatGrid seat={seat} seats={seats} onSeat={onSeat}
-                className={seats.length === 4 ? "mx-auto max-w-sm" : "mx-auto max-w-xl"} />
+    <div className={styles.roles}>
+      <div><strong>{t("guide.seat")}</strong><span>{t("guide.roleHint")}</span></div>
+      <div>
+        {parties && party && onParty && (
+          <PartyRow party={party} parties={parties} onParty={onParty} className="mx-auto mb-1.5 max-w-xl sm:mb-2" />
+        )}
+        <SeatGrid seat={seat} seats={seats} onSeat={onSeat}
+                  className={seats.length === 4 ? "mx-auto max-w-sm" : "mx-auto max-w-xl"} />
+      </div>
     </div>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { Fragment } from "react";
-import { isSeat, seatColor, type Seat } from "@/lib/guides";
+import { isSeat, seatAssignments, seatColor, type Seat } from "@/lib/guides";
+import styles from "./GuideReader.module.css";
 
 /** A seat's name standing on its own in a sentence: MT, ST, H1…D4. */
 const TOKEN = /\b(MT|ST|H1|H2|D1|D2|D3|D4)\b/;
@@ -25,6 +26,19 @@ export default function RoleText({ text, seat }: { text: string; seat: Seat }) {
     <>
       {text.split("\n").map((line, i) => {
         if (!line.trim()) return <span key={i} aria-hidden className="block h-[0.7em]" />;
+        const assignments = seatAssignments(line);
+        if (assignments) return (
+          <span key={i} className="block">
+            {assignments.label}
+            <span className={styles.assignments} data-pairs={assignments.pairs || undefined} role="list">
+              {assignments.items.map(item => (
+                <span role="listitem" key={item} data-mine={mine.test(item) || undefined}>
+                  {tags(item, seat)}
+                </span>
+              ))}
+            </span>
+          </span>
+        );
         const parts = line.split(SPLIT);
         const split = parts.length > 1;
         return (

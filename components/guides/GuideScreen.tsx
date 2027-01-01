@@ -8,11 +8,10 @@ import { useAdmin } from "@/lib/admin";
 import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 import Skeleton from "@/components/ui/Skeleton";
-import FocusPicture from "@/components/guides/FocusPicture";
+import GuideMechanic, { readingPoint } from "./GuideMechanic";
+import styles from "./GuideReader.module.css";
 import SeatBar, { useParty, useSeat } from "@/components/guides/SeatBar";
 import PartyIcon from "@/components/party/PartyIcon";
-import ImageLightbox from "@/components/ui/ImageLightbox";
-import Tabs from "@/components/ui/Tabs";
 import PictureViewer from "@/components/guides/PictureViewer";
 import GuideRewards from "@/components/guides/GuideRewards";
 import GuideNeeds from "@/components/guides/GuideNeeds";
@@ -22,13 +21,12 @@ import { GuideCheatsheet, GuideMacro } from "@/components/guides/GuideExtras";
 import GuideTimeline from "@/components/guides/GuideTimeline";
 import GuideLive from "@/components/guides/GuideLive";
 import BossSprite from "@/components/guides/BossSprite";
-import { toast } from "@/components/ui/Toast";
 import type { PersonOption } from "@/lib/people";
 import { bossesOf } from "@/lib/guides/bosses";
 import { rememberGuide } from "@/lib/guides/shelf";
 import { guideNav, idFromHash, partHref, partOf, placeOf, type NavPhase } from "@/lib/guides/navigation";
 import {
-  GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partiesFor, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, spotsForParty, stepsUnder, videosOf,
+  GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partiesFor, partyFor, seatAmong, seatsFor, spotsForParty, stepsUnder, videosOf,
   type Block, type DutyOption, type GuideRow, type RewardRow, type Seat, type StepRow,
 } from "@/lib/guides";
 
@@ -108,21 +106,20 @@ export default function GuideScreen(
   // Where to put the reader once the page asked for is on the screen.
   const pending = useRef<string | null>(null);
   const goPart = useCallback((i: number, anchor?: string) => {
+    const target = anchor ?? nav[i]?.id ?? "guide-intro";
+    if (i === part) {
+      document.getElementById(target)?.scrollIntoView({ block: "start" });
+      return;
+    }
     const url = `${partHref(slug, nav, i)}${anchor ? `#${anchor}` : ""}`;
     try { window.history.pushState(null, "", url); } catch { /* sandboxed frame */ }
-    pending.current = anchor ?? "guide-parts";
-  }, [slug, nav]);
+    pending.current = target;
+  }, [slug, nav, part]);
   useEffect(() => {
     const id = pending.current;
     if (!id || load.kind !== "ok") return;
     pending.current = null;
-    requestAnimationFrame(() => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      // a new page starts at the row of pages, when the reader was below it
-      if (id === "guide-parts" && el.getBoundingClientRect().top >= 0) return;
-      el.scrollIntoView({ block: "start" });
-    });
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
   }, [part, load.kind]);
 
   // A link to one mechanic opens the guide there, on its phase's page, once
@@ -151,7 +148,7 @@ export default function GuideScreen(
 
   if (load.kind === "loading") {
     return (
-      <main className="pt-7">
+      <main data-guide-page className="pt-7">
         <Skeleton className="h-4 w-24" />
         <Skeleton className="mt-4 h-9 w-48" />
         <Skeleton className="mt-2 h-4 w-72 max-w-full" />
@@ -166,7 +163,7 @@ export default function GuideScreen(
 
   if (load.kind !== "ok") {
     return (
-      <main className="pt-7">
+      <main data-guide-page className="pt-7">
         <BackLink />
         <div className="mt-5 rounded-xl border border-dashed border-line p-10 text-center leading-relaxed text-muted">
           {load.kind === "missing" ? t("guide.notFound") : t("guide.loadFail")}
@@ -202,25 +199,15 @@ export default function GuideScreen(
   const setSteps = (fn: (prev: StepRow[]) => StepRow[]) =>
     setLoad((l) => (l.kind === "ok" ? { ...l, steps: fn(l.steps) } : l));
 
-  return (
-    <main className="pt-7">
-      <BackLink />
+  const art = duties.find(d => d.key === guide.content_key);
+  const [boss, duty] = guide.name.split(/\s+·\s+(.+)/);
+  const title = boss.replace(/ \((Ultimate|Chaotic)\)$/, "");
+  const subtitle = duty?.replace(/ \((Extreme|Savage)\)$/, "");
 
-      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-            <h1 className="font-display text-3xl font-bold">{guide.short ?? guide.name}</h1>
-            {guide.short && <span className="text-title text-muted">{guide.name}</span>}
-          </div>
-          <div className="mt-0.5 text-ui text-muted">
-            {[guide.expansion, kindLabel(guide), guide.patch && `patch ${guide.patch}`]
-              .filter(Boolean).join(" · ")}
-          </div>
-          {guide.source_name && <Source name={guide.source_name} url={guide.source_url} />}
-          <Videos list={videosOf(steps)} />
-        </div>
-        {/* As wide as the screen and no wider, so the buttons wrap on a phone. */}
-        <div className="flex min-w-0 max-w-full flex-wrap gap-2">
+  return (
+    <main data-guide-page className={styles.reader}>
+      <div id="guide-intro" className={styles.toolbar}>
+        <BackLink />
         {/* Straight to what lies past the fight: the rewards and the talk.
             The cheatsheet and the macro are at the top already. */}
         {!editing && ([
@@ -230,14 +217,14 @@ export default function GuideScreen(
           // on the overview's page: from a phase's page they go there first
           <a key={id} href={`${partHref(guide.slug, nav, -1)}#${id}`}
              onClick={(e) => { if (part < 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); goPart(-1, id); }}
-             className="inline-flex min-h-10 items-center rounded-lg border border-line px-3.5 text-read text-ink no-underline hover:border-accent hover:text-accent">
+             className="hover:text-gold">
             {t(key)}
           </a>
         ))}
         {/* Straight to the party finder's form with this fight chosen. */}
         {guide.content_key && !editing && (
           <Link href={partyFor(guide.content_key)}
-                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-accent bg-accent/15 px-3.5 text-read font-semibold text-accent no-underline hover:bg-accent/25 site-dark:border-transparent site-dark:bg-gold site-dark:text-bg site-dark:hover:bg-ink">
+                className={styles.party}>
             <PartyIcon size={16} />
             {t("guide.makeParty")}
           </Link>
@@ -248,11 +235,30 @@ export default function GuideScreen(
             {editing ? t("guide.doneEdit") : `✎ ${t("guide.edit")}`}
           </button>
         )}
-        </div>
       </div>
+
+      <header className={styles.hero}>
+        {art?.art && <div className={styles.art} aria-hidden
+          style={{ backgroundImage: `url("${art.art}")`, backgroundPosition: art.focus ?? "center" }} />}
+        <div className={styles.intro}>
+          <h1>{guide.short && <span>{guide.short}</span>}{title}</h1>
+          <p>{[subtitle, guide.expansion, kindLabel(guide), guide.patch && `Patch ${guide.patch}`].filter(Boolean).join(" · ")}</p>
+          <div className={styles.sources}>
+            {guide.source_name && <Source name={guide.source_name} url={guide.source_url} />}
+            <Videos list={videosOf(steps)} />
+          </div>
+          {!editing && overview && nav.length > 0 && (
+            <StartReading guide={guide} nav={nav} onPart={goPart} />
+          )}
+        </div>
+      </header>
 
       {/* Members streaming this fight right now (v356), one tap from watching. */}
       {!editing && <GuideLive contentKey={guide.content_key} />}
+
+      {!editing && (
+        <SeatBar seat={seat} seats={seats} onSeat={setSeat} party={party} parties={parties} onParty={setParty} />
+      )}
 
       {/* The guide's pages in one row, and on a phase's page its mechanics in
           a line that docks to the bottom of the screen once scrolled past
@@ -266,15 +272,10 @@ export default function GuideScreen(
       )}
       {!editing && overview && <GuideNeeds guide={guide} />}
       {(guide.note || guide.note_en) && !editing && overview && (
-        <p className="mt-3 text-read leading-relaxed text-ink/90"><RoleText text={inLang(lang, guide.note, guide.note_en)} seat={seat} /></p>
-      )}
-
-      {/* While editing, each step has its own seat buttons beside its picture,
-          with a tick on the seats already placed; two seat bars would be one too many. */}
-      {!(editing && isAdmin) && (
-        <>
-          <div className="mt-4"><SeatBar seat={seat} seats={seats} onSeat={setSeat} party={party} parties={parties} onParty={setParty} /></div>
-        </>
+        <section className={styles.strategy}>
+          <h2>{t("guide.strategy")}</h2>
+          <p className={styles.prose}><RoleText text={inLang(lang, guide.note, guide.note_en)} seat={seat} /></p>
+        </section>
       )}
 
       {editing && isAdmin ? (
@@ -306,11 +307,37 @@ export default function GuideScreen(
   );
 }
 
+/** The last step the reader selected, only when its mechanic still exists. */
+function StartReading({ guide, nav, onPart }: {
+  guide: GuideRow; nav: NavPhase[]; onPart: (part: number, anchor?: string) => void;
+}) {
+  const { t, lang } = useLang();
+  const [saved] = useState(() => readingPoint(guide.id));
+  const at = placeOf(nav, saved?.anchor ?? null);
+  const mech = at && nav[at.phase].mechs[at.mech];
+  const link = (i: number, text: string, id?: string) => (
+    <a href={partHref(guide.slug, nav, i) + (id ? `#${id}` : "")}
+       onClick={e => {
+         if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || e.button !== 0) return;
+         e.preventDefault();
+         onPart(i, id);
+       }}>
+      <span>{text}</span><span aria-hidden>→</span>
+    </a>
+  );
+  return (
+    <div className={styles.start}>
+      {at && mech && link(at.phase, `${t("guide.resume")} · ${inLang(lang, mech.name, mech.name_en)}`, mech.id)}
+      {link(0, t("guide.part.start"))}
+    </div>
+  );
+}
+
 function BackLink() {
   const { t } = useLang();
   return (
     <Link href="/guides"
-          className="mb-3 inline-flex items-center gap-1.5 text-read text-muted no-underline transition-colors hover:text-accent">
+          className="inline-flex items-center gap-1.5 text-read text-muted no-underline transition-colors hover:text-accent">
       <span aria-hidden>←</span> {t("guide.all")}
     </Link>
   );
@@ -321,7 +348,7 @@ function Source({ name, url }: { name: string; url: string | null }) {
   const { t } = useLang();
   const [before, after = ""] = t("guide.source", { name: "\u0000" }).split("\u0000");
   return (
-    <p className="mt-1 text-ui text-muted">
+    <p className="text-ui text-muted">
       {before}
       {url && /^https:\/\//.test(url) ? (
         <a href={url} target="_blank" rel="noopener noreferrer"
@@ -341,13 +368,13 @@ function Videos({ list }: { list: { by: string; url: string }[] }) {
   const { t } = useLang();
   if (list.length === 0) return null;
   return (
-    <p className="mt-0.5 text-ui text-muted">
+    <p className="text-ui text-muted">
       {t("guide.videos")}{" "}
       {list.map((v, i) => (
         <span key={v.url}>
           {i > 0 && " · "}
           <a href={v.url} target="_blank" rel="noopener noreferrer"
-             className="text-accent underline decoration-accent/40 underline-offset-2">{v.by}</a>
+             className="text-accent underline decoration-accent/40 underline-offset-2">{v.by}{list.filter(x => x.by === v.by).length > 1 && ` ${list.slice(0, i + 1).filter(x => x.by === v.by).length}`}</a>
         </span>
       ))}
     </p>
@@ -420,13 +447,13 @@ function Steps(
         return (
           <section key={gi} id={group.phase ? undefined : here?.id} className="scroll-mt-[calc(var(--nav-h)+1rem)]">
             {group.phase && here && <PhaseHead phase={here} slug={slug} />}
-            {/* minmax(0, 1fr) on a phone too: a lone column of auto width grew to
-                the pictures' drawn width (1200px) and took the page with it. */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              {group.blocks.map((b, bi) => (b.mech
-                ? <MechBox key={`m${b.steps[0].id}`} block={b} seat={seat} n={++n} onOpen={open} anchor={here?.mechs[bi]?.id}
-                           plan={chosen[b.mech] ?? null} onPlan={(p) => choose(b.mech as string, p)} />
-                : <StepCard key={b.steps[0].id} step={b.steps[0]} seat={seat} label={String(++n)} onOpen={open} anchor={here?.mechs[bi]?.id} />))}
+            <div className="flex min-w-0 flex-col gap-5">
+              {group.blocks.map((b, bi) => (
+                <GuideMechanic key={b.steps[0].id} block={b} seat={seat} n={++n} onOpen={open}
+                               anchor={here?.mechs[bi]?.id}
+                               plan={b.mech ? chosen[b.mech] ?? null : null}
+                               onPlan={p => { if (b.mech) choose(b.mech, p); }} />
+              ))}
             </div>
           </section>
         );
@@ -522,202 +549,5 @@ function PhaseHead({ phase, slug }: { phase: NavPhase; slug: string }) {
       </span>
       <span className="shrink-0 pb-0.5 font-data text-meta text-muted">{t("guide.tl.count", { n: phase.mechs.length })}</span>
     </h2>
-  );
-}
-
-/** A link to this mechanic, for the party's chat ("read #akh-morn before tonight"). */
-function CopyLink({ id }: { id: string }) {
-  const { t } = useLang();
-  const copy = async () => {
-    const url = `${window.location.origin}${window.location.pathname}${window.location.search}#${id}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      toast({ text: t("guide.tl.copied") });
-    } catch {
-      toast({ text: t("guide.tl.copyFail") });
-    }
-    try { window.history.replaceState(null, "", `#${id}`); } catch { /* sandboxed frame */ }
-  };
-  return (
-    <button type="button" onClick={copy} aria-label={t("guide.tl.copy")} title={t("guide.tl.copy")}
-            className="inline-flex size-11 shrink-0 items-center justify-center rounded-lg border border-line text-muted transition-colors hover:border-accent hover:text-accent">
-      <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7" />
-        <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7" />
-      </svg>
-    </button>
-  );
-}
-
-/**
- * A big mechanic: one box, its parts in order.
- *
- * The owner, 2026-11-25: some mechanics are a long run of small ones in the
- * same place, and they read as one thing. Across the page's width on a wide
- * screen; on a phone the parts sit in a row to swipe through, the next one
- * showing at the edge so it is plain there is more.
- */
-function MechBox(
-  { block, seat, n, onOpen, plan, onPlan, anchor }:
-  { block: Block; seat: Seat; n: number; onOpen: (id: number) => void; plan: string | null; onPlan: (plan: string) => void; anchor?: string },
-) {
-  const { t, lang } = useLang();
-  // Played two ways (the owner, 2026-11-25: "ทำเป็น tab เลือกวิธีเล่นได้สองแผน
-  // ใน mech นั้นๆ"): a tab a way, game8's first, the steps both share in each.
-  const plans = plansOf(block.steps);
-  const pick = plans.some((p) => p.plan === plan) ? (plan as string) : plans[0]?.plan ?? "";
-  const k = stepsUnder(block.steps, pick || null).length;
-  const parts = (list: StepRow[]) => (
-    <ol className="-mx-2.5 mt-2 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-2.5 pb-1 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-3">
-      {list.map((s, i) => (
-        <li key={s.id} className={`${list.length > 1 ? "w-[86%]" : "w-full"} shrink-0 snap-start sm:w-auto`}>
-          <StepCard step={s} seat={seat} label={list.length > 1 ? `${i + 1}/${list.length}` : ""} flat onOpen={onOpen} />
-        </li>
-      ))}
-    </ol>
-  );
-  return (
-    <section id={anchor} className="min-w-0 scroll-mt-[calc(var(--nav-h)+1rem)] rounded-xl border border-accent/35 bg-surface/60 p-2.5 sm:col-span-2 sm:p-3">
-      <div className="flex items-start gap-2">
-        <h3 className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2 px-0.5 pt-1.5">
-          <span className="font-data text-meta text-muted">{n}</span>
-          <span className="text-head font-semibold text-ink">{inLang(lang, block.mech, block.steps[0]?.mech_en)}</span>
-          <span className="text-ui text-muted">{k === 1 ? t("guide.partOne") : t("guide.parts", { n: k })}</span>
-        </h3>
-        {anchor && <CopyLink id={anchor} />}
-      </div>
-      {plans.length > 0 ? (
-        <>
-          <p className="mt-1 px-0.5 text-meta text-muted">{t("guide.plans")}</p>
-          <Tabs className="mt-1" value={pick} onValueChange={onPlan}
-                tabs={plans.map((p) => {
-                  const list = stepsUnder(block.steps, p.plan);
-                  return {
-                    key: p.plan,
-                    label: inLang(lang, p.plan, p.plan_en),
-                    body: (
-                      <>
-                        {list.length > 1 && <p className="px-0.5 text-meta text-muted sm:hidden">{t("guide.swipe")}</p>}
-                        {parts(list)}
-                      </>
-                    ),
-                  };
-                })} />
-        </>
-      ) : (
-        <>
-          {k > 1 && <p className="mt-0.5 px-0.5 text-meta text-muted sm:hidden">{t("guide.swipe")}</p>}
-          {parts(block.steps)}
-        </>
-      )}
-    </section>
-  );
-}
-
-function StepCard(
-  { step, seat, label, flat = false, onOpen, anchor }:
-  { step: StepRow; seat: Seat; label: string; flat?: boolean; onOpen: (id: number) => void; anchor?: string },
-) {
-  const { t, lang } = useLang();
-  // The ring can be switched off to see the picture as it is (the owner,
-  // 2026-11-25), per picture, and only on a picture that has one.
-  const [ringOff, setRingOff] = useState(false);
-  const [openRef, setOpenRef] = useState<number | null>(null);
-  const spot = step.spots[seat];
-  const points = spot?.at ?? [];
-  const color = seatColor(seat);
-  const name = inLang(lang, step.name, step.name_en);
-  const note = inLang(lang, step.note, step.note_en);
-  const say = inLang(lang, spot?.say, spot?.say_en);
-  const refUrls = step.refs.map((r) => pictureUrl(r.path)).filter((u): u is string => !!u);
-
-  return (
-    <article id={anchor} className={`min-w-0 scroll-mt-[calc(var(--nav-h)+1rem)] ${flat ? "h-full rounded-lg border border-line bg-bg/40 p-2" : "rounded-xl border border-line bg-surface p-2.5 sm:p-3"}`}>
-      <h3 className="mb-2 flex items-baseline gap-2 px-0.5">
-        {label && <span className="font-data text-meta text-muted">{label}</span>}
-        <span className="text-title font-semibold text-ink">{name}</span>
-      </h3>
-
-      {/* A tap on the picture opens it large (PictureViewer), still lit on
-          your spot, with the whole picture one more tap away. Nothing sits on
-          the picture (the owner, 2026-11-26: "เอา ปิดวง กับ ดูภาพใหญ่ ออกจาก
-          ภาพเลยดีกว่ามันบังภาพ"), and no enlarge button at all: the picture is
-          that button ("click ที่ภาพ มันเป็นการดูภาพใหญ่อยู่แล้ว ... เอาออกได้").
-          The ring switch is under it, on a picture that has a ring. */}
-      {step.picture && (
-        <div>
-          <button type="button" onClick={() => onOpen(step.id)} aria-label={t("guide.enlarge")}
-                  className="block w-full cursor-zoom-in rounded-lg text-left">
-            <FocusPicture picture={step.picture} w={step.pic_w} h={step.pic_h} points={points}
-                          ring={step.ring} color={color} focus={!ringOff} alt={name} />
-          </button>
-          {points.length > 0 && (
-            <button type="button" onClick={() => setRingOff((v) => !v)} aria-pressed={!ringOff}
-                    className="mt-1.5 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-line px-3 text-ui text-ink/90 transition-colors hover:border-accent">
-              <span aria-hidden className="inline-block size-2.5 rounded-full border-2"
-                    style={{ borderColor: color, backgroundColor: ringOff ? "transparent" : color }} />
-              {ringOff ? t("guide.ringOn") : t("guide.ringOff")}
-            </button>
-          )}
-        </div>
-      )}
-
-      {/* The seat's own line, where the step has one. Nothing where it has
-          none: "no fixed spot here" under every such picture was taken out
-          (the owner, 2026-11-25: "เอาข้อความนี้ออกเลย"). */}
-      {say && (
-        <p className="mt-2.5 flex items-start gap-2 px-0.5 text-lead font-semibold leading-snug text-ink">
-          <span className="mt-0.5 shrink-0 rounded-md px-1.5 py-0.5 font-data text-label font-bold text-white"
-                style={{ backgroundColor: color }}>{seat}</span>
-          <span className="min-w-0 break-words">{say}</span>
-        </p>
-      )}
-      {note && (
-        <p className="mt-1.5 px-0.5 text-read leading-relaxed text-muted"><RoleText text={note} seat={seat} /></p>
-      )}
-
-      {/* What to watch for in the game: the boss's pose, an object at the
-          edge. The card's full width and the picture's own shape, nothing
-          cropped (the owner, 2026-11-25: "ช่วยแสดงภาพให้ใหญ่กว่านี้ ให้คนที่
-          อ่านไม่ต้องกดดูภาพใหญ่ก็รู้เรื่อง"); a tap still opens it large. */}
-      {step.refs.length > 0 && (
-        <div className="mt-3 px-0.5">
-          <div className="mb-1.5 text-ui font-semibold text-muted">{t("guide.watch")}</div>
-          <div className="flex flex-col gap-3">
-            {step.refs.map((r, i) => (
-              <figure key={i} className="min-w-0">
-                <button type="button" onClick={() => setOpenRef(i)} aria-label={t("guide.enlarge")}
-                        className="block w-full cursor-zoom-in rounded-lg text-left">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={pictureUrl(r.path) ?? undefined} alt={inLang(lang, r.say, r.say_en) || t("guide.watch")}
-                       width={r.w} height={r.h} loading="lazy" decoding="async"
-                       style={{ aspectRatio: `${r.w} / ${r.h}` }}
-                       className="block h-auto w-full rounded-lg border border-line bg-black" />
-                </button>
-                {(r.say || r.say_en || r.by) && (
-                  <figcaption className="mt-1.5 text-ui leading-snug text-ink/85">
-                    {inLang(lang, r.say, r.say_en)}
-                    {/* Whose picture it is, a link back to the moment in their
-                        video; outside the button, as a link may not sit in one. */}
-                    {r.by && (r.url ? (
-                      <a href={r.url} target="_blank" rel="noopener noreferrer"
-                         className="mt-0.5 block w-fit font-data text-label text-muted underline decoration-line underline-offset-2 hover:text-accent">
-                        {t("guide.refBy", { by: r.by })} ↗
-                      </a>
-                    ) : (
-                      <span className="mt-0.5 block font-data text-label text-muted">{t("guide.refBy", { by: r.by })}</span>
-                    ))}
-                  </figcaption>
-                )}
-              </figure>
-            ))}
-          </div>
-        </div>
-      )}
-      {openRef !== null && refUrls.length > 0 && (
-        <ImageLightbox images={refUrls} at={Math.min(openRef, refUrls.length - 1)}
-                       onMove={setOpenRef} onClose={() => setOpenRef(null)} />
-      )}
-    </article>
   );
 }

@@ -1371,6 +1371,14 @@ select.border-line {
 .rise-in[data-state="closed"] { animation: rise-out 160ms var(--ease-exit); }
 .toast-slide[data-state="closed"] { animation: toast-out 200ms var(--ease-exit); }
 
+/* Keep the guide shelf, the reader and its docked controls in the same palette. */
+.site-shell:has([data-guide-page]) { max-width: 70.5rem; }
+html:not([data-site-theme="light"]) body:has([data-guide-page]) {
+  --color-ink: #e9edf7;
+  --color-muted: #9daac4;
+  --color-gold: #f2bd45;
+}
+
 /* ── Guides: the light on your own spot (components/guides/FocusPicture) ──
    The circles travel when the seat changes, so the light moves across the
    arena to the new spot instead of blinking there. */

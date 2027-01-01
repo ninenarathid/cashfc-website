@@ -41,7 +41,7 @@ export default function GuideShelf({ duties = [] }: { duties?: DutyOption[] }) {
   const visible = rows?.filter(g => g.published || isAdmin);
 
   return (
-    <main className={styles.shelf}>
+    <main className={styles.shelf} data-guide-page>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="site-title font-display font-semibold">{t("guide.title")}</h1>
         {isAdmin && (

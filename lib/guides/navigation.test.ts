@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { StepRow } from "./index";
-import { anchorOf, guideNav, idFromHash, partHref, partOf, phaseLabel, placeOf } from "./navigation";
+import { anchorOf, findMechanics, guideNav, idFromHash, partHref, partOf, phaseLabel, placeOf } from "./navigation";
 import { bossesOf } from "./bosses";
 
 let id = 0;
@@ -22,6 +22,17 @@ describe("the way through a fight (2026-12-14)", () => {
     s("P4 Saving Haurchefant", "Eyes"),
   ];
   const nav = guideNav(ucob);
+
+  it("finds mechanics across phases without renumbering the results", () => {
+    const find = (q: string) => findMechanics(nav, q).map(g => [g.part, g.mechs.map(m => m.id)]);
+    expect(find("   ")).toHaveLength(nav.length);
+    expect(find("twister")).toEqual([[1, ["twister"]], [2, ["twister-2"]]]);
+    expect(find("TwIsTER P2")).toEqual([[2, ["twister-2"]]]);
+    expect(find("saving haurchefant")).toEqual([[4, ["eyes-2"]]]);
+    expect(find("ท่าที่มา")).toEqual([[2, ["mech-5"]]]);
+    expect(find("#3")).toEqual([[1, ["fireball"]]]);
+    expect(find("99")).toEqual([]);
+  });
 
   it("names the phases by their P number, the preparation #prep", () => {
     expect(nav.map((p) => p.id)).toEqual(["prep", "p1", "p2", "p4", "p4-2"]);
