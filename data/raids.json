@@ -98515,7 +98515,17 @@
     "best": 56,
     "kills": 6,
     "job": "Viper",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "Viper": {
+      "kills": 5,
+      "best": 56
+     },
+     "Samurai": {
+      "kills": 1,
+      "best": 54
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
