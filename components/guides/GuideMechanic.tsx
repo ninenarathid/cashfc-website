@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { useLang } from "@/lib/i18n";
 import { inLang, pictureUrl, plansOf, seatColor, stepsUnder, type Block, type Seat, type StepRow } from "@/lib/guides";
 import ImageLightbox from "@/components/ui/ImageLightbox";
+import NavArrow from "@/components/ui/NavArrow";
 import Tabs from "@/components/ui/Tabs";
 import { toast } from "@/components/ui/Toast";
 import FocusPicture from "./FocusPicture";
@@ -148,20 +149,24 @@ function Sequence({ steps, seat, anchor, all, named, onOpen }: {
          }}>
       {many ? (
         <div className={styles.stepNav}>
-          <button type="button" aria-label={t("guide.prevStep")} onClick={() => select(index - 1)} disabled={!index}>‹</button>
+          <button type="button" aria-label={t("guide.prevStep")} onClick={() => select(index - 1)} disabled={!index}>
+            <NavArrow back size={24} />
+          </button>
           <label>
             <span aria-live="polite"><b>{label(index)}</b> {title(current)}</span>
             <select aria-label={label(index)} value={index} onChange={e => select(Number(e.target.value))}>
               {steps.map((s, i) => <option key={s.id} value={i}>{i + 1}. {title(s)}</option>)}
             </select>
           </label>
-          <button type="button" aria-label={t("guide.nextStep")} onClick={() => select(index + 1)} disabled={!next}>›</button>
+          <button type="button" aria-label={t("guide.nextStep")} onClick={() => select(index + 1)} disabled={!next}>
+            <NavArrow size={24} />
+          </button>
         </div>
       ) : named && <h4>{title(current)}</h4>}
       <StepCard key={current.id} step={current} seat={seat} onOpen={onOpen} />
       {next && (
         <button type="button" className={styles.nextStep} onClick={() => select(index + 1)}>
-          <b>{t("guide.nextStep")}</b> <span>{title(next)}</span><span aria-hidden>→</span>
+          <b>{t("guide.nextStep")}</b> <span>{title(next)}</span><NavArrow stem size={20} />
         </button>
       )}
     </div>

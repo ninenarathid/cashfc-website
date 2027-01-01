@@ -8,6 +8,7 @@ import { useAdmin } from "@/lib/admin";
 import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
 import Skeleton from "@/components/ui/Skeleton";
+import NavArrow from "@/components/ui/NavArrow";
 import GuideMechanic, { readingPoint } from "./GuideMechanic";
 import styles from "./GuideReader.module.css";
 import SeatBar, { useParty, useSeat } from "@/components/guides/SeatBar";
@@ -322,7 +323,7 @@ function StartReading({ guide, nav, onPart }: {
          e.preventDefault();
          onPart(i, id);
        }}>
-      <span>{text}</span><span aria-hidden>→</span>
+      <span>{text}</span><NavArrow stem size={19} />
     </a>
   );
   return (
@@ -338,7 +339,7 @@ function BackLink() {
   return (
     <Link href="/guides"
           className="inline-flex items-center gap-1.5 text-read text-muted no-underline transition-colors hover:text-accent">
-      <span aria-hidden>←</span> {t("guide.all")}
+      <NavArrow back stem size={17} /> {t("guide.all")}
     </Link>
   );
 }
@@ -477,7 +478,7 @@ function PartLink(
     <a href={partHref(slug, nav, part)}
        onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return; e.preventDefault(); onPart(part); }}
        className={`flex min-h-[60px] min-w-0 flex-1 items-center gap-3 rounded-xl border px-3.5 py-2 no-underline transition-colors hover:border-accent ${back ? "border-line bg-bg/40" : "border-line-lit bg-surface"}`}>
-      {back && <span aria-hidden className="text-xl text-muted">‹</span>}
+      {back && <NavArrow back className="text-muted" />}
       {bosses.length > 0 && (
         <span aria-hidden className="boss-stage shrink-0">
           {bosses.map((b) => <BossSprite key={b.id} boss={b} height={36} />)}
@@ -490,7 +491,7 @@ function PartLink(
           {p ? (inLang(lang, p.name, p.name_en) || t("guide.part.fight")) : t("guide.part.overview")}
         </span>
       </span>
-      {!back && <span aria-hidden className="text-xl text-muted">›</span>}
+      {!back && <NavArrow className="text-muted" />}
     </a>
   );
 }
@@ -516,7 +517,7 @@ function PartFoot(
             <span className="text-meta text-muted">{t("guide.part.done")}</span>
             <span className="truncate text-read font-semibold text-ink">{t(rewards ? "guide.part.rewards" : "guide.part.talk")}</span>
           </span>
-          <span aria-hidden className="text-xl text-muted">›</span>
+          <NavArrow className="text-muted" />
         </a>
       ) : (
         <PartLink part={part + 1} nav={nav} slug={slug} onPart={onPart} lead={t("guide.tl.next")} />

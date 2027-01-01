@@ -83,7 +83,6 @@
 .start a + a { flex-shrink: 0; color: var(--color-ink); background: var(--color-card); border: 1px solid var(--color-line-lit); }
 .start a + a:hover { border-color: var(--color-gold); }
 .start a span:first-child { text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
-.start a span:last-child { font-size: 20px; }
 
 .roles {
   display: flex;
@@ -136,7 +135,7 @@
 .hits a { display: flex; align-items: center; gap: 12px; padding: 9px 12px; min-height: 46px; text-decoration: none; }
 .hits a:hover, .hits a:focus-visible { background: var(--color-bg); }
 .hits a b { font-size: 14px; width: 2ch; font-variant-numeric: tabular-nums; color: var(--color-muted); }
-.hits a span:last-child { margin-left: auto; }
+.hits a svg { margin-left: auto; color: var(--color-muted); }
 
 .strategy { padding: 22px 0 6px; }
 .strategy h2 { font: 700 22px/1.4 var(--font-display-face), sans-serif; margin-bottom: 10px; }
@@ -238,8 +237,13 @@
   border-radius: 8px;
   background: var(--color-card);
 }
-.stepNav button { flex: none; justify-content: center; width: 46px; font-size: 25px; line-height: 1; color: var(--color-gold); }
-.stepNav button:disabled { cursor: default; color: var(--color-muted); opacity: .52; }
+.stepNav button { flex: none; justify-content: center; width: 46px; color: var(--color-gold); }
+.stepNav button:enabled {
+  border-color: color-mix(in srgb, var(--color-gold) 45%, var(--color-line));
+  background: color-mix(in srgb, var(--color-gold) 9%, var(--color-card));
+}
+.stepNav button:enabled:is(:hover, :active) { background: var(--color-gold); color: var(--color-bg); }
+.stepNav button:disabled { cursor: default; color: var(--color-muted); opacity: .58; }
 .stepNav label { position: relative; flex: 1; min-width: 0; gap: 8px; justify-content: space-between; padding: 6px 14px; }
 .stepNav label::after { content: "▾"; font-size: 14px; color: var(--color-muted); }
 .stepNav select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; font-size: 16px; }
@@ -279,7 +283,7 @@
 }
 .nextStep b { flex: none; color: var(--color-muted); font-weight: 500; }
 .nextStep span { color: var(--color-gold); font-weight: 600; }
-.nextStep span:last-child { font-size: 20px; }
+.nextStep svg { color: var(--color-gold); }
 .nextStep:hover span { text-decoration: underline; }
 
 @media (min-width: 760px) {

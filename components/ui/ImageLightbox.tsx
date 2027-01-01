@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useLang } from "@/lib/i18n";
+import NavArrow from "./NavArrow";
 
 /**
  * One picture, opened big, without leaving the page it belongs to.
@@ -69,12 +70,12 @@ export default function ImageLightbox(
           {many && (
             <>
               <button onClick={() => step(-1)} aria-label={t("gallery.prev")}
-                      className="absolute left-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/85 text-ink backdrop-blur transition-colors hover:border-accent hover:text-accent">
-                ‹
+                      className="absolute left-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/85 text-ink backdrop-blur transition-colors hover:border-accent hover:text-accent">
+                <NavArrow back />
               </button>
               <button onClick={() => step(1)} aria-label={t("gallery.next")}
-                      className="absolute right-3 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/85 text-ink backdrop-blur transition-colors hover:border-accent hover:text-accent">
-                ›
+                      className="absolute right-3 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-line bg-bg/85 text-ink backdrop-blur transition-colors hover:border-accent hover:text-accent">
+                <NavArrow />
               </button>
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full border border-line bg-bg/85 px-3 py-1 font-data text-meta text-muted backdrop-blur">
                 {t("gallery.imageOf", { n: at + 1, total: images.length })}

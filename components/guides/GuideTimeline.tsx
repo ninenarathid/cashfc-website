@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { useLang } from "@/lib/i18n";
 import { Popover } from "@/components/ui/Popover";
 import Modal from "@/components/ui/Modal";
+import NavArrow from "@/components/ui/NavArrow";
 import BossSprite from "@/components/guides/BossSprite";
 import { PartyRow, SeatGrid, type PartyPick } from "@/components/guides/SeatBar";
 import { bossesOf } from "@/lib/guides/bosses";
@@ -451,7 +452,7 @@ function MechanicFinder({ nav, slug, go, close }: {
                    onClick={e => { if (inPlace(e)) { e.preventDefault(); go(part, m.id); } }}>
                   <b>{m.n}</b>
                   <span>{inLang(lang, m.name, m.name_en)}</span>
-                  <span aria-hidden>›</span>
+                  <NavArrow size={18} />
                 </a>
               ))}
             </section>

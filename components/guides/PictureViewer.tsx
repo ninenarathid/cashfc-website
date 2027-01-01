@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { useLang } from "@/lib/i18n";
+import NavArrow from "@/components/ui/NavArrow";
 import FocusPicture from "@/components/guides/FocusPicture";
 import { inLang, seatColor, type Seat, type StepRow } from "@/lib/guides";
 
@@ -96,7 +97,7 @@ export default function PictureViewer({
               </p>
             )}
             <div className="flex items-center gap-2">
-              {many && <button type="button" onClick={() => move(-1)} aria-label={t("gallery.prev")} className={nav}>‹</button>}
+              {many && <button type="button" onClick={() => move(-1)} aria-label={t("gallery.prev")} className={nav}><NavArrow back /></button>}
               {points.length > 0 && (
                 <button type="button" onClick={() => setWhole((v) => !v)} aria-pressed={whole}
                         className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-bg/85 px-4 text-read text-ink backdrop-blur hover:border-accent hover:text-accent">
@@ -110,7 +111,7 @@ export default function PictureViewer({
                   {t("gallery.imageOf", { n: at + 1, total: steps.length })}
                 </span>
               )}
-              {many && <button type="button" onClick={() => move(1)} aria-label={t("gallery.next")} className={nav}>›</button>}
+              {many && <button type="button" onClick={() => move(1)} aria-label={t("gallery.next")} className={nav}><NavArrow /></button>}
             </div>
           </div>
 
