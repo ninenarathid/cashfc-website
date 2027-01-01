@@ -219,6 +219,38 @@
 .plans [role="tab"] { min-height: 44px; }
 .plans [role="tabpanel"] { padding-top: 0; }
 .sequence, .compare li { padding: var(--pad); }
+.conditions, .numbers { display: flex; align-items: stretch; margin-bottom: 10px; gap: 6px; }
+.conditions > span { color: var(--color-muted); align-self: center; font-weight: 600; margin-right: 10px; }
+.numbers { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.numberPrompt { margin-bottom: 6px; font-size: 14px; font-weight: 600; color: var(--color-muted); }
+.numbers button, .conditions button {
+  border: 1px solid var(--color-line-lit);
+  border-radius: 9px;
+  font-weight: 650;
+  min-height: 44px;
+  background: var(--color-card);
+}
+.conditions button { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 5px 18px; }
+.conditions button svg { flex: none; color: var(--tone); }
+.conditions { --tone: var(--color-gold); }
+.conditions[data-kind=dragon] button { --tone: #69afff; }
+.conditions[data-kind=dragon] button:last-child { --tone: #ff7970; }
+.conditions button[aria-pressed=true], .conditions button:hover {
+  color: var(--color-ink);
+  border-color: var(--tone);
+  background: color-mix(in srgb, var(--tone) 17%, var(--color-card));
+  box-shadow: inset 0 -2px var(--tone);
+}
+.numbers button:hover { border-color: var(--color-gold); }
+.numbers button[aria-pressed=true] { background: #f5c250; border-color: #f5c250; color: #101628; }
+.diagram { container-type: inline-size; }
+@container (max-width: 378px) {
+  .numbers { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 759px) {
+  .conditions > span { display: none; }
+  .conditions button { flex: 1; padding-inline: 4px; font-size: 14px; line-height: 1.3; }
+}
 .sequence:has(.stepNav) { touch-action: pan-y pinch-zoom; }
 .compare li + li { border-top: 1px solid var(--color-line-lit); }
 .sequence h4, .compare h4, .stepNav label {
@@ -268,6 +300,22 @@
 .instruction b { flex: none; white-space: nowrap; color: white; font-size: 14px; border-radius: 5px; padding: 0 7px; }
 .explanation { min-width: 0; }
 .explanation figure { max-width: 580px; }
+.source { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.source button {
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  padding-inline: 12px;
+  min-height: 44px;
+  flex: none;
+}
+.source button:hover { border-color: var(--color-gold); }
+.plans [role="tab"][aria-selected="true"] {
+  color: var(--color-gold);
+  background: color-mix(in srgb, var(--color-gold) 10%, var(--color-card));
+  box-shadow: inset 0 0 0 1px var(--color-gold);
+}
 .nextStep {
   margin-top: 16px;
   display: flex;

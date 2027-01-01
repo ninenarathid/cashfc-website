@@ -23,8 +23,9 @@ import NavArrow from "./NavArrow";
  * anything that scales it down is working against the reason it was sent.
  */
 export default function ImageLightbox(
-  { images, at, onMove, onClose }: {
+  { images, at, onMove, onClose, credit }: {
     images: string[];
+    credit?: { by?: string; url?: string };
     /** Which one is showing; the caller holds it so the arrows can move it. */
     at: number;
     onMove: (at: number) => void;
@@ -63,9 +64,17 @@ export default function ImageLightbox(
               every other viewer: click the dark, and it closes. */}
           <Dialog.Close className="absolute inset-0 cursor-zoom-out" aria-label={t("common.close")} />
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt=""
-               className="relative max-h-[88vh] max-w-full rounded-lg border border-line object-contain shadow-2xl shadow-black/60" />
+          <div className="relative flex max-w-full flex-col items-center">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={src} alt="" style={credit?.by ? { maxHeight: "calc(100dvh - 152px)" } : undefined}
+                 className="max-h-[88vh] max-w-full rounded-lg border border-line object-contain shadow-2xl shadow-black/60" />
+            {credit?.by && credit.url && (
+              <a href={credit.url} target="_blank" rel="noopener noreferrer"
+                 className="inline-flex min-h-11 items-center text-read font-semibold text-ink underline underline-offset-4 hover:text-accent">
+                {t("guide.refBy", { by: credit.by })} ↗
+              </a>
+            )}
+          </div>
 
           {many && (
             <>

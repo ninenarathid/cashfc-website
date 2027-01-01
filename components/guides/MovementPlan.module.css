@@ -1,0 +1,81 @@
+.plan {
+  --edge: #2b3856;
+  background: #10192c;
+  color: #e7eefb;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.plan .board {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  cursor: zoom-in;
+  background: radial-gradient(ellipse, #1a2e50, #0a1122 78%);
+}
+.board svg { display: block; width: min(100%, max(286px, 100dvh - 352px)); }
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 13px;
+  border-top: 1px solid var(--edge);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.cues { display: grid; flex: 1; min-width: 0; }
+.cues > span { grid-area: 1 / 1; }
+.cues > span[aria-hidden=true] { visibility: hidden; }
+.caption b {
+  flex: none;
+  white-space: nowrap;
+  font: 700 14px/1.6 var(--font-data-face), sans-serif;
+  color: white;
+  border-radius: 5px;
+  padding-inline: 6px;
+}
+.caption strong { display: block; color: #f5c250; font-weight: 650; margin-bottom: 2px; }
+.tools {
+  padding: 3px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  background: #131e34;
+  border-top: 1px solid var(--edge);
+}
+.tools button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 9px;
+  min-height: 44px;
+  min-width: 48px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 7px;
+  color: #c2cee5;
+}
+.tools .toggle { color: #f5c250; }
+.tools button:last-child:not(:nth-child(2)) { margin-left: auto; }
+.summary {
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.summary b { background: #ffda63; border-radius: 50%; color: #101628; width: 28px; text-align: center; line-height: 28px; flex: none; }
+.call { display: flex; padding: 10px; gap: 10px; border-bottom: 1px solid var(--edge); }
+.call label { display: grid; flex: auto; font-size: 14px; gap: 4px; color: #b9c6de; }
+.call select { min-height: 44px; border: 1px solid #415271; border-radius: 7px; padding: 4px 8px; color: #fff; background: #19253f; font-size: 16px; }
+.call label { min-width: 0; }
+.call select { min-width: 0; max-width: 100%; }
+.tools button:hover { color: white; background: #233352; }
+.plan button:focus-visible { outline: 2px solid #ffcf66; outline-offset: -3px; }
+@media (max-width: 759px) {
+  .board svg { width: min(100%, max(258px, 100dvh - 363px)); }
+  .caption { padding: 8px 10px; }
+}

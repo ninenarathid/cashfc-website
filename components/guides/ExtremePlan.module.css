@@ -1,0 +1,244 @@
+.player {
+  --edge: #303e5b;
+  background: #10192c;
+  color: #e6edf9;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+  font-size: 15px;
+}
+.player button:focus-visible,
+.modal button:focus-visible {
+  outline: 2px solid #ffda6b;
+  outline-offset: -3px;
+}
+.switches {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 6px;
+  padding: 7px;
+}
+.switches > div {
+  display: grid;
+  border: 1px solid #374663;
+  border-radius: 8px;
+  padding: 2px;
+}
+.switches button {
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 6px;
+  min-height: 44px;
+  color: #c3d1eb;
+}
+.switches button[aria-pressed="true"] {
+  color: #ffdb76;
+  background: #342e24;
+  box-shadow: inset 0 0 0 1px #dca844;
+}
+.choices,
+.rotate,
+.tools {
+  align-items: stretch;
+  gap: 5px;
+  padding: 7px;
+  border-bottom: 1px solid var(--edge);
+}
+.choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+}
+.choices:has(> button:nth-child(3):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.choices button,
+.rotate button,
+.tools button,
+.head button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.3;
+  color: #c8d4ec;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.choices button,
+.rotate button {
+  border: 1px solid #364562;
+  background-color: #16213a;
+}
+.choices button {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.choices button:hover,
+.tools button:hover,
+.rotate button:hover,
+.head button:hover {
+  background-color: #253454;
+  color: white;
+}
+.choices button[aria-pressed="true"],
+.rotate button[aria-pressed="true"] {
+  background: #322b21;
+  border-color: #f3c255;
+  color: #ffdb76;
+}
+.rotate {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  font-size: 14px;
+  color: #c1cfe5;
+  align-items: center;
+}
+.rotate div {
+  grid-column: 1/-1;
+  padding-inline: 4px;
+}
+.rotate button {
+  padding-inline: 4px;
+  font-size: 13px;
+}
+.map {
+  background: #141c2b;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  cursor: zoom-in;
+}
+.arena {
+  display: block;
+  width: min(100%, max(284px, 100dvh - 370px));
+}
+.zoom {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 26px;
+  height: 26px;
+  background: #111b31a6;
+  color: white;
+  border-radius: 6px;
+  padding: 4px;
+}
+.progress {
+  height: 3px;
+  background: #35415b;
+}
+.progress div {
+  height: 100%;
+  background: #f2c456;
+}
+.cue {
+  display: flex;
+  gap: 8px;
+  padding: 9px 10px;
+  align-items: baseline;
+  line-height: 1.45;
+}
+.cue b {
+  flex: none;
+  background: #f9d570;
+  color: #17182b;
+  border-radius: 5px;
+  padding: 1px 6px;
+  font:
+    700 14px/1.5 var(--font-data-face),
+    sans-serif;
+}
+.cue div {
+  display: grid;
+}
+.cue span {
+  grid-area: 1/1;
+}
+.cue span[aria-hidden="true"] {
+  visibility: hidden;
+}
+.cue strong {
+  color: #f4c758;
+  font-variant-numeric: tabular-nums;
+  margin-right: 4px;
+}
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 2px 4px;
+  gap: 1px;
+  border-top: 1px solid var(--edge);
+  border-bottom: none;
+  background: #152038;
+}
+.tools button:first-child {
+  color: #f4c758;
+}
+.tools .still {
+  margin-left: auto;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: #030611e6;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 221;
+  width: min(760px, 97vw);
+  max-height: 97dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 14px;
+  color: #e6edf9;
+  background: #0c1426;
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 10px;
+  font-weight: bold;
+}
+.head button {
+  font-size: 26px;
+}
+.modal .map {
+  cursor: zoom-out;
+}
+.modal .arena {
+  width: min(100%, max(286px, 100dvh - 298px));
+}
+@container (max-width: 345px) {
+  .tools button {
+    padding-inline: 6px;
+    font-size: 13px;
+  }
+  .cue {
+    font-size: 14px;
+  }
+  .choices button {
+    padding-inline: 6px;
+  }
+  .rotate {
+    gap: 3px;
+  }
+  .rotate button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  .rotate + .map .arena {
+    width: min(100%, max(230px, 100dvh - 470px));
+  }
+}

@@ -1,5 +1,9 @@
 import { CRITERION_DUNGEONS } from "@/lib/duties";
 import { SUPABASE_URL } from "@/lib/supabase/config";
+import tells from "./tells.json";
+import extremeTells from "./extremeTells.json";
+
+export const guideClips = { ...tells, ...extremeTells };
 
 /**
  * A guide, read by your own spot (v344).
@@ -424,11 +428,18 @@ export function cleanRefs(raw: unknown): Ref[] {
  */
 export function videosOf(steps: StepRow[]): { by: string; url: string }[] {
   const seen = new Map<string, { by: string; url: string }>();
+  const clips = Object.values(guideClips);
   for (const s of steps) {
     for (const r of s.refs) {
       if (!r.by || !r.url) continue;
       const url = r.url.replace(/[?&]t=[^&]*$/, "").replace(/([?&])t=[^&]*&/, "$1");
       if (!seen.has(url)) seen.set(url, { by: r.by, url });
+      // Keep the original reference and also credit any additional POV.
+      for (const clip of clips) {
+        if (clip.ref !== r.url) continue;
+        const source = clip.url.split("?")[0];
+        if (!seen.has(source)) seen.set(source, { by: clip.by, url: source });
+      }
     }
   }
   return [...seen.values()];

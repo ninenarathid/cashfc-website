@@ -1,8 +1,16 @@
 "use client";
 
 import { useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { hasExtremePlan } from "@/lib/guides/extreme";
+import { defaultOverdraught, readerStep } from "@/lib/guides/extremeCues";
+import GuideTell, { referenceMedia } from "./GuideTell";
+import MovementPlan from "./MovementPlan";
+import NumberDiagram from "./NumberDiagram";
+import { NUMBERS, hasNumberMap, numberedPlan } from "@/lib/guides/numberMovement";
+import { exampleFor, type Example } from "@/lib/guides/movement";
 import { useLang } from "@/lib/i18n";
-import { inLang, pictureUrl, plansOf, seatColor, stepsUnder, type Block, type Seat, type StepRow } from "@/lib/guides";
+import { inLang, plansOf, seatColor, stepsUnder, type Block, type Seat, type StepRow } from "@/lib/guides";
 import ImageLightbox from "@/components/ui/ImageLightbox";
 import NavArrow from "@/components/ui/NavArrow";
 import Tabs from "@/components/ui/Tabs";
@@ -12,6 +20,7 @@ import RoleText from "./RoleText";
 import styles from "./GuideReader.module.css";
 
 const progressKey = (guideId: number) => `cashfc_guide_step_${guideId}`;
+const ExtremePlan = dynamic(() => import("./ExtremePlan"), { ssr: false });
 
 /** Save deliberate step selections, never a scroll past a section. */
 export function readingPoint(guideId: number): { anchor: string; id: number } | null {
@@ -49,8 +58,8 @@ function CopyLink({ id }: { id: string }) {
 
 /** One step and its diagram together, or the whole sequence for comparison. */
 export default function GuideMechanic(
-  { block, seat, n, onOpen, plan, onPlan, anchor }:
-  { block: Block; seat: Seat; n: number; onOpen: (id: number) => void; plan: string | null; onPlan: (plan: string) => void; anchor?: string },
+  { slug, block, guideSteps, seat, n, onOpen, plan, onPlan, anchor }:
+  { slug: string; block: Block; guideSteps: StepRow[]; seat: Seat; n: number; onOpen: (id: number) => void; plan: string | null; onPlan: (plan: string) => void; anchor?: string },
 ) {
   const { t, lang } = useLang();
   const first = block.steps[0];
@@ -58,10 +67,12 @@ export default function GuideMechanic(
   const plans = plansOf(block.steps);
   const pick = plans.find(p => p.plan === plan)?.plan ?? plans[0]?.plan;
   const [all, setAll] = useState(false);
+  const [number, setNumber] = useState(1);
+  const demo = exampleFor(slug, anchor, block.steps);
   const multiple = stepsUnder(block.steps, pick ?? null).length > 1;
   const sequence = (steps: StepRow[]) => (
-    <Sequence steps={steps} seat={seat} anchor={anchor} named={!!block.mech}
-              all={all} onOpen={onOpen} />
+    <Sequence steps={steps} seat={seat} anchor={anchor} named={!!block.mech} slug={slug} number={number} onNumber={setNumber}
+              all={all} onSingle={() => setAll(false)} guideSteps={guideSteps} onOpen={onOpen} example={demo} mechanic={title} />
   );
   return (
     <section id={anchor} className={styles.mechanic}>
@@ -89,7 +100,10 @@ export default function GuideMechanic(
   );
 }
 
-function Sequence({ steps, seat, anchor, all, named, onOpen }: {
+function Sequence({ steps, guideSteps, seat, anchor, all, onSingle, named, onOpen, example, mechanic, slug, number, onNumber }: {
+  guideSteps: StepRow[]; onSingle: () => void;
+  slug: string; number: number; onNumber: (n: number) => void;
+  example: Example | null; mechanic: string;
   steps: StepRow[]; seat: Seat; anchor?: string; all: boolean; named: boolean; onOpen: (id: number) => void;
 }) {
   const { t, lang } = useLang();
@@ -98,18 +112,50 @@ function Sequence({ steps, seat, anchor, all, named, onOpen }: {
     const point = readingPoint(steps[0].guide_id);
     return point?.anchor === anchor ? Math.max(0, steps.findIndex(s => s.id === point.id)) : 0;
   });
+  const numbers = numberedPlan(slug, anchor, steps);
+  const extreme = hasExtremePlan(slug, steps[0]);
+  const sharedPattern = extreme ? defaultOverdraught(slug, steps[0].sort) : undefined;
+  const [pattern, setPattern] = useState(sharedPattern);
+  const [page, setPage] = useState(0);
+  const [still, setStill] = useState(() => !!(example || numbers || extreme) && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const [red, setRed] = useState(at === 3);
+  const [reverse, setReverse] = useState(at === 1);
   const box = useRef<HTMLDivElement>(null);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const index = Math.min(at, steps.length - 1);
-  const current = steps[index];
-  const next = steps[index + 1];
+  const pages = extreme
+    ? steps.map(step => readerStep(slug, step, guideSteps, all ? sharedPattern : pattern))
+    : steps;
+  const current = pages[index];
+  const cyclonic = example === "cyclonic-break";
+  const raw = example === "raw-steel-trophy-raw-steel";
+  const chase = numbers === "chase";
+  const options = steps.map((_, i) => i).filter(i => {
+    if (all) return true;
+    if (cyclonic) return i !== (red ? 2 : 3);
+    // The original step-by-step prose only describes the clockwise example.
+    if (chase) return reverse ? i === 1 || i === 7 : i !== 1;
+    return true;
+  });
+  const pos = options.indexOf(index);
+  const next = pages[options[pos + 1]];
   const many = steps.length > 1;
-  const label = (i: number) => t("guide.step", { n: i + 1, total: steps.length });
+  const label = (i: number) => t("guide.step", { n: options.indexOf(i) + 1, total: options.length });
   const title = (step: StepRow) => inLang(lang, step.name, step.name_en);
 
-  function select(i: number) {
-    if (!steps[i] || i === index) return;
+  function select(i: number, branch?: number) {
+    if (!steps[i] || (i === index && branch === undefined)) return;
+    if (branch !== undefined) {
+      if (all) onSingle();
+      setPattern(branch);
+    } else {
+      // Manual navigation starts at the chosen page. A pattern change keeps
+      // the live player (including zoom, pause and speed) mounted.
+      setPage(p => p + 1);
+      if (sharedPattern === undefined) setPattern(undefined);
+    }
     setAt(i);
+    if (example === "cyclonic-break" && (i === 2 || i === 3)) setRed(i === 3);
     if (anchor) {
       try {
         localStorage.setItem(progressKey(current.guide_id), JSON.stringify({ anchor, id: steps[i].id }));
@@ -117,17 +163,48 @@ function Sequence({ steps, seat, anchor, all, named, onOpen }: {
     }
     // After a long explanation, bring the new diagram back into view.
     const el = box.current;
-    if (el && el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop)) {
+    if (branch === undefined && el && el.getBoundingClientRect().top < parseFloat(getComputedStyle(el).scrollMarginTop)) {
       el.scrollIntoView({ block: "start" });
     }
   }
 
+  function card(step: StepRow, i: number) {
+    const animated = !still || !step.picture;
+    const numbered = numbers && hasNumberMap(numbers, i);
+    const replay = extreme && (!all || !i);
+    return (
+      <StepCard key={replay && animated ? `replay-${page}` : step.id} step={step} seat={seat} onOpen={onOpen} fire={cyclonic && red}
+                keepInstruction={replay}
+                onAnimate={(example || numbered || replay) && !animated ? () => setStill(false) : undefined}
+                plan={replay && animated ? (
+                  <ExtremePlan slug={slug} steps={steps} index={i} seat={seat}
+                               pattern={all ? sharedPattern : pattern}
+                               onStep={select}
+                               onStill={step.picture ? () => setStill(true) : undefined} />
+                ) : numbers && numbered && animated ? (
+                  <>
+                    <div className={styles.numberPrompt}>{inLang(lang, "เลือกเลขของคุณ", "Choose your number")}</div>
+                    <div className={styles.numbers} role="group" aria-label={inLang(lang, "เลขของคุณ", "Your number")}>
+                      {NUMBERS.map(n => (
+                        <button type="button" key={n} onClick={() => onNumber(n)} aria-pressed={number === n}>{n}</button>
+                      ))}
+                    </div>
+                    <NumberDiagram plan={chase && (i === 1 || (i === 7 && reverse)) ? "reverse" : numbers} index={i} number={number}
+                                   onStill={step.picture ? () => setStill(true) : undefined} />
+                  </>
+                ) : example && animated ? (
+                  <MovementPlan key={String(red)} example={example} title={mechanic} steps={steps} index={i} red={red}
+                                seat={seat} onStill={step.picture ? () => setStill(true) : undefined} />
+                ) : null} />
+    );
+  }
+
   if (many && all) return (
     <ol className={styles.compare}>
-      {steps.map((s, i) => (
+      {pages.map((s, i) => (
         <li key={s.id}>
           <h4><span>{label(i)}</span> {title(s)}</h4>
-          <StepCard step={s} seat={seat} onOpen={onOpen} />
+          {card(s, i)}
         </li>
       ))}
     </ol>
@@ -145,27 +222,40 @@ function Sequence({ steps, seat, anchor, all, named, onOpen }: {
            if (!start) return;
            const dx = e.changedTouches[0].clientX - start.x;
            const dy = e.changedTouches[0].clientY - start.y;
-           if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) select(index + (dx < 0 ? 1 : -1));
+           if (Math.abs(dx) > 55 && Math.abs(dx) > 1.6 * Math.abs(dy)) select(options[pos + (dx < 0 ? 1 : -1)]);
          }}>
-      {many ? (
+      {(cyclonic || raw || chase) && (
+        <Conditions kind={cyclonic ? "dragon" : raw ? "weapon" : "arm"}
+                    alternate={cyclonic ? red : chase ? reverse : index === 1}
+                    onChange={alt => {
+                      if (cyclonic) {
+                        setRed(alt);
+                        if (index === 2 || index === 3) select(alt ? 3 : 2);
+                      } else {
+                        if (chase) setReverse(alt);
+                        select(alt ? 1 : 0);
+                      }
+                    }} />
+      )}
+      {many && !raw ? (
         <div className={styles.stepNav}>
-          <button type="button" aria-label={t("guide.prevStep")} onClick={() => select(index - 1)} disabled={!index}>
+          <button type="button" aria-label={t("guide.prevStep")} onClick={() => select(options[pos - 1])} disabled={!pos}>
             <NavArrow back size={24} />
           </button>
           <label>
             <span aria-live="polite"><b>{label(index)}</b> {title(current)}</span>
             <select aria-label={label(index)} value={index} onChange={e => select(Number(e.target.value))}>
-              {steps.map((s, i) => <option key={s.id} value={i}>{i + 1}. {title(s)}</option>)}
+              {options.map((i, k) => <option key={steps[i].id} value={i}>{k + 1}. {title(pages[i])}</option>)}
             </select>
           </label>
-          <button type="button" aria-label={t("guide.nextStep")} onClick={() => select(index + 1)} disabled={!next}>
+          <button type="button" aria-label={t("guide.nextStep")} onClick={() => select(options[pos + 1])} disabled={!next}>
             <NavArrow size={24} />
           </button>
         </div>
-      ) : named && <h4>{title(current)}</h4>}
-      <StepCard key={current.id} step={current} seat={seat} onOpen={onOpen} />
-      {next && (
-        <button type="button" className={styles.nextStep} onClick={() => select(index + 1)}>
+      ) : named && !raw && <h4>{title(current)}</h4>}
+      {card(current, index)}
+      {next && !raw && (
+        <button type="button" className={styles.nextStep} onClick={() => select(options[pos + 1])}>
           <b>{t("guide.nextStep")}</b> <span>{title(next)}</span><NavArrow stem size={20} />
         </button>
       )}
@@ -173,25 +263,54 @@ function Sequence({ steps, seat, anchor, all, named, onOpen }: {
   );
 }
 
-function StepCard({ step, seat, onOpen }: {
+function Conditions({ kind, alternate, onChange }: {
+  kind: "dragon" | "weapon" | "arm"; alternate: boolean; onChange: (v: boolean) => void;
+}) {
+  const { lang } = useLang();
+  const say = (th: string, en: string) => inLang(lang, th, en);
+  const [name, first, second] = {
+    dragon: [say("สีมังกร", "Dragon"), say("สายฟ้า · แยก", "Lightning · Spread"), say("ไฟ · จับคู่", "Fire · Pairs")],
+    weapon: [say("อาวุธ", "Weapon"), say("ขวาน · Axe", "Axe"), say("เคียว · Scythe", "Scythe")],
+    arm: [say("ง้างมือ", "Raised arm"), say("ซ้าย · ตามเข็ม", "Left · Clockwise"), say("ขวา · ทวนเข็ม", "Right · Counterclockwise")],
+  }[kind];
+  return (
+    <div className={styles.conditions} role="group" aria-label={name} data-kind={kind}>
+      <span>{name}</span>
+      {[first, second].map((label, i) => (
+        <button key={label} type="button" aria-pressed={alternate === !!i} onClick={() => onChange(!!i)}>
+          {kind === "dragon" && <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d={i ? "M13 1c1 5-5 7-4 12-2-1-3-3-3-5-6 8-1 15 6 15 6 0 10-5 8-11-1-3-3-7-7-11Z" : "M14 1 3 14h7l-1 9 12-14h-8Z"} />
+          </svg>}
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+function StepCard({ step, seat, onOpen, plan, onAnimate, fire, keepInstruction }: {
+  keepInstruction?: boolean;
+  fire: boolean;
+  plan: React.ReactNode; onAnimate?: () => void;
   step: StepRow; seat: Seat; onOpen: (id: number) => void;
 }) {
   const { t, lang } = useLang();
   // The ring can be switched off to see the picture as it is (the owner,
   // 2026-11-25), per picture, and only on a picture that has one.
   const [ringOff, setRingOff] = useState(false);
-  const [openRef, setOpenRef] = useState<number | null>(null);
+  const [openRef, setOpenRef] = useState<{ index: number; src?: string } | null>(null);
   const spot = step.spots[seat];
   const points = spot?.at ?? [];
   const color = seatColor(seat);
   const name = inLang(lang, step.name, step.name_en);
   const note = inLang(lang, step.note, step.note_en);
   const say = inLang(lang, spot?.say, spot?.say_en);
-  const refUrls = step.refs.map((r) => pictureUrl(r.path)).filter((u): u is string => !!u);
+  const media = step.refs.map(r => referenceMedia(r, fire));
+  const refUrls = media.map((m,i) => (openRef?.index === i && openRef.src) || m.gif || m.original);
 
   return (
-    <article className={styles.step} data-diagram={step.picture ? "" : undefined}>
-      {say && (
+    <article className={styles.step} data-diagram={plan || step.picture ? "" : undefined}>
+      {say && (!plan || keepInstruction) && (
         <p className={styles.instruction} style={{ borderColor: color }}>
           <b style={{ backgroundColor: color }}>{seat}</b>
           <span>{say}</span>
@@ -204,13 +323,19 @@ function StepCard({ step, seat, onOpen }: {
           ภาพเลยดีกว่ามันบังภาพ"), and no enlarge button at all: the picture is
           that button ("click ที่ภาพ มันเป็นการดูภาพใหญ่อยู่แล้ว ... เอาออกได้").
           The ring switch is under it, on a picture that has a ring. */}
-      {step.picture && (
+      {plan ? <div className={styles.diagram}>{plan}</div> : step.picture && (
         <div className={styles.diagram}>
           <button type="button" onClick={() => onOpen(step.id)} aria-label={t("guide.enlarge")}
                   className="block w-full cursor-zoom-in rounded-lg text-left">
             <FocusPicture picture={step.picture} w={step.pic_w} h={step.pic_h} points={points}
                           ring={step.ring} color={color} focus={!ringOff} alt={name} />
           </button>
+          {onAnimate && (
+            <button type="button" onClick={onAnimate}
+                    className="mt-1.5 mr-2 inline-flex min-h-11 items-center rounded-full border border-line px-3 text-ui font-semibold text-gold">
+              {inLang(lang, "แผนเคลื่อนไหว", "Animated plan")}
+            </button>
+          )}
           {points.length > 0 && (
             <button type="button" onClick={() => setRingOff((v) => !v)} aria-pressed={!ringOff}
                     className="mt-1.5 inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line px-3 text-ui text-ink/90 transition-colors hover:border-accent">
@@ -234,39 +359,18 @@ function StepCard({ step, seat, onOpen }: {
             <div className="mb-1.5 text-ui font-semibold text-muted">{t("guide.watch")}</div>
             <div className="flex flex-col gap-3">
               {step.refs.map((r, i) => (
-                <figure key={i} className="min-w-0">
-                  <button type="button" onClick={() => setOpenRef(i)} aria-label={t("guide.enlarge")}
-                          className="block w-full cursor-zoom-in rounded-lg text-left">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={pictureUrl(r.path) ?? undefined} alt={inLang(lang, r.say, r.say_en) || t("guide.watch")}
-                         width={r.w} height={r.h} loading="lazy" decoding="async"
-                         style={{ aspectRatio: `${r.w} / ${r.h}` }}
-                         className="block h-auto w-full rounded-lg border border-line bg-black" />
-                  </button>
-                  {(r.say || r.say_en || r.by) && (
-                    <figcaption className="mt-1.5 text-read leading-relaxed text-ink">
-                      {inLang(lang, r.say, r.say_en)}
-                      {/* Whose picture it is, a link back to the moment in their
-                          video; outside the button, as a link may not sit in one. */}
-                      {r.by && (r.url ? (
-                        <a href={r.url} target="_blank" rel="noopener noreferrer"
-                           className="mt-0.5 block w-fit font-data text-ui text-muted underline decoration-line underline-offset-2 hover:text-accent">
-                          {t("guide.refBy", { by: r.by })} ↗
-                        </a>
-                      ) : (
-                        <span className="mt-0.5 block font-data text-ui text-muted">{t("guide.refBy", { by: r.by })}</span>
-                      ))}
-                    </figcaption>
-                  )}
-                </figure>
+                <GuideTell key={media[i].gif ?? r.path} item={r} media={media[i]}
+                           position={step.refs.length > 1 ? `${i + 1}/${step.refs.length}` : undefined}
+                           onOpen={src => setOpenRef({ index: i, src })} />
               ))}
             </div>
           </div>
         )}
       </div>}
       {openRef !== null && refUrls.length > 0 && (
-        <ImageLightbox images={refUrls} at={Math.min(openRef, refUrls.length - 1)}
-                       onMove={setOpenRef} onClose={() => setOpenRef(null)} />
+        <ImageLightbox images={refUrls} at={Math.min(openRef.index, refUrls.length - 1)}
+                       credit={refUrls[openRef.index] === media[openRef.index]?.original ? step.refs[openRef.index] : media[openRef.index]}
+                       onMove={index => setOpenRef({ index })} onClose={() => setOpenRef(null)} />
       )}
     </article>
   );

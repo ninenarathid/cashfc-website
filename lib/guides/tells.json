@@ -1,0 +1,86 @@
+{
+  "cyclonic-fire": {
+    "ref": "https://youtu.be/3-5oIvVo6p4?t=6",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/3-5oIvVo6p4?t=10",
+    "width": 404,
+    "height": 208
+  },
+  "cyclonic-lightning": {
+    "ref": "https://youtu.be/3-5oIvVo6p4?t=6",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/3-5oIvVo6p4?t=60",
+    "width": 404,
+    "height": 186
+  },
+  "axe": {
+    "ref": "https://youtu.be/9fMy4yJRNTM?t=47",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/9fMy4yJRNTM?t=45",
+    "width": 404,
+    "height": 294
+  },
+  "scythe": {
+    "ref": "https://youtu.be/9fMy4yJRNTM?t=248",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/9fMy4yJRNTM?t=245",
+    "width": 350,
+    "height": 226
+  },
+  "weapons": {
+    "ref": "https://youtu.be/9fMy4yJRNTM?t=70",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/9fMy4yJRNTM?t=68",
+    "width": 404,
+    "height": 250
+  },
+  "cross": {
+    "ref": "https://youtu.be/9fMy4yJRNTM?t=84",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/9fMy4yJRNTM?t=80",
+    "width": 404,
+    "height": 264
+  },
+  "lines": {
+    "ref": "https://youtu.be/9fMy4yJRNTM?t=224",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/9fMy4yJRNTM?t=220",
+    "width": 404,
+    "height": 240
+  },
+  "limit-cut": {
+    "ref": "https://youtu.be/AMdtMyvbPNs?t=1555",
+    "by": "Fer",
+    "url": "https://youtu.be/MpamLo6Jl_g?t=5",
+    "width": 404,
+    "height": 230
+  },
+  "wormhole": {
+    "ref": "https://youtu.be/3wtfeXognIY?t=944",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/3wtfeXognIY?t=940",
+    "width": 332,
+    "height": 254
+  },
+  "void": {
+    "ref": "https://youtu.be/3wtfeXognIY?t=966",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/3wtfeXognIY?t=961",
+    "width": 350,
+    "height": 240
+  },
+  "chase": {
+    "ref": "https://youtu.be/nmdYU_3REik?t=410",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/nmdYU_3REik?t=410",
+    "width": 404,
+    "height": 184
+  },
+  "dice": {
+    "ref": "https://youtu.be/ASx7Ig8_bRA?t=528",
+    "by": "Nukemaru",
+    "url": "https://youtu.be/ASx7Ig8_bRA?t=525",
+    "width": 316,
+    "height": 232
+  }
+}

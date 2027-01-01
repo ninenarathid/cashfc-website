@@ -450,7 +450,7 @@ function Steps(
             {group.phase && here && <PhaseHead phase={here} slug={slug} />}
             <div className="flex min-w-0 flex-col gap-5">
               {group.blocks.map((b, bi) => (
-                <GuideMechanic key={b.steps[0].id} block={b} seat={seat} n={++n} onOpen={open}
+                <GuideMechanic key={b.steps[0].id} slug={slug} block={b} guideSteps={steps} seat={seat} n={++n} onOpen={open}
                                anchor={here?.mechs[bi]?.id}
                                plan={b.mech ? chosen[b.mech] ?? null : null}
                                onPlan={p => { if (b.mech) choose(b.mech, p); }} />
