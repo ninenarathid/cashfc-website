@@ -4548,6 +4548,10 @@
       "kills": 4,
       "best": 86
      },
+     "WhiteMage": {
+      "kills": 5,
+      "best": 70
+     },
      "Summoner": {
       "kills": 2,
       "best": 54
@@ -10386,21 +10390,25 @@
     "job": "Reaper",
     "cleared": true,
     "job_kills": {
+     "Reaper": {
+      "kills": 2,
+      "best": 88
+     },
+     "Dragoon": {
+      "kills": 2,
+      "best": 63
+     },
+     "Samurai": {
+      "kills": 2,
+      "best": 43
+     },
      "Monk": {
       "kills": 1,
       "best": 31
      },
-     "Samurai": {
-      "kills": 1,
-      "best": 34
-     },
      "Ninja": {
-      "kills": 2,
-      "best": 2
-     },
-     "Dragoon": {
-      "kills": 1,
-      "best": 1
+      "kills": 3,
+      "best": 14
      },
      "Sage": {
       "kills": 5,
@@ -10478,8 +10486,12 @@
       "best": 19
      },
      "Sage": {
-      "kills": 7,
-      "best": 71
+      "kills": 8,
+      "best": 84
+     },
+     "Astrologian": {
+      "kills": 1,
+      "best": 42
      }
     }
    },
@@ -73450,6 +73462,10 @@
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
+     "BlackMage": {
+      "kills": 2,
+      "best": 62
+     },
      "Pictomancer": {
       "kills": 13,
       "best": 70
@@ -88236,13 +88252,13 @@
     "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
+     "DarkKnight": {
+      "kills": 16,
+      "best": 54
+     },
      "Paladin": {
       "kills": 3,
       "best": 34
-     },
-     "DarkKnight": {
-      "kills": 11,
-      "best": 9
      }
     }
    },
@@ -88286,8 +88302,8 @@
     "cleared": true,
     "job_kills": {
      "DarkKnight": {
-      "kills": 12,
-      "best": 68
+      "kills": 17,
+      "best": 77
      },
      "Paladin": {
       "kills": 26,
@@ -88298,8 +88314,8 @@
       "best": 3
      },
      "Sage": {
-      "kills": 7,
-      "best": 8
+      "kills": 14,
+      "best": 9
      }
     }
    },
@@ -100055,8 +100071,8 @@
     "cleared": true,
     "job_kills": {
      "Machinist": {
-      "kills": 3,
-      "best": 48
+      "kills": 8,
+      "best": 87
      }
     }
    },
@@ -100089,8 +100105,8 @@
     "cleared": true,
     "job_kills": {
      "Machinist": {
-      "kills": 8,
-      "best": 91
+      "kills": 19,
+      "best": 97
      },
      "Warrior": {
       "kills": 4,
