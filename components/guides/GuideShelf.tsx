@@ -2,169 +2,315 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAdmin } from "@/lib/admin";
 import { useLang } from "@/lib/i18n";
 import { createClient } from "@/lib/supabase/client";
-import Modal from "@/components/ui/Modal";
+import Modal, { useIsPhone } from "@/components/ui/Modal";
 import Skeleton from "@/components/ui/Skeleton";
 import { streamsOf, useOnAir } from "@/components/party/onAir";
 import {
-  CATEGORIES, CATEGORY_LABEL, DEFAULT_SOURCE, EXPANSIONS, GUIDE_COLUMNS, LIMITS, SHELF_LABEL, isCategory, isSlug, kindLabel, shelfKindOf, slugify,
-  type Category, type ShelfKind, type DutyOption, type GuideRow,
+  CATEGORIES, CATEGORY_LABEL, DEFAULT_SOURCE, EXPANSIONS, LIMITS, SHELF_LABEL, isCategory, isSlug, kindLabel, shelfKindOf, slugify,
+  type Category, type ShelfKind, type DutyOption,
 } from "@/lib/guides";
+import {
+  SHELF_COLUMNS, cardText, expansionsOf, matchesGuide, newestFirst, recentGuideIds, savageTiers, type ShelfGuide,
+} from "@/lib/guides/shelf";
+import styles from "./GuideShelf.module.css";
 
-/**
- * The shelf: every guide that is open to read, newest expansion first.
- *
- * Admins also see the drafts, marked, and a button to start a new one, which
- * opens straight into editing.
- */
-/** The type's colour where a guide has no banner: the party finder's own. */
-const TINT: Record<ShelfKind, string> = {
-  savage: "#d19a66", extreme: "#e06c75", ultimate: "#c678dd", chaotic: "#61afef", other: "#8b93a1",
-  criterion: "#c96f9e",
-};
-
-/** The shelf's headings, in the order the owner named them; Criterion / Variant after the raids. */
-const SHELF_ORDER: ShelfKind[] = ["extreme", "savage", "ultimate", "criterion", "chaotic", "other"];
+const KINDS: ShelfKind[] = ["extreme", "savage", "ultimate", "criterion", "chaotic", "other"];
 
 export default function GuideShelf({ duties = [] }: { duties?: DutyOption[] }) {
   const { t } = useLang();
   const { isAdmin, realAdmin, ready } = useAdmin();
-  const [rows, setRows] = useState<GuideRow[] | null>(null);
+  const [rows, setRows] = useState<ShelfGuide[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [making, setMaking] = useState(false);
-  // Who is streaming which fight (v356), for the LIVE mark on its card. The
-  // shared copy the Party finder tab's dot already keeps, at its pace.
-  const onAir = useOnAir(180_000);
 
   const load = useCallback(async () => {
     const sb = createClient();
     if (!sb) { setFailed(true); return; }
-    const { data, error } = await sb.from("guides").select(GUIDE_COLUMNS)
+    setFailed(false);
+    const { data, error } = await sb.from("guides").select(SHELF_COLUMNS)
       .order("sort").order("name");
     if (error) { setFailed(true); return; }
-    setFailed(false);
-    setRows(data as GuideRow[]);
+    setRows(data as ShelfGuide[]);
   }, []);
 
   useEffect(() => { if (ready) void load(); }, [ready, realAdmin, load]);
-
-  const order = (x: string) => {
-    const i = EXPANSIONS.indexOf(x);
-    return i < 0 ? EXPANSIONS.length : i;
-  };
-  // One heading a kind of fight, in the owner's order (2026-11-26: "ช่วยแยก
-  // หัวข้อด้วย Extreme savage ultimate"), each fight's expansion a small line
-  // inside it: the ultimates of four expansions sit together under one.
-  const kinds = SHELF_ORDER.filter((c) => (rows ?? []).some((g) => shelfKindOf(g) === c));
+  const visible = rows?.filter(g => g.published || isAdmin);
 
   return (
-    <main className="pt-7">
+    <main className={styles.shelf}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="site-title font-display font-semibold">{t("guide.title")}</h1>
         {isAdmin && (
           <button type="button" onClick={() => setMaking(true)}
-                  className="min-h-10 rounded-lg bg-accent px-3.5 text-read font-semibold text-bg">
+                  className="min-h-11 rounded-lg bg-accent px-3.5 text-read font-semibold text-bg">
             + {t("guide.new")}
           </button>
         )}
       </div>
 
-      {rows === null && !failed && (
-        <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[76px] w-full" rounded="rounded-xl" />)}
-        </div>
-      )}
-      {failed && (
+      {failed ? (
         <div className="mt-6 rounded-xl border border-dashed border-line p-8 text-center text-muted">
           {t("guide.loadFail")}{" "}
-          <button type="button" onClick={() => void load()} className="text-accent underline underline-offset-2">
+          <button type="button" onClick={() => void load()} className="min-h-11 text-accent underline underline-offset-2">
             {t("guide.retry")}
           </button>
         </div>
-      )}
-      {rows && rows.length === 0 && (
+      ) : !visible ? (
+        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+          <Skeleton className="h-12 w-full sm:col-span-2" rounded="rounded-xl" />
+          <Skeleton className="h-44 w-full" rounded="rounded-xl" />
+          <Skeleton className="h-44 w-full" rounded="rounded-xl" />
+        </div>
+      ) : visible.length === 0 ? (
         <div className="mt-6 rounded-xl border border-dashed border-line p-10 text-center text-muted">
           {t("guide.empty")}
         </div>
+      ) : (
+        <Catalogue rows={visible} duties={duties} />
       )}
-
-      {kinds.map((c) => {
-        const ofKind = (rows ?? []).filter((g) => shelfKindOf(g) === c);
-        const expansions = [...new Set(ofKind.map((g) => g.expansion))].sort((a, b) => order(a) - order(b));
-        return (
-          <section key={c} className="mt-8">
-            <h2 className="font-display text-xl font-semibold">{SHELF_LABEL[c]}</h2>
-            {expansions.map((x) => (
-              <div key={x} className="mt-3">
-                <h3 className="text-ui font-semibold text-muted">{x}</h3>
-                {/* minmax(0, 1fr) on a phone too: the banner's ratio and its floor
-                    of 120px asked for 376px, more than a 360px phone has. */}
-                <div className="mt-1.5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                  {ofKind
-                    .filter((g) => g.expansion === x)
-                    .sort((a, b) => a.sort - b.sort || a.name.localeCompare(b.name))
-                    .map((g) => (
-                      <GuideCard key={g.id} g={g} art={duties.find((d) => d.key === g.content_key)}
-                                 live={streamsOf(onAir, g.content_key).length} />
-                    ))}
-                </div>
-              </div>
-            ))}
-          </section>
-        );
-      })}
-
       {making && <NewGuide existing={rows ?? []} onClose={() => setMaking(false)} />}
     </main>
   );
 }
 
-/**
- * One guide on the shelf, wearing its fight's banner (the owner, 2026-11-25:
- * "เอา banner แบบ party finder มาใส่"): the game's own duty picture in its
- * own shape, darkened toward the bottom where the words sit, exactly as the
- * party finder's window draws it. A guide with no fight tied to it gets its
- * type's colour instead.
- */
-function GuideCard({ g, art, live = 0 }: { g: GuideRow; art?: DutyOption; live?: number }) {
+function Catalogue({ rows, duties }: { rows: ShelfGuide[]; duties: DutyOption[] }) {
   const { t } = useLang();
+  const phone = useIsPhone();
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("");
+  const [expansion, setExpansion] = useState("");
+  const [history, setHistory] = useState<number[]>([]);
+  const [showHistory, setShowHistory] = useState(false);
+  const search = useRef<HTMLInputElement>(null);
+  const current = useRef<HTMLDetailsElement>(null);
+  const onAir = useOnAir(180_000);
+
+  useEffect(() => {
+    const refresh = () => setHistory(recentGuideIds());
+    refresh();
+    window.addEventListener("pageshow", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
+  useEffect(() => {
+    // Take slash before the site's window-level command palette. Ctrl/Cmd+K
+    // still opens that palette, and a Thai keyboard's number row stays free.
+    const focusSearch = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.defaultPrevented || e.isComposing || e.code.startsWith("Digit")
+          || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('[role="dialog"]')) return;
+      const el = e.target;
+      if (el instanceof HTMLElement && (el.isContentEditable || el.matches("input,textarea,select"))) return;
+      e.preventDefault();
+      e.stopPropagation();
+      search.current?.focus();
+      search.current?.select();
+    };
+    document.addEventListener("keydown", focusSearch);
+    return () => document.removeEventListener("keydown", focusSearch);
+  }, []);
+
+  const kinds = KINDS.filter(c => rows.some(g => shelfKindOf(g) === c));
+  const expansions = expansionsOf(rows);
+  const term = query.trim();
+  const filtered = !!(category || expansion || term);
+  const matches = rows.filter(g =>
+    (!category || shelfKindOf(g) === category) && (!expansion || g.expansion === expansion)
+    && (!term || matchesGuide(g, term))
+  );
+  const tiers = savageTiers(matches);
+  const latest = tiers.find(tier => tier.guides.some(g => g.published));
+  const extreme = matches.filter(g => shelfKindOf(g) === "extreme").sort(newestFirst);
+  const ultimate = matches.filter(g => shelfKindOf(g) === "ultimate").sort(newestFirst);
+  const recent = history.flatMap(id => rows.find(g => g.published && g.id === id) ?? []);
+  const picks = [latest?.guides, extreme, ultimate].flatMap(list => list?.find(g => g.published) ?? []);
+  const highlights = recent.length ? recent : picks;
+  const dutyByKey = new Map(duties.map(d => [d.key, d]));
+  const banner = (g: ShelfGuide) => dutyByKey.get(g.content_key ?? "");
+  const arena = latest?.name === "AAC Heavyweight" ? "/duty/legacy/aac-heavyweight-m1.webp"
+    : latest && banner(latest.guides[0])?.art;
+  const card = (g: ShelfGuide, compact = false) => (
+    <GuideCard key={g.id} g={g} art={banner(g)} compact={compact} live={streamsOf(onAir, g.content_key).length} />
+  );
+
+  const jumpToTier = () => {
+    const el = current.current;
+    if (!el) return;
+    el.open = true;
+    el.querySelector("summary")?.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
+
   return (
-    <Link href={`/guides/${g.slug}`}
-          style={{
-            backgroundImage: art?.art ? `url(${art.art})` : undefined,
-            backgroundPosition: art?.focus ?? "center",
-            backgroundColor: `color-mix(in srgb, ${TINT[shelfKindOf(g)]} 22%, var(--color-bg))`,
-          }}
-          // w-full: a grid item with an aspect ratio is not stretched to its
-          // column; its width comes from its height instead, and min-h-[120px]
-          // made that 376px — wider than a 360px phone, which pushed the whole
-          // page (and the tab bar with it) off the screen.
-          className="group relative flex aspect-[1128/360] min-h-[120px] w-full min-w-0 items-end overflow-hidden rounded-xl border border-line bg-cover no-underline transition-[border-color,transform] duration-150 hover:border-accent active:scale-[.99] site-dark:border-transparent">
-      <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/5" />
-      {/* Somebody is streaming this fight: the guide has their streams at the top. */}
-      {live > 0 && (
-        <span title={t("live.shelf", { n: live })}
-              className="absolute left-2.5 top-2.5 z-[1] inline-flex items-center gap-1 rounded bg-chili px-1.5 py-px font-data text-ui font-bold text-white">
-          <span aria-hidden className="size-1.5 rounded-full bg-white motion-safe:animate-pulse" />
-          LIVE {live}
-          <span className="sr-only">{t("live.shelf", { n: live })}</span>
-        </span>
+    <>
+      <div className={styles.search} role="search">
+        <svg aria-hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+          <circle cx="10.8" cy="10.8" r="7.2" /><path d="m16 16 5 5" />
+        </svg>
+        <input type="search" ref={search} value={query} onChange={e => setQuery(e.target.value)}
+               aria-label={t("guide.search")} aria-keyshortcuts="/" autoComplete="off"
+               placeholder={phone ? t("guide.search") : `${t("guide.search")} (${t("guide.searchHint")})`}
+               onKeyDown={e => { if (e.key === "Escape") setQuery(""); }} />
+        {query ? (
+          <button type="button" aria-label={t("guide.clearSearch")}
+                  onClick={() => { setQuery(""); search.current?.focus(); }}>✕</button>
+        ) : <kbd aria-hidden>/</kbd>}
+      </div>
+
+      <div className={styles.filters}>
+        <Filter label="Category" value={category} onChange={setCategory}
+                options={kinds.map(k => ({ value: k, label: k === "criterion" ? "Criterion" : SHELF_LABEL[k] }))} />
+        <Filter label="Expansion" value={expansion} onChange={setExpansion}
+                options={expansions.map(x => ({ value: x, label: x }))} soon={!expansions.includes("Evercold")} />
+      </div>
+
+      {filtered ? (
+        <div className={styles.results}>
+          <span role="status">{matches.length ? t("guide.resultCount", { n: matches.length }) : t("guide.noResults")}</span>
+          <button type="button" onClick={() => { setCategory(""); setExpansion(""); setQuery(""); }}>
+            {t("guide.resetFilters")}
+          </button>
+        </div>
+      ) : (
+        <div className={styles.highlights}>
+          {latest && (
+            <section className={styles.feature}>
+              {arena && <span aria-hidden className={styles.arena} style={{ backgroundImage: `url("${arena}")` }} />}
+              <h2>CURRENT TIER{latest.patch && ` · Patch ${latest.patch}`}</h2>
+              <p>{latest.name} (Savage)</p>
+              <div className={styles.shortcuts}>
+                {latest.guides.filter(g => g.published).map(g => (
+                  <Link key={g.id} href={`/guides/${g.slug}`} title={g.name}>{g.short ?? g.name}</Link>
+                ))}
+              </div>
+              <button type="button" onClick={jumpToTier}><span aria-hidden>→</span> {t("guide.viewTier")}</button>
+            </section>
+          )}
+          {highlights.length > 0 && (
+            <section className={styles.recent}>
+              <div className="flex items-center justify-between gap-2">
+                <h2>{recent.length ? "Recently Viewed" : t("guide.featured")}</h2>
+                {recent.length > 0 && (
+                  <button type="button" onClick={() => setShowHistory(true)}>{t("guide.viewAll")} →</button>
+                )}
+              </div>
+              <div className={styles.recentGrid}>
+                {highlights.slice(0, 3).map(g => card(g, true))}
+              </div>
+            </section>
+          )}
+        </div>
       )}
-      {!g.published && (
-        <span className="absolute right-2.5 top-2.5 rounded-full border border-chili/70 bg-black/60 px-2 py-0.5 text-label text-white">
-          {t("guide.draftTag")}
-        </span>
+
+      {tiers.length > 0 && (
+        <section className={styles.section}>
+          <h2>Savage Raids <span>{tiers[0].expansion} {tiers[0].patch}</span></h2>
+          {tiers.map((tier, i) => (
+            <details key={`${tier.key}-${term}`} ref={tier === latest ? current : null}
+                     className={styles.tier} open={i === 0 || !!term}>
+              <summary>
+                <span>{tier.patch && `Patch ${tier.patch} `}{tier.name}</span>
+                <span>{tier.guides.length} {tier.guides.length === 1 ? "Fight" : "Fights"}</span>
+              </summary>
+              <div className={styles.floors}>{tier.guides.map(g => card(g))}</div>
+            </details>
+          ))}
+        </section>
       )}
-      <span className="relative z-[1] flex min-w-0 flex-col px-3.5 pb-3 pt-6">
-        <span className="font-data text-meta uppercase tracking-[0.14em] text-white/75 drop-shadow">
-          {kindLabel(g)}
-          {g.patch && <span className="normal-case tracking-normal"> · {g.patch}</span>}
-        </span>
-        <span className="text-xl font-bold leading-tight text-white drop-shadow">{g.short ?? g.name}</span>
-        {g.short && <span className="truncate text-ui text-white/85 drop-shadow">{g.name}</span>}
+
+      {extreme.length > 0 && (
+        <section className={styles.section}>
+          <h2>Extreme <span>{expansionsOf(extreme).join(" · ")}</span></h2>
+          <div className={styles.grid}>{extreme.map(g => card(g))}</div>
+        </section>
+      )}
+
+      {ultimate.length > 0 && (
+        <section className={styles.section}>
+          <h2>Ultimate <span>{!filtered && "All "}{ultimate.length} {ultimate.length === 1 ? "Raid" : "Raids"}</span></h2>
+          <div className={styles.ultimates}>{ultimate.map(g => card(g))}</div>
+        </section>
+      )}
+
+      {(["criterion", "chaotic", "other"] as const).map(kind => {
+        const list = matches.filter(g => shelfKindOf(g) === kind);
+        if (!list.length) return null;
+        return (
+          <details key={`${kind}-${term}`} className={styles.more} open={filtered}>
+            <summary>
+              <span>{SHELF_LABEL[kind]}</span>
+              <span>{list.map(g => g.short ?? g.name).join(", ")}</span>
+              <span>{t("guide.viewAll")} →</span>
+              <span>{t("guide.collapse")} ↑</span>
+            </summary>
+            <div className={styles.grid}>{list.map(g => card(g))}</div>
+          </details>
+        );
+      })}
+
+      <Modal open={showHistory} onOpenChange={setShowHistory} title="Recently Viewed">
+        <div className={styles.grid}>{recent.map(g => card(g))}</div>
+      </Modal>
+    </>
+  );
+}
+
+function Filter({ label, value, onChange, options, soon }: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  soon?: boolean;
+}) {
+  const choices = [{ value: "", label: "All" }, ...options];
+  return (
+    <div role="group" aria-label={label} className={styles.filter}>
+      <label htmlFor={`guides-${label}`}>{label}</label>
+      <select id={`guides-${label}`} value={value} onChange={e => onChange(e.target.value)}>
+        {choices.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+        {soon && <option disabled>Evercold Coming Soon</option>}
+      </select>
+      <div>
+        {choices.map(c => (
+          <button type="button" key={c.value} aria-pressed={value === c.value}
+                  onClick={() => onChange(c.value)}>{c.label}</button>
+        ))}
+        {soon && <span>Evercold Coming Soon</span>}
+      </div>
+    </div>
+  );
+}
+
+function GuideCard({ g, art, live, compact }: {
+  g: ShelfGuide; art?: DutyOption; live: number; compact: boolean;
+}) {
+  const { t } = useLang();
+  const { title, badge, detail } = cardText(g);
+  const tooltip = [g.short, g.name, kindLabel(g), g.expansion, g.patch].filter(Boolean).join(" · ");
+  return (
+    <Link href={`/guides/${g.slug}`} title={tooltip}
+          className={compact ? styles.mini : styles.card}>
+      {art?.art && <span aria-hidden className={styles.picture}
+        style={{ backgroundImage: `url("${art.art}")`, backgroundPosition: art.focus ?? "center" }} />}
+      <span className={styles.badges}>
+        {badge && <b>{badge}</b>}
+        {live > 0 && (
+          <span className={styles.live} title={t("live.shelf", { n: live })}>
+            LIVE {live}<span className="sr-only">{t("live.shelf", { n: live })}</span>
+          </span>
+        )}
+        {!g.published && <span className={styles.draft}>{t("guide.draftTag")}</span>}
+      </span>
+      <span className={styles.caption}>
+        <strong>{title}</strong>
+        {!compact && <span>{detail}</span>}
       </span>
     </Link>
   );
@@ -172,7 +318,7 @@ function GuideCard({ g, art, live = 0 }: { g: GuideRow; art?: DutyOption; live?:
 
 const field = "min-h-10 w-full rounded-lg border border-line bg-card px-3 py-2 text-read text-ink outline-none focus:border-accent";
 
-function NewGuide({ existing, onClose }: { existing: GuideRow[]; onClose: () => void }) {
+function NewGuide({ existing, onClose }: { existing: ShelfGuide[]; onClose: () => void }) {
   const { t } = useLang();
   const router = useRouter();
   const [name, setName] = useState("");

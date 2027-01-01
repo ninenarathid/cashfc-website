@@ -25,6 +25,7 @@ import BossSprite from "@/components/guides/BossSprite";
 import { toast } from "@/components/ui/Toast";
 import type { PersonOption } from "@/lib/people";
 import { bossesOf } from "@/lib/guides/bosses";
+import { rememberGuide } from "@/lib/guides/shelf";
 import { guideNav, idFromHash, partHref, partOf, placeOf, type NavPhase } from "@/lib/guides/navigation";
 import {
   GUIDE_COLUMNS, REWARD_COLUMNS, STEP_COLUMNS, cleanPanels, cleanRefs, cleanReward, cleanStep, inLang, inPhases, kindLabel, partiesFor, partyFor, pictureUrl, plansOf, seatAmong, seatColor, seatsFor, spotsForParty, stepsUnder, videosOf,
@@ -86,6 +87,10 @@ export default function GuideScreen(
 
   // Again once the session is known: a draft is only handed to an admin.
   useEffect(() => { if (ready) void fetchGuide(); }, [ready, realAdmin, fetchGuide]);
+
+  // Count direct links too, but never a draft, a failed request or a prefetch.
+  const viewedId = load.kind === "ok" && load.guide.published ? load.guide.id : null;
+  useEffect(() => { if (viewedId !== null) rememberGuide(viewedId); }, [viewedId]);
 
   // A guide just made on the shelf opens straight into editing.
   useEffect(() => {
