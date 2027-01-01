@@ -1,18 +1,10 @@
-/* Scope the wider column and navy background to /guides, including its
-   sticky header. Light mode keeps the site's paper and ink colours. */
+/* Only the wider column, text and gold highlights are specific to /guides. */
 :global(.site-shell):has(.shelf) { max-width: 70.5rem; }
 
 :global(html:not([data-site-theme="light"])) body:has(.shelf) {
-  min-height: 100dvh;
-  --color-bg: #0b1020;
-  --color-surface: #101628;
-  --color-card: #131929;
-  --color-line: #2a3552;
-  --color-line-lit: #3c4c70;
   --color-ink: #e9edf7;
   --color-muted: #9daac4;
   --color-gold: #f2bd45;
-  background: radial-gradient(ellipse min(70vw, 820px) 1080px at 50% 10%, #1a2648, transparent 72%), var(--color-bg);
 }
 
 .shelf {

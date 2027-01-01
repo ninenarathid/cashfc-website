@@ -123,15 +123,15 @@
   --font-data: var(--font-data-face);
 }
 
-/* Cash Town keeps the base Midnight palette. */
+/* The site shares the navy backdrop from Guides. Cash Town keeps Midnight. */
 html:not([data-site-theme="light"], :has([data-town-route])) {
   color-scheme: dark;
-  --color-bg: #151517;
-  --color-surface: #1e1d20;
-  --color-card: #27262a;
-  --color-line: #37343a;
-  --color-line-lit: #48444c;
-  --color-line-strong: #77717a;
+  --color-bg: #0b1020;
+  --color-surface: #101628;
+  --color-card: #131929;
+  --color-line: #2a3552;
+  --color-line-lit: #3c4c70;
+  --color-line-strong: #687b9e;
   --color-ink: #eee9e4;
   --color-muted: #aaa4ad;
   --color-accent: #82b8e3;
@@ -171,9 +171,16 @@ html[data-site-theme="light"]:not(:has([data-town-route])) .site-nav-logo[src="/
   filter: brightness(0);
 }
 
-body {
+/* Keep the site theme when Next's default 404 styles target body. */
+html body {
   background: var(--color-bg);
   color: var(--color-ink);
+}
+
+/* Anchor the glow near the header even on long lists and raid guides. */
+html:not([data-site-theme="light"], :has([data-town-route])) body {
+  min-height: 100dvh;
+  background-image: radial-gradient(ellipse min(70vw, 820px) 1080px at 50% 174px, #1a2648, transparent 72%);
 }
 
 /*
