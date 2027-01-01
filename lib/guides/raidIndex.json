@@ -102,7 +102,7 @@
 "62":{"mech":"Specter of Might + Rush of Might + Sculptor's Passion","ids":[63,64,65,66,67,68]},
 "71":{"mech":"Curse of the Fallen + Ring of Might","ids":[72,73,74,75,76,77,78,79]},
 "112":{"mech":"Infern Brand + Cast Shadow","ids":[112,113,114,115,116,117,118,119,120,121,122,123,124]}},
-"rokkon-savage":{"9":{"mech":"Stormcloud Summons · Rokujo Revel","ids":[17,18,20,21,22,11,12,14,15]},
+"rokkon-savage":{"9":{"mech":"Stormcloud Summons · Rokujo Revel","ids":[11,12,14,15,17,18,20,21,22]},
 "31":{"mech":"Unnatural Wail → Eye of the Thunder Vortex / Vortex of the Thunder Eye","ids":[32,33,34,35]},
 "44":{"mech":"Seal of Scurrying Sparks · Flame and Sulphur → Brazen Ballad","ids":[46,47,48,49]},
 "71":{"mech":"Fighting Spirits","ids":[72,73,74,75,76,77,78]},

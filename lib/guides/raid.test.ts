@@ -50,6 +50,11 @@ describe("Raid replays", () => {
     }
   });
 
+  it("lists Smokeater examples in cast order", () => {
+    const routes = chapters["rokkon-savage"].lessons[9];
+    expect(routes.map(route => route.frames[0].id)).toEqual([11, 14, 17, 20]);
+  });
+
   it("moves the selected CoD party on the right path", () => {
     const steps = guide("cod-chaotic").slice(31, 37);
     const chapter = chapters["cod-chaotic"];
