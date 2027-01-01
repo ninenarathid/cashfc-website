@@ -463,7 +463,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": null,
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "mounts": 44,
    "minions": 81,
    "rare_achv": 10,
@@ -578,7 +578,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "Cult of the Lalafell",
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "mounts": 84,
    "minions": 325,
    "rare_achv": 107,
@@ -645,7 +645,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "HebitsuchuS",
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "mounts": 72,
    "minions": 115,
    "rare_achv": 32,
@@ -742,7 +742,7 @@
    "world": "Tonberry",
    "dc": "Elemental",
    "fc": "TRASTASA",
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "mounts": 157,
    "minions": 272,
    "rare_achv": 194,
@@ -3140,8 +3140,8 @@
    "name": "Bamby Crush",
    "world": "Aegis",
    "dc": "Elemental",
-   "fc": "New World Foundation",
-   "seen": "2026-12-25",
+   "fc": "Gang'gang",
+   "seen": "2027-01-01",
    "tags": [
     "tier-clear",
     "extreme"
@@ -3221,7 +3221,7 @@
    "world": "Typhon",
    "dc": "Elemental",
    "fc": "Lost Sheep",
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3339,7 +3339,7 @@
    "world": "Aegis",
    "dc": "Elemental",
    "fc": "The Etheirys",
-   "seen": "2026-12-25",
+   "seen": "2027-01-01",
    "tags": [
     "ultimate",
     "tier-clear",
@@ -3888,6 +3888,6 @@
    "stats_seen": "2026-12-31"
   }
  },
- "generated_at": "2026-12-31T23:48:04Z",
+ "generated_at": "2027-01-01T01:34:27Z",
  "count": 34
 }

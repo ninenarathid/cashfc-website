@@ -750,7 +750,7 @@
   "jobs": {
    "Dancer": "legendary",
    "RedMage": "expert",
-   "Summoner": "expert"
+   "Summoner": "master"
   },
   "ex": [
    "Doomtrain",
@@ -1633,6 +1633,7 @@
   "jobs": {
    "BlackMage": "master",
    "RedMage": "master",
+   "Reaper": "expert",
    "Viper": "expert",
    "Samurai": "expert"
   },
@@ -2863,7 +2864,7 @@
  },
  "60852230": {
   "name": "Lucien Rhul",
-  "parse": 68,
+  "parse": 77,
   "ult": 0,
   "mounts": 30,
   "minions": 58,
@@ -2889,7 +2890,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-26"
+  "chg": "2027-01-01"
  },
  "37056222": {
   "name": "Lucine Nokomis",
@@ -3877,7 +3878,7 @@
  },
  "42019777": {
   "name": "Peace Violet",
-  "parse": 93,
+  "parse": 97,
   "ult": 0,
   "mounts": 30,
   "minions": 66,
@@ -3904,7 +3905,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-25"
+  "chg": "2027-01-01"
  },
  "15912826": {
   "name": "Rin Shiba",
@@ -3956,7 +3957,7 @@
  },
  "11950156": {
   "name": "Rothe Happer",
-  "parse": 86,
+  "parse": 88,
   "ult": 4,
   "mounts": 61,
   "minions": 143,
@@ -4041,7 +4042,7 @@
    "The Unending Coil of Bahamut",
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-21"
+  "chg": "2027-01-01"
  },
  "30667251": {
   "name": "Roxas Akatsuki",
@@ -8687,7 +8688,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 55,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8700,7 +8701,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-31"
+  "chg": "2027-01-01"
  },
  "62390948": {
   "name": "Elso Ignis",

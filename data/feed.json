@@ -1,6 +1,48 @@
 {
  "events": [
   {
+   "date": "2027-01-01",
+   "type": "job_up",
+   "id": 29152036,
+   "name": "Fluffy Tinytail",
+   "text": "is now a Master Summoner"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "job_up",
+   "id": 36130968,
+   "name": "Chu Celestial",
+   "text": "is now a Expert Reaper"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "parse_up",
+   "id": 60852230,
+   "name": "Lucien Rhul",
+   "text": "set a new best parse: 77 on Valigarmanda as Dar\u0001 \u0002night"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "parse_up",
+   "id": 42019777,
+   "name": "Peace Violet",
+   "text": "set a new best parse: 97 on Valigarmanda as Machinist"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "parse_up",
+   "id": 11950156,
+   "name": "Rothe Happer",
+   "text": "set a new best parse: 88 on Necron as Reaper"
+  },
+  {
+   "date": "2027-01-01",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Reaper!"
+  },
+  {
    "date": "2026-12-31",
    "type": "level_100",
    "id": 44970350,
@@ -1357,48 +1399,6 @@
    "id": 30667251,
    "name": "Roxas Akatsuki",
    "text": "reached level 100 on Sage!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 8836061,
-   "name": "Allusia Heartfilia",
-   "text": "earned Going with the Grain: Initiate"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 29918255,
-   "name": "Lyndanisse Vymmaith",
-   "text": "earned Behind Enemy Lines I"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 62507897,
-   "name": "De Viljho",
-   "text": "reached level 100 on Reaper!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 28002758,
-   "name": "Kyon Okami",
-   "text": "earned R&D: Stellar Saw"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "level_100",
-   "id": 60972300,
-   "name": "Mizuki Sekine",
-   "text": "reached level 100 on Gunbreaker!"
-  },
-  {
-   "date": "2026-12-14",
-   "type": "rare_up",
-   "id": 60172376,
-   "name": "Snowball Kun",
-   "text": "earned Just One More Spin II"
   }
  ]
 }

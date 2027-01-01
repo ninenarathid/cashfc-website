@@ -9487,7 +9487,7 @@
     "state": "learning",
     "pct": 42.78,
     "phase": 5,
-    "pulls": 46,
+    "pulls": 30,
     "last": "2026-12-27",
     "last_ts": 1798391573
    }
@@ -10381,9 +10381,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 46,
-    "kills": 10,
-    "job": "Sage",
+    "best": 88,
+    "kills": 15,
+    "job": "Reaper",
     "cleared": true,
     "job_kills": {
      "Monk": {
@@ -10456,9 +10456,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 71,
-    "kills": 19,
-    "job": "Monk",
+    "best": 84,
+    "kills": 21,
+    "job": "Sage",
     "cleared": true,
     "job_kills": {
      "Monk": {
@@ -36716,7 +36716,7 @@
     "encounter_id": 1081,
     "name": "Necron",
     "best": 90,
-    "kills": 21,
+    "kills": 26,
     "job": "Dancer",
     "cleared": true,
     "job_kills": {
@@ -36732,9 +36732,17 @@
       "kills": 3,
       "best": 61
      },
+     "Sage": {
+      "kills": 2,
+      "best": 56
+     },
      "Warrior": {
       "kills": 1,
       "best": 20
+     },
+     "Scholar": {
+      "kills": 3,
+      "best": 42
      }
     }
    },
@@ -36791,10 +36799,14 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 94,
-    "kills": 59,
+    "kills": 61,
     "job": "Dancer",
     "cleared": true,
     "job_kills": {
+     "Summoner": {
+      "kills": 2,
+      "best": 85
+     },
      "Dancer": {
       "kills": 59,
       "best": 94
@@ -64987,13 +64999,21 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 98,
-    "kills": 4,
+    "kills": 8,
     "job": "Viper",
     "cleared": true,
     "job_kills": {
      "Viper": {
-      "kills": 4,
+      "kills": 6,
       "best": 98
+     },
+     "Reaper": {
+      "kills": 1,
+      "best": 81
+     },
+     "Samurai": {
+      "kills": 1,
+      "best": 75
      }
     }
    },
@@ -73426,7 +73446,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 80,
-    "kills": 64,
+    "kills": 66,
     "job": "Warrior",
     "cleared": true,
     "job_kills": {
@@ -78617,9 +78637,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 70,
-    "kills": 18,
-    "job": "Paladin",
+    "best": 83,
+    "kills": 23,
+    "job": "Warrior",
     "cleared": true,
     "job_kills": {
      "Summoner": {
@@ -78631,12 +78651,16 @@
       "best": 43
      },
      "Warrior": {
-      "kills": 4,
-      "best": 67
+      "kills": 6,
+      "best": 83
      },
      "Paladin": {
-      "kills": 7,
-      "best": 70
+      "kills": 9,
+      "best": 82
+     },
+     "Gunbreaker": {
+      "kills": 1,
+      "best": 39
      },
      "DarkKnight": {
       "kills": 1,
@@ -78713,7 +78737,7 @@
     "encounter_id": 1071,
     "name": "Valigarmanda",
     "best": 95,
-    "kills": 50,
+    "kills": 54,
     "job": "Gunbreaker",
     "cleared": true,
     "job_kills": {
@@ -78749,6 +78773,10 @@
       "kills": 9,
       "best": 93
      },
+     "DarkKnight": {
+      "kills": 3,
+      "best": 85
+     },
      "Paladin": {
       "kills": 6,
       "best": 93
@@ -78757,16 +78785,12 @@
       "kills": 1,
       "best": 7
      },
-     "DarkKnight": {
-      "kills": 1,
-      "best": 29
-     },
      "Sage": {
-      "kills": 3,
+      "kills": 4,
       "best": 73
      },
      "Scholar": {
-      "kills": 1,
+      "kills": 2,
       "best": 45
      }
     }
@@ -86976,14 +87000,14 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 27,
-    "kills": 3,
+    "best": 32,
+    "kills": 8,
     "job": "Bard",
     "cleared": true,
     "job_kills": {
      "Bard": {
-      "kills": 3,
-      "best": 27
+      "kills": 8,
+      "best": 32
      }
     }
    },
@@ -88207,9 +88231,9 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 34,
-    "kills": 14,
-    "job": "Paladin",
+    "best": 54,
+    "kills": 19,
+    "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
      "Paladin": {
@@ -88256,8 +88280,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 68,
-    "kills": 51,
+    "best": 77,
+    "kills": 56,
     "job": "DarkKnight",
     "cleared": true,
     "job_kills": {
@@ -100025,8 +100049,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1081,
     "name": "Necron",
-    "best": 48,
-    "kills": 3,
+    "best": 87,
+    "kills": 8,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -100059,8 +100083,8 @@
     "expansion": "Dawntrail",
     "encounter_id": 1071,
     "name": "Valigarmanda",
-    "best": 91,
-    "kills": 12,
+    "best": 97,
+    "kills": 16,
     "job": "Machinist",
     "cleared": true,
     "job_kills": {
@@ -100096,20 +100120,7 @@
     }
    }
   ],
-  "legacy": [],
-  "progress": [
-   {
-    "encounter_id": 102,
-    "name": "Red Hot and Deep Blue",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 1.9,
-    "phase": 0,
-    "pulls": 4,
-    "last": "2026-12-27",
-    "last_ts": 1798376065
-   }
-  ]
+  "legacy": []
  },
  "62507897": {
   "_status": "none",
