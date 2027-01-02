@@ -6,7 +6,7 @@
   "mounts": 61,
   "minions": 227,
   "rare": null,
-  "level": 80,
+  "level": 96,
   "cc": [
    false,
    false,
@@ -27,7 +27,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2026-12-31"
+  "chg": "2027-01-02"
  },
  "15308846": {
   "name": "Aqua Eleison",
@@ -2117,7 +2117,7 @@
   "mounts": 19,
   "minions": 100,
   "rare": 24,
-  "level": 73,
+  "level": 80,
   "cc": [
    true,
    true,
@@ -3666,7 +3666,7 @@
   "mounts": 76,
   "minions": 137,
   "rare": 59,
-  "level": 95,
+  "level": 97,
   "cc": [
    true,
    true,
@@ -5154,7 +5154,7 @@
   "mounts": 27,
   "minions": 88,
   "rare": 47,
-  "level": 100,
+  "level": 43,
   "cc": [
    false,
    false,
@@ -5219,7 +5219,7 @@
    "Guardian Arkveld"
   ],
   "ults": [],
-  "chg": "2027-01-01"
+  "chg": "2027-01-02"
  },
  "6951533": {
   "name": "Aemond Targaryen",
@@ -5564,7 +5564,7 @@
   "mounts": 63,
   "minions": 144,
   "rare": 13,
-  "level": 92,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -5593,7 +5593,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2027-01-01"
+  "chg": "2027-01-02"
  },
  "14476396": {
   "name": "Arawn A'nnwn",
@@ -5815,7 +5815,7 @@
   "mounts": 40,
   "minions": 59,
   "rare": null,
-  "level": 100,
+  "level": 95,
   "cc": [
    false,
    false,
@@ -5836,7 +5836,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-31"
+  "chg": "2027-01-02"
  },
  "2957360": {
   "name": "Break Darkflame",
@@ -6115,7 +6115,7 @@
   "mounts": 61,
   "minions": 89,
   "rare": null,
-  "level": 80,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -6136,7 +6136,7 @@
   "ults": [
    "The Weapon's Refrain"
   ],
-  "chg": "2026-12-31"
+  "chg": "2027-01-02"
  },
  "40389196": {
   "name": "Dontae Luciano",
@@ -6429,7 +6429,7 @@
   "mounts": 22,
   "minions": 67,
   "rare": 0,
-  "level": 97,
+  "level": 64,
   "cc": [
    false,
    false,
@@ -7109,7 +7109,7 @@
   "mounts": 57,
   "minions": 194,
   "rare": null,
-  "level": 95,
+  "level": 78,
   "cc": [
    false,
    false,
@@ -7122,7 +7122,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-25"
+  "chg": "2027-01-02"
  },
  "29918255": {
   "name": "Lyndanisse Vymmaith",
@@ -7267,7 +7267,7 @@
   "mounts": 70,
   "minions": 104,
   "rare": 52,
-  "level": 100,
+  "level": 92,
   "cc": [
    false,
    false,
@@ -7339,7 +7339,7 @@
    "Zoraal Ja"
   ],
   "ults": [],
-  "chg": "2027-01-01"
+  "chg": "2027-01-02"
  },
  "51044792": {
   "name": "Miijinz Inferne",
@@ -7833,7 +7833,7 @@
   "mounts": null,
   "minions": null,
   "rare": null,
-  "level": 80,
+  "level": 93,
   "cc": [
    false,
    false,
@@ -8383,7 +8383,7 @@
   "mounts": 45,
   "minions": 99,
   "rare": 19,
-  "level": 98,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -8416,7 +8416,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2027-01-01"
+  "chg": "2027-01-02"
  },
  "34357286": {
   "name": "Umbra Cereza",
@@ -8688,7 +8688,7 @@
   "mounts": 17,
   "minions": 42,
   "rare": null,
-  "level": 58,
+  "level": 100,
   "cc": [
    false,
    false,
@@ -10416,7 +10416,7 @@
   "mounts": 48,
   "minions": 99,
   "rare": null,
-  "level": 84,
+  "level": 85,
   "cc": [
    false,
    false,
@@ -10429,7 +10429,7 @@
   "jobs": {},
   "ex": [],
   "ults": [],
-  "chg": "2026-12-29"
+  "chg": "2027-01-02"
  },
  "15895457": {
   "name": "Arik Ageas",

@@ -3,6 +3,34 @@
   {
    "date": "2027-01-02",
    "type": "level_100",
+   "id": 34434658,
+   "name": "Araiva Leonhart",
+   "text": "reached level 100 on Miner!"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "level_100",
+   "id": 34546216,
+   "name": "Dekkapi Kung",
+   "text": "reached level 100 on Miner!"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "level_100",
+   "id": 29991345,
+   "name": "Transparent Crystal",
+   "text": "reached level 100 on Black Mage!"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "level_100",
+   "id": 62507897,
+   "name": "De Viljho",
+   "text": "reached level 100 on Warrior!"
+  },
+  {
+   "date": "2027-01-02",
+   "type": "level_100",
    "id": 60972300,
    "name": "Mizuki Sekine",
    "text": "reached level 100 on Gunbreaker!"
@@ -1371,34 +1399,6 @@
    "id": 61489984,
    "name": "Poly Umami",
    "text": "cleared Zelenia (Extreme)"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "ex_clear",
-   "id": 61489984,
-   "name": "Poly Umami",
-   "text": "cleared Zoraal Ja (Extreme)"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "rare_up",
-   "id": 38152072,
-   "name": "Parker Thonhart",
-   "text": "earned Skyward Gemstone II — only 3.1% of players have it"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "rare_up",
-   "id": 44970350,
-   "name": "Allen Crist",
-   "text": "earned Clare Obscurum: Longpole Obscurum — only 4.7% of players have it"
-  },
-  {
-   "date": "2026-12-15",
-   "type": "level_100",
-   "id": 42948817,
-   "name": "Karuma Amamiya",
-   "text": "reached level 100 on Red Mage!"
   }
  ]
 }
