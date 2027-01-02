@@ -88455,7 +88455,7 @@
     "cleared": true,
     "job_kills": {
      "Gunbreaker": {
-      "kills": 7,
+      "kills": 16,
       "best": 7
      }
     }
@@ -98345,7 +98345,17 @@
     "best": 11,
     "kills": 6,
     "job": "WhiteMage",
-    "cleared": true
+    "cleared": true,
+    "job_kills": {
+     "WhiteMage": {
+      "kills": 5,
+      "best": 11
+     },
+     "Sage": {
+      "kills": 1,
+      "best": 5
+     }
+    }
    },
    {
     "zone": "Trials II (Extreme)",
