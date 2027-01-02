@@ -94351,11 +94351,11 @@
     "name": "Futures Rewritten",
     "kind": "ultimate",
     "state": "learning",
-    "pct": 77.99,
+    "pct": 28.68,
     "phase": 2,
-    "pulls": 18,
-    "last": "2026-12-25",
-    "last_ts": 1798212182
+    "pulls": 41,
+    "last": "2027-01-01",
+    "last_ts": 1798827626
    }
   ]
  },
@@ -105208,20 +105208,7 @@
    }
   ],
   "legacy": [],
-  "_status": "ok",
-  "progress": [
-   {
-    "encounter_id": 101,
-    "name": "Vamp Fatale",
-    "kind": "savage",
-    "state": "learning",
-    "pct": 83.59,
-    "phase": 0,
-    "pulls": 2,
-    "last": "2026-12-22",
-    "last_ts": 1797947697
-   }
-  ]
+  "_status": "ok"
  },
  "31930524": {
   "current": {
@@ -105654,7 +105641,7 @@
     "state": "learning",
     "pct": 51.52,
     "phase": 4,
-    "pulls": 98,
+    "pulls": 79,
     "last": "2026-12-29",
     "last_ts": 1798554670
    }
